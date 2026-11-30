@@ -290,7 +290,7 @@ async function SuppliersContent({
               </h1>
 
               <p className="mt-1 text-sm text-slate-600">
-                Pengelolaan data pemasok perusahaan.
+                Administrasi data pemasok, identitas usaha, kontak, dan status kerja sama.
               </p>
             </div>
 

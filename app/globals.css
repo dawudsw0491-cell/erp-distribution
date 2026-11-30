@@ -1723,3 +1723,52 @@ body:not(:has(.login-ambient)) .hexa-dashboard-header .hexa-toolbar-account + di
   color: #36536D !important;
   font-weight: 600 !important;
 }
+
+
+/* Master Product: keep the three statistic cards as independent surfaces.
+   The grid wrapper itself must remain transparent (no white cover behind cards). */
+body:not(:has(.login-ambient)) main .product-stat-grid {
+  display: grid !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  padding: 0 !important;
+}
+body:not(:has(.login-ambient)) main .product-stat-grid::before,
+body:not(:has(.login-ambient)) main .product-stat-grid::after {
+  content: none !important;
+  display: none !important;
+}
+body:not(:has(.login-ambient)) main .product-stat-grid > div {
+  position: relative;
+  z-index: 1;
+  box-shadow: 0 3px 12px rgba(20,55,82,.045) !important;
+}
+
+/* Product module headings follow the dashboard hierarchy and uppercase style. */
+body:not(:has(.login-ambient)) main .hexa-page-title {
+  font-size: 1.3rem !important;
+  line-height: 1.35 !important;
+  font-weight: 800 !important;
+  text-transform: uppercase !important;
+}
+body:not(:has(.login-ambient)) main .product-form-section {
+  border-top: 0 !important;
+  box-shadow: none !important;
+}
+body:not(:has(.login-ambient)) main .product-form-section::before,
+body:not(:has(.login-ambient)) main .product-form-section::after {
+  content: none !important;
+  display: none !important;
+}
+body:not(:has(.login-ambient)) main .product-form-section-title {
+  border-top: 0 !important;
+  border-bottom-color: #DCE7EF !important;
+  font-size: 1.05rem !important;
+  font-weight: 800 !important;
+  text-transform: uppercase !important;
+  color: #17243B !important;
+}

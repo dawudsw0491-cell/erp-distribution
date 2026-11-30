@@ -589,7 +589,7 @@ async function ProductsContent({
 
                           <td className="whitespace-nowrap px-5 py-4">
                             {product.is_active ? (
-                              <span className="inline-flex items-center rounded-md border border-green-800 bg-green-700 px-3 py-1 text-xs font-semibold text-white">
+                              <span data-status="active" className="inline-flex items-center rounded-md border border-green-800 bg-green-700 px-3 py-1 text-xs font-semibold text-white">
                                 Aktif
                               </span>
                             ) : (

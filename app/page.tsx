@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import { Activity, ShieldCheck, UserRound, BarChart3, ShoppingCart, Package, Boxes } from "lucide-react";
+import { Activity, ShieldCheck, UserRound, BarChart3, ShoppingCart, Package, Boxes, Search, Bell } from "lucide-react";
 import Link from "next/link";
 import { connection } from "next/server";
 import { redirect } from "next/navigation";
@@ -112,26 +112,33 @@ async function DashboardContent() {
   return <div className="min-h-screen bg-slate-100 text-slate-800 md:flex">
     <ErpSidebar activePath="/" />
     <main className="min-w-0 flex-1">
-      <header className="hexa-dashboard-header relative overflow-hidden px-5 py-4 md:px-8">
-        <div className="relative flex flex-wrap items-center justify-between gap-5">
+      <header className="hexa-dashboard-header relative px-5 py-3 md:px-8">
+        <div className="flex items-center justify-end gap-3 border-b border-white/15 pb-3">
+          <div className="hexa-dashboard-search flex h-9 w-full max-w-[280px] items-center gap-2 rounded-lg border border-slate-300/70 bg-white px-3 text-slate-500 shadow-sm">
+            <Search size={15} className="shrink-0 text-[#0756A5]" />
+            <span className="truncate text-[11px] font-medium">Cari menu, transaksi, atau data...</span>
+          </div>
+          <span aria-label="Notifikasi" title="Notifikasi" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/20 bg-white/10 text-white">
+            <Bell size={17} strokeWidth={2.1} />
+          </span>
+          <div className="flex shrink-0 items-center gap-2 border-l border-white/20 pl-3">
+            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#0879C9] text-white shadow-sm"><UserRound size={18} strokeWidth={2.4} /></span>
+            <div className="min-w-[72px] leading-tight">
+              <p className="text-[9px] font-semibold text-slate-200">Owner</p>
+              <p className="text-[10px] font-bold text-white">HEXA CORE</p>
+            </div>
+            <ShieldCheck size={14} className="text-[#08C5E8]" aria-label="Akun terverifikasi" />
+          </div>
+        </div>
+        <div className="flex flex-wrap items-end justify-between gap-4 pt-3">
           <div className="min-w-0 flex items-center gap-3">
             <span className="hexa-dashboard-title-mark" aria-hidden="true" />
             <div>
-              <h1 className="text-xl font-extrabold uppercase tracking-tight text-white">Dashboard</h1>
-              <p className="mt-1 text-xs font-medium text-slate-200">Monitoring operasional, persediaan, dan kinerja penjualan HEXA CORE.</p>
+              <h1 className="hexa-dashboard-title text-lg font-extrabold uppercase tracking-tight">Dashboard</h1>
+              <p className="mt-0.5 text-xs font-medium text-slate-200">Monitoring operasional, persediaan, dan kinerja penjualan HEXA CORE.</p>
             </div>
           </div>
-          <div className="flex flex-wrap items-center gap-3 sm:gap-5">
-            <DashboardClock />
-            <div className="flex items-center gap-2.5 border-l border-white/20 pl-3 sm:pl-5">
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-cyan-300/30 bg-cyan-400/15 text-cyan-200"><UserRound size={19} strokeWidth={2.3} /></span>
-              <div className="min-w-[86px]">
-                <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-slate-300">Account</p>
-                <p className="mt-0.5 text-sm font-extrabold leading-tight text-white">Owner</p>
-              </div>
-              <ShieldCheck size={16} className="ml-1 text-cyan-300" aria-label="Akun terverifikasi" />
-            </div>
-          </div>
+          <DashboardClock />
         </div>
       </header>
       <div className="mx-auto max-w-[1600px] space-y-6 p-5 md:p-8">

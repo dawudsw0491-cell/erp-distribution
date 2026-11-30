@@ -220,7 +220,7 @@ async function InventoryContent() {
               Inventory Dashboard
             </h1>
             <p className="mt-1 text-sm text-slate-600">
-              Monitoring persediaan barang seluruh gudang perusahaan.
+              Pemantauan saldo, ketersediaan, dan pergerakan persediaan pada seluruh gudang.
             </p>
           </header>
 

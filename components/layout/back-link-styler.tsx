@@ -44,10 +44,12 @@ export default function BackLinkStyler() {
       if (!back) return;
 
       // Do not change the href: the existing parent destination is preserved.
-      back.textContent = "← Back";
-      back.setAttribute("aria-label", "Kembali ke halaman sebelumnya");
-      back.classList.remove("hexa-back-glass");
-      back.classList.add("hexa-back-solid");
+      if (back.textContent !== "← Back") back.textContent = "← Back";
+      if (back.getAttribute("aria-label") !== "Kembali ke halaman sebelumnya") {
+        back.setAttribute("aria-label", "Kembali ke halaman sebelumnya");
+      }
+      if (back.classList.contains("hexa-back-glass")) back.classList.remove("hexa-back-glass");
+      if (!back.classList.contains("hexa-back-solid")) back.classList.add("hexa-back-solid");
 
       if (breadcrumb && breadcrumb !== back && !breadcrumb.contains(back)) {
         breadcrumb.hidden = true;

@@ -1628,6 +1628,7 @@ body:not(:has(.login-ambient)) .erp-sidebar .hexa-brand-word-accent {
   height: 42px !important;
   box-sizing: border-box;
   align-self: center;
+  min-width: 216px;
   padding-top: 0 !important;
   padding-bottom: 0 !important;
 }
@@ -1637,7 +1638,7 @@ body:not(:has(.login-ambient)) .erp-sidebar .hexa-brand-word-accent {
 }
 .hexa-operational-summary {
   border: 1px solid rgba(8,197,232,.28) !important;
-  border-top: 1px solid rgba(8,197,232,.28) !important;
+  border-top: 0 !important;
   background: linear-gradient(112deg, #071D36 0%, #0B315B 62%, #10466D 100%) !important;
   box-shadow: 0 10px 26px rgba(7,29,54,.12), inset 0 1px 0 rgba(255,255,255,.08) !important;
 }

@@ -389,7 +389,7 @@ async function ProductsContent({
         <div className="mx-auto max-w-7xl space-y-6">
           <header className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
             <div>
-              <h1 className="text-2xl font-bold text-slate-900">
+              <h1 className="hexa-page-title text-2xl font-bold text-slate-900">
                 Master Data Produk
               </h1>
 
@@ -415,7 +415,7 @@ async function ProductsContent({
             </div>
           )}
 
-          <section className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+          <section className="product-stat-grid grid grid-cols-1 gap-4 sm:grid-cols-3">
             <div className="rounded-xl border border-slate-300 bg-slate-100 p-5 shadow-sm">
               <p className="text-sm font-bold text-slate-800">
                 Total Produk

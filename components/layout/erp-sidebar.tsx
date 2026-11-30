@@ -159,7 +159,7 @@ export default function ErpSidebar({
   }
 
   return (
-    <aside className="erp-sidebar flex min-h-screen w-64 shrink-0 flex-col border-r border-slate-200 bg-white/95">
+    <aside className="erp-sidebar flex min-h-screen w-64 shrink-0 flex-col bg-white/95">
       <div className="border-b border-slate-200 px-5 py-5">
         <div className="flex items-center gap-3">
           <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-600 via-blue-600 to-cyan-500 text-white shadow-[0_3px_9px_rgba(76,105,220,0.16)]">
@@ -179,9 +179,6 @@ export default function ErpSidebar({
       </div>
 
       <nav className="flex-1 space-y-1 overflow-y-auto px-3 py-5">
-        <p className="mb-3 px-3 text-[10px] font-semibold uppercase tracking-widest text-slate-400">
-          Main Navigation
-        </p>
 
         {menuGroups.map((group) => {
           const hasChildren = Boolean(group.children?.length);

@@ -45,7 +45,7 @@ async function NewUserContent() {
   }
 
   return (
-    <main className="max-w-2xl space-y-6 p-6">
+    <main className="w-full max-w-none space-y-6 p-6">
       <div>
         <Link href="/users" className="text-sm text-blue-600">
           ← Kembali ke User Management

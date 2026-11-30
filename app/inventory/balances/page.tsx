@@ -530,18 +530,11 @@ async function StockBalanceContent({
         <div className="mx-auto max-w-[1600px] space-y-6">
           <header className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
             <div>
-              <div className="flex flex-wrap items-center gap-2">
-                <Link
-                href="/inventory"
-                aria-label="Kembali ke Inventory"
-                className="hexa-back-glass"
-              >
-                Back
-              </Link>
-
-                <span className="text-slate-400">/</span>
-
-                <h1 className="text-2xl font-bold text-slate-900">
+              <div className="flex flex-wrap items-center gap-3">
+                <Link href="/inventory" aria-label="Kembali ke Inventory" className="hexa-back-glass">
+                  Back
+                </Link>
+                <h1 className="hexa-page-title text-2xl font-bold text-slate-900">
                   Stock Balance
                 </h1>
               </div>

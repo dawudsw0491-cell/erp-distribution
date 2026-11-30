@@ -187,7 +187,7 @@ async function CustomerContent({
             Master Pelanggan
           </h1>
           <p className="mt-1 text-sm text-gray-500">
-            Kelola data pelanggan HEXACORE ERP.
+            Administrasi data pelanggan, informasi kontak, dan status hubungan bisnis.
           </p>
         </div>
 

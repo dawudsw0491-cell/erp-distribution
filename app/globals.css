@@ -1065,3 +1065,12 @@ body:not(:has(.login-ambient)) main a[class*="bg-"]:active {
   filter: brightness(.94);
   box-shadow: inset 0 2px 5px rgba(7,29,54,.18) !important;
 }
+
+/* Final single-accent override for the Dashboard title. */
+body:not(:has(.login-ambient)) main .hexa-dashboard-title::before {
+  background: #08C5E8 !important;
+  box-shadow: none !important;
+}
+body:not(:has(.login-ambient)) .erp-sidebar nav .border-l {
+  border-color: transparent !important;
+}

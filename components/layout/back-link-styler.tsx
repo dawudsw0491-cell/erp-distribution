@@ -25,12 +25,12 @@ export default function BackLinkStyler() {
           return da - db;
         })[0] as HTMLAnchorElement | undefined;
 
-      const breadcrumb = Array.from(main.querySelectorAll("nav,ol,[aria-label*='breadcrumb' i],[class*='breadcrumb' i],p,div"))
-        .filter((node) => {
-          if (node.contains(heading)) return false;
-          const label = labelOf(node);
-          return label.includes("/") && label.length < 260 && node.querySelector("a[href]");
-        })
+      // Only inspect semantic breadcrumb containers. Generic div/p elements
+      // can contain "/" in dropdown labels and must never be treated as navigation.
+      const breadcrumb = Array.from(
+        main.querySelectorAll("nav[aria-label*='breadcrumb' i], ol[aria-label*='breadcrumb' i], [aria-label*='breadcrumb' i], [class~='breadcrumb'], [class*='breadcrumb-']")
+      )
+        .filter((node) => !node.contains(heading) && node.querySelector("a[href]"))
         .sort((a, b) => labelOf(a).length - labelOf(b).length)[0] as HTMLElement | undefined;
 
       const breadcrumbLinks = breadcrumb

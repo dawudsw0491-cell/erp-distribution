@@ -99,8 +99,7 @@ export default async function MasterDataPage() {
             </h1>
 
             <p className="mt-2 text-sm text-slate-600">
-              Pusat pengelolaan data referensi produk, kategori,
-              pelanggan, supplier, dan warehouse HEXACORE.
+              Pengelolaan terpusat atas data produk, kategori, pelanggan, pemasok, dan gudang sebagai referensi operasional.
             </p>
           </header>
 

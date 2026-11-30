@@ -1772,3 +1772,18 @@ body:not(:has(.login-ambient)) main .product-form-section-title {
   text-transform: uppercase !important;
   color: #17243B !important;
 }
+
+
+/* Active product KPI: solid green surface and solid white typography. */
+body:not(:has(.login-ambient)) main .product-stat-grid > .product-stat-card-active {
+  background: #15803D !important;
+  background-image: none !important;
+  border: 1px solid #15803D !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 3px 12px rgba(21,128,61,.16) !important;
+}
+body:not(:has(.login-ambient)) main .product-stat-grid > .product-stat-card-active :is(p,span,strong) {
+  color: #FFFFFF !important;
+  opacity: 1 !important;
+  text-shadow: none !important;
+}

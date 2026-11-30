@@ -1665,3 +1665,61 @@ body:not(:has(.login-ambient)) .erp-sidebar .hexa-brand-word-accent {
   pointer-events: none;
   background: linear-gradient(90deg, rgba(7,29,54,.06), rgba(7,29,54,0) 72%, rgba(8,197,232,.08));
 }
+
+
+/* Dashboard visual correction from review: force readable foregrounds on the intended surfaces. */
+body:not(:has(.login-ambient)) .erp-sidebar .hexa-enterprise-label {
+  display: block !important;
+  color: #FFFFFF !important;
+  opacity: 1 !important;
+  font-size: 10px !important;
+  font-weight: 800 !important;
+  letter-spacing: .105em !important;
+  line-height: 1.35 !important;
+  text-shadow: none !important;
+  -webkit-text-stroke: 0 !important;
+  filter: none !important;
+}
+body:not(:has(.login-ambient)) main section.hexa-operational-summary {
+  position: relative !important;
+  isolation: isolate !important;
+  overflow: hidden !important;
+  border: 1px solid rgba(8,197,232,.34) !important;
+  border-top: 0 !important;
+  background: linear-gradient(112deg, #071D36 0%, #0B315B 62%, #10466D 100%) !important;
+  color: #FFFFFF !important;
+}
+body:not(:has(.login-ambient)) main section.hexa-operational-summary :is(h2,p) {
+  color: #FFFFFF !important;
+  opacity: 1 !important;
+  text-shadow: none !important;
+  filter: none !important;
+}
+body:not(:has(.login-ambient)) main section.hexa-operational-summary > div:first-child > p:first-child {
+  color: #A9EAF8 !important;
+  font-weight: 800 !important;
+}
+body:not(:has(.login-ambient)) main section.hexa-operational-summary > div:first-child > p:last-child {
+  color: #E8F4FC !important;
+  font-weight: 600 !important;
+}
+body:not(:has(.login-ambient)) main section.hexa-operational-summary::before {
+  opacity: .12 !important;
+  z-index: -1 !important;
+}
+body:not(:has(.login-ambient)) main section.hexa-operational-summary::after {
+  z-index: -1 !important;
+}
+body:not(:has(.login-ambient)) .hexa-dashboard-header .hexa-toolbar-account + div p {
+  color: #071D36 !important;
+  opacity: 1 !important;
+  text-shadow: none !important;
+}
+body:not(:has(.login-ambient)) .hexa-dashboard-header .hexa-toolbar-account + div p:first-child {
+  color: #071D36 !important;
+  font-weight: 800 !important;
+}
+body:not(:has(.login-ambient)) .hexa-dashboard-header .hexa-toolbar-account + div p:nth-child(2) {
+  color: #36536D !important;
+  font-weight: 600 !important;
+}

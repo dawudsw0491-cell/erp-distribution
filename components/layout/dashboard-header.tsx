@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import LogoutButton from "@/components/layout/logout-button";
 import { Bell, CalendarDays, Clock3, UserRound, Users, UserPlus, ChevronDown, X, PackageCheck, ShoppingCart, ArrowDownToLine, CalendarCheck } from "lucide-react";
 
 export type DashboardNotification = { id: string; title: string; detail: string; date: string; href: string; kind: "sales" | "receipt" | "purchase" | "movement" | "opname" };
@@ -38,9 +40,11 @@ function CalendarPanel({ now }: { now: Date }) {
 }
 
 export default function DashboardHeader({profileName,roleName,notifications}:Props) {
+  const router=useRouter();
   const [now,setNow]=useState<Date|null>(null);
   const [panel,setPanel]=useState<"notifications"|"calendar"|"clock"|"account"|null>(null);
   useEffect(()=>{const update=()=>setNow(new Date());update();const timer=window.setInterval(update,1000);return()=>window.clearInterval(timer);},[]);
+  useEffect(()=>{const timer=window.setInterval(()=>router.refresh(),60000);return()=>window.clearInterval(timer);},[router]);
   const dateText=now?new Intl.DateTimeFormat("id-ID",{day:"2-digit",month:"short",year:"numeric",timeZone:"Asia/Jakarta"}).format(now):"--";
   const timeText=now?new Intl.DateTimeFormat("id-ID",{hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false,timeZone:"Asia/Jakarta"}).format(now):"--:--:--";
   const shortName=profileName.trim()||"Pengguna";
@@ -48,7 +52,7 @@ export default function DashboardHeader({profileName,roleName,notifications}:Pro
   return <header className="hexa-dashboard-header relative px-5 py-4 md:px-8">
     <div className="flex flex-wrap items-center justify-end gap-3">
       <div className="relative">
-        <button type="button" onClick={()=>setPanel(panel==="notifications"?null:"notifications")} aria-expanded={panel==="notifications"} aria-label="Buka notifikasi aktivitas operasional" className="hexa-toolbar-button relative flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/10 text-white transition active:scale-95"><Bell size={18}/>{notifications.length>0&&<span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#08C5E8] px-1 text-[9px] font-extrabold text-[#071D36]">{notifications.length>9?"9+":notifications.length}</span>}</button>
+        <button type="button" onClick={()=>{const opening=panel!=="notifications";setPanel(opening?"notifications":null);if(opening)router.refresh();}} aria-expanded={panel==="notifications"} aria-label="Buka notifikasi aktivitas operasional" className="hexa-toolbar-button relative flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/10 text-white transition active:scale-95"><Bell size={18}/>{notifications.length>0&&<span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#08C5E8] px-1 text-[9px] font-extrabold text-[#071D36]">{notifications.length>9?"9+":notifications.length}</span>}</button>
         {panel==="notifications"&&<div className="absolute right-0 top-12 z-50 w-[min(92vw,390px)] overflow-hidden rounded-xl border border-[#D8E3EC] bg-white text-[#071D36] shadow-2xl">
           <div className="flex items-center justify-between bg-[#071D36] px-4 py-3 text-white"><div><p className="text-sm font-bold">Aktivitas Operasional</p><p className="text-[11px] text-slate-300">Transaksi dan pergerakan barang terbaru</p></div><button type="button" onClick={close} aria-label="Tutup notifikasi"><X size={16}/></button></div>
           <div className="max-h-[360px] overflow-y-auto">{notifications.length===0?<p className="p-5 text-center text-sm text-slate-500">Belum ada aktivitas terbaru.</p>:notifications.slice(0,12).map(item=>{const Icon=item.kind==="sales"?ShoppingCart:item.kind==="receipt"?ArrowDownToLine:item.kind==="movement"?ArrowDownToLine:item.kind==="opname"?CalendarCheck:PackageCheck;return <Link key={item.id} href={item.href} onClick={close} className="flex gap-3 border-b border-slate-100 px-4 py-3 transition hover:bg-[#F2F7FA] active:bg-[#E4F1F7]"><span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#EAF3F8] text-[#0756A5]"><Icon size={16}/></span><span className="min-w-0 flex-1"><span className="block text-xs font-bold">{item.title}</span><span className="mt-0.5 block text-xs text-slate-600">{item.detail}</span><time className="mt-1 block text-[10px] text-slate-400">{new Date(item.date).toLocaleString("id-ID",{dateStyle:"medium",timeStyle:"short",timeZone:"Asia/Jakarta"})}</time></span></Link>;})}</div>
@@ -57,7 +61,7 @@ export default function DashboardHeader({profileName,roleName,notifications}:Pro
       </div>
       <div className="relative">
         <button type="button" onClick={()=>setPanel(panel==="account"?null:"account")} aria-expanded={panel==="account"} className="flex items-center gap-2 rounded-xl px-2 py-1.5 text-left text-white transition hover:bg-white/10 active:scale-[.98]"><span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#0879C9] text-white"><UserRound size={18}/></span><span className="min-w-[82px] leading-tight"><span className="block max-w-[125px] truncate text-[10px] font-bold">{shortName}</span><span className="block text-[10px] font-semibold text-[#B9D8EC]">{roleName}</span></span><ChevronDown size={14} className={"transition-transform "+(panel==="account"?"rotate-180":"")}/></button>
-        {panel==="account"&&<div className="absolute right-0 top-12 z-50 w-60 overflow-hidden rounded-xl border border-[#D8E3EC] bg-white py-1 text-[#071D36] shadow-2xl"><div className="border-b border-slate-100 px-4 py-3"><p className="text-xs font-bold">{shortName}</p><p className="text-[11px] text-slate-500">Role aktif: {roleName}</p></div><Link href="/users" onClick={close} className="flex items-center gap-2 px-4 py-3 text-xs font-semibold hover:bg-[#F2F7FA]"><Users size={15} className="text-[#0756A5]"/>Kelola akun dan role</Link><Link href="/users/new" onClick={close} className="flex items-center gap-2 px-4 py-3 text-xs font-semibold hover:bg-[#F2F7FA]"><UserPlus size={15} className="text-[#0799B8]"/>Buat akun / role baru</Link><p className="px-4 pb-2 text-[10px] leading-4 text-slate-500">Untuk menggunakan akun lain, buat atau pilih akun pengguna lalu masuk kembali dengan kredensialnya. Role tidak diganti langsung dari sesi aktif.</p></div>}
+        {panel==="account"&&<div className="absolute right-0 top-12 z-50 w-60 overflow-hidden rounded-xl border border-[#D8E3EC] bg-white py-1 text-[#071D36] shadow-2xl"><div className="border-b border-slate-100 px-4 py-3"><p className="text-xs font-bold">{shortName}</p><p className="text-[11px] text-slate-500">Role aktif: {roleName}</p></div><Link href="/users" onClick={close} className="flex items-center gap-2 px-4 py-3 text-xs font-semibold hover:bg-[#F2F7FA]"><Users size={15} className="text-[#0756A5]"/>Kelola akun dan role</Link><Link href="/users/new" onClick={close} className="flex items-center gap-2 px-4 py-3 text-xs font-semibold hover:bg-[#F2F7FA]"><UserPlus size={15} className="text-[#0799B8]"/>Buat akun / role baru</Link><p className="px-4 pb-2 text-[10px] leading-4 text-slate-500">Untuk berganti akun, keluar dari sesi ini lalu masuk dengan kredensial akun lain. Role dikelola melalui administrasi pengguna.</p><div className="px-3 pb-3"><LogoutButton/></div></div>}
       </div>
     </div>
     <div className="mt-3 flex flex-wrap items-end justify-between gap-4">

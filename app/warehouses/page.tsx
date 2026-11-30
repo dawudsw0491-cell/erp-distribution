@@ -109,7 +109,7 @@ async function WarehousePageContent({
                 Master Warehouse
               </h1>
               <p className="mt-1 text-sm text-slate-600">
-                Kelola lokasi penyimpanan persediaan perusahaan.
+                Administrasi lokasi penyimpanan, kapasitas operasional, dan status gudang.
               </p>
             </div>
 

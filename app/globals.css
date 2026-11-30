@@ -1507,3 +1507,99 @@ body:not(:has(.login-ambient)) main :is(
 ) :is(span,strong,p,small,svg) {
   color: #FFFFFF !important;
 }
+
+
+/* Targeted corrections requested from the supplied screenshots. */
+body:not(:has(.login-ambient)) main .hexa-deep-heading-stack {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: .55rem !important;
+  width: 100%;
+}
+body:not(:has(.login-ambient)) main .hexa-deep-back-row {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  width: 100%;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+body:not(:has(.login-ambient)) main a.hexa-back-solid {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-height: 36px !important;
+  padding: .48rem .95rem !important;
+  border: 1px solid #17466D !important;
+  border-radius: .7rem !important;
+  background: #0756A5 !important;
+  color: #FFFFFF !important;
+  font-size: .78rem !important;
+  font-weight: 700 !important;
+  line-height: 1 !important;
+  text-decoration: none !important;
+  box-shadow: 0 4px 10px rgba(7,29,54,.14) !important;
+  transition: transform .14s ease, background-color .14s ease, box-shadow .14s ease !important;
+}
+body:not(:has(.login-ambient)) main a.hexa-back-solid:hover {
+  background: #0B315B !important;
+}
+body:not(:has(.login-ambient)) main a.hexa-back-solid:active {
+  transform: translateY(1px) scale(.97) !important;
+  background: #061A30 !important;
+  box-shadow: inset 0 2px 5px rgba(0,0,0,.2) !important;
+}
+body:not(:has(.login-ambient)) main a.hexa-back-glass {
+  display: none !important;
+}
+body:not(:has(.login-ambient)) main .hexa-deep-heading-stack h1 {
+  margin-top: 0 !important;
+}
+
+/* Remove cyan horizontal accent strips used as table/form section borders. */
+body:not(:has(.login-ambient)) main [class*="border-t-"][class*="border-cyan-"],
+body:not(:has(.login-ambient)) main [class*="border-t-"][class*="border-teal-"] {
+  border-top-width: 0 !important;
+}
+
+/* Purchase summary cards retain their existing fill, shadow and spacing. */
+body:not(:has(.login-ambient)) main .purchase-summary-card {
+  border: 0 !important;
+  outline: 0 !important;
+}
+
+/* Stock Opname cancellation is a compact notice, not a full-width red banner. */
+body:not(:has(.login-ambient)) main .opname-cancelled-notice {
+  border: 1px solid #FECACA !important;
+  background: #FEF2F2 !important;
+  padding: .85rem 1rem !important;
+  box-shadow: none !important;
+}
+body:not(:has(.login-ambient)) main .opname-cancelled-notice h2 {
+  color: #991B1B !important;
+  font-size: .95rem !important;
+}
+body:not(:has(.login-ambient)) main .opname-cancelled-notice p {
+  color: #475569 !important;
+  font-size: .82rem !important;
+}
+
+/* Notes and long text inputs must remain fully visible and vertically resizable. */
+body:not(:has(.login-ambient)) main textarea {
+  min-height: 5rem;
+  max-height: none !important;
+  height: auto;
+  overflow-y: auto !important;
+  resize: vertical !important;
+}
+body:not(:has(.login-ambient)) main form,
+body:not(:has(.login-ambient)) main form > div {
+  overflow: visible;
+}
+
+/* Sidebar logout retains its surrounding card; remove only the button's own border. */
+body:not(:has(.login-ambient)) .erp-sidebar button:has(svg.lucide-log-out) {
+  border: 0 !important;
+  outline: 0 !important;
+}

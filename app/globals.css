@@ -1259,3 +1259,16 @@ body:not(:has(.login-ambient)) .erp-sidebar nav {
 body:not(:has(.login-ambient)) .erp-sidebar > div:first-child {
   border-bottom: 1px solid #17466D !important;
 }
+
+
+/* Sidebar: remove horizontal rules; retain the vertical app/sidebar divider. */
+body:not(:has(.login-ambient)) .erp-sidebar {
+  border-top: 0 !important;
+  border-bottom: 0 !important;
+  border-right: 1px solid #17466D !important;
+}
+body:not(:has(.login-ambient)) .erp-sidebar > div:first-child,
+body:not(:has(.login-ambient)) .erp-sidebar > div:last-child {
+  border-top: 0 !important;
+  border-bottom: 0 !important;
+}

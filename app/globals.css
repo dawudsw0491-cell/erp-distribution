@@ -1074,3 +1074,67 @@ body:not(:has(.login-ambient)) main .hexa-dashboard-title::before {
 body:not(:has(.login-ambient)) .erp-sidebar nav .border-l {
   border-color: transparent !important;
 }
+
+
+/* Dashboard final alignment: stable two-row header, no separator hairlines. */
+.hexa-dashboard-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding-top: 14px !important;
+  padding-bottom: 16px !important;
+  border: 0 !important;
+}
+.hexa-dashboard-header > div:first-child {
+  min-height: 40px;
+  align-items: center;
+}
+.hexa-dashboard-header > div:last-child {
+  margin-top: 12px !important;
+  align-items: center !important;
+}
+.hexa-dashboard-header .hexa-dashboard-title {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 32px;
+}
+.hexa-dashboard-header .hexa-dashboard-title::before {
+  height: 27px !important;
+}
+.hexa-dashboard-header button {
+  white-space: nowrap;
+}
+.hexa-dashboard-header [aria-expanded="true"] {
+  outline: 1px solid rgba(8,197,232,.42);
+  outline-offset: 1px;
+}
+.hexa-dashboard-header .hexa-toolbar-button {
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+}
+body:not(:has(.login-ambient)) .erp-sidebar {
+  border: 0 !important;
+  box-shadow: none !important;
+}
+body:not(:has(.login-ambient)) .erp-sidebar > div:first-child,
+body:not(:has(.login-ambient)) .erp-sidebar > div:last-child {
+  border-color: transparent !important;
+}
+body:not(:has(.login-ambient)) .erp-sidebar nav .border-l {
+  border-color: transparent !important;
+}
+@media (max-width: 1023px) {
+  .hexa-dashboard-header > div:last-child {
+    align-items: flex-start !important;
+  }
+}
+@media (max-width: 640px) {
+  .hexa-dashboard-header {
+    padding-inline: 16px !important;
+  }
+  .hexa-dashboard-header > div:last-child {
+    gap: 12px !important;
+  }
+}

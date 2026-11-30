@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 
-/** Shared ERP page-title, Back-link, breadcrumb and action-button consistency. */
+/** Shared HEXA navigation, heading hierarchy and action styling. */
 export default function BackLinkStyler() {
   const pathname = usePathname();
 
@@ -30,15 +30,19 @@ export default function BackLinkStyler() {
         separator.classList.add("hexa-breadcrumb-divider");
       });
 
+      const segments = pathname.split("/").filter(Boolean);
+      const isDeepRoute = segments.length > 2;
+
       document.querySelectorAll("main h1").forEach((node) => {
         const heading = node as HTMLHeadingElement;
         if (heading.classList.contains("text-red-700") ||
             heading.classList.contains("text-amber-700") ||
             heading.classList.contains("text-red-600") ||
             heading.classList.contains("text-amber-600")) return;
-        heading.classList.add("hexa-page-title");
 
-        // Remove compact breadcrumb rows directly above the page title.
+        heading.classList.add("hexa-page-title");
+        heading.classList.toggle("hexa-page-title-deep", isDeepRoute);
+
         const candidates = [
           heading.previousElementSibling,
           heading.parentElement?.parentElement?.previousElementSibling,
@@ -57,7 +61,6 @@ export default function BackLinkStyler() {
         });
       });
 
-      // Normalize outlined add-row/add-item actions without changing labels or handlers.
       document.querySelectorAll("main button").forEach((node) => {
         const button = node as HTMLButtonElement;
         const label = (button.textContent ?? "").replace(/\s+/g, " ").trim();

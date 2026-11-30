@@ -676,3 +676,211 @@ body:not(:has(.login-ambient)) main h1.hexa-page-title-person::before {
   display: none !important;
   content: none !important;
 }
+
+
+/* =========================================================
+   HEXA CORE THEME 4 — SOLID NAVY
+   Shared visual tokens for ERP modules, sidebar and login.
+   ========================================================= */
+:root {
+  --hexa-navy: #071D36;
+  --hexa-navy-soft: #0B315B;
+  --hexa-navy-mid: #0756A5;
+  --hexa-cyan: #08C5E8;
+  --hexa-cyan-dark: #0799B8;
+  --hexa-white: #F7FAFC;
+  --hexa-line: #D8E3EC;
+}
+
+/* Main workspace: solid, clean white-blue canvas. */
+body:not(:has(.login-ambient)) {
+  background: var(--hexa-white);
+}
+body:not(:has(.login-ambient)) main {
+  background: #F7FAFC !important;
+}
+body:not(:has(.login-ambient)) [class~="bg-slate-100"] {
+  background-color: #F2F7FA !important;
+}
+body:not(:has(.login-ambient)) [class~="bg-slate-50"] {
+  background-color: #F7FAFC !important;
+}
+body:not(:has(.login-ambient)) [class~="bg-white"] {
+  background-color: #FFFFFF !important;
+}
+body:not(:has(.login-ambient)) [class~="text-blue-700"],
+body:not(:has(.login-ambient)) [class~="text-blue-600"],
+body:not(:has(.login-ambient)) [class~="text-indigo-600"],
+body:not(:has(.login-ambient)) [class~="text-indigo-700"] {
+  color: var(--hexa-navy-mid) !important;
+}
+body:not(:has(.login-ambient)) [class~="border-slate-200"],
+body:not(:has(.login-ambient)) [class~="border-slate-100"] {
+  border-color: var(--hexa-line) !important;
+}
+
+/* Sidebar: solid navy surface, white navigation, cyan active state. */
+body:not(:has(.login-ambient)) .erp-sidebar {
+  background: var(--hexa-navy) !important;
+  border-right: 1px solid #153B5D !important;
+  color: #FFFFFF;
+  box-shadow: 4px 0 18px rgba(7,29,54,.10);
+}
+body:not(:has(.login-ambient)) .erp-sidebar > div:first-child,
+body:not(:has(.login-ambient)) .erp-sidebar > div:last-child {
+  border-color: rgba(185,216,236,.18) !important;
+}
+body:not(:has(.login-ambient)) .erp-sidebar .hexa-wordmark span:first-child {
+  color: #FFFFFF !important;
+  text-shadow: none !important;
+}
+body:not(:has(.login-ambient)) .erp-sidebar .hexa-wordmark span:last-child {
+  color: var(--hexa-cyan) !important;
+  -webkit-text-stroke: 0 !important;
+  text-shadow: none !important;
+}
+body:not(:has(.login-ambient)) .erp-sidebar .hexa-enterprise-label {
+  color: #B9D8EC !important;
+}
+body:not(:has(.login-ambient)) .erp-sidebar .erp-nav-icon {
+  color: var(--hexa-cyan) !important;
+}
+body:not(:has(.login-ambient)) .erp-sidebar nav > p {
+  color: #9BB6CC !important;
+}
+body:not(:has(.login-ambient)) .erp-sidebar nav button,
+body:not(:has(.login-ambient)) .erp-sidebar nav a {
+  color: #EAF4FA !important;
+}
+body:not(:has(.login-ambient)) .erp-sidebar nav button:hover,
+body:not(:has(.login-ambient)) .erp-sidebar nav a:hover {
+  background: #103B61 !important;
+  color: #FFFFFF !important;
+}
+body:not(:has(.login-ambient)) .erp-sidebar nav button[aria-expanded="true"],
+body:not(:has(.login-ambient)) .erp-sidebar nav a[aria-current="page"] {
+  background: #0756A5 !important;
+  color: #FFFFFF !important;
+}
+body:not(:has(.login-ambient)) .erp-sidebar nav button[aria-expanded="true"] .erp-nav-icon,
+body:not(:has(.login-ambient)) .erp-sidebar nav a[aria-current="page"] .erp-nav-icon {
+  color: var(--hexa-cyan) !important;
+}
+body:not(:has(.login-ambient)) .erp-sidebar nav .border-l {
+  border-color: rgba(8,197,232,.38) !important;
+}
+body:not(:has(.login-ambient)) .erp-sidebar nav a span.ml-auto {
+  background: var(--hexa-cyan) !important;
+}
+body:not(:has(.login-ambient)) .erp-sidebar > div:last-child > div {
+  background: #0B315B !important;
+  border-color: rgba(8,197,232,.25) !important;
+}
+body:not(:has(.login-ambient)) .erp-sidebar > div:last-child > div p:first-child {
+  color: #FFFFFF !important;
+}
+body:not(:has(.login-ambient)) .erp-sidebar > div:last-child > div p:last-child {
+  color: #B9D8EC !important;
+}
+
+/* Solid cyan primary actions, consistent across modules and forms. */
+body:not(:has(.login-ambient)) main a[class*="bg-blue"],
+body:not(:has(.login-ambient)) main button[class*="bg-blue"],
+body:not(:has(.login-ambient)) main a[class*="bg-indigo"],
+body:not(:has(.login-ambient)) main button[class*="bg-indigo"],
+body:not(:has(.login-ambient)) main a[class*="bg-cyan"],
+body:not(:has(.login-ambient)) main button[class*="bg-cyan"],
+body:not(:has(.login-ambient)) main .hexa-glass-action {
+  background: var(--hexa-cyan-dark) !important;
+  background-image: none !important;
+  border-color: var(--hexa-cyan-dark) !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 4px 12px rgba(7,153,184,.16) !important;
+}
+body:not(:has(.login-ambient)) main a[class*="bg-blue"]:hover,
+body:not(:has(.login-ambient)) main button[class*="bg-blue"]:hover,
+body:not(:has(.login-ambient)) main a[class*="bg-indigo"]:hover,
+body:not(:has(.login-ambient)) main button[class*="bg-indigo"]:hover,
+body:not(:has(.login-ambient)) main .hexa-glass-action:hover {
+  background: #087F9A !important;
+}
+
+/* Tables, fields and cards stay white with navy typography. */
+body:not(:has(.login-ambient)) table thead {
+  background: #EAF3F8 !important;
+}
+body:not(:has(.login-ambient)) table thead th {
+  color: var(--hexa-navy) !important;
+}
+body:not(:has(.login-ambient)) input:focus,
+body:not(:has(.login-ambient)) select:focus,
+body:not(:has(.login-ambient)) textarea:focus {
+  border-color: var(--hexa-cyan-dark) !important;
+  box-shadow: 0 0 0 3px rgba(8,197,232,.14) !important;
+}
+
+/* Login page follows the same Solid Navy identity. */
+.login-ambient {
+  background: var(--hexa-navy) !important;
+}
+.login-color-field {
+  background: linear-gradient(135deg, #071D36 0%, #0B315B 100%) !important;
+  background-size: auto !important;
+  animation: none !important;
+}
+.login-grain {
+  opacity: .035;
+}
+.login-ambient section > div:first-child {
+  background: #F7FAFC !important;
+  border: 1px solid rgba(185,216,236,.35) !important;
+  box-shadow: 0 28px 72px rgba(0,0,0,.30), inset 0 1px 0 rgba(255,255,255,.9) !important;
+  backdrop-filter: none !important;
+}
+.login-ambient h1 span:first-child {
+  color: var(--hexa-navy) !important;
+  text-shadow: none !important;
+}
+.login-ambient h1 span:last-child {
+  color: var(--hexa-cyan-dark) !important;
+  -webkit-text-stroke: 0 !important;
+  text-shadow: none !important;
+}
+.login-ambient section > p {
+  background: #0B315B !important;
+  border-color: #17466D !important;
+  color: #EAF4FA !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+.login-ambient section > p span {
+  color: var(--hexa-cyan) !important;
+}
+.login-ambient section > div:first-child > div:nth-child(2) p,
+.login-ambient section > div:first-child > div:nth-child(2) label {
+  color: var(--hexa-navy) !important;
+}
+.login-ambient input {
+  background: #FFFFFF !important;
+  border-color: #C9D8E4 !important;
+  color: var(--hexa-navy) !important;
+}
+.login-ambient input:focus {
+  border-color: var(--hexa-cyan-dark) !important;
+  box-shadow: 0 0 0 3px rgba(8,197,232,.16) !important;
+}
+.login-ambient button[type="submit"] {
+  background: var(--hexa-cyan-dark) !important;
+  background-image: none !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 6px 16px rgba(7,153,184,.22) !important;
+}
+.login-ambient button[type="submit"]:hover {
+  background: #087F9A !important;
+}
+.login-ambient section > div:first-child > div:last-child {
+  color: #334E68 !important;
+}
+.login-ambient section > div:first-child > div:last-child span {
+  background: #16A36A !important;
+}

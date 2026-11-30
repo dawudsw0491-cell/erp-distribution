@@ -170,7 +170,7 @@ export default function ErpSidebar({
               <span className="hexa-brand-word">HEXA</span>
               <span className="hexa-brand-word hexa-brand-word-accent">CORE</span>
             </h1>
-            <p className="hexa-enterprise-label text-[9px] font-semibold uppercase tracking-[0.12em] text-slate-600">
+            <p className="hexa-enterprise-label text-[10px] font-extrabold uppercase tracking-[0.1em] text-white">
               Enterprise ERP System
             </p>
           </div>

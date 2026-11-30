@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import { Activity, ShieldCheck, UserRound } from "lucide-react";
+import { Activity, ShieldCheck, UserRound, BarChart3, ShoppingCart, Package, Boxes } from "lucide-react";
 import Link from "next/link";
 import { connection } from "next/server";
 import { redirect } from "next/navigation";
@@ -100,44 +100,39 @@ async function DashboardContent() {
     return { key, label: dateLabel(date), value: salesWeek.filter((order) => order.order_date === key).reduce((sum, order) => sum + Number(order.subtotal ?? 0), 0) };
   });
   const maxSales = Math.max(1, ...days.map((item) => item.value));
-  const todaySales = salesWeek.filter((order) => order.order_date === dateKey(today)).reduce((sum, order) => sum + Number(order.subtotal ?? 0), 0);
+  const todayOrders = salesWeek.filter((order) => order.order_date === dateKey(today));
+  const todaySales = todayOrders.reduce((sum, order) => sum + Number(order.subtotal ?? 0), 0);
   const monthOrders = salesHistory.filter((order) => order.order_date >= dateKey(monthStart) && order.order_date <= dateKey(today));
   const monthSales = monthOrders.reduce((sum, order) => sum + Number(order.subtotal ?? 0), 0);
 
   const cards = [
-    { title: "Produk Aktif", value: canMaster ? (masterError ? "Gagal dimuat" : number(products.length)) : "—", note: "Produk terdaftar", href: "/master-data" },
-    { title: "Stok Tersedia", value: canInventory ? (inventoryError ? "Gagal dimuat" : number(totalAvailable)) : "—", note: "Unit siap digunakan", href: "/inventory/balances" },
-    { title: "Penjualan Hari Ini", value: canSales ? (salesError ? "Gagal dimuat" : money(todaySales)) : "—", note: "Transaksi hari ini", href: "/sales" },
-    { title: "Penjualan Bulan Ini", value: canSales ? (salesError ? "Gagal dimuat" : money(monthSales)) : "—", note: number(monthOrders.length) + " transaksi bulan berjalan", href: "/sales" },
+    { title: "Omzet Hari Ini", value: canSales ? (salesError ? "Gagal dimuat" : money(todaySales)) : "—", note: "Nilai transaksi hari ini", href: "/sales", icon: BarChart3, tone: "cyan" },
+    { title: "Penjualan", value: canSales ? (salesError ? "Gagal dimuat" : number(todayOrders.length) + " Transaksi") : "—", note: "Transaksi tercatat hari ini", href: "/sales", icon: ShoppingCart, tone: "blue" },
+    { title: "Produk Aktif", value: canMaster ? (masterError ? "Gagal dimuat" : number(products.length)) : "—", note: "Produk terdaftar", href: "/master-data", icon: Package, tone: "teal" },
+    { title: "Stok Aktif", value: canInventory ? (inventoryError ? "Gagal dimuat" : number(totalAvailable) + " Unit") : "—", note: "Unit tersedia", href: "/inventory/balances", icon: Boxes, tone: "navy" },
   ];
 
   return <div className="min-h-screen bg-slate-100 text-slate-800 md:flex">
     <ErpSidebar activePath="/" />
     <main className="min-w-0 flex-1">
-      <header className="relative overflow-hidden border-b border-slate-200 bg-white px-5 py-4 md:px-8">
-        <div className="pointer-events-none absolute inset-y-0 right-0 w-[42%] bg-gradient-to-l from-blue-50/70 via-indigo-50/30 to-transparent" />
+      <header className="hexa-dashboard-header relative overflow-hidden px-5 py-4 md:px-8">
         <div className="relative flex flex-wrap items-center justify-between gap-5">
-          <div className="min-w-0">
-            <div className="flex items-center gap-2">
-              <h1 className="hexa-page-title text-xl font-extrabold tracking-tight text-slate-900">Dashboard</h1>
+          <div className="min-w-0 flex items-center gap-3">
+            <span className="hexa-dashboard-title-mark" aria-hidden="true" />
+            <div>
+              <h1 className="text-xl font-extrabold uppercase tracking-tight text-white">Dashboard</h1>
+              <p className="mt-1 text-xs font-medium text-slate-200">Monitoring operasional, persediaan, dan kinerja penjualan HEXA CORE.</p>
             </div>
-            <p className="mt-1 pl-3 text-sm font-semibold text-slate-600">Monitoring operasional, persediaan, dan kinerja penjualan HEXA CORE.</p>
           </div>
           <div className="flex flex-wrap items-center gap-3 sm:gap-5">
-            <div className="hidden items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1.5 sm:flex">
-              <Activity size={14} className="text-emerald-700" />
-              <span className="text-[11px] font-bold text-emerald-800">Operational Workspace</span>
-            </div>
             <DashboardClock />
-            <div className="flex items-center gap-2.5 border-l border-slate-200 pl-3 sm:pl-5">
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-indigo-100 bg-indigo-50 text-indigo-700">
-                <UserRound size={19} strokeWidth={2.3} />
-              </span>
+            <div className="flex items-center gap-2.5 border-l border-white/20 pl-3 sm:pl-5">
+              <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-cyan-300/30 bg-cyan-400/15 text-cyan-200"><UserRound size={19} strokeWidth={2.3} /></span>
               <div className="min-w-[86px]">
-                <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-slate-400">Account</p>
-                <p className="mt-0.5 text-sm font-extrabold leading-tight text-slate-900">Owner</p>
-                              </div>
-              <ShieldCheck size={16} className="ml-1 text-emerald-600" aria-label="Akun terverifikasi" />
+                <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-slate-300">Account</p>
+                <p className="mt-0.5 text-sm font-extrabold leading-tight text-white">Owner</p>
+              </div>
+              <ShieldCheck size={16} className="ml-1 text-cyan-300" aria-label="Akun terverifikasi" />
             </div>
           </div>
         </div>
@@ -147,7 +142,7 @@ async function DashboardContent() {
           <div><h2 className="text-lg font-bold text-slate-900">Ringkasan Operasional</h2><p className="mt-1 text-sm text-slate-500">Pantau penjualan, persediaan, dan pergerakan produk dalam satu tampilan.</p></div>
         </section>
         {(masterError || inventoryError || salesError) && <p className="rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">Sebagian data gagal dimuat. Nilai yang tidak tersedia tidak ditampilkan sebagai nol.</p>}
-        <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">{cards.map((card) => <Link key={card.title} href={card.href} className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-blue-300 hover:shadow-md"><div className="flex items-center justify-between"><p className="text-sm font-medium text-slate-500">{card.title}</p><span className="flex h-10 w-10 items-center justify-center rounded-lg bg-slate-100 text-xl text-slate-700">▦</span></div><p className="mt-4 break-words text-2xl font-bold text-slate-900">{card.value}</p><p className="mt-2 text-xs text-slate-500">{card.note}</p></Link>)}</section>
+        <section className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">{cards.map((card) => { const Icon = card.icon; return <Link key={card.title} href={card.href} className="hexa-kpi-card group flex min-w-0 items-center gap-3 rounded-xl border bg-white p-4 shadow-sm"><span className={`hexa-kpi-icon hexa-kpi-icon-${card.tone} flex h-12 w-12 shrink-0 items-center justify-center rounded-xl text-white`}><Icon size={23} strokeWidth={2.3}/></span><span className="min-w-0 flex-1"><span className="block text-[11px] font-bold uppercase tracking-wide text-slate-500">{card.title}</span><span className="mt-1 block break-words text-lg font-extrabold leading-tight text-[#071D36]">{card.value}</span><span className="mt-1 block text-[11px] font-semibold text-slate-500">{card.note}</span></span><Activity size={15} className="shrink-0 text-[#0799B8] opacity-70 transition-transform group-hover:-translate-y-0.5"/></Link>; })}</section>
         <section className="grid gap-6 xl:grid-cols-3">
           <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm xl:col-span-2"><div className="flex flex-wrap items-start justify-between gap-2"><div><h3 className="font-bold text-slate-900">Grafik Penjualan 7 Hari</h3><p className="mt-1 text-sm text-slate-500">Nilai transaksi per hari</p></div><span className="text-sm font-semibold">{canSales && !salesError ? money(days.reduce((sum, item) => sum + item.value, 0)) : "—"}</span></div>
             {canSales && !salesError ? <div className="mt-6 grid h-56 grid-cols-7 items-end gap-3 border-b border-slate-200 pb-2">{days.map((item) => <div key={item.key} className="flex h-full flex-col items-center justify-end gap-2"><span className="text-center text-[10px] text-slate-500">{item.value > 0 ? money(item.value) : "—"}</span><div className="flex w-full flex-1 items-end"><div title={item.label + ": " + money(item.value)} className="w-full rounded-t-md bg-blue-600" style={{ height: (item.value > 0 ? Math.max(4, item.value / maxSales * 100) : 0) + "%" }} /></div><span className="text-xs text-slate-500">{item.label}</span></div>)}</div> : <p className="mt-6 rounded-lg bg-slate-50 p-6 text-sm text-slate-500">{canSales ? "Data penjualan gagal dimuat." : "Akses data penjualan tidak tersedia."}</p>}

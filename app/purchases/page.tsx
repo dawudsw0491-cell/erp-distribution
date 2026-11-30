@@ -373,7 +373,7 @@ async function PurchasesContent({
             ].map((item) => (
               <div
                 key={item.label}
-                className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm"
+                className="purchase-summary-card rounded-xl bg-white p-5 shadow-sm"
               >
                 <p className="text-sm font-medium text-slate-600">
                   {item.label}

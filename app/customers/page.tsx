@@ -183,7 +183,7 @@ async function CustomerContent({
 
       <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">
+          <h1 className="hexa-page-title text-2xl font-bold text-gray-900">
             Master Pelanggan
           </h1>
           <p className="mt-1 text-sm text-gray-500">
@@ -345,10 +345,11 @@ async function CustomerContent({
 
                     <td className="px-5 py-4">
                       <span
-                        className={`rounded-full px-2.5 py-1 text-xs font-medium ${
+                        data-status={customer.is_active ? "active" : "inactive"}
+                        className={`rounded-full px-2.5 py-1 text-xs font-semibold ${
                           customer.is_active
-                            ? "bg-green-100 text-green-700"
-                            : "bg-gray-100 text-gray-600"
+                            ? "border border-green-800 bg-green-700 text-white"
+                            : "border border-gray-300 bg-gray-100 text-gray-700"
                         }`}
                       >
                         {customer.is_active ? "Aktif" : "Nonaktif"}

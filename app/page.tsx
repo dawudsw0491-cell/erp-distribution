@@ -1,11 +1,11 @@
 import { Suspense } from "react";
-import { Activity, ShieldCheck, UserRound, BarChart3, ShoppingCart, Package, Boxes, Search, Bell } from "lucide-react";
+import { Activity, BarChart3, ShoppingCart, Package, Boxes } from "lucide-react";
 import Link from "next/link";
 import { connection } from "next/server";
 import { redirect } from "next/navigation";
 import ErpSidebar from "@/components/layout/erp-sidebar";
 import { getAuthorizationContext } from "@/lib/auth/authorization";
-import DashboardClock from "@/components/layout/dashboard-clock";
+import DashboardHeader, { type DashboardNotification } from "@/components/layout/dashboard-header";
 
 type Product = { id: string; sku: string; product_name: string; minimum_stock: number | null; is_active: boolean };
 type Balance = { product_id: string | null; warehouse_id: string; available_quantity: number | string | null; on_hand_quantity: number | string | null; inventory_value: number | string | null };
@@ -18,11 +18,12 @@ const dayStart = (value: Date) => { const date = new Date(value); date.setHours(
 
 async function DashboardContent() {
   await connection();
-  const [dashboard, master, inventory, sales] = await Promise.all([
+  const [dashboard, master, inventory, sales, purchasing] = await Promise.all([
     getAuthorizationContext("dashboard.view"),
     getAuthorizationContext("master.view"),
     getAuthorizationContext("inventory.view"),
     getAuthorizationContext("sales.view"),
+    getAuthorizationContext("purchasing.view"),
   ]);
   if (!dashboard.user) redirect("/login");
   if (!dashboard.profile || !dashboard.authorized) return <main className="flex min-h-screen items-center justify-center bg-slate-100"><p className="rounded-xl border bg-white p-8">Akses Dashboard ditolak.</p></main>;
@@ -30,17 +31,22 @@ async function DashboardContent() {
   const canMaster = Boolean(master.user && master.profile && master.authorized);
   const canInventory = Boolean(inventory.user && inventory.profile && inventory.authorized);
   const canSales = Boolean(sales.user && sales.profile && sales.authorized);
+  const canPurchasing = Boolean(purchasing.user && purchasing.profile && purchasing.authorized);
   const now = new Date();
   const today = dayStart(now);
   const dateKey = (value: Date) => value.toISOString().slice(0, 10);
   const sevenDaysAgo = new Date(today);
   sevenDaysAgo.setDate(sevenDaysAgo.getDate() - 6);
 
-  const [productResult, balanceResult, salesHistoryResult, salesWeekResult] = await Promise.all([
+  const [productResult, balanceResult, salesHistoryResult, salesWeekResult, recentSalesResult, recentPurchaseResult, recentReceiptResult, roleResult] = await Promise.all([
     canMaster ? master.supabase.from("products").select("id,sku,product_name,minimum_stock,is_active").eq("is_active", true).order("product_name").limit(2000) : Promise.resolve({ data: null, error: null }),
     canInventory ? inventory.supabase.from("inventory_balances").select("product_id,available_quantity,on_hand_quantity,inventory_value").limit(5000) : Promise.resolve({ data: null, error: null }),
     canSales ? sales.supabase.from("sales_orders").select("id,order_date,status,subtotal,sales_order_items(product_id,quantity)").in("status", ["confirmed", "partially_delivered", "delivered", "partially_returned"]).order("order_date", { ascending: false }).limit(2000) : Promise.resolve({ data: null, error: null }),
     canSales ? sales.supabase.from("sales_orders").select("id,order_date,subtotal").in("status", ["confirmed", "partially_delivered", "delivered", "partially_returned", "returned"]).gte("order_date", dateKey(sevenDaysAgo)).lte("order_date", dateKey(today)).order("order_date", { ascending: true }).limit(2000) : Promise.resolve({ data: null, error: null }),
+    canSales ? sales.supabase.from("sales_orders").select("id,sales_order_number,status,order_date,created_at").order("created_at", { ascending: false }).limit(8) : Promise.resolve({ data: null, error: null }),
+    canPurchasing ? purchasing.supabase.from("purchase_orders").select("id,po_number,status,order_date,created_at").order("created_at", { ascending: false }).limit(8) : Promise.resolve({ data: null, error: null }),
+    canPurchasing ? purchasing.supabase.from("goods_receipts").select("id,receipt_number,status,receipt_date,posted_at,created_at").order("created_at", { ascending: false }).limit(8) : Promise.resolve({ data: null, error: null }),
+    dashboard.supabase.from("user_roles").select("roles(role_name,role_code)").eq("user_id", dashboard.user.id).maybeSingle(),
   ]);
 
   const products = (productResult.data ?? []) as Product[];
@@ -99,6 +105,35 @@ async function DashboardContent() {
     return { key, label: dateLabel(date), value: salesWeek.filter((order) => order.order_date === key).reduce((sum, order) => sum + Number(order.subtotal ?? 0), 0) };
   });
   const maxSales = Math.max(1, ...days.map((item) => item.value));
+  const notificationRows: DashboardNotification[] = [
+    ...((recentSalesResult.data ?? []) as {id:string;sales_order_number:string;status:string;order_date:string;created_at:string}[]).map((row) => ({
+      id: "sales-" + row.id,
+      title: "Aktivitas penjualan · " + row.sales_order_number,
+      detail: "Status pesanan: " + row.status.replaceAll("_"," "),
+      date: row.created_at || row.order_date,
+      href: "/sales/" + row.id,
+      kind: "sales" as const,
+    })),
+    ...((recentPurchaseResult.data ?? []) as {id:string;po_number:string;status:string;order_date:string;created_at:string}[]).map((row) => ({
+      id: "purchase-" + row.id,
+      title: "Aktivitas pembelian · " + row.po_number,
+      detail: "Status pesanan: " + row.status.replaceAll("_"," "),
+      date: row.created_at || row.order_date,
+      href: "/purchases/" + row.id,
+      kind: "purchase" as const,
+    })),
+    ...((recentReceiptResult.data ?? []) as {id:string;receipt_number:string;status:string;receipt_date:string;posted_at:string|null;created_at:string}[]).map((row) => ({
+      id: "receipt-" + row.id,
+      title: (row.status === "posted" ? "Barang masuk · " : "Penerimaan barang · ") + row.receipt_number,
+      detail: row.status === "posted" ? "Goods Receipt telah diposting ke persediaan." : "Status penerimaan: " + row.status,
+      date: row.posted_at || row.created_at || row.receipt_date,
+      href: "/purchases",
+      kind: "receipt" as const,
+    })),
+  ].sort((a,b) => new Date(b.date).getTime() - new Date(a.date).getTime()).slice(0,12);
+  const roleRelation = roleResult.data?.roles;
+  const activeRole = Array.isArray(roleRelation) ? roleRelation[0] : roleRelation;
+  const dashboardRoleName = activeRole?.role_name || activeRole?.role_code || "Role belum ditetapkan";
   const todayOrders = salesWeek.filter((order) => order.order_date === dateKey(today));
   const todaySales = todayOrders.reduce((sum, order) => sum + Number(order.subtotal ?? 0), 0);
 
@@ -112,35 +147,7 @@ async function DashboardContent() {
   return <div className="min-h-screen bg-slate-100 text-slate-800 md:flex">
     <ErpSidebar activePath="/" />
     <main className="min-w-0 flex-1">
-      <header className="hexa-dashboard-header relative px-5 py-3 md:px-8">
-        <div className="flex items-center justify-end gap-3 border-b border-white/15 pb-3">
-          <div className="hexa-dashboard-search flex h-9 w-full max-w-[280px] items-center gap-2 rounded-lg border border-slate-300/70 bg-white px-3 text-slate-500 shadow-sm">
-            <Search size={15} className="shrink-0 text-[#0756A5]" />
-            <span className="truncate text-[11px] font-medium">Cari menu, transaksi, atau data...</span>
-          </div>
-          <span aria-label="Notifikasi" title="Notifikasi" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/20 bg-white/10 text-white">
-            <Bell size={17} strokeWidth={2.1} />
-          </span>
-          <div className="flex shrink-0 items-center gap-2 border-l border-white/20 pl-3">
-            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#0879C9] text-white shadow-sm"><UserRound size={18} strokeWidth={2.4} /></span>
-            <div className="min-w-[72px] leading-tight">
-              <p className="text-[9px] font-semibold text-slate-200">Owner</p>
-              <p className="text-[10px] font-bold text-white">HEXA CORE</p>
-            </div>
-            <ShieldCheck size={14} className="text-[#08C5E8]" aria-label="Akun terverifikasi" />
-          </div>
-        </div>
-        <div className="flex flex-wrap items-end justify-between gap-4 pt-3">
-          <div className="min-w-0 flex items-center gap-3">
-            <span className="hexa-dashboard-title-mark" aria-hidden="true" />
-            <div>
-              <h1 className="hexa-dashboard-title text-lg font-extrabold uppercase tracking-tight">Dashboard</h1>
-              <p className="mt-0.5 text-xs font-medium text-slate-200">Monitoring operasional, persediaan, dan kinerja penjualan HEXA CORE.</p>
-            </div>
-          </div>
-          <DashboardClock />
-        </div>
-      </header>
+      <DashboardHeader profileName={dashboard.profile.full_name || dashboard.user.email || "Pengguna"} roleName={dashboardRoleName} notifications={notificationRows} />
       <div className="mx-auto max-w-[1600px] space-y-6 p-5 md:p-8">
         <section className="flex flex-wrap items-center justify-between gap-3">
           <div><h2 className="text-lg font-bold text-slate-900">Ringkasan Operasional</h2><p className="mt-1 text-sm text-slate-500">Pantau penjualan, persediaan, dan pergerakan produk dalam satu tampilan.</p></div>

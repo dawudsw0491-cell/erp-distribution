@@ -1287,3 +1287,110 @@ body:not(:has(.login-ambient)) .erp-sidebar > div:last-child {
   transform: translateY(1px) scale(.98);
   box-shadow: inset 0 2px 5px rgba(0,0,0,.2) !important;
 }
+
+
+/* =========================================================
+   HEXA SOLID CARD SYSTEM — shared by every module/submodule.
+   Solid surfaces, readable contrast, and consistent hierarchy.
+   ========================================================= */
+:root {
+  --hexa-card-navy: #0B315B;
+  --hexa-card-blue: #0756A5;
+  --hexa-card-cyan: #0799B8;
+  --hexa-card-teal: #087F83;
+  --hexa-card-pale: #EAF3F8;
+  --hexa-card-line: #C9DCE9;
+}
+body:not(:has(.login-ambient)) main {
+  background: #F1F6FA !important;
+}
+body:not(:has(.login-ambient)) main section,
+body:not(:has(.login-ambient)) main article,
+body:not(:has(.login-ambient)) main .hexa-card,
+body:not(:has(.login-ambient)) main [data-hexa-card="true"] {
+  background-color: #FFFFFF;
+  border-color: var(--hexa-card-line) !important;
+  box-shadow: 0 5px 18px rgba(7,29,54,.065), inset 0 1px 0 rgba(255,255,255,.9);
+}
+/* Module content cards receive a solid cyan top marker instead of a flat sheet. */
+body:not(:has(.login-ambient)) main section:has(> h2),
+body:not(:has(.login-ambient)) main section:has(> div > h2),
+body:not(:has(.login-ambient)) main article:has(> h2),
+body:not(:has(.login-ambient)) main div[class*="rounded-xl"][class*="bg-white"]:has(> h2),
+body:not(:has(.login-ambient)) main div[class*="rounded-2xl"][class*="bg-white"]:has(> h2) {
+  border-top: 3px solid var(--hexa-card-cyan) !important;
+  background: #FFFFFF !important;
+  box-shadow: 0 6px 20px rgba(7,29,54,.07) !important;
+}
+/* Summary/KPI cards in module grids use solid brand colors with white text. */
+body:not(:has(.login-ambient)) main .grid > div[class*="rounded"][class*="border"]:nth-child(4n+1) {
+  background: var(--hexa-card-navy) !important;
+  border-color: var(--hexa-card-navy) !important;
+  color: #FFFFFF !important;
+}
+body:not(:has(.login-ambient)) main .grid > div[class*="rounded"][class*="border"]:nth-child(4n+2) {
+  background: var(--hexa-card-blue) !important;
+  border-color: var(--hexa-card-blue) !important;
+  color: #FFFFFF !important;
+}
+body:not(:has(.login-ambient)) main .grid > div[class*="rounded"][class*="border"]:nth-child(4n+3) {
+  background: var(--hexa-card-cyan) !important;
+  border-color: var(--hexa-card-cyan) !important;
+  color: #FFFFFF !important;
+}
+body:not(:has(.login-ambient)) main .grid > div[class*="rounded"][class*="border"]:nth-child(4n) {
+  background: var(--hexa-card-teal) !important;
+  border-color: var(--hexa-card-teal) !important;
+  color: #FFFFFF !important;
+}
+body:not(:has(.login-ambient)) main .grid > div[class*="rounded"][class*="border"] > *,
+body:not(:has(.login-ambient)) main .grid > div[class*="rounded"][class*="border"] p,
+body:not(:has(.login-ambient)) main .grid > div[class*="rounded"][class*="border"] span,
+body:not(:has(.login-ambient)) main .grid > div[class*="rounded"][class*="border"] strong {
+  color: inherit;
+}
+body:not(:has(.login-ambient)) main .grid > div[class*="rounded"][class*="border"] svg {
+  color: #FFFFFF !important;
+}
+/* Table headings become a solid navy band; rows remain white for scanning. */
+body:not(:has(.login-ambient)) main table thead,
+body:not(:has(.login-ambient)) main table thead tr {
+  background: var(--hexa-card-navy) !important;
+}
+body:not(:has(.login-ambient)) main table thead th {
+  background: transparent !important;
+  color: #FFFFFF !important;
+  border-color: #17466D !important;
+}
+body:not(:has(.login-ambient)) main table tbody tr:nth-child(even) {
+  background: #F1F7FB !important;
+}
+body:not(:has(.login-ambient)) main table tbody tr:nth-child(odd) {
+  background: #FFFFFF !important;
+}
+body:not(:has(.login-ambient)) main table tbody tr:hover {
+  background: #DFF3F8 !important;
+}
+/* Search/filter panels and form groups are solid white with defined edges. */
+body:not(:has(.login-ambient)) main input,
+body:not(:has(.login-ambient)) main select,
+body:not(:has(.login-ambient)) main textarea {
+  background-color: #FFFFFF !important;
+  border-color: #BFD2E0 !important;
+}
+body:not(:has(.login-ambient)) main label {
+  color: #183B5B;
+  font-weight: 600;
+}
+/* Distinct status chips retain semantic colors, not the decorative card palette. */
+body:not(:has(.login-ambient)) main [class*="bg-emerald-"],
+body:not(:has(.login-ambient)) main [class*="bg-green-"],
+body:not(:has(.login-ambient)) main [class*="bg-red-"],
+body:not(:has(.login-ambient)) main [class*="bg-amber-"] {
+  color: inherit;
+}
+/* Keep action controls consistent and high-contrast on colored cards. */
+body:not(:has(.login-ambient)) main .grid > div[class*="rounded"][class*="border"] a,
+body:not(:has(.login-ambient)) main .grid > div[class*="rounded"][class*="border"] button {
+  color: #FFFFFF !important;
+}

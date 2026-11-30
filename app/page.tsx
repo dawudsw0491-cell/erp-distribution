@@ -164,11 +164,11 @@ async function DashboardContent() {
     { title: "Stok Aktif", value: canInventory ? (inventoryError ? "Gagal dimuat" : number(totalAvailable) + " Unit") : "—", note: "Unit tersedia", href: "/inventory/balances", icon: Boxes, tone: "navy" },
   ];
 
-  return <div className="min-h-screen bg-slate-100 text-slate-800 md:flex">
+  return <div className="flex min-h-screen bg-white text-slate-800 md:flex">
     <ErpSidebar activePath="/" />
-    <main className="min-w-0 flex-1">
+    <main className="flex min-h-screen min-w-0 flex-1 flex-col bg-[#F7FAFC]">
       <DashboardHeader profileName={dashboard.profile.full_name || dashboard.user.email || "Pengguna"} roleName={dashboardRoleName} notifications={notificationRows} />
-      <div className="mx-auto max-w-[1600px] space-y-6 p-5 md:p-8">
+      <div className="mx-auto w-full max-w-[1600px] flex-1 space-y-6 bg-[#F7FAFC] p-5 md:p-8">
         <section className="flex flex-wrap items-center justify-between gap-3">
           <div><h2 className="text-lg font-bold text-slate-900">Ringkasan Operasional</h2><p className="mt-1 text-sm text-slate-500">Pantau penjualan, persediaan, dan pergerakan produk dalam satu tampilan.</p></div>
         </section>

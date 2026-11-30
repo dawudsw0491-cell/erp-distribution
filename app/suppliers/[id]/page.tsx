@@ -1,5 +1,6 @@
 
 import Link from "next/link";
+import { UserRound } from "lucide-react";
 import { notFound, redirect } from "next/navigation";
 import { connection } from "next/server";
 
@@ -234,8 +235,9 @@ export default async function SupplierDetailPage({
                 ← Kembali ke Daftar Supplier
               </Link>
 
-              <h1 className="mt-3 text-2xl font-bold text-slate-900">
-                {supplier.supplier_name}
+              <h1 className="hexa-page-title-person mt-3 flex items-center gap-2 text-xl font-bold text-slate-900">
+                <UserRound aria-hidden="true" className="h-5 w-5 shrink-0 text-slate-600" strokeWidth={2.2} />
+                <span>{supplier.supplier_name}</span>
               </h1>
 
               <p className="mt-1 text-sm text-slate-600">

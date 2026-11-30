@@ -312,7 +312,7 @@ export default async function ReportsPage({
               Akuntansi & Laporan
             </h1>
             <p className="mt-1 text-sm text-slate-600">
-              Laporan operasional berdasarkan sumber transaksi aktual. Data keuangan hanya ditampilkan setelah ledger otoritatif tersedia.
+              Penyajian laporan operasional dari transaksi aktual. Informasi keuangan ditampilkan sesuai ketersediaan pencatatan ledger.
             </p>
           </header>
 

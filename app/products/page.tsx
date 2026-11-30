@@ -426,7 +426,7 @@ async function ProductsContent({
               </p>
             </div>
 
-            <div className="rounded-xl border border-emerald-400 bg-emerald-50 p-5 shadow-sm">
+            <div className="product-stat-card-active rounded-xl border border-emerald-700 bg-emerald-700 p-5 shadow-sm">
               <p className="text-sm font-bold text-slate-800">
                 Produk Aktif
               </p>

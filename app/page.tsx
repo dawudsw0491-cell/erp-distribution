@@ -119,10 +119,9 @@ async function DashboardContent() {
         <div className="relative flex flex-wrap items-center justify-between gap-5">
           <div className="min-w-0">
             <div className="flex items-center gap-2">
-              <span className="h-5 w-1 rounded-full bg-gradient-to-b from-indigo-600 to-cyan-500" />
-              <h1 className="text-xl font-extrabold tracking-tight text-slate-900">Dashboard</h1>
+              <h1 className="hexa-page-title text-xl font-extrabold tracking-tight text-slate-900">Dashboard</h1>
             </div>
-            <p className="mt-1 pl-3 text-xs font-medium text-slate-500">Pusat kendali operasional HEXA CORE</p>
+            <p className="mt-1 pl-3 text-sm font-semibold text-slate-600">Monitoring operasional, persediaan, dan kinerja penjualan HEXA CORE.</p>
           </div>
           <div className="flex flex-wrap items-center gap-3 sm:gap-5">
             <div className="hidden items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1.5 sm:flex">

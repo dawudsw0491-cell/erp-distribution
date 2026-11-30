@@ -178,7 +178,7 @@ export default function ErpSidebar({
         </div>
       </div>
 
-      <nav className="flex-1 space-y-1 overflow-y-auto px-3 py-5">
+      <nav className="flex-1 space-y-1 overflow-y-auto px-5 py-5">
 
         {menuGroups.map((group) => {
           const hasChildren = Boolean(group.children?.length);

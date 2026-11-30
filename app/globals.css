@@ -1138,3 +1138,102 @@ body:not(:has(.login-ambient)) .erp-sidebar nav .border-l {
     gap: 12px !important;
   }
 }
+
+
+/* Solid Navy refinement — sidebar dividers and dashboard toolbar. */
+body:not(:has(.login-ambient)) .erp-sidebar {
+  background: #071D36 !important;
+  border-right: 1px solid #17466D !important;
+  box-shadow: none !important;
+}
+body:not(:has(.login-ambient)) .erp-sidebar > div:first-child {
+  border-bottom: 1px solid #17466D !important;
+}
+body:not(:has(.login-ambient)) .erp-sidebar > div:last-child {
+  border-top: 1px solid #17466D !important;
+}
+body:not(:has(.login-ambient)) .erp-sidebar nav .border-l {
+  border-left: 2px solid #17466D !important;
+}
+body:not(:has(.login-ambient)) .erp-sidebar nav > p {
+  display: none !important;
+}
+.hexa-dashboard-header {
+  overflow: visible !important;
+  min-height: 82px;
+  padding-top: 14px !important;
+  padding-bottom: 14px !important;
+  background: #071D36 !important;
+  border: 0 !important;
+}
+.hexa-dashboard-header > div {
+  min-width: 0;
+}
+.hexa-dashboard-title {
+  color: #FFFFFF !important;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  line-height: 1.2 !important;
+}
+.hexa-dashboard-title::before {
+  content: "" !important;
+  display: inline-block !important;
+  width: 4px !important;
+  height: 28px !important;
+  flex: 0 0 4px !important;
+  border-radius: 999px !important;
+  background: #08C5E8 !important;
+  box-shadow: none !important;
+}
+.hexa-dashboard-title-mark { display: none !important; }
+.hexa-toolbar-notification,
+.hexa-toolbar-account,
+.hexa-toolbar-date,
+.hexa-toolbar-time {
+  min-height: 42px;
+  border: 1px solid #245276 !important;
+  background: #0B315B !important;
+  color: #FFFFFF !important;
+  box-shadow: none !important;
+}
+.hexa-toolbar-notification:hover,
+.hexa-toolbar-account:hover,
+.hexa-toolbar-time:hover {
+  background: #10416F !important;
+}
+.hexa-toolbar-date {
+  background: #F7FAFC !important;
+  border-color: #F7FAFC !important;
+  color: #071D36 !important;
+}
+.hexa-toolbar-date svg { color: #0756A5 !important; }
+.hexa-toolbar-time svg { color: #08C5E8 !important; }
+.hexa-toolbar-notification:active,
+.hexa-toolbar-account:active,
+.hexa-toolbar-date:active,
+.hexa-toolbar-time:active {
+  transform: translateY(1px) scale(.97);
+  box-shadow: inset 0 2px 5px rgba(0,0,0,.2) !important;
+}
+@media (max-width: 1279px) {
+  .hexa-dashboard-header > div:first-child {
+    align-items: flex-start;
+  }
+}
+@media (max-width: 640px) {
+  .hexa-dashboard-header {
+    padding-inline: 14px !important;
+  }
+  .hexa-dashboard-header > div:first-child {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .hexa-dashboard-header > div:first-child > div:last-child {
+    justify-content: flex-start;
+    width: 100%;
+  }
+  .hexa-dashboard-header .hexa-toolbar-account {
+    max-width: 190px;
+  }
+}

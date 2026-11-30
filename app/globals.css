@@ -996,3 +996,72 @@ body:not(:has(.login-ambient)) .erp-sidebar nav a:focus-visible {
     max-width: 190px;
   }
 }
+
+
+/* Dashboard header controls and visual cleanup — Solid Navy. */
+.hexa-dashboard-header {
+  background: #071D36 !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+.hexa-dashboard-title {
+  color: #FFFFFF !important;
+  font-size: 1.12rem !important;
+  line-height: 1.3 !important;
+  letter-spacing: -.015em !important;
+}
+.hexa-dashboard-title::before {
+  content: "" !important;
+  display: inline-block !important;
+  width: 4px !important;
+  height: 1.25em !important;
+  flex: 0 0 4px !important;
+  border-radius: 999px !important;
+  background: #08C5E8 !important;
+  box-shadow: none !important;
+}
+.hexa-dashboard-title-mark { display: none !important; }
+.hexa-toolbar-button:hover { background: #0B315B !important; }
+.hexa-toolbar-button:active,
+.hexa-dashboard-header button:active {
+  transform: translateY(1px) scale(.96);
+  box-shadow: inset 0 2px 5px rgba(0,0,0,.22);
+}
+
+/* Remove residual hairline separators in the app shell and module surfaces. */
+body:not(:has(.login-ambient)) .erp-sidebar {
+  border: 0 !important;
+  box-shadow: none !important;
+}
+body:not(:has(.login-ambient)) .erp-sidebar > div,
+body:not(:has(.login-ambient)) .erp-sidebar nav > div > div > div {
+  border-color: transparent !important;
+}
+body:not(:has(.login-ambient)) main [class~="border-t"],
+body:not(:has(.login-ambient)) main [class~="border-b"] {
+  border-color: transparent !important;
+}
+body:not(:has(.login-ambient)) main [class~="border-slate-200"],
+body:not(:has(.login-ambient)) main [class~="border-slate-100"] {
+  border-color: transparent !important;
+}
+body:not(:has(.login-ambient)) main table tbody td {
+  border-bottom-color: transparent !important;
+}
+body:not(:has(.login-ambient)) main table tbody tr {
+  border-color: transparent !important;
+}
+body:not(:has(.login-ambient)) .erp-sidebar nav a,
+body:not(:has(.login-ambient)) .erp-sidebar nav button,
+body:not(:has(.login-ambient)) main button,
+body:not(:has(.login-ambient)) main a[class*="bg-"] {
+  transition: transform .12s ease, filter .15s ease, background-color .15s ease, box-shadow .15s ease;
+}
+body:not(:has(.login-ambient)) .erp-sidebar nav a:active,
+body:not(:has(.login-ambient)) .erp-sidebar nav button:active,
+body:not(:has(.login-ambient)) main button:active,
+body:not(:has(.login-ambient)) main a[class*="bg-"]:active {
+  transform: translateY(1px) scale(.98);
+  filter: brightness(.94);
+  box-shadow: inset 0 2px 5px rgba(7,29,54,.18) !important;
+}

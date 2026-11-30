@@ -112,7 +112,7 @@ export default async function NewProductPage({
               ← Kembali ke Products
             </Link>
 
-            <h1 className="mt-3 text-2xl font-bold text-slate-900">
+            <h1 className="hexa-page-title hexa-page-title-deep mt-3 text-2xl font-bold text-slate-900">
               Tambah Produk
             </h1>
 

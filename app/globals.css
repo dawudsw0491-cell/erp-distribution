@@ -669,3 +669,10 @@ body:not(:has(.login-ambient)) main h1.hexa-page-title ~ p:first-of-type {
   font-size: .875rem;
   line-height: 1.55;
 }
+
+
+/* Supplier detail identity heading uses a person icon instead of the title accent. */
+body:not(:has(.login-ambient)) main h1.hexa-page-title-person::before {
+  display: none !important;
+  content: none !important;
+}

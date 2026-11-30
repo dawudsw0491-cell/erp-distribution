@@ -391,9 +391,9 @@ export default function ProductForm({
   return (
     <form action={createProduct} className="space-y-6">
       <input type="hidden" name="variants_json" value={JSON.stringify(productType === "goods" ? variants : [])} />
-      <section className="space-y-4">
-        <h2 className="border-b border-slate-200 pb-2 font-semibold text-slate-800">
-          Informasi Produk
+      <section className="product-form-section space-y-4">
+        <h2 className="product-form-section-title border-b border-slate-200 pb-2 font-semibold text-slate-800">
+          INFORMASI PRODUK
         </h2>
 
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">

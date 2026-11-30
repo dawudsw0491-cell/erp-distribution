@@ -38,7 +38,7 @@ async function DashboardContent() {
   const sevenDaysAgo = new Date(today);
   sevenDaysAgo.setDate(sevenDaysAgo.getDate() - 6);
 
-  const [productResult, balanceResult, salesHistoryResult, salesWeekResult, recentSalesResult, recentPurchaseResult, recentReceiptResult, roleResult] = await Promise.all([
+  const [productResult, balanceResult, salesHistoryResult, salesWeekResult, recentSalesResult, recentPurchaseResult, recentReceiptResult, recentMovementResult, recentOpnameResult, roleResult] = await Promise.all([
     canMaster ? master.supabase.from("products").select("id,sku,product_name,minimum_stock,is_active").eq("is_active", true).order("product_name").limit(2000) : Promise.resolve({ data: null, error: null }),
     canInventory ? inventory.supabase.from("inventory_balances").select("product_id,available_quantity,on_hand_quantity,inventory_value").limit(5000) : Promise.resolve({ data: null, error: null }),
     canSales ? sales.supabase.from("sales_orders").select("id,order_date,status,subtotal,sales_order_items(product_id,quantity)").in("status", ["confirmed", "partially_delivered", "delivered", "partially_returned"]).order("order_date", { ascending: false }).limit(2000) : Promise.resolve({ data: null, error: null }),
@@ -46,6 +46,8 @@ async function DashboardContent() {
     canSales ? sales.supabase.from("sales_orders").select("id,sales_order_number,status,order_date,created_at").order("created_at", { ascending: false }).limit(8) : Promise.resolve({ data: null, error: null }),
     canPurchasing ? purchasing.supabase.from("purchase_orders").select("id,po_number,status,order_date,created_at").order("created_at", { ascending: false }).limit(8) : Promise.resolve({ data: null, error: null }),
     canPurchasing ? purchasing.supabase.from("goods_receipts").select("id,receipt_number,status,receipt_date,posted_at,created_at").order("created_at", { ascending: false }).limit(8) : Promise.resolve({ data: null, error: null }),
+    canInventory ? inventory.supabase.from("inventory_movements").select("id,movement_type,status,quantity_delta,source_reference_number,created_at").in("movement_type", ["transfer_in","transfer_out"]).order("created_at", { ascending: false }).limit(8) : Promise.resolve({ data: null, error: null }),
+    canInventory ? inventory.supabase.from("stock_opname_sessions").select("id,opname_number,status,created_at,posted_at").order("created_at", { ascending: false }).limit(5) : Promise.resolve({ data: null, error: null }),
     dashboard.supabase.from("user_roles").select("roles(role_name,role_code)").eq("user_id", dashboard.user.id).maybeSingle(),
   ]);
 
@@ -130,7 +132,25 @@ async function DashboardContent() {
       href: "/purchases",
       kind: "receipt" as const,
     })),
-  ].sort((a,b) => new Date(b.date).getTime() - new Date(a.date).getTime()).slice(0,12);
+  ];
+  notificationRows.push(...((recentMovementResult.data ?? []) as {id:string;movement_type:string;status:string;quantity_delta:number|string;source_reference_number:string|null;created_at:string}[]).map((row) => ({
+    id: "movement-" + row.id,
+    title: (row.movement_type === "transfer_in" ? "Perpindahan barang masuk" : "Perpindahan barang keluar"),
+    detail: (row.source_reference_number || "Transfer persediaan") + " · " + Number(row.quantity_delta || 0) + " unit · " + row.status,
+    date: row.created_at,
+    href: "/inventory/transfers",
+    kind: "movement" as const,
+  })));
+  notificationRows.push(...((recentOpnameResult.data ?? []) as {id:string;opname_number:string;status:string;created_at:string;posted_at:string|null}[]).map((row) => ({
+    id: "opname-" + row.id,
+    title: "Aktivitas Stock Opname · " + row.opname_number,
+    detail: "Status pemeriksaan: " + row.status,
+    date: row.posted_at || row.created_at,
+    href: "/inventory/opname/" + row.id,
+    kind: "opname" as const,
+  })));
+  notificationRows.sort((a,b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+  notificationRows.splice(12);
   const roleRelation = roleResult.data?.roles;
   const activeRole = Array.isArray(roleRelation) ? roleRelation[0] : roleRelation;
   const dashboardRoleName = activeRole?.role_name || activeRole?.role_code || "Role belum ditetapkan";

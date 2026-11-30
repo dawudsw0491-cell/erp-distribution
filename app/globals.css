@@ -1237,3 +1237,25 @@ body:not(:has(.login-ambient)) .erp-sidebar nav > p {
     max-width: 190px;
   }
 }
+
+
+/* Dashboard title description: increase contrast on solid navy. */
+.hexa-dashboard-header p {
+  color: #D6EAF5 !important;
+  opacity: 1 !important;
+  font-weight: 500 !important;
+}
+.hexa-dashboard-header .hexa-dashboard-title {
+  color: #FFFFFF !important;
+}
+.hexa-dashboard-header .hexa-dashboard-title::before {
+  background: #08C5E8 !important;
+}
+/* Align the sidebar menu column with the HEXA CORE brand block. */
+body:not(:has(.login-ambient)) .erp-sidebar nav {
+  padding-left: 20px !important;
+  padding-right: 20px !important;
+}
+body:not(:has(.login-ambient)) .erp-sidebar > div:first-child {
+  border-bottom: 1px solid #17466D !important;
+}

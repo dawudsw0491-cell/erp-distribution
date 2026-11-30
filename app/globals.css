@@ -1460,3 +1460,50 @@ body:not(:has(.login-ambient)) main :is(input,select,textarea) {
   color: #18324A !important;
   border-color: #D3DFE8 !important;
 }
+
+
+/* Global semantic transaction statuses — every module and nested route. */
+body:not(:has(.login-ambient)) main :is(
+  [data-status="active"], [data-status="aktif"], [data-status="available"],
+  [data-status="posted"], [data-status="approved"], [data-status="completed"],
+  [data-status="delivered"], [data-status="success"],
+  [class*="status-active"], [class*="status-aktif"]
+),
+body:not(:has(.login-ambient)) main :is(
+  [class*="bg-green-"], [class*="bg-emerald-"]
+) {
+  background: #16A34A !important;
+  background-image: none !important;
+  border-color: #15803D !important;
+  color: #FFFFFF !important;
+}
+body:not(:has(.login-ambient)) main :is(
+  [data-status="active"], [data-status="aktif"], [data-status="available"],
+  [data-status="posted"], [data-status="approved"], [data-status="completed"],
+  [data-status="delivered"], [data-status="success"],
+  [class*="status-active"], [class*="status-aktif"],
+  [class*="bg-green-"], [class*="bg-emerald-"]
+) :is(span,strong,p,small,svg) {
+  color: #FFFFFF !important;
+}
+body:not(:has(.login-ambient)) main :is(
+  [data-status="cancelled"], [data-status="canceled"], [data-status="dibatalkan"],
+  [data-status="rejected"], [data-status="ditolak"],
+  [class*="status-cancelled"], [class*="status-canceled"],
+  [class*="status-rejected"], [class*="status-dibatalkan"], [class*="status-ditolak"],
+  [class*="bg-red-"], [class*="bg-rose-"]
+) {
+  background: #DC2626 !important;
+  background-image: none !important;
+  border-color: #B91C1C !important;
+  color: #FFFFFF !important;
+}
+body:not(:has(.login-ambient)) main :is(
+  [data-status="cancelled"], [data-status="canceled"], [data-status="dibatalkan"],
+  [data-status="rejected"], [data-status="ditolak"],
+  [class*="status-cancelled"], [class*="status-canceled"],
+  [class*="status-rejected"], [class*="status-dibatalkan"], [class*="status-ditolak"],
+  [class*="bg-red-"], [class*="bg-rose-"]
+) :is(span,strong,p,small,svg) {
+  color: #FFFFFF !important;
+}

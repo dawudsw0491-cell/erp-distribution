@@ -42,7 +42,7 @@ function CalendarPanel({ now }: { now: Date }) {
 export default function DashboardHeader({profileName,roleName,notifications}:Props) {
   const router=useRouter();
   const [now,setNow]=useState<Date|null>(null);
-  const [panel,setPanel]=useState<"notifications"|"calendar"|"clock"|"account"|null>(null);
+  const [panel,setPanel]=useState<"notifications"|"datetime"|"account"|null>(null);
   const [readIds,setReadIds]=useState<string[]>([]);
   const [expandedId,setExpandedId]=useState<string|null>(null);
   const [notificationFilter,setNotificationFilter]=useState<"all"|"unread">("all");
@@ -82,15 +82,21 @@ export default function DashboardHeader({profileName,roleName,notifications}:Pro
             <button type="button" onClick={()=>setPanel(panel==="account"?null:"account")} aria-expanded={panel==="account"} className="hexa-toolbar-account flex items-center gap-2 rounded-xl px-3 py-2 text-left text-white transition active:scale-[.98]"><span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#0879C9] text-white"><UserRound size={18}/></span><span className="min-w-[82px] leading-tight"><span className="block max-w-[125px] truncate text-[10px] font-bold">{shortName}</span><span className="block text-[10px] font-semibold text-[#B9D8EC]">{roleName}</span></span><ChevronDown size={14} className={"transition-transform "+(panel==="account"?"rotate-180":"")}/></button>
             {panel==="account"&&<div className="absolute right-0 top-full z-[90] mt-2 w-60 overflow-hidden rounded-xl border border-[#D8E3EC] bg-white py-1 text-[#071D36] shadow-2xl"><div className="border-b border-slate-100 px-4 py-3"><p className="text-xs font-bold">{shortName}</p><p className="text-[11px] text-slate-500">Role aktif: {roleName}</p></div><Link href="/users" onClick={close} className="flex items-center gap-2 px-4 py-3 text-xs font-semibold hover:bg-[#F2F7FA]"><Users size={15} className="text-[#0756A5]"/>Kelola akun dan role</Link><Link href="/users/new" onClick={close} className="flex items-center gap-2 px-4 py-3 text-xs font-semibold hover:bg-[#F2F7FA]"><UserPlus size={15} className="text-[#0799B8]"/>Buat akun / role baru</Link><p className="px-4 pb-2 text-[10px] leading-4 text-slate-500">Untuk berganti akun, keluar dari sesi ini lalu masuk dengan kredensial akun lain.</p><div className="px-3 pb-3"><LogoutButton/></div></div>}
           </div>
-          <div className="relative">
-            <button type="button" onClick={()=>setPanel(panel==="calendar"?null:"calendar")} aria-expanded={panel==="calendar"} className="hexa-toolbar-date flex items-center gap-2 rounded-xl px-3 py-2 text-left transition active:scale-95"><CalendarDays size={17}/><span className="text-xs font-bold">{dateText}</span></button>
-            {panel==="calendar"&&now&&<div className="absolute right-0 top-full z-[90] mt-2"><CalendarPanel now={now}/></div>}
-          </div>
-          <div className="relative">
-            <button type="button" onClick={()=>setPanel(panel==="clock"?null:"clock")} aria-expanded={panel==="clock"} className="hexa-toolbar-time flex items-center gap-2 rounded-xl px-3 py-2 transition active:scale-95"><Clock3 size={16}/><span className="text-xs font-bold tabular-nums">{timeText}</span><span className="text-[10px] font-semibold">WIB</span></button>
-            {panel==="clock"&&now&&<div className="absolute right-0 top-full z-[90] mt-2 w-64 max-w-[calc(100vw-2rem)] rounded-xl border border-[#D8E3EC] bg-white p-4 text-center text-[#071D36] shadow-2xl"><AnalogClock now={now}/><p className="mt-3 text-lg font-extrabold tabular-nums">{timeText} WIB</p><p className="text-[11px] text-slate-500">Waktu Indonesia Barat</p></div>}
-          </div>
-        </div>
+                  <div className="relative">
+            <button type="button" onClick={()=>setPanel(panel==="datetime"?null:"datetime")} aria-expanded={panel==="datetime"} aria-label="Buka kalender dan jam" className="hexa-toolbar-datetime flex min-h-[42px] items-center gap-3 rounded-xl px-3 py-2 transition active:scale-[.98]">
+              <span className="flex items-center gap-2"><CalendarDays size={16}/><span className="text-xs font-bold">{dateText}</span></span>
+              <span className="h-5 w-px bg-[#6D91AD]/60"/>
+              <span className="flex items-center gap-2"><Clock3 size={16}/><span className="text-xs font-bold tabular-nums">{timeText}</span><span className="text-[10px] font-semibold">WIB</span></span>
+            </button>
+            {panel==="datetime"&&now&&<div className="absolute right-0 top-full z-[90] mt-2 grid w-[min(92vw,620px)] grid-cols-1 gap-4 rounded-xl border border-[#D8E3EC] bg-white p-4 text-[#071D36] shadow-2xl sm:grid-cols-[minmax(0,1fr)_220px]">
+              <CalendarPanel now={now}/>
+              <div className="flex flex-col items-center justify-center rounded-lg bg-[#F7FAFC] p-3">
+                <AnalogClock now={now}/>
+                <p className="mt-3 text-lg font-extrabold tabular-nums">{timeText} WIB</p>
+                <p className="text-[11px] text-slate-500">Waktu Indonesia Barat</p>
+              </div>
+            </div>}
+          </div> </div>
       </div>
     </header>
   );

@@ -21,7 +21,6 @@ import {
   Settings,
 } from "lucide-react";
 
-import LogoutButton from "@/components/layout/logout-button";
 
 type ErpSidebarProps = {
   activePath?: string;
@@ -168,8 +167,8 @@ export default function ErpSidebar({
 
           <div>
             <h1 aria-label="HEXA CORE" className="hexa-wordmark inline-flex items-center text-[17px] font-black leading-none tracking-[0.015em]">
-              <span className="text-slate-950 [text-shadow:0_1px_0_rgba(255,255,255,0.85)]">HEXA</span>
-              <span className="ml-[0.025em] text-white [-webkit-text-stroke:0.85px_#2563eb] [paint-order:stroke_fill] [text-shadow:0_0_1px_#fff,0_1px_1px_rgba(37,99,235,0.45)]">CORE</span>
+              <span className="hexa-brand-word">HEXA</span>
+              <span className="hexa-brand-word hexa-brand-word-accent">CORE</span>
             </h1>
             <p className="hexa-enterprise-label text-[9px] font-semibold uppercase tracking-[0.12em] text-slate-600">
               Enterprise ERP System
@@ -311,7 +310,6 @@ export default function ErpSidebar({
           </p>
         </div>
 
-        <LogoutButton />
       </div>
     </aside>
   );

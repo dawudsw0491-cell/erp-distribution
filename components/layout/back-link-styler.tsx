@@ -3,75 +3,84 @@
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 
-/** Shared HEXA navigation, heading hierarchy and action styling. */
+/** Normalizes existing parent navigation links into one Back control. */
 export default function BackLinkStyler() {
   const pathname = usePathname();
 
   useEffect(() => {
     const apply = () => {
-      document.querySelectorAll("main a[href]").forEach((node) => {
-        const anchor = node as HTMLAnchorElement;
-        if (anchor.dataset.hexaBackStyled === "true") return;
-        const label = (anchor.textContent ?? "").replace(/\s+/g, " ").trim();
-        if (!/^(?:←\s*.+|Kembali(?:\s+ke)?\b.*|Daftar Returns|Daftar Stock Opname)$/i.test(label)) return;
-        anchor.dataset.hexaBackStyled = "true";
-        anchor.setAttribute("aria-label", label);
-        anchor.textContent = "Back";
-        anchor.classList.add("hexa-back-glass");
-      });
+      const main = document.querySelector("main");
+      if (!main) return;
+      const heading = main.querySelector("h1") as HTMLHeadingElement | null;
+      if (!heading) return;
 
-      document.querySelectorAll("main span.text-slate-400").forEach((node) => {
-        const separator = node as HTMLSpanElement;
-        if (separator.dataset.hexaSeparatorStyled === "true") return;
-        if ((separator.textContent ?? "").trim() !== "/") return;
-        separator.dataset.hexaSeparatorStyled = "true";
-        separator.textContent = "";
-        separator.setAttribute("aria-hidden", "true");
-        separator.classList.add("hexa-breadcrumb-divider");
-      });
+      const labelOf = (node: Element) =>
+        (node.textContent ?? "").replace(/\s+/g, " ").trim();
 
-      const segments = pathname.split("/").filter(Boolean);
-      const isDeepRoute = segments.length > 2;
+      const explicitBack = Array.from(main.querySelectorAll("a[href]"))
+        .filter((node) => /^(?:←\s*.+|Back|Kembali(?:\s+ke)?\b.*)$/i.test(labelOf(node)))
+        .sort((a, b) => {
+          const da = Math.abs(a.getBoundingClientRect().top - heading.getBoundingClientRect().top);
+          const db = Math.abs(b.getBoundingClientRect().top - heading.getBoundingClientRect().top);
+          return da - db;
+        })[0] as HTMLAnchorElement | undefined;
 
-      document.querySelectorAll("main h1").forEach((node) => {
-        const heading = node as HTMLHeadingElement;
-        if (heading.classList.contains("text-red-700") ||
-            heading.classList.contains("text-amber-700") ||
-            heading.classList.contains("text-red-600") ||
-            heading.classList.contains("text-amber-600")) return;
+      const breadcrumb = Array.from(main.querySelectorAll("nav,ol,[aria-label*='breadcrumb' i],[class*='breadcrumb' i],p,div"))
+        .filter((node) => {
+          if (node.contains(heading)) return false;
+          const label = labelOf(node);
+          return label.includes("/") && label.length < 260 && node.querySelector("a[href]");
+        })
+        .sort((a, b) => labelOf(a).length - labelOf(b).length)[0] as HTMLElement | undefined;
 
-        heading.classList.add("hexa-page-title");
-        heading.classList.toggle("hexa-page-title-deep", isDeepRoute);
+      const breadcrumbLinks = breadcrumb
+        ? Array.from(breadcrumb.querySelectorAll("a[href]")) as HTMLAnchorElement[]
+        : [];
+      const breadcrumbParent = breadcrumbLinks.length
+        ? breadcrumbLinks[breadcrumbLinks.length - 1]
+        : undefined;
 
-        const candidates = [
-          heading.previousElementSibling,
-          heading.parentElement?.parentElement?.previousElementSibling,
-        ].filter(Boolean) as HTMLElement[];
-        candidates.forEach((previous) => {
-          const text = (previous.textContent ?? "").replace(/\s+/g, " ").trim();
-          const isBreadcrumb = text.includes("/") && text.length < 180 &&
-            (previous.tagName === "P" || previous.tagName === "DIV" || previous.tagName === "NAV");
-          if (isBreadcrumb) {
-            previous.hidden = true;
-            previous.setAttribute("aria-hidden", "true");
-          }
-          if (previous.classList.contains("hexa-breadcrumb-divider")) {
-            previous.classList.add("hexa-breadcrumb-divider-hidden");
-          }
-        });
-      });
+      const back = explicitBack ?? breadcrumbParent;
+      if (!back) return;
 
-      document.querySelectorAll("main button").forEach((node) => {
-        const button = node as HTMLButtonElement;
-        const label = (button.textContent ?? "").replace(/\s+/g, " ").trim();
-        if (/^\+\s*(Tambah Baris|Tambah Item)$/i.test(label)) {
-          button.classList.add("hexa-glass-action");
-        }
-      });
+      // Do not change the href: the existing parent destination is preserved.
+      back.textContent = "← Back";
+      back.setAttribute("aria-label", "Kembali ke halaman sebelumnya");
+      back.classList.remove("hexa-back-glass");
+      back.classList.add("hexa-back-solid");
+
+      if (breadcrumb && breadcrumb !== back && !breadcrumb.contains(back)) {
+        breadcrumb.hidden = true;
+        breadcrumb.setAttribute("aria-hidden", "true");
+      } else if (breadcrumb && breadcrumb.contains(back)) {
+        // Move the parent link out before hiding the breadcrumb container.
+        breadcrumb.parentElement?.insertBefore(back, breadcrumb);
+        breadcrumb.hidden = true;
+        breadcrumb.setAttribute("aria-hidden", "true");
+      }
+
+      const headingGroup = heading.parentElement ?? heading;
+      let stack = headingGroup.parentElement?.classList.contains("hexa-deep-heading-stack")
+        ? headingGroup.parentElement as HTMLElement
+        : null;
+      if (!stack) {
+        stack = document.createElement("div");
+        stack.className = "hexa-deep-heading-stack";
+        headingGroup.parentElement?.insertBefore(stack, headingGroup);
+        stack.appendChild(headingGroup);
+      }
+
+      let row = stack.querySelector(".hexa-deep-back-row") as HTMLElement | null;
+      if (!row) {
+        row = document.createElement("div");
+        row.className = "hexa-deep-back-row";
+        stack.insertBefore(row, stack.firstChild);
+      }
+      if (back.parentElement !== row) row.appendChild(back);
     };
 
     apply();
-    const observer = new MutationObserver(apply);
+    const observer = new MutationObserver(() => apply());
     observer.observe(document.body, { childList: true, subtree: true });
     return () => observer.disconnect();
   }, [pathname]);

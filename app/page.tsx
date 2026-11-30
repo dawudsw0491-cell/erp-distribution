@@ -173,7 +173,7 @@ async function DashboardContent() {
           <div className="relative z-10 max-w-3xl">
             <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.2em] text-[#D8F5FC]">HEXA CORE · OPERATIONAL OVERVIEW</p>
             <h2 className="text-xl font-extrabold tracking-tight text-white md:text-2xl">Ringkasan Operasional</h2>
-            <p className="mt-2 text-sm font-medium leading-relaxed text-[#E2EDF7] md:text-base">Visibilitas terpadu atas kinerja penjualan, posisi persediaan, dan arus pergerakan produk.</p>
+            <p className="mt-2 text-sm font-medium leading-relaxed text-[#E2EDF7] md:text-base">Pantau penjualan, persediaan, serta pergerakan barang dalam satu tampilan untuk mendukung proses kerja yang efisien, data yang konsisten, dan keputusan operasional yang tepat.</p>
           </div>
           <div aria-hidden="true" className="pointer-events-none absolute -right-12 -top-24 -z-0 h-64 w-64 rounded-full bg-[#08C5E8]/10 blur-3xl"/>
         </section>

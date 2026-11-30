@@ -701,28 +701,16 @@ async function StockOpnameDetailContent({
 
           {/* HEADER */}
           <header>
-            <div className="flex flex-wrap items-center gap-2 text-sm">
-              <Link href="/inventory" aria-label="Kembali ke Inventory" className="hexa-back-glass">Back</Link>
-
-              <span className="text-slate-400">/</span>
-
-              <Link
-                href="/inventory/opname"
-                className="font-medium text-blue-700 hover:underline"
-              >
-                Stock Opname
+            <div className="flex flex-wrap items-center gap-3">
+              <Link href="/inventory/opname" aria-label="Kembali ke Daftar Stock Opname" className="hexa-back-glass">
+                Back
               </Link>
-
-              <span className="text-slate-400">/</span>
-
-              <span className="font-semibold text-slate-700">
-                Detail
-              </span>
+              <span className="text-sm font-medium text-slate-600">Detail Stock Opname</span>
             </div>
 
             <div className="mt-3 flex flex-wrap items-start justify-between gap-4">
               <div>
-                <h1 className="text-2xl font-bold text-slate-900">
+                <h1 className="hexa-page-title hexa-page-title-deep text-2xl font-bold text-slate-900">
                   {session.opname_number}
                 </h1>
 
@@ -825,7 +813,7 @@ async function StockOpnameDetailContent({
                 Informasi Stock Opname
               </h2>
 
-              <Link href="/inventory/opname" aria-label="Kembali ke Daftar Stock Opname" className="hexa-back-glass">Back</Link>
+              
             </div>
 
             <div className="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">

@@ -330,7 +330,7 @@ async function PurchasesContent({
                 Purchase Order
               </h1>
               <p className="mt-1 text-sm text-slate-600">
-                Pengelolaan pesanan pembelian kepada supplier.
+                Pencatatan dan pemantauan pesanan pembelian serta penerimaan barang dari pemasok.
               </p>
             </div>
 

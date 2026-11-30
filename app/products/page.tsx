@@ -426,12 +426,15 @@ async function ProductsContent({
               </p>
             </div>
 
-            <div className="product-stat-card-active rounded-xl border border-emerald-700 bg-emerald-700 p-5 shadow-sm">
-              <p className="text-sm font-bold text-slate-800">
+            <div
+              className="product-stat-card-active rounded-xl border p-5 shadow-sm"
+              style={{ backgroundColor: "#15803D", borderColor: "#15803D", color: "#FFFFFF" }}
+            >
+              <p className="text-sm font-bold" style={{ color: "#FFFFFF" }}>
                 Produk Aktif
               </p>
 
-              <p className="mt-2 text-2xl font-bold text-emerald-700">
+              <p className="mt-2 text-2xl font-bold" style={{ color: "#FFFFFF" }}>
                 {activeProducts}
               </p>
             </div>

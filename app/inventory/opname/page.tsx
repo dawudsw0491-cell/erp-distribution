@@ -213,10 +213,7 @@ async function StockOpnameContent({
         <div className="mx-auto max-w-7xl space-y-6">
 
           <header>
-            <div className="flex flex-wrap items-center gap-3">
-              <Link href="/inventory" aria-label="Kembali ke Inventory" className="hexa-back-glass">
-                Back
-              </Link>
+            <div className="flex flex-wrap items-center">
               <h1 className="hexa-page-title text-2xl font-bold text-slate-900">
                 Stock Opname
               </h1>

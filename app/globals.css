@@ -1395,142 +1395,68 @@ body:not(:has(.login-ambient)) main .grid > div[class*="rounded"][class*="border
   color: #FFFFFF !important;
 }
 
-
-/* =========================================================
-   HEXA CORE — GLOBAL MODULE CARD STANDARD
-   Applies to every route under main: modules, nested pages,
-   detail/create/edit screens, lists, dashboards and reports.
-   ========================================================= */
-:root {
-  --hexa-surface: #FFFFFF;
-  --hexa-canvas: #F1F6FA;
-  --hexa-navy: #071D36;
-  --hexa-navy-card: #0B315B;
-  --hexa-blue-card: #0756A5;
-  --hexa-cyan-card: #0799B8;
-  --hexa-teal-card: #087F83;
-  --hexa-card-border: #C9DCE9;
-  --hexa-card-shadow: 0 7px 22px rgba(7,29,54,.075);
-}
-/* Uniform workspace across every module and nested route. */
+/* HEXA CORE — restrained pastel card finish (global modules/submodules). */
+/* Restore neutral surfaces first; only subtle gradients distinguish card groups. */
 body:not(:has(.login-ambient)) main {
-  background: var(--hexa-canvas) !important;
-  color: #142B43;
+  background: #F3F7FA !important;
+  color: #18324A;
 }
-body:not(:has(.login-ambient)) main :is(section, article),
+body:not(:has(.login-ambient)) main section,
+body:not(:has(.login-ambient)) main article,
 body:not(:has(.login-ambient)) main [class*="rounded-xl"][class*="bg-white"],
 body:not(:has(.login-ambient)) main [class*="rounded-2xl"][class*="bg-white"],
 body:not(:has(.login-ambient)) main [class*="rounded-lg"][class*="bg-white"] {
-  background-color: var(--hexa-surface) !important;
-  border-color: var(--hexa-card-border) !important;
-  box-shadow: var(--hexa-card-shadow) !important;
+  background: linear-gradient(145deg, #FFFFFF 0%, #F7FAFD 100%) !important;
+  border-color: #DCE7EF !important;
+  box-shadow: 0 3px 12px rgba(20,55,82,.045) !important;
+  color: #18324A;
 }
-/* Every card with a visible section heading gets a solid navy heading band. */
-body:not(:has(.login-ambient)) main :is(section, article):has(> :is(h2,h3)),
-body:not(:has(.login-ambient)) main :is(section, article):has(> div > :is(h2,h3)),
-body:not(:has(.login-ambient)) main [class*="rounded-xl"][class*="bg-white"]:has(> :is(h2,h3)),
-body:not(:has(.login-ambient)) main [class*="rounded-2xl"][class*="bg-white"]:has(> :is(h2,h3)) {
-  border-top: 3px solid var(--hexa-cyan-card) !important;
+/* Soft pastel differentiation for compact summary cards only. */
+body:not(:has(.login-ambient)) main .grid > div[class*="rounded"][class*="border"]:nth-child(4n+1) {
+  background: linear-gradient(135deg, #F5F8FC 0%, #EAF1F8 100%) !important;
+  border-color: #D7E3EF !important;
+  color: #18324A !important;
 }
-/* KPI/stat cards: consistent solid navy/blue/cyan/teal color sequence. */
-body:not(:has(.login-ambient)) main .hexa-kpi-card {
-  background: var(--hexa-navy-card) !important;
-  border: 1px solid #17466D !important;
-  color: #FFFFFF !important;
-  box-shadow: 0 7px 18px rgba(7,29,54,.16) !important;
+body:not(:has(.login-ambient)) main .grid > div[class*="rounded"][class*="border"]:nth-child(4n+2) {
+  background: linear-gradient(135deg, #F2FAF8 0%, #E4F4EF 100%) !important;
+  border-color: #D1E9E1 !important;
+  color: #183F3A !important;
 }
-body:not(:has(.login-ambient)) main .hexa-kpi-card :is(p,span,strong,small,h2,h3),
-body:not(:has(.login-ambient)) main .hexa-kpi-card svg {
-  color: #FFFFFF !important;
+body:not(:has(.login-ambient)) main .grid > div[class*="rounded"][class*="border"]:nth-child(4n+3) {
+  background: linear-gradient(135deg, #F3F8FD 0%, #E5F0FA 100%) !important;
+  border-color: #D3E2F1 !important;
+  color: #183B5B !important;
 }
-body:not(:has(.login-ambient)) main .hexa-kpi-card:nth-child(4n+2) {
-  background: var(--hexa-blue-card) !important;
-  border-color: #0A67B8 !important;
+body:not(:has(.login-ambient)) main .grid > div[class*="rounded"][class*="border"]:nth-child(4n) {
+  background: linear-gradient(135deg, #F3FAFB 0%, #E4F3F5 100%) !important;
+  border-color: #D2E7EA !important;
+  color: #19434A !important;
 }
-body:not(:has(.login-ambient)) main .hexa-kpi-card:nth-child(4n+3) {
-  background: var(--hexa-cyan-card) !important;
-  border-color: #08AFCB !important;
+body:not(:has(.login-ambient)) main .grid > div[class*="rounded"][class*="border"] :is(p,span,strong,small,h2,h3) {
+  color: inherit !important;
 }
-body:not(:has(.login-ambient)) main .hexa-kpi-card:nth-child(4n) {
-  background: var(--hexa-teal-card) !important;
-  border-color: #0B9993 !important;
-}
-/* Summary cards not yet using the shared KPI class receive solid cards
-   only when explicitly marked as summary/statistic components. */
-body:not(:has(.login-ambient)) main [data-card-type="summary"],
-body:not(:has(.login-ambient)) main [data-card-type="stat"],
-body:not(:has(.login-ambient)) main [data-hexa-card="solid"] {
-  background: var(--hexa-navy-card) !important;
-  border: 1px solid #17466D !important;
-  color: #FFFFFF !important;
-  box-shadow: 0 7px 18px rgba(7,29,54,.15) !important;
-}
-body:not(:has(.login-ambient)) main [data-card-type="summary"] *,
-body:not(:has(.login-ambient)) main [data-card-type="stat"] *,
-body:not(:has(.login-ambient)) main [data-hexa-card="solid"] * {
-  color: #FFFFFF !important;
-}
-/* Table cards and tables: navy solid header, alternating light rows. */
-body:not(:has(.login-ambient)) main :is(section,article,div):has(> table),
-body:not(:has(.login-ambient)) main :is(section,article,div):has(> div > table) {
-  border-color: var(--hexa-card-border) !important;
-  box-shadow: var(--hexa-card-shadow) !important;
-}
+/* Keep tables calm and readable; restore standard neutral table surfaces. */
 body:not(:has(.login-ambient)) main table thead,
 body:not(:has(.login-ambient)) main table thead tr {
-  background: var(--hexa-navy-card) !important;
+  background: #EAF1F7 !important;
 }
 body:not(:has(.login-ambient)) main table thead th {
   background: transparent !important;
-  color: #FFFFFF !important;
-  border-color: #17466D !important;
+  color: #18324A !important;
+  border-color: #D8E3EC !important;
+}
+body:not(:has(.login-ambient)) main table tbody tr:nth-child(even) {
+  background: #F7FAFC !important;
 }
 body:not(:has(.login-ambient)) main table tbody tr:nth-child(odd) {
   background: #FFFFFF !important;
 }
-body:not(:has(.login-ambient)) main table tbody tr:nth-child(even) {
-  background: #EAF3F8 !important;
-}
 body:not(:has(.login-ambient)) main table tbody tr:hover {
-  background: #D9F1F7 !important;
+  background: #EDF5FA !important;
 }
-/* Filter/search/form panels are distinct white cards, controls remain white. */
-body:not(:has(.login-ambient)) main form,
-body:not(:has(.login-ambient)) main [class*="rounded-xl"]:has(input,select,textarea),
-body:not(:has(.login-ambient)) main [class*="rounded-2xl"]:has(input,select,textarea) {
-  background: #FFFFFF !important;
-  border-color: var(--hexa-card-border) !important;
-  box-shadow: var(--hexa-card-shadow) !important;
-}
+/* Inputs stay white; preserve semantic status colors and existing button styles. */
 body:not(:has(.login-ambient)) main :is(input,select,textarea) {
   background: #FFFFFF !important;
-  color: #102A43 !important;
-  border-color: #B9CDDC !important;
-}
-/* All buttons and links retain their existing names/actions but receive
-   a consistent solid finish and tactile pressed state. */
-body:not(:has(.login-ambient)) main button,
-body:not(:has(.login-ambient)) main a[role="button"] {
-  -webkit-tap-highlight-color: transparent;
-  transition: transform .14s ease, filter .14s ease, box-shadow .14s ease, background-color .14s ease;
-}
-body:not(:has(.login-ambient)) main button:active,
-body:not(:has(.login-ambient)) main a[role="button"]:active {
-  transform: translateY(1px) scale(.975);
-  filter: brightness(.92);
-}
-/* Keep status semantics and colored warning/success chips intact. */
-body:not(:has(.login-ambient)) main [class*="bg-emerald-"],
-body:not(:has(.login-ambient)) main [class*="bg-green-"],
-body:not(:has(.login-ambient)) main [class*="bg-red-"],
-body:not(:has(.login-ambient)) main [class*="bg-amber-"],
-body:not(:has(.login-ambient)) main [class*="bg-yellow-"] {
-  box-shadow: none !important;
-}
-/* Consistent spacing and readable card typography on narrow screens. */
-body:not(:has(.login-ambient)) main :is(section,article) {
-  border-radius: 12px;
-}
-body:not(:has(.login-ambient)) main :is(section,article) > :is(h2,h3) {
-  color: var(--hexa-navy) !important;
+  color: #18324A !important;
+  border-color: #D3DFE8 !important;
 }

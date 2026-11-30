@@ -169,8 +169,13 @@ async function DashboardContent() {
     <main className="flex min-h-screen min-w-0 flex-1 flex-col bg-[#F7FAFC]">
       <DashboardHeader profileName={dashboard.profile.full_name || dashboard.user.email || "Pengguna"} roleName={dashboardRoleName} notifications={notificationRows} />
       <div className="mx-auto w-full max-w-[1600px] flex-1 space-y-6 bg-[#F7FAFC] p-5 md:p-8">
-        <section className="flex flex-wrap items-center justify-between gap-3">
-          <div><h2 className="text-lg font-bold text-slate-900">Ringkasan Operasional</h2><p className="mt-1 text-sm text-slate-500">Pantau penjualan, persediaan, dan pergerakan produk dalam satu tampilan.</p></div>
+        <section className="hexa-operational-summary relative isolate overflow-hidden rounded-2xl px-6 py-5 md:px-7 md:py-6">
+          <div className="relative z-10 max-w-3xl">
+            <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.2em] text-[#D8F5FC]">HEXA CORE · OPERATIONAL OVERVIEW</p>
+            <h2 className="text-xl font-extrabold tracking-tight text-white md:text-2xl">Ringkasan Operasional</h2>
+            <p className="mt-2 text-sm font-medium leading-relaxed text-[#E2EDF7] md:text-base">Visibilitas terpadu atas kinerja penjualan, posisi persediaan, dan arus pergerakan produk.</p>
+          </div>
+          <div aria-hidden="true" className="pointer-events-none absolute -right-12 -top-24 -z-0 h-64 w-64 rounded-full bg-[#08C5E8]/10 blur-3xl"/>
         </section>
         {(masterError || inventoryError || salesError) && <p className="rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">Sebagian data gagal dimuat. Nilai yang tidak tersedia tidak ditampilkan sebagai nol.</p>}
         <section className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">{cards.map((card) => { const Icon = card.icon; return <Link key={card.title} href={card.href} className="hexa-kpi-card group flex min-w-0 items-center gap-3 rounded-xl border bg-white p-4 shadow-sm"><span className={`hexa-kpi-icon hexa-kpi-icon-${card.tone} flex h-12 w-12 shrink-0 items-center justify-center rounded-xl text-white`}><Icon size={23} strokeWidth={2.3}/></span><span className="min-w-0 flex-1"><span className="block text-[11px] font-bold uppercase tracking-wide text-slate-500">{card.title}</span><span className="mt-1 block break-words text-lg font-extrabold leading-tight text-[#071D36]">{card.value}</span><span className="mt-1 block text-[11px] font-semibold text-slate-500">{card.note}</span></span><Activity size={15} className="shrink-0 text-[#0799B8] opacity-70 transition-transform group-hover:-translate-y-0.5"/></Link>; })}</section>

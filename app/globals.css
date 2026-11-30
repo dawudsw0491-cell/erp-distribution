@@ -639,3 +639,33 @@ body:not(:has(.login-ambient)) main .hexa-glass-action {
 body:not(:has(.login-ambient)) main .hexa-glass-action:hover {
   filter: saturate(1.08) brightness(1.035);
 }
+
+
+/* Heading hierarchy: one blue accent on module/submodule landing pages only. */
+body:not(:has(.login-ambient)) main h1.hexa-page-title {
+  font-size: 1.3rem !important;
+  line-height: 1.35 !important;
+  font-weight: 750 !important;
+  letter-spacing: -.02em;
+  text-transform: uppercase;
+  color: #17243b;
+}
+body:not(:has(.login-ambient)) main h1.hexa-page-title::before {
+  width: 4px !important;
+  height: 1.22em !important;
+  flex: 0 0 4px !important;
+  border-radius: 999px;
+}
+body:not(:has(.login-ambient)) main h1.hexa-page-title.hexa-page-title-deep::before {
+  display: none !important;
+  content: none !important;
+}
+/* Module descriptions: solid, readable contrast and professional hierarchy. */
+body:not(:has(.login-ambient)) main h1.hexa-page-title + p,
+body:not(:has(.login-ambient)) main h1.hexa-page-title + div > p:first-child,
+body:not(:has(.login-ambient)) main h1.hexa-page-title ~ p:first-of-type {
+  color: #475569 !important;
+  font-weight: 500 !important;
+  font-size: .875rem;
+  line-height: 1.55;
+}

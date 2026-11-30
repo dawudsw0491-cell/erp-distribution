@@ -35,7 +35,6 @@ async function DashboardContent() {
   const dateKey = (value: Date) => value.toISOString().slice(0, 10);
   const sevenDaysAgo = new Date(today);
   sevenDaysAgo.setDate(sevenDaysAgo.getDate() - 6);
-  const monthStart = new Date(today.getFullYear(), today.getMonth(), 1);
 
   const [productResult, balanceResult, salesHistoryResult, salesWeekResult] = await Promise.all([
     canMaster ? master.supabase.from("products").select("id,sku,product_name,minimum_stock,is_active").eq("is_active", true).order("product_name").limit(2000) : Promise.resolve({ data: null, error: null }),
@@ -102,8 +101,6 @@ async function DashboardContent() {
   const maxSales = Math.max(1, ...days.map((item) => item.value));
   const todayOrders = salesWeek.filter((order) => order.order_date === dateKey(today));
   const todaySales = todayOrders.reduce((sum, order) => sum + Number(order.subtotal ?? 0), 0);
-  const monthOrders = salesHistory.filter((order) => order.order_date >= dateKey(monthStart) && order.order_date <= dateKey(today));
-  const monthSales = monthOrders.reduce((sum, order) => sum + Number(order.subtotal ?? 0), 0);
 
   const cards = [
     { title: "Omzet Hari Ini", value: canSales ? (salesError ? "Gagal dimuat" : money(todaySales)) : "—", note: "Nilai transaksi hari ini", href: "/sales", icon: BarChart3, tone: "cyan" },

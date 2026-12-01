@@ -398,7 +398,7 @@ export default async function ProductDetailPage({
                         </div>
                         <div className="flex items-center gap-2">
                           <StatusSwitch isActive={variant.is_active} label={`SKU ${variant.variant_sku}`} />
-                          <Link href={`/products/${product.id}/variants/${variant.id}`} className="text-sm text-blue-600 hover:underline">Detail SKU</Link>
+                          {product.is_active ? <Link href={`/products/${product.id}/variants/${variant.id}`} className="text-sm text-blue-600 hover:underline">Detail SKU</Link> : <span className="text-sm text-slate-400">SKU terkunci</span>}
                         </div>
                       </div>
                       <div className="mt-3 grid grid-cols-2 gap-3 md:grid-cols-4">

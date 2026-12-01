@@ -1318,7 +1318,7 @@ body:not(:has(.login-ambient)) main section:has(> div > h2),
 body:not(:has(.login-ambient)) main article:has(> h2),
 body:not(:has(.login-ambient)) main div[class*="rounded-xl"][class*="bg-white"]:has(> h2),
 body:not(:has(.login-ambient)) main div[class*="rounded-2xl"][class*="bg-white"]:has(> h2) {
-  border-top: 3px solid var(--hexa-card-cyan) !important;
+  border-top: 0 !important;
   background: #FFFFFF !important;
   box-shadow: 0 6px 20px rgba(7,29,54,.07) !important;
 }
@@ -2601,26 +2601,12 @@ body:not(:has(.login-ambient)) main:has(.supplier-form-section) .supplier-form-s
 }
 
 
-/* Global ERP rule: no decorative horizontal cyan/blue top strips on content cards or sections.
-   Keep normal card outlines, table row separators, and the vertical primary-title marker. */
-body:not(:has(.login-ambient)) main :is(section, article, div):is(
-  :has(> h2),
-  :has(> div > h2)
-) {
-  border-top-color: transparent !important;
+/* Global ERP styling policy: never add decorative horizontal cyan/blue top accents to cards, sections, or tables.
+   Existing neutral table/field separators remain intact; primary-title vertical marker is intentionally preserved. */
+body:not(:has(.login-ambient)) main [class*="border-t-"][class*="border-cyan-"],
+body:not(:has(.login-ambient)) main [class*="border-t-"][class*="border-teal-"],
+body:not(:has(.login-ambient)) main [class*="border-t-"][class*="border-sky-"],
+body:not(:has(.login-ambient)) main [class*="border-t-"][class*="border-blue-"],
+body:not(:has(.login-ambient)) main [class*="border-t-"][class*="border-indigo-"] {
   border-top-width: 0 !important;
-}
-body:not(:has(.login-ambient)) main [class*="border-t-"][class*="border-"] {
-  border-top-color: transparent !important;
-  border-top-width: 0 !important;
-}
-body:not(:has(.login-ambient)) main :is(section, article, div):is(
-  :has(> h2),
-  :has(> div > h2)
-)::before,
-body:not(:has(.login-ambient)) main :is(section, article, div):is(
-  :has(> h2),
-  :has(> div > h2)
-)::after {
-  border-top-color: transparent !important;
 }

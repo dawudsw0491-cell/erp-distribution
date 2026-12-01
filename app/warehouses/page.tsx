@@ -6,6 +6,7 @@ import { redirect } from "next/navigation";
 import ErpSidebar from "@/components/layout/erp-sidebar";
 import { getAuthorizationContext } from "@/lib/auth/authorization";
 import { updateWarehouseStatusAction } from "./actions";
+import StatusSwitch from "@/app/products/status-switch";
 
 type Warehouse = {
   id: string;
@@ -201,13 +202,13 @@ async function WarehousePageContent({
               <table className="w-full text-left text-sm">
                 <thead className="bg-slate-50 text-xs uppercase text-slate-500">
                   <tr>
-                    <th className="px-5 py-4">Kode</th>
-                    <th className="px-5 py-4">Nama Warehouse</th>
-                    <th className="px-5 py-4">Lokasi</th>
-                    <th className="px-5 py-4">Contact Person</th>
-                    <th className="px-5 py-4">Telepon</th>
-                    <th className="px-5 py-4">Status</th>
-                    <th className="px-5 py-4">Kelola</th>
+                    <th className="px-5 py-4 text-center">Kode</th>
+                    <th className="px-5 py-4 text-left">Nama Warehouse</th>
+                    <th className="px-5 py-4 text-center">Lokasi</th>
+                    <th className="px-5 py-4 text-center">Contact Person</th>
+                    <th className="px-5 py-4 text-center">Telepon</th>
+                    <th className="px-5 py-4 text-center">Status</th>
+                    
                   </tr>
                 </thead>
 
@@ -215,7 +216,7 @@ async function WarehousePageContent({
                   {warehouseList.length === 0 ? (
                     <tr>
                       <td
-                        colSpan={7}
+                        colSpan={6}
                         className="px-5 py-12 text-center text-slate-500"
                       >
                         Belum ada data warehouse.
@@ -224,67 +225,32 @@ async function WarehousePageContent({
                   ) : (
                     warehouseList.map((warehouse) => (
                       <tr key={warehouse.id} className="hover:bg-slate-50">
-                        <td className="whitespace-nowrap px-5 py-4 font-semibold text-slate-900">
-                          {warehouse.warehouse_code}
+                        <td className="whitespace-nowrap px-5 py-4 text-center font-semibold text-[#17365D]">
+                          <Link href={`/warehouses/${warehouse.id}`} className="hover:underline">{warehouse.warehouse_code}</Link>
                         </td>
-                        <td className="px-5 py-4 font-medium">
-  <Link
-    href={`/warehouses/${warehouse.id}/edit`}
-    className="text-blue-600 hover:text-blue-800 hover:underline"
-  >
-    {warehouse.warehouse_name}
-  </Link>
-</td>
-                        <td className="px-5 py-4 text-slate-600">
+                        <td className="px-5 py-4 text-left font-medium">{warehouse.warehouse_name}</td>
+                        <td className="px-5 py-4 text-center text-slate-600">
                           {[warehouse.city, warehouse.province]
                             .filter(Boolean)
                             .join(", ") || "-"}
                         </td>
-                        <td className="px-5 py-4 text-slate-600">
+                        <td className="px-5 py-4 text-center text-slate-600">
                           {warehouse.contact_person || "-"}
                         </td>
-                        <td className="px-5 py-4 text-slate-600">
+                        <td className="px-5 py-4 text-center text-slate-600">
                           {warehouse.phone || "-"}
                         </td>
-                        <td className="px-5 py-4">
-                          <span
-                            data-status={warehouse.is_active ? "active" : "inactive"}
-                            className={warehouse.is_active ? "font-bold text-green-700" : "font-bold text-red-700"}
-                          >
-                            {warehouse.is_active ? "Aktif" : "Nonaktif"}
-                          </span>
+                        <td className="px-5 py-4 text-center">
+                          <StatusSwitch
+                            isActive={warehouse.is_active}
+                            label={`Status warehouse ${warehouse.warehouse_code}`}
+                            action={updateWarehouseStatusAction}
+                            fields={{ warehouse_id: warehouse.id, is_active: warehouse.is_active ? "false" : "true" }}
+                          />
                         </td>
                         
 
-<td className="px-5 py-4">
-  <div className="flex items-center gap-2">
-    <Link
-      href={`/warehouses/${warehouse.id}/edit`}
-      className="inline-flex items-center justify-center rounded-md bg-cyan-600 px-2.5 py-1.5 text-xs font-semibold leading-4 text-white hover:bg-cyan-700"
-    >
-      Edit
-    </Link>
 
-    <form
-      action={updateWarehouseStatusAction.bind(
-        null,
-        warehouse.id,
-        !warehouse.is_active
-      )}
-    >
-      <button
-        type="submit"
-        className={`whitespace-nowrap text-xs font-semibold ${
-          warehouse.is_active
-            ? "rounded-md border border-red-700 bg-red-600 px-2.5 py-1.5 text-white hover:bg-red-700"
-            : "rounded-md border border-green-700 bg-green-600 px-2.5 py-1.5 text-white hover:bg-green-700"
-        }`}
-      >
-        {warehouse.is_active ? "Nonaktifkan" : "Aktifkan"}
-      </button>
-    </form>
-  </div>
-</td>
 
 
                       </tr>

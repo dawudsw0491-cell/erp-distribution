@@ -781,6 +781,11 @@ export async function toggleProductStatus(formData: FormData) {
     return { success: false, message: "Status produk gagal diperbarui. Muat ulang data sebelum mencoba kembali." };
   }
 
+  // Invalidate list and detail routes so every subsequent render reads the committed status.
+  revalidatePath("/products");
+  revalidatePath(`/products/${productId}`);
+  revalidatePath(`/products/${productId}/variants`);
+
   return {
     success: true,
     isActive: newStatus,

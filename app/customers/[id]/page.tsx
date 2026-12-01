@@ -6,6 +6,8 @@ import { notFound, redirect } from "next/navigation";
 import { getAuthorizationContext } from "@/lib/auth/authorization";
 import ErpSidebar from "@/components/layout/erp-sidebar";
 import { updateCustomerStatusAction } from "../actions";
+import ProductBackButton from "@/app/products/product-back-button";
+import StatusSwitch from "@/app/products/status-switch";
 
 export const metadata = {
   title: "Detail Pelanggan | HEXACORE ERP",
@@ -121,31 +123,25 @@ async function CustomerDetailContent({
             </div>
           )}
 
-          <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
             <div>
-              <h1 className="text-2xl font-bold text-gray-900">
-                Detail Pelanggan
-              </h1>
+              <div className="flex items-center gap-2">
+                <ProductBackButton href="/customers" label="Kembali ke daftar pelanggan" />
+                <h1 className="hexa-page-title text-2xl font-bold text-gray-900">
+                  Detail Pelanggan
+                </h1>
+              </div>
               <p className="mt-1 text-sm text-gray-500">
                 Informasi lengkap master pelanggan.
               </p>
             </div>
 
-            <div className="flex flex-wrap gap-2">
-              <Link
-                href="/customers"
-                className="rounded-lg border border-gray-300 px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-100"
-              >
-                Kembali
-              </Link>
-
-              <Link
-                href={`/customers/${id}/edit`}
-                className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700"
-              >
-                Edit Pelanggan
-              </Link>
-            </div>
+            <Link
+              href={`/customers/${id}/edit`}
+              className="group inline-flex items-center gap-1 text-sm font-bold text-[#17365D] transition-colors hover:text-blue-700"
+            >
+              Edit Pelanggan
+            </Link>
           </div>
 
           <div className="mb-6 rounded-xl border border-gray-200 bg-white p-6">
@@ -245,24 +241,15 @@ async function CustomerDetailContent({
             </div>
           </section>
 
-          <form action={updateCustomerStatusAction} className="flex justify-start">
-            <input type="hidden" name="id" value={customer.id} />
-            <input
-              type="hidden"
-              name="is_active"
-              value={customer.is_active ? "false" : "true"}
+          <div className="flex items-center justify-between rounded-lg border border-gray-200 bg-white px-4 py-3">
+            <span className="text-sm font-semibold text-gray-700">Status Pelanggan</span>
+            <StatusSwitch
+              isActive={customer.is_active}
+              label={`Status pelanggan ${customer.customer_code}`}
+              action={updateCustomerStatusAction}
+              fields={{ id: customer.id, is_active: customer.is_active ? "false" : "true" }}
             />
-            <button
-              type="submit"
-              className={`hexa-status-action inline-flex items-center rounded-lg border px-5 py-2.5 text-sm font-bold text-white shadow-sm transition ${
-                customer.is_active
-                  ? "border-red-700 bg-red-600 text-white hover:bg-red-700"
-                  : "border-green-700 bg-green-600 text-white hover:bg-green-700"
-              }`}
-            >
-              {customer.is_active ? "Nonaktifkan Pelanggan" : "Aktifkan Pelanggan"}
-            </button>
-          </form>
+          </div>
         </div>
       </main>
     </div>

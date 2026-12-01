@@ -102,10 +102,7 @@ async function WarehousePageContent({
         <div className="mx-auto max-w-7xl">
           <div className="mb-7 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
             <div>
-              <p className="text-sm font-medium text-blue-600">
-                Inventory / Master Data
-              </p>
-              <h1 className="mt-1 text-2xl font-bold text-slate-900">
+              <h1 className="text-2xl font-bold text-slate-900">
                 Master Warehouse
               </h1>
               <p className="mt-1 text-sm text-slate-600">
@@ -264,10 +261,10 @@ async function WarehousePageContent({
                         
 
 <td className="px-5 py-4">
-  <div className="flex items-center gap-3">
+  <div className="flex items-center gap-2">
     <Link
       href={`/warehouses/${warehouse.id}/edit`}
-      className="rounded-lg bg-blue-600 px-3 py-2 text-xs font-semibold text-white hover:bg-blue-700"
+      className="inline-flex items-center justify-center rounded-md bg-cyan-600 px-2.5 py-1.5 text-xs font-semibold leading-4 text-white hover:bg-cyan-700"
     >
       Edit
     </Link>
@@ -283,8 +280,8 @@ async function WarehousePageContent({
         type="submit"
         className={`whitespace-nowrap text-xs font-semibold ${
           warehouse.is_active
-            ? "text-red-600 hover:text-red-800"
-            : "text-green-600 hover:text-green-800"
+            ? "rounded-md border border-red-700 bg-red-600 px-2.5 py-1.5 text-white hover:bg-red-700"
+            : "rounded-md border border-green-700 bg-green-600 px-2.5 py-1.5 text-white hover:bg-green-700"
         }`}
       >
         {warehouse.is_active ? "Nonaktifkan" : "Aktifkan"}

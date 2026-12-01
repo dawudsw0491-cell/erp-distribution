@@ -2580,3 +2580,22 @@ body:not(:has(.login-ambient)) :is(
     transition: none;
   }
 }
+
+
+/* Supplier module: remove long cyan top strips from all section headings/cards. */
+body:not(:has(.login-ambient)) main.supplier-detail-page section,
+body:not(:has(.login-ambient)) main.supplier-detail-page section:has(> h2),
+body:not(:has(.login-ambient)) main.supplier-detail-page section:has(> div > h2),
+body:not(:has(.login-ambient)) main:has(.supplier-form-section) .supplier-form-section,
+body:not(:has(.login-ambient)) main:has(.supplier-form-section) .supplier-form-section:has(> h2),
+body:not(:has(.login-ambient)) main:has(.supplier-form-section) .supplier-form-section:has(> div > h2) {
+  border-top: 0 !important;
+  border-top-width: 0 !important;
+}
+body:not(:has(.login-ambient)) main.supplier-detail-page section::before,
+body:not(:has(.login-ambient)) main.supplier-detail-page section::after,
+body:not(:has(.login-ambient)) main:has(.supplier-form-section) .supplier-form-section::before,
+body:not(:has(.login-ambient)) main:has(.supplier-form-section) .supplier-form-section::after {
+  content: none !important;
+  display: none !important;
+}

@@ -2411,3 +2411,44 @@ body:not(:has(.login-ambient)) .hexa-dashboard-content .hexa-dashboard-list > :i
   background: transparent !important;
   background-image: none !important;
 }
+
+
+/* Global module layout standard: match Product Master spacing and use full available width. */
+body:not(:has(.login-ambient)) main {
+  box-sizing: border-box !important;
+}
+body:not(:has(.login-ambient)) main > div[class*="mx-auto"],
+body:not(:has(.login-ambient)) main > div > div[class*="mx-auto"],
+body:not(:has(.login-ambient)) main > div > section[class*="mx-auto"] {
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+}
+body:not(:has(.login-ambient)) main > div[class*="space-y-"],
+body:not(:has(.login-ambient)) main > div > div[class*="space-y-"] {
+  row-gap: 24px !important;
+}
+body:not(:has(.login-ambient)) main form {
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+}
+body:not(:has(.login-ambient)) main form :is(input,select,textarea) {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+}
+body:not(:has(.login-ambient)) main form :is(.grid, [class*="grid-cols-"]) > * {
+  min-width: 0 !important;
+}
+body:not(:has(.login-ambient)) main :is(table,[role="table"]) {
+  width: 100% !important;
+  min-width: 100% !important;
+}
+body:not(:has(.login-ambient)) main :is(.overflow-x-auto,.overflow-x-scroll) {
+  width: 100% !important;
+  max-width: 100% !important;
+}

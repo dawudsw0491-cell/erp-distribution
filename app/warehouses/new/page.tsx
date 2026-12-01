@@ -2,6 +2,7 @@
 "use client";
 
 import Link from "next/link";
+import ProductBackButton from "@/app/products/product-back-button";
 import { useActionState } from "react";
 import {
   createWarehouseAction,
@@ -19,21 +20,14 @@ export default function NewWarehousePage() {
   return (
     <div className="min-h-screen bg-slate-100 p-6 md:p-8">
       <div className="mx-auto max-w-4xl">
-        <div className="mb-6 flex items-start justify-between gap-4">
-          <div>
-          <h1 className="text-2xl font-bold text-slate-900">
-            Tambah Warehouse
-          </h1>
+        <div className="mb-6">
+          <div className="flex items-center gap-2">
+            <ProductBackButton href="/warehouses" label="Kembali ke daftar warehouse" />
+            <h1 className="text-2xl font-bold text-slate-900">Tambah Warehouse</h1>
+          </div>
           <p className="mt-1 text-sm text-slate-600">
             Masukkan informasi lokasi penyimpanan dan distribusi persediaan.
           </p>
-          </div>
-          <Link
-            href="/warehouses"
-            className="inline-flex shrink-0 items-center justify-center rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 shadow-sm hover:bg-slate-50"
-          >
-            ← Back
-          </Link>
         </div>
 
         <form
@@ -209,7 +203,7 @@ export default function NewWarehousePage() {
           <div className="flex flex-col-reverse justify-end gap-3 border-t border-slate-200 pt-5 sm:flex-row">
             <Link
               href="/warehouses"
-              className="rounded-lg border border-slate-300 px-5 py-3 text-center text-sm font-semibold text-slate-700 hover:bg-slate-50"
+              className="rounded-lg border border-slate-300 px-5 py-3 text-center text-sm font-semibold text-slate-700 transition active:scale-[0.97] active:brightness-95 hover:bg-slate-50"
             >
               Batal
             </Link>
@@ -217,7 +211,7 @@ export default function NewWarehousePage() {
             <button
               type="submit"
               disabled={isPending}
-              className="rounded-lg bg-blue-600 px-6 py-3 text-sm font-semibold text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
+              className="rounded-lg bg-blue-600 px-6 py-3 text-sm font-semibold text-white transition active:scale-[0.97] active:brightness-90 hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
             >
               {isPending ? "Menyimpan..." : "Simpan Warehouse"}
             </button>

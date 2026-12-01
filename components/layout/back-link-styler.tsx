@@ -16,7 +16,8 @@ const MODULE_AND_SUBMODULE_INDEXES = new Set([
 function isDetailOrFormRoute(pathname: string) {
   const normalized = pathname.replace(/\\/$/, "") || "/";
   const segments = normalized.split("/").filter(Boolean);
-  return segments.length >= 2 && !MODULE_AND_SUBMODULE_INDEXES.has(normalized);
+  const isVariantIndex = /^\\/products\\/[^/]+\\/variants$/.test(normalized);
+  return segments.length >= 2 && !MODULE_AND_SUBMODULE_INDEXES.has(normalized) && !isVariantIndex;
 }
 
 /** Enforces the Product Master back-arrow placement on every nested detail/form page. */

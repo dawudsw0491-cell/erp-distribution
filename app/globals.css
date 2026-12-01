@@ -1844,3 +1844,52 @@ body:not(:has(.login-ambient)) main .supplier-form-section > h2 {
   border-bottom: 1px solid #DCE7EF !important;
   padding-top: 0 !important;
 }
+
+/* Global status system: active is solid green; inactive is solid red. */
+body:not(:has(.login-ambient)) main [data-status="active"],
+body:not(:has(.login-ambient)) main [data-status="aktif"] {
+  background: #16A34A !important;
+  background-image: none !important;
+  border: 1px solid #15803D !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  opacity: 1 !important;
+  text-shadow: none !important;
+}
+body:not(:has(.login-ambient)) main [data-status="inactive"],
+body:not(:has(.login-ambient)) main [data-status="nonaktif"] {
+  background: #DC2626 !important;
+  background-image: none !important;
+  border: 1px solid #B91C1C !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  opacity: 1 !important;
+  text-shadow: none !important;
+}
+body:not(:has(.login-ambient)) main .hexa-status-action {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  font-weight: 800 !important;
+  opacity: 1 !important;
+  text-shadow: none !important;
+}
+body:not(:has(.login-ambient)) main .hexa-status-action[class*="bg-red"],
+body:not(:has(.login-ambient)) main .hexa-status-action[class*="border-red"] {
+  background: #DC2626 !important;
+  background-image: none !important;
+  border-color: #B91C1C !important;
+}
+body:not(:has(.login-ambient)) main .hexa-status-action[class*="bg-green"],
+body:not(:has(.login-ambient)) main .hexa-status-action[class*="border-green"] {
+  background: #16A34A !important;
+  background-image: none !important;
+  border-color: #15803D !important;
+}
+body:not(:has(.login-ambient)) main .hexa-status-action[class*="bg-red"]:hover,
+body:not(:has(.login-ambient)) main .hexa-status-action[class*="border-red"]:hover {
+  background: #B91C1C !important;
+}
+body:not(:has(.login-ambient)) main .hexa-status-action[class*="bg-green"]:hover,
+body:not(:has(.login-ambient)) main .hexa-status-action[class*="border-green"]:hover {
+  background: #15803D !important;
+}

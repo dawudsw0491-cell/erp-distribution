@@ -397,7 +397,7 @@ export default async function ProductDetailPage({
                           <p className="mt-1 text-xs text-slate-500">Barcode: {variant.barcode || "-"}</p>
                         </div>
                         <div className="flex items-center gap-2">
-                          <span className={`rounded-full px-2.5 py-1 text-xs font-semibold ${variant.is_active ? "bg-green-100 text-green-700" : "bg-slate-100 text-slate-600"}`}>{variant.is_active ? "Aktif" : "Nonaktif"}</span>
+                          <StatusSwitch isActive={variant.is_active} label={`SKU ${variant.variant_sku}`} />
                           <Link href={`/products/${product.id}/variants/${variant.id}`} className="text-sm text-blue-600 hover:underline">Detail SKU</Link>
                         </div>
                       </div>

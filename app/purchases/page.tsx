@@ -332,7 +332,7 @@ async function PurchasesContent({
 
           <header className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
             <div>
-              <h1 className="text-2xl font-bold text-slate-900">
+              <h1 className="hexa-primary-title text-2xl font-bold text-slate-900">
                 Purchase Order
               </h1>
               <p className="mt-1 text-sm text-slate-600">

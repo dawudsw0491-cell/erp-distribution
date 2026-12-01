@@ -449,12 +449,7 @@ async function SuppliersContent({
                           </td>
 
                           <td className="px-5 py-4 font-medium text-slate-900">
-                            <Link
-                              href={`/suppliers/${supplier.id}`}
-                              className="hover:text-slate-900 hover:underline"
-                            >
-                              {supplier.supplier_name}
-                            </Link>
+                            {supplier.supplier_name}
                           </td>
 
                           <td className="whitespace-nowrap px-5 py-4 text-slate-700">

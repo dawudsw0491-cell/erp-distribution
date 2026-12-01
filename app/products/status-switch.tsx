@@ -29,6 +29,7 @@ export default function StatusSwitch({
 
   function handleToggle() {
     if (!action || disabled || isPending) return;
+
     const previous = isActive;
     const next = !previous;
     setIsActive(next);
@@ -40,13 +41,15 @@ export default function StatusSwitch({
     startTransition(async () => {
       try {
         const result = await action(formData);
+
         if (!result.success) {
           setIsActive(previous);
           setNotice(result.message || "Status gagal diperbarui.");
           return;
         }
+
         setIsActive(result.isActive ?? next);
-        setNotice(result.message);
+        setNotice(result.message || "Status berhasil diperbarui.");
       } catch {
         setIsActive(previous);
         setNotice("Status gagal diperbarui. Periksa koneksi lalu coba kembali.");
@@ -58,10 +61,10 @@ export default function StatusSwitch({
     <span className="inline-flex items-center gap-1.5" aria-live="polite">
       <span
         aria-hidden="true"
-        className={`relative inline-flex h-5 w-9 shrink-0 items-center rounded-full transition-colors duration-150 ${isActive ? "bg-teal-400" : "bg-slate-300"} ${isPending ? "opacity-70" : ""}`}
+        className={`relative inline-flex h-5 w-9 shrink-0 items-center rounded-full ${isActive ? "bg-teal-400" : "bg-slate-300"}`}
       >
         <span
-          className={`absolute left-0.5 top-0.5 h-4 w-4 rounded-full bg-white shadow-sm transition-transform duration-150 ${isActive ? "translate-x-4" : "translate-x-0"}`}
+          className={`absolute left-0.5 top-0.5 h-4 w-4 rounded-full bg-white shadow-sm transition-transform duration-100 ${isActive ? "translate-x-4" : "translate-x-0"}`}
         />
       </span>
       <span className={`text-[10px] font-semibold uppercase leading-none ${isActive ? "text-teal-700" : "text-slate-500"}`}>
@@ -70,8 +73,12 @@ export default function StatusSwitch({
     </span>
   );
 
+  const errorNotice =
+    notice.toLowerCase().includes("gagal") ||
+    notice.toLowerCase().includes("tidak memiliki");
+
   return (
-    <span className="inline-flex flex-col items-start gap-1">
+    <span className="inline-flex flex-col items-start gap-1" aria-busy={isPending}>
       {action ? (
         <button
           type="button"
@@ -81,7 +88,7 @@ export default function StatusSwitch({
           title={`${label}: ${isActive ? "Nonaktifkan" : "Aktifkan"}`}
           disabled={disabled || isPending}
           onClick={handleToggle}
-          className="inline-flex rounded-full border-0 bg-transparent p-0 outline-none focus-visible:ring-2 focus-visible:ring-teal-500 focus-visible:ring-offset-2 disabled:opacity-60"
+          className="inline-flex cursor-default rounded-full border-0 bg-transparent p-0 outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-600 disabled:cursor-default"
         >
           {control}
         </button>
@@ -90,14 +97,20 @@ export default function StatusSwitch({
           {control}
         </span>
       )}
-      {notice && (
+
+      {isPending ? (
+        <span role="status" aria-live="polite" className="text-[11px] leading-tight text-slate-500">
+          Menyimpan perubahan...
+        </span>
+      ) : notice ? (
         <span
-          role={notice.toLowerCase().includes("gagal") || notice.toLowerCase().includes("tidak memiliki") ? "alert" : "status"}
-          className={`max-w-56 text-[11px] leading-tight ${notice.toLowerCase().includes("gagal") || notice.toLowerCase().includes("tidak memiliki") ? "text-red-600" : "text-emerald-700"}`}
+          role={errorNotice ? "alert" : "status"}
+          aria-live="polite"
+          className={`max-w-56 text-[11px] leading-tight ${errorNotice ? "text-red-600" : "text-emerald-700"}`}
         >
           {notice}
         </span>
-      )}
+      ) : null}
     </span>
   );
 }

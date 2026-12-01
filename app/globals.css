@@ -2164,3 +2164,91 @@ body:not(:has(.login-ambient)) .hexa-dashboard-content .hexa-dashboard-list td :
   -webkit-text-fill-color: #102A43 !important;
   opacity: 1 !important;
 }
+
+
+/* Dashboard lower panels: consistent solid pale-cyan surface, dark readable text. */
+body:not(:has(.login-ambient)) .hexa-dashboard-content .hexa-dashboard-inventory,
+body:not(:has(.login-ambient)) .hexa-dashboard-content .hexa-dashboard-list {
+  background: #DDF0F1 !important;
+  background-color: #DDF0F1 !important;
+  background-image: none !important;
+  border-color: #B8DADD !important;
+  color: #102A43 !important;
+}
+body:not(:has(.login-ambient)) .hexa-dashboard-content .hexa-dashboard-inventory :is(h3,p,span,strong),
+body:not(:has(.login-ambient)) .hexa-dashboard-content .hexa-dashboard-list :is(h3,p,span,strong) {
+  color: #102A43 !important;
+  -webkit-text-fill-color: #102A43 !important;
+  opacity: 1 !important;
+  text-shadow: none !important;
+}
+body:not(:has(.login-ambient)) .hexa-dashboard-content .hexa-dashboard-inventory a,
+body:not(:has(.login-ambient)) .hexa-dashboard-content .hexa-dashboard-list a {
+  color: #064B83 !important;
+  -webkit-text-fill-color: #064B83 !important;
+  font-weight: 800 !important;
+  text-decoration: underline !important;
+  text-decoration-color: #064B83 !important;
+  text-underline-offset: 3px;
+  opacity: 1 !important;
+}
+body:not(:has(.login-ambient)) .hexa-dashboard-content .hexa-dashboard-list > div:first-child,
+body:not(:has(.login-ambient)) .hexa-dashboard-content .hexa-dashboard-list > div:last-child {
+  background: #C8E4E6 !important;
+  border-color: #AFCFD2 !important;
+}
+body:not(:has(.login-ambient)) .hexa-dashboard-content .hexa-dashboard-list > p {
+  background: #DDF0F1 !important;
+  color: #102A43 !important;
+}
+body:not(:has(.login-ambient)) .hexa-dashboard-content .hexa-dashboard-list table,
+body:not(:has(.login-ambient)) .hexa-dashboard-content .hexa-dashboard-list tbody,
+body:not(:has(.login-ambient)) .hexa-dashboard-content .hexa-dashboard-list tbody tr,
+body:not(:has(.login-ambient)) .hexa-dashboard-content .hexa-dashboard-list tbody td {
+  background: #D5EAEC !important;
+  color: #102A43 !important;
+  -webkit-text-fill-color: #102A43 !important;
+}
+body:not(:has(.login-ambient)) .hexa-dashboard-content .hexa-dashboard-list thead,
+body:not(:has(.login-ambient)) .hexa-dashboard-content .hexa-dashboard-list thead th {
+  background: #123B5D !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}
+body:not(:has(.login-ambient)) .hexa-dashboard-content .hexa-dashboard-list td :is(p,span) {
+  color: #102A43 !important;
+  -webkit-text-fill-color: #102A43 !important;
+  opacity: 1 !important;
+}
+
+/* Inbox expanded details: inline content, left aligned, no nested card treatment. */
+body:not(:has(.login-ambient)) .hexa-dashboard-header .hexa-notification-detail {
+  display: block !important;
+  margin-left: 3.5rem !important;
+  margin-right: 1rem !important;
+  padding: .25rem 0 .75rem !important;
+  background: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  text-align: left !important;
+  color: #102A43 !important;
+}
+body:not(:has(.login-ambient)) .hexa-dashboard-header .hexa-notification-detail :is(p,span,time,strong) {
+  text-align: left !important;
+  opacity: 1 !important;
+  text-shadow: none !important;
+  filter: none !important;
+}
+body:not(:has(.login-ambient)) .hexa-dashboard-header .hexa-notification-detail-title,
+body:not(:has(.login-ambient)) .hexa-dashboard-header .hexa-notification-detail-body {
+  color: #102A43 !important;
+  -webkit-text-fill-color: #102A43 !important;
+  font-weight: 750 !important;
+}
+body:not(:has(.login-ambient)) .hexa-dashboard-header .hexa-notification-detail-meta {
+  color: #36536D !important;
+  -webkit-text-fill-color: #36536D !important;
+  font-weight: 700 !important;
+}

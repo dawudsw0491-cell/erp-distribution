@@ -239,12 +239,7 @@ async function CustomerDetailContent({
             </div>
           </section>
 
-          <div className="flex items-center justify-between rounded-lg border border-gray-200 bg-white px-4 py-3">
-            <span className="text-sm font-semibold text-gray-700">Status Pelanggan</span>
-            <span className={customer.is_active ? "text-sm font-bold text-emerald-700" : "text-sm font-bold text-red-700"}>
-              {customer.is_active ? "Aktif" : "Nonaktif"}
-            </span>
-          </div>
+
         </div>
       </main>
     </div>

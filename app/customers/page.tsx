@@ -346,7 +346,7 @@ async function CustomerContent({
                     <td className="px-5 py-4">
                       <span
                         data-status={customer.is_active ? "active" : "inactive"}
-                        className={`rounded-full px-2.5 py-1 text-xs font-semibold ${
+                        className={`rounded-none border px-2.5 py-1 text-xs font-bold text-white ${
                           customer.is_active
                             ? "border border-green-800 bg-green-700 text-white"
                             : "border border-gray-300 bg-gray-100 text-gray-700"

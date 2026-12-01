@@ -4,6 +4,8 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { connection } from "next/server";
 import ProductFilters from "./product-filters";
+import StatusSwitch from "./status-switch";
+import { toggleProductStatus } from "./actions";
 import ErpSidebar from "@/components/layout/erp-sidebar";
 import { getAuthorizationContext } from "@/lib/auth/authorization";
 
@@ -401,9 +403,9 @@ async function ProductsContent({
             {canCreate && (
               <Link
                 href="/products/new"
-                className="inline-flex items-center justify-center rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700"
+                className="group inline-flex items-center gap-1 text-sm font-bold text-[#17365D] transition-colors duration-150 hover:text-blue-700 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-4"
               >
-                + Tambah Produk
+                + Buat Product
               </Link>
             )}
           </header>
@@ -588,15 +590,12 @@ async function ProductsContent({
                           </td>
 
                           <td className="whitespace-nowrap px-5 py-4">
-                            {product.is_active ? (
-                              <span data-status="active" className="inline-flex items-center rounded-md border border-green-800 bg-green-700 px-3 py-1 text-xs font-semibold text-white">
-                                Aktif
-                              </span>
-                            ) : (
-                              <span className="inline-flex items-center rounded-md border border-red-800 bg-red-700 px-3 py-1 text-xs font-semibold text-white">
-                                Nonaktif
-                              </span>
-                            )}
+                            <StatusSwitch
+                              isActive={product.is_active}
+                              label={`Product ${product.sku}`}
+                              action={toggleProductStatus}
+                              fields={{ id: product.id }}
+                            />
                           </td>
                         </tr>
                       ))}

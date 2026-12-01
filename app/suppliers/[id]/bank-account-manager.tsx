@@ -120,6 +120,23 @@ export default function BankAccountManager({ supplierId }: Props) {
     setShowForm(true);
   }
 
+  function openEditForm(account: BankAccount) {
+    setEditingId(account.id);
+    setForm({
+      bankName: account.bank_name,
+      bankBranch: account.bank_branch ?? "",
+      accountName: account.account_name,
+      accountNumber: account.account_number,
+      currencyCode: account.currency_code,
+      isPrimary: account.is_primary,
+      isActive: account.is_active,
+      notes: account.notes ?? "",
+    });
+    setMessage("");
+    setError("");
+    setShowForm(true);
+  }
+
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
@@ -411,10 +428,44 @@ export default function BankAccountManager({ supplierId }: Props) {
         </form>
       )}
 
+      {loading ? (
+        <p className="py-6 text-center text-sm text-slate-500">Memuat rekening bank...</p>
       ) : accounts.length === 0 ? (
-        <p className="py-6 text-center text-sm text-slate-500">
-          Belum ada rekening bank supplier.
-        </p>
+        <div className="rounded-xl border border-slate-200 bg-white px-5 py-8 text-center">
+          <p className="text-sm text-slate-500">Belum ada rekening bank supplier.</p>
+        </div>
+      ) : (
+        <div className="space-y-3">
+          {accounts.map((account) => (
+            <article key={account.id} className="flex flex-col gap-4 rounded-xl border border-slate-200 bg-white p-4 sm:flex-row sm:items-center sm:justify-between">
+              <div className="min-w-0">
+                <div className="flex flex-wrap items-center gap-2">
+                  <h4 className="font-semibold text-slate-900">{account.bank_name}</h4>
+                  {account.is_primary && <span className="rounded-md bg-blue-100 px-2 py-1 text-xs font-semibold text-blue-800">Rekening Utama</span>}
+                  <span className={account.is_active ? "rounded-md bg-green-600 px-2 py-1 text-xs font-bold text-white" : "rounded-md bg-slate-200 px-2 py-1 text-xs font-bold text-slate-700"}>
+                    {account.is_active ? "Aktif" : "Nonaktif"}
+                  </span>
+                </div>
+                <p className="mt-1 text-sm text-slate-600">{account.account_name}</p>
+                <p className="mt-1 font-mono text-sm tracking-wide text-slate-700">{account.account_number}</p>
+                <p className="mt-1 text-xs text-slate-500">{[account.bank_branch, account.currency_code].filter(Boolean).join(" · ")}</p>
+                {account.notes && <p className="mt-2 text-xs text-slate-500">{account.notes}</p>}
+              </div>
+              <div className="flex shrink-0 flex-wrap gap-2">
+                {!account.is_primary && account.is_active && (
+                  <button type="button" disabled={saving} onClick={async () => {
+                    setSaving(true); setError(""); setMessage("");
+                    const result = await setPrimarySupplierBankAccountAction(supplierId, account.id);
+                    if (result.success) setMessage(result.message); else setError(result.message);
+                    await loadAccounts(); setSaving(false);
+                  }} className="rounded-lg border border-blue-200 px-3 py-2 text-xs font-semibold text-blue-700 hover:bg-blue-50 disabled:opacity-50">Jadikan Utama</button>
+                )}
+                <button type="button" disabled={saving} onClick={() => openEditForm(account)} className="rounded-lg border border-slate-300 px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-50">Edit</button>
+              </div>
+            </article>
+          ))}
+        </div>
+      )}
 
       {saving && (
         <p className="text-right text-xs font-medium text-slate-500">

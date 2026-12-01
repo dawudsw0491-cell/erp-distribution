@@ -395,33 +395,40 @@ export async function searchSupplierPostalCodeAction(villageId: string): Promise
   return { postalCode, error: "" };
 }
 
-/** Toggle supplier availability without deleting supplier history. */
-export async function updateSupplierStatusAction(formData: FormData): Promise<void> {
+/** Toggle supplier availability from the master supplier list only. */
+export async function updateSupplierStatusAction(
+  formData: FormData
+): Promise<{ success: boolean; isActive?: boolean; message: string }> {
   const supplierId = getString(formData, "supplier_id");
   const nextStatus = getString(formData, "is_active");
+  const uuidPattern =
+    /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
-  const uuidPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
   if (!uuidPattern.test(supplierId) || !["true", "false"].includes(nextStatus)) {
-    throw new Error("Data perubahan status supplier tidak valid.");
+    return { success: false, message: "Data perubahan status supplier tidak valid." };
   }
 
   const auth = await getAuthorizationContext("suppliers.update");
-  if (!auth.user) redirect("/login");
+  if (!auth.user) return { success: false, message: "Sesi login tidak valid." };
   if (!auth.authorized) {
-    redirect(`/suppliers/${supplierId}?status_error=unauthorized`);
+    return { success: false, message: "Anda tidak memiliki izin mengubah status supplier." };
   }
 
-  const { error } = await auth.supabase
+  const nextActive = nextStatus === "true";
+  const { data, error } = await auth.supabase
     .from("suppliers")
-    .update({ is_active: nextStatus === "true" })
-    .eq("id", supplierId);
+    .update({ is_active: nextActive })
+    .eq("id", supplierId)
+    .select("id")
+    .maybeSingle();
 
-  if (error) {
+  if (error || !data) {
     console.error("Supplier status update failed:", error);
-    redirect(`/suppliers/${supplierId}?status_error=failed`);
+    return { success: false, message: "Gagal memperbarui status supplier." };
   }
 
   revalidatePath("/suppliers");
   revalidatePath(`/suppliers/${supplierId}`);
-  redirect(`/suppliers/${supplierId}?status_updated=1`);
+  revalidatePath(`/suppliers/${supplierId}/edit`);
+  return { success: true, isActive: nextActive, message: "Status supplier diperbarui." };
 }

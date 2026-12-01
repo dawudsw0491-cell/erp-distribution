@@ -226,7 +226,7 @@ async function ProductsContent({
         <div className="mx-auto max-w-7xl space-y-6">
           <header className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
             <div>
-              <h1 className="hexa-page-title text-2xl font-bold text-slate-900">Master Data Produk</h1>
+              <h1 className="hexa-primary-title hexa-page-title text-2xl font-bold text-slate-900">Master Data Produk</h1>
               <p className="mt-1 text-sm text-slate-600">Pengelolaan barang dan jasa perusahaan.</p>
             </div>
             {canCreate && <Link href="/products/new" className="group inline-flex items-center gap-1 text-sm font-bold text-[#17365D] transition-colors duration-150 hover:text-blue-700 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-4">+ Buat Product</Link>}

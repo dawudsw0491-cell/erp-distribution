@@ -376,7 +376,7 @@ export default async function PurchaseOrderDetailPage({
                 ← Kembali ke Pembelian
               </Link>
 
-              <h1 className="mt-3 text-2xl font-bold text-slate-900">
+              <h1 className="hexa-primary-title mt-3 text-2xl font-bold text-slate-900">
                 Detail Purchase Order
               </h1>
 

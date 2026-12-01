@@ -169,7 +169,7 @@ async function CustomerDetailContent({
 
               <div>
                 <span
-                  className={`inline-flex rounded-full px-3 py-1.5 text-sm font-medium ${
+                  className={`inline-flex rounded-none border px-3 py-1.5 text-sm font-bold text-white ${
                     customer.is_active
                       ? "border-green-700 bg-green-600 text-white"
                       : "border-red-700 bg-red-600 text-white"

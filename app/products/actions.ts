@@ -938,6 +938,20 @@ export async function toggleProductVariantStatus(formData: FormData) {
     redirect("/products?error=invalid_id");
   }
 
+  const { data: parentProduct, error: parentProductError } = await auth.supabase
+    .from("products")
+    .select("id, is_active")
+    .eq("id", productId)
+    .maybeSingle();
+
+  if (parentProductError || !parentProduct) {
+    redirect("/products?error=not_found");
+  }
+
+  if (!parentProduct.is_active) {
+    redirect("/products?error=product_inactive");
+  }
+
   const { data: variant, error: lookupError } = await auth.supabase
     .from("product_variants")
     .select("id, product_id, is_active")

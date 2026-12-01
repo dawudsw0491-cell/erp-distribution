@@ -45,10 +45,11 @@ export default function StatusSwitch({
           setIsActive(previous);
           return;
         }
+
         setIsActive(result.isActive ?? next);
-        // Refresh the current App Router tree after the server confirms the
-        // database update. This clears stale client route data before the
-        // user navigates from the product list to its detail/SKU pages.
+
+        // Re-fetch the current server-rendered page after the database confirms
+        // the toggle, so product/SKU status labels and summary values update.
         router.refresh();
       } catch {
         setIsActive(previous);
@@ -56,14 +57,17 @@ export default function StatusSwitch({
     });
   }
 
+  // Read-only status labels must use the latest server prop directly.
+  // Keeping a useState snapshot here would preserve the old label after
+  // router.refresh() because React can retain the mounted client component.
   if (!action) {
     return (
       <span
         role="status"
-        aria-label={`${label}: ${isActive ? "Aktif" : "Tidak aktif"}`}
-        className={`text-xs font-bold ${isActive ? "text-emerald-700" : "text-red-700"}`}
+        aria-label={`${label}: ${initialActive ? "Aktif" : "Tidak aktif"}`}
+        className={`text-xs font-bold ${initialActive ? "text-emerald-700" : "text-red-700"}`}
       >
-        {isActive ? "Aktif" : "Tidak Aktif"}
+        {initialActive ? "Aktif" : "Tidak Aktif"}
       </span>
     );
   }

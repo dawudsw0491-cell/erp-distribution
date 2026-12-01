@@ -5,6 +5,7 @@ import { connection } from "next/server";
 import ErpSidebar from "@/components/layout/erp-sidebar";
 import { getAuthorizationContext } from "@/lib/auth/authorization";
 import ProductForm from "./product-form";
+import ProductBackButton from "../product-back-button";
 
 export const instant = false;
 
@@ -105,16 +106,12 @@ export default async function NewProductPage({
       <main className="min-w-0 flex-1 bg-slate-100 p-5 md:p-8">
         <div className="mx-auto max-w-5xl space-y-6">
           <div>
-            <Link
-              href="/products"
-              className="text-sm font-medium text-blue-600 hover:text-blue-800"
-            >
-              ← Kembali ke Products
-            </Link>
-
-            <h1 className="hexa-page-title hexa-page-title-deep mt-3 text-2xl font-bold text-slate-900">
+            <div className="flex items-center gap-2">
+              <ProductBackButton href="/products" label="Kembali ke Master Product" />
+              <h1 className="hexa-page-title hexa-page-title-deep text-2xl font-bold text-slate-900">
               Tambah Produk
-            </h1>
+              </h1>
+            </div>
 
             <p className="mt-1 text-sm text-slate-500">
               Kelola identitas produk, kategori, seluruh SKU varian, spesifikasi, dan garansi dalam satu proses.

@@ -148,7 +148,8 @@ export async function updateWarehouseAction(
   }
 
   revalidatePath("/warehouses");
+  revalidatePath(`/warehouses/${warehouseId}`);
   revalidatePath(`/warehouses/${warehouseId}/edit`);
 
-  redirect("/warehouses?success=updated");
+  redirect(`/warehouses/${warehouseId}`);
 }

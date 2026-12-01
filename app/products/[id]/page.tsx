@@ -6,6 +6,7 @@ import { connection } from "next/server";
 import ErpSidebar from "@/components/layout/erp-sidebar";
 import { getAuthorizationContext } from "@/lib/auth/authorization";
 import StatusSwitch from "../status-switch";
+import ProductBackButton from "../product-back-button";
 
 export const instant = false;
 
@@ -261,9 +262,12 @@ export default async function ProductDetailPage({
         <div className="mx-auto max-w-5xl space-y-6">
           <header className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
             <div>
-              <h1 className="hexa-page-title text-2xl font-bold text-slate-800">
+              <div className="flex items-center gap-2">
+                <ProductBackButton href="/products" label="Kembali ke Master Product" />
+                <h1 className="hexa-page-title text-2xl font-bold text-slate-800">
                 Detail Produk
-              </h1>
+                </h1>
+              </div>
               <p className="mt-1 text-sm text-slate-500">
                 Informasi lengkap master produk dan SKU.
               </p>
@@ -281,12 +285,6 @@ export default async function ProductDetailPage({
 
                 </>
               )}
-              <Link
-                href="/products"
-                className="hexa-back-solid inline-flex shrink-0 items-center justify-center rounded-lg px-4 py-2.5 text-sm font-semibold"
-              >
-                ← Back
-              </Link>
             </div>
           </header>
 

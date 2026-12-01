@@ -157,9 +157,9 @@ async function UsersContent() {
 
         <Link
           href="/users/new"
-          className="rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700"
+          className="group inline-flex items-center gap-1 text-sm font-bold text-[#17365D] transition-colors duration-150 hover:text-blue-700 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-4"
         >
-          + Tambah User
+          + Buat User
         </Link>
       </div>
 

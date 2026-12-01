@@ -2252,3 +2252,68 @@ body:not(:has(.login-ambient)) .hexa-dashboard-header .hexa-notification-detail-
   -webkit-text-fill-color: #36536D !important;
   font-weight: 700 !important;
 }
+
+
+/* Dashboard final surface system: one solid card color, no decorative cover/crop layers. */
+body:not(:has(.login-ambient)) .hexa-dashboard-content {
+  background: #F1F5F9 !important;
+}
+body:not(:has(.login-ambient)) .hexa-dashboard-content .hexa-kpi-card,
+body:not(:has(.login-ambient)) .hexa-dashboard-content .hexa-dashboard-panel,
+body:not(:has(.login-ambient)) .hexa-dashboard-content .hexa-dashboard-chart,
+body:not(:has(.login-ambient)) .hexa-dashboard-content .hexa-dashboard-inventory,
+body:not(:has(.login-ambient)) .hexa-dashboard-content .hexa-dashboard-list,
+body:not(:has(.login-ambient)) .hexa-dashboard-content .hexa-dashboard-rotation {
+  background: #E6F0F7 !important;
+  background-color: #E6F0F7 !important;
+  background-image: none !important;
+  border: 1px solid #C2D3E1 !important;
+  color: #102A43 !important;
+  box-shadow: 0 1px 4px rgba(16,42,67,.06) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+body:not(:has(.login-ambient)) .hexa-dashboard-content .hexa-dashboard-panel::before,
+body:not(:has(.login-ambient)) .hexa-dashboard-content .hexa-dashboard-panel::after,
+body:not(:has(.login-ambient)) .hexa-dashboard-content .hexa-kpi-card::before,
+body:not(:has(.login-ambient)) .hexa-dashboard-content .hexa-kpi-card::after {
+  content: none !important;
+  display: none !important;
+  background: none !important;
+  box-shadow: none !important;
+}
+body:not(:has(.login-ambient)) .hexa-dashboard-content .hexa-kpi-card :is(span,svg),
+body:not(:has(.login-ambient)) .hexa-dashboard-content .hexa-dashboard-panel :is(h3,p,span,strong,a),
+body:not(:has(.login-ambient)) .hexa-dashboard-content .hexa-dashboard-rotation :is(h3,p,span,strong,a) {
+  opacity: 1 !important;
+  text-shadow: none !important;
+}
+body:not(:has(.login-ambient)) .hexa-dashboard-content .hexa-dashboard-inventory :is(h3,p,span,strong,a),
+body:not(:has(.login-ambient)) .hexa-dashboard-content .hexa-dashboard-list :is(h3,p,span,strong,a) {
+  color: #102A43 !important;
+  -webkit-text-fill-color: #102A43 !important;
+  opacity: 1 !important;
+  text-shadow: none !important;
+}
+body:not(:has(.login-ambient)) .hexa-dashboard-content .hexa-dashboard-inventory a,
+body:not(:has(.login-ambient)) .hexa-dashboard-content .hexa-dashboard-list a,
+body:not(:has(.login-ambient)) .hexa-dashboard-content .hexa-dashboard-rotation a {
+  color: #0756A5 !important;
+  -webkit-text-fill-color: #0756A5 !important;
+  font-weight: 800 !important;
+  text-decoration: underline !important;
+  text-underline-offset: 3px;
+}
+body:not(:has(.login-ambient)) .hexa-dashboard-content .hexa-dashboard-list .divide-y > div {
+  border-color: #B9CAD8 !important;
+}
+body:not(:has(.login-ambient)) .hexa-dashboard-content .hexa-dashboard-rotation > div > div:last-child {
+  background: #D6E5F0 !important;
+  background-image: none !important;
+  border: 1px solid #C2D3E1 !important;
+  border-radius: .5rem !important;
+  box-shadow: none !important;
+}
+body:not(:has(.login-ambient)) .hexa-dashboard-content .hexa-dashboard-chart .bg-blue-600 {
+  background: #1769AA !important;
+}

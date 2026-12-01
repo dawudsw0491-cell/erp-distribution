@@ -4,6 +4,7 @@ import { notFound, redirect } from "next/navigation";
 import { connection } from "next/server";
 import ErpSidebar from "@/components/layout/erp-sidebar";
 import StatusSwitch from "../../status-switch";
+import ProductBackButton from "../../product-back-button";
 import { getAuthorizationContext } from "@/lib/auth/authorization";
 
 export const instant = false;
@@ -90,16 +91,12 @@ export default async function ProductVariantsPage({ params }: Props) {
 
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
-              <Link
-                href={`/products/${id}`}
-                className="text-sm font-medium text-blue-600 hover:underline"
-              >
-                ← Kembali ke Detail Produk
-              </Link>
-
-              <h1 className="mt-3 text-2xl font-bold text-slate-800">
+              <div className="flex items-center gap-2">
+                <ProductBackButton href={`/products/${id}`} label="Kembali ke Detail Produk" />
+                <h1 className="text-2xl font-bold text-slate-800">
                 Varian Produk
-              </h1>
+                </h1>
+              </div>
 
               <p className="mt-1 text-sm text-slate-500">
                 {product.product_name} · SKU: {product.sku}

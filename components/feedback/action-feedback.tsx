@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
 
 type Notice = { type: "success" | "error" | "warning"; message: string };
+type PendingNotice = { message: string; routeKey: string };
 
 const ERROR_MESSAGES: Record<string, string> = {
   permission_denied: "Aksi gagal: akun ini tidak memiliki hak akses yang diperlukan.",
@@ -86,7 +87,8 @@ export default function ActionFeedback() {
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const search = searchParams.toString();
-  const [pendingMessage, setPendingMessage] = useState<string | null>(null);
+  const [pendingMessage, setPendingMessage] = useState<PendingNotice | null>(null);
+  const routeKey = `${pathname}?${search}`;
   const [notice, setNotice] = useState<Notice | null>(null);
   const pendingRef = useRef(false);
   const pendingFormRef = useRef<HTMLFormElement | null>(null);
@@ -112,8 +114,6 @@ export default function ActionFeedback() {
     const nextNotice = resolveNotice(search);
     const hadPending = pendingRef.current;
     restorePending();
-    setPendingMessage(null);
-
     if (nextNotice) {
       setNotice(nextNotice);
       window.scrollTo({ top: 0, left: 0, behavior: "auto" });
@@ -164,7 +164,7 @@ export default function ActionFeedback() {
           return;
         }
 
-        setPendingMessage(pendingLabel(submitter));
+        setPendingMessage({ message: pendingLabel(submitter), routeKey });
         form.setAttribute("aria-busy", "true");
         window.scrollTo({ top: 0, left: 0, behavior: "auto" });
 
@@ -194,10 +194,11 @@ export default function ActionFeedback() {
       document.removeEventListener("submit", handleSubmit, true);
       restorePending();
     };
-  }, [restorePending]);
+  }, [restorePending, routeKey]);
 
-  const visible = notice ?? (pendingMessage
-    ? { type: "warning" as const, message: pendingMessage }
+  const currentPendingMessage = pendingMessage?.routeKey === routeKey ? pendingMessage.message : null;
+  const visible = notice ?? (currentPendingMessage
+    ? { type: "warning" as const, message: currentPendingMessage }
     : null);
   if (!visible) return null;
 
@@ -210,7 +211,7 @@ export default function ActionFeedback() {
   return (
     <div className="pointer-events-none fixed inset-x-0 top-3 z-[200] flex justify-center px-3" aria-live={visible.type === "error" ? "assertive" : "polite"}>
       <div role={visible.type === "error" ? "alert" : "status"} className={`pointer-events-auto flex w-full max-w-3xl items-start gap-3 rounded-xl border px-4 py-3 text-sm font-medium shadow-lg ${styles}`}>
-        {pendingMessage && !notice ? (
+        {currentPendingMessage && !notice ? (
           <span aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 animate-spin rounded-full border-2 border-current border-r-transparent" />
         ) : (
           <span aria-hidden="true" className="mt-0.5 shrink-0 font-bold">{visible.type === "success" ? "✓" : visible.type === "error" ? "!" : "•"}</span>

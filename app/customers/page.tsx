@@ -3,6 +3,8 @@ import { Suspense } from "react";
 import { connection } from "next/server";
 import { getAuthorizationContext } from "@/lib/auth/authorization";
 import MasterDataLoading from "@/components/layout/master-data-loading";
+import StatusSwitch from "@/app/products/status-switch";
+import { updateCustomerStatusAction } from "./actions";
 
 export const metadata = {
   title: "Master Pelanggan | HEXACORE ERP",
@@ -270,17 +272,17 @@ async function CustomerContent({
         </div>
 
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[900px] text-left text-sm">
+          <table className="w-full min-w-[900px] text-sm">
             <thead className="bg-gray-50 text-xs uppercase text-gray-500">
               <tr>
-                <th className="px-5 py-3">Kode Pelanggan</th>
-                <th className="px-5 py-3">Nama Pelanggan</th>
-                <th className="px-5 py-3">Jenis</th>
-                <th className="px-5 py-3">Kontak</th>
-                <th className="px-5 py-3">Termin</th>
-                <th className="px-5 py-3">Limit Kredit</th>
-                <th className="px-5 py-3">Status</th>
-                <th className="px-5 py-3 text-right">Kelola</th>
+                <th className="px-5 py-3 text-center">Kode Pelanggan</th>
+                <th className="px-5 py-3 text-left">Nama Pelanggan</th>
+                <th className="px-5 py-3 text-center">Jenis</th>
+                <th className="px-5 py-3 text-center">Kontak</th>
+                <th className="px-5 py-3 text-center">Termin</th>
+                <th className="px-5 py-3 text-center">Limit Kredit</th>
+                <th className="px-5 py-3 text-center">Status</th>
+                <th className="px-5 py-3 text-center">Kelola</th>
               </tr>
             </thead>
 
@@ -309,11 +311,11 @@ async function CustomerContent({
                     key={customer.id}
                     className="hover:bg-gray-50"
                   >
-                    <td className="px-5 py-4 font-semibold text-blue-700">
-                      {customer.customer_code}
+                    <td className="px-5 py-4 text-center font-semibold text-blue-700">
+                      <Link href={`/customers/${customer.id}`} className="hover:underline">{customer.customer_code}</Link>
                     </td>
 
-                    <td className="px-5 py-4">
+                    <td className="px-5 py-4 text-left">
                       <p className="font-medium text-gray-900">
                         {customer.customer_name}
                       </p>
@@ -322,7 +324,7 @@ async function CustomerContent({
                       </p>
                     </td>
 
-                    <td className="px-5 py-4 text-gray-600">
+                    <td className="px-5 py-4 text-center text-gray-600">
                       {customer.customer_type === "company"
                         ? "Perusahaan"
                         : "Perorangan"}
@@ -343,31 +345,17 @@ async function CustomerContent({
                       {formatCurrency(customer.credit_limit)}
                     </td>
 
-                    <td className="px-5 py-4">
-                      <span
-                        data-status={customer.is_active ? "active" : "inactive"}
-                        className={customer.is_active ? "font-bold text-green-700" : "font-bold text-red-700"}
-                      >
-                        {customer.is_active ? "Aktif" : "Nonaktif"}
-                      </span>
+                    <td className="px-5 py-4 text-center">
+                      <StatusSwitch
+                        isActive={customer.is_active}
+                        label={`Status pelanggan ${customer.customer_code}`}
+                        action={updateCustomerStatusAction}
+                        fields={{ id: customer.id, is_active: customer.is_active ? "false" : "true" }}
+                      />
                     </td>
 
-                    <td className="px-5 py-4 text-right">
-                      <div className="flex justify-end gap-3">
-                        <Link
-                          href={`/customers/${customer.id}`}
-                          className="font-medium text-blue-600 hover:text-blue-800"
-                        >
-                          Detail
-                        </Link>
-
-                        <Link
-                          href={`/customers/${customer.id}/edit`}
-                          className="font-medium text-gray-600 hover:text-gray-900"
-                        >
-                          Edit
-                        </Link>
-                      </div>
+                    <td className="px-5 py-4 text-center">
+                      <span className="text-xs text-gray-500">Pilih kode pelanggan untuk detail</span>
                     </td>
                   </tr>
                 ))

@@ -109,17 +109,6 @@ async function CustomerDetailContent({
 
       <main className="min-w-0 flex-1 md:h-screen md:overflow-y-auto">
         <div className="mx-auto w-full max-w-6xl p-4 sm:p-6 lg:p-8">
-          <div className="mb-6 text-sm text-gray-500">
-            <Link href="/customers" className="hover:text-blue-600">
-              Master Data
-            </Link>
-            {" / "}
-            <Link href="/customers" className="hover:text-blue-600">
-              Master Pelanggan
-            </Link>
-            {" / Detail"}
-          </div>
-
           {successMessage && (
             <div className="mb-5 rounded-lg border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-700">
               {successMessage}

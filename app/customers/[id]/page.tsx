@@ -5,9 +5,7 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { getAuthorizationContext } from "@/lib/auth/authorization";
 import ErpSidebar from "@/components/layout/erp-sidebar";
-import { updateCustomerStatusAction } from "../actions";
 import ProductBackButton from "@/app/products/product-back-button";
-import StatusSwitch from "@/app/products/status-switch";
 
 export const metadata = {
   title: "Detail Pelanggan | HEXACORE ERP",
@@ -243,12 +241,9 @@ async function CustomerDetailContent({
 
           <div className="flex items-center justify-between rounded-lg border border-gray-200 bg-white px-4 py-3">
             <span className="text-sm font-semibold text-gray-700">Status Pelanggan</span>
-            <StatusSwitch
-              isActive={customer.is_active}
-              label={`Status pelanggan ${customer.customer_code}`}
-              action={updateCustomerStatusAction}
-              fields={{ id: customer.id, is_active: customer.is_active ? "false" : "true" }}
-            />
+            <span className={customer.is_active ? "text-sm font-bold text-emerald-700" : "text-sm font-bold text-red-700"}>
+              {customer.is_active ? "Aktif" : "Nonaktif"}
+            </span>
           </div>
         </div>
       </main>

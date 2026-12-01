@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { connection } from "next/server";
 import ErpSidebar from "@/components/layout/erp-sidebar";
+import StatusSwitch from "../../status-switch";
 import { getAuthorizationContext } from "@/lib/auth/authorization";
 
 export const instant = false;
@@ -55,6 +56,7 @@ export default async function ProductVariantsPage({ params }: Props) {
   }
 
   if (!product) notFound();
+  if (!product.is_active) redirect("/products?error=product_inactive");
 
   const { data: variants, error: variantsError } = await supabase
     .from("product_variants")
@@ -183,15 +185,7 @@ export default async function ProductVariantsPage({ params }: Props) {
                           {variant.barcode || "-"}
                         </td>
                         <td className="px-5 py-4">
-                          <span
-                            className={`rounded-full px-3 py-1 text-xs font-semibold ${
-                              variant.is_active
-                                ? "bg-green-100 text-green-700"
-                                : "bg-slate-100 text-slate-600"
-                            }`}
-                          >
-                            {variant.is_active ? "Aktif" : "Nonaktif"}
-                          </span>
+                          <StatusSwitch isActive={variant.is_active} label={`SKU ${variant.variant_sku}`} />
                         </td>
                       </tr>
                     ))}

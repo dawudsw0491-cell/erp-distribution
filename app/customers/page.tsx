@@ -282,7 +282,7 @@ async function CustomerContent({
                 <th className="px-5 py-3 text-center">Termin</th>
                 <th className="px-5 py-3 text-center">Limit Kredit</th>
                 <th className="px-5 py-3 text-center">Status</th>
-                <th className="px-5 py-3 text-center">Kelola</th>
+                
               </tr>
             </thead>
 
@@ -290,7 +290,7 @@ async function CustomerContent({
               {customerError ? (
                 <tr>
                   <td
-                    colSpan={8}
+                    colSpan={7}
                     className="px-5 py-10 text-center text-red-600"
                   >
                     Gagal memuat data pelanggan.
@@ -354,9 +354,7 @@ async function CustomerContent({
                       />
                     </td>
 
-                    <td className="px-5 py-4 text-center">
-                      <span className="text-xs text-gray-500">Pilih kode pelanggan untuk detail</span>
-                    </td>
+                    
                   </tr>
                 ))
               )}

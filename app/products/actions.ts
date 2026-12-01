@@ -709,11 +709,11 @@ export async function updateProduct(formData: FormData) {
 export async function toggleProductStatus(formData: FormData) {
   const auth = await getAuthorizationContext("master.update");
 
-  if (!auth.user) redirect("/login");
-  if (!auth.authorized) redirect("/products?error=forbidden");
+  if (!auth.user) return { success: false, message: "Sesi login berakhir. Silakan login kembali." };
+  if (!auth.authorized) return { success: false, message: "Anda tidak memiliki izin mengubah status produk." };
 
   const productId = String(formData.get("id") ?? "").trim();
-  if (!UUID_REGEX.test(productId)) redirect("/products?error=invalid_id");
+  if (!UUID_REGEX.test(productId)) return { success: false, message: "ID produk tidak valid." };
 
   const { data: product, error: lookupError } = await auth.supabase
     .from("products")
@@ -721,15 +721,16 @@ export async function toggleProductStatus(formData: FormData) {
     .eq("id", productId)
     .maybeSingle();
 
-  if (lookupError || !product) redirect("/products?error=not_found");
+  if (lookupError || !product) {
+    console.error("Product status lookup failed:", lookupError);
+    return { success: false, message: "Produk tidak ditemukan atau gagal dimuat." };
+  }
 
   const newStatus = !product.is_active;
   const now = new Date().toISOString();
-
-  // Saat Product dinonaktifkan, semua SKU turunannya ikut dinonaktifkan.
-  // Aktivasi ulang Product tidak otomatis mengaktifkan SKU yang sebelumnya OFF.
   let deactivatedVariantIds: string[] = [];
 
+  // Product OFF menonaktifkan semua SKU aktif. Product ON tidak mengaktifkan SKU otomatis.
   if (!newStatus) {
     const { data: activeVariants, error: variantsLookupError } = await auth.supabase
       .from("product_variants")
@@ -739,7 +740,7 @@ export async function toggleProductStatus(formData: FormData) {
 
     if (variantsLookupError) {
       console.error("Load active product variants failed:", variantsLookupError);
-      redirect("/products?error=variant_status_update_failed");
+      return { success: false, message: "Gagal memuat SKU terkait. Status produk tidak diubah." };
     }
 
     deactivatedVariantIds = (activeVariants ?? []).map((variant) => variant.id);
@@ -752,7 +753,7 @@ export async function toggleProductStatus(formData: FormData) {
 
       if (variantsError) {
         console.error("Deactivate product variants failed:", variantsError);
-        redirect("/products?error=variant_status_update_failed");
+        return { success: false, message: "Gagal menonaktifkan SKU. Status produk tidak diubah." };
       }
     }
   }
@@ -768,29 +769,24 @@ export async function toggleProductStatus(formData: FormData) {
   if (error || !updatedProduct) {
     console.error("Toggle product status failed:", error);
 
-    // Kompensasi: pulihkan SKU yang sebelumnya aktif jika Product gagal berubah.
-    if (!newStatus) {
+    if (!newStatus && deactivatedVariantIds.length > 0) {
       const { error: rollbackError } = await auth.supabase
         .from("product_variants")
         .update({ is_active: true, updated_at: new Date().toISOString() })
         .in("id", deactivatedVariantIds);
 
-      if (rollbackError) {
-        console.error("Rollback product variant status failed:", rollbackError);
-      }
+      if (rollbackError) console.error("Rollback product variant status failed:", rollbackError);
     }
 
-    redirect("/products?error=status_update_failed");
+    return { success: false, message: "Status produk gagal diperbarui. Muat ulang data sebelum mencoba kembali." };
   }
 
-  revalidatePath("/products");
-  revalidatePath(`/products/${productId}`);
-  revalidatePath(`/products/${productId}/edit`);
-  revalidatePath(`/products/${productId}/variants`);
-
-  redirect(`/products?status=${newStatus ? "activated" : "deactivated"}`);
+  return {
+    success: true,
+    isActive: newStatus,
+    message: newStatus ? "Produk berhasil diaktifkan." : "Produk dan seluruh SKU aktif berhasil dinonaktifkan.",
+  };
 }
-
 /* =========================================================
    PRODUCT VARIANT SPECIFICATIONS
 ========================================================= */
@@ -957,14 +953,14 @@ export async function updateProductVariant(formData: FormData) {
 export async function toggleProductVariantStatus(formData: FormData) {
   const auth = await getAuthorizationContext("master.update");
 
-  if (!auth.user) redirect("/login");
-  if (!auth.authorized) redirect("/products?error=forbidden");
+  if (!auth.user) return { success: false, message: "Sesi login berakhir. Silakan login kembali." };
+  if (!auth.authorized) return { success: false, message: "Anda tidak memiliki izin mengubah status SKU." };
 
   const productId = String(formData.get("product_id") ?? "").trim();
   const variantId = String(formData.get("variant_id") ?? "").trim();
 
   if (!UUID_REGEX.test(productId) || !UUID_REGEX.test(variantId)) {
-    redirect("/products?error=invalid_id");
+    return { success: false, message: "ID produk atau SKU tidak valid." };
   }
 
   const { data: parentProduct, error: parentProductError } = await auth.supabase
@@ -974,11 +970,11 @@ export async function toggleProductVariantStatus(formData: FormData) {
     .maybeSingle();
 
   if (parentProductError || !parentProduct) {
-    redirect("/products?error=not_found");
+    return { success: false, message: "Produk induk tidak ditemukan." };
   }
 
   if (!parentProduct.is_active) {
-    redirect("/products?error=product_inactive");
+    return { success: false, message: "Aktifkan Product terlebih dahulu sebelum mengaktifkan SKU." };
   }
 
   const { data: variant, error: lookupError } = await auth.supabase
@@ -988,52 +984,29 @@ export async function toggleProductVariantStatus(formData: FormData) {
     .eq("product_id", productId)
     .maybeSingle();
 
-  if (lookupError) {
+  if (lookupError || !variant) {
     console.error("Variant status lookup failed:", lookupError);
-    redirect(
-      `/products/${productId}/variants/${variantId}?error=lookup_failed`
-    );
-  }
-
-  if (!variant) {
-    redirect("/products?error=not_found");
+    return { success: false, message: "Data SKU tidak ditemukan atau gagal dimuat." };
   }
 
   const newStatus = !variant.is_active;
-
   const { data: updatedVariant, error: updateError } = await auth.supabase
     .from("product_variants")
-    .update({
-      is_active: newStatus,
-      updated_at: new Date().toISOString(),
-    })
+    .update({ is_active: newStatus, updated_at: new Date().toISOString() })
     .eq("id", variantId)
     .eq("product_id", productId)
     .eq("is_active", variant.is_active)
     .select("id")
     .maybeSingle();
 
-  if (updateError) {
+  if (updateError || !updatedVariant) {
     console.error("Toggle variant status failed:", updateError);
-    redirect(
-      `/products/${productId}/variants/${variantId}?error=status_update_failed`
-    );
+    return { success: false, message: "Status SKU gagal diperbarui. Periksa kembali status terkini." };
   }
 
-  if (!updatedVariant) {
-    redirect(
-      `/products/${productId}/variants/${variantId}?error=status_conflict`
-    );
-  }
-
-  revalidatePath(`/products/${productId}`);
-  revalidatePath(`/products/${productId}/variants`);
-  revalidatePath(`/products/${productId}/variants/${variantId}`);
-  revalidatePath(`/products/${productId}/variants/${variantId}/edit`);
-
-  redirect(
-    `/products/${productId}/variants/${variantId}?status=${
-      newStatus ? "activated" : "deactivated"
-    }`
-  );
+  return {
+    success: true,
+    isActive: newStatus,
+    message: newStatus ? "SKU berhasil diaktifkan." : "SKU berhasil dinonaktifkan.",
+  };
 }

@@ -249,38 +249,24 @@ async function CustomerDetailContent({
             </div>
           </section>
 
-          <section className="rounded-xl border border-gray-200 bg-white p-6">
-            <h2 className="mb-4 text-lg font-semibold text-gray-900">
-              Pengelolaan Status
-            </h2>
-
-            <p className="mb-4 text-sm text-gray-500">
-              Pelanggan nonaktif tidak dapat digunakan untuk transaksi
-              penjualan baru. Riwayat transaksi tetap dipertahankan.
-            </p>
-
-            <form action={updateCustomerStatusAction}>
-              <input type="hidden" name="id" value={customer.id} />
-              <input
-                type="hidden"
-                name="is_active"
-                value={customer.is_active ? "false" : "true"}
-              />
-
-              <button
-                type="submit"
-                className={`rounded-lg px-4 py-2.5 text-sm font-semibold ${
-                  customer.is_active
-                    ? "border border-red-700 bg-red-600 text-white hover:bg-red-700"
-                    : "border border-green-700 bg-green-600 text-white hover:bg-green-700"
-                }`}
-              >
-                {customer.is_active
-                  ? "Nonaktifkan Pelanggan"
-                  : "Aktifkan Pelanggan"}
-              </button>
-            </form>
-          </section>
+          <form action={updateCustomerStatusAction} className="flex justify-start">
+            <input type="hidden" name="id" value={customer.id} />
+            <input
+              type="hidden"
+              name="is_active"
+              value={customer.is_active ? "false" : "true"}
+            />
+            <button
+              type="submit"
+              className={`inline-flex items-center rounded-lg border px-5 py-2.5 text-sm font-bold text-white shadow-sm transition ${
+                customer.is_active
+                  ? "border-red-700 bg-red-600 text-white hover:bg-red-700"
+                  : "border-green-700 bg-green-600 text-white hover:bg-green-700"
+              }`}
+            >
+              {customer.is_active ? "Nonaktifkan Pelanggan" : "Aktifkan Pelanggan"}
+            </button>
+          </form>
         </div>
       </main>
     </div>

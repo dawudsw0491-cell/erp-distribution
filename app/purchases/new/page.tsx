@@ -147,7 +147,7 @@ function PurchaseOrderLoading() {
         <Link href="/purchases" className="text-sm font-medium text-blue-700 hover:underline">
           ← Kembali ke Purchase Order
         </Link>
-        <h1 className="mt-3 text-2xl font-bold text-slate-900">Buat Purchase Order</h1>
+        <h1 className="hexa-primary-title mt-3 text-2xl font-bold text-slate-900">Buat Purchase Order</h1>
         <p className="text-sm text-slate-600">Masukkan informasi supplier dan daftar produk yang akan dibeli.</p>
       </header>
       <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">

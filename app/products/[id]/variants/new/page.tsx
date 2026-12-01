@@ -2,7 +2,7 @@ import Link from "next/link";
 import { redirect, notFound } from "next/navigation";
 import { connection } from "next/server";
 import ErpSidebar from "@/components/layout/erp-sidebar";
-import ProductBackButton from "../../../../product-back-button";
+import ProductBackButton from "../../../product-back-button";
 import { getAuthorizationContext } from "@/lib/auth/authorization";
 import { createProductVariant } from "@/app/products/actions";
 

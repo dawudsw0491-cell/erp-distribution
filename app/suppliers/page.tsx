@@ -490,11 +490,11 @@ async function SuppliersContent({
 
                           <td className="whitespace-nowrap px-5 py-4">
                             {supplier.is_active ? (
-                              <span data-status="active" className="rounded-md border border-green-700 bg-green-600 px-3 py-1 text-xs font-bold text-white">
+                              <span data-status="active" className="rounded-none border border-green-700 bg-green-600 px-3 py-1 text-xs font-bold text-white">
                                 Aktif
                               </span>
                             ) : (
-                              <span data-status="inactive" className="rounded-md border border-red-700 bg-red-600 px-3 py-1 text-xs font-bold text-white">
+                              <span data-status="inactive" className="rounded-none border border-red-700 bg-red-600 px-3 py-1 text-xs font-bold text-white">
                                 Nonaktif
                               </span>
                             )}

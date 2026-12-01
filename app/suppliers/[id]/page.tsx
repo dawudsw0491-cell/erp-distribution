@@ -240,16 +240,6 @@ export default async function SupplierDetailPage({
               <Link href="/suppliers" className="hexa-back-solid inline-flex items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold">
                 ← Back
               </Link>
-              <span
-                data-status={supplier.is_active ? "active" : "inactive"}
-                className={`w-fit rounded-md px-3 py-2 text-sm font-bold ${
-                  supplier.is_active
-                    ? "border border-green-700 bg-green-600 text-white"
-                    : "border border-slate-300 bg-slate-100 text-slate-700"
-                }`}
-              >
-                {supplier.is_active ? "Aktif" : "Nonaktif"}
-              </span>
               {canUpdateSupplier && (
                 <Link
                   href={`/suppliers/${supplier.id}/edit`}
@@ -380,20 +370,6 @@ export default async function SupplierDetailPage({
             </Section>
           )}
 
-          {canUpdateSupplier && (
-            <form action={updateSupplierStatusAction} className="flex justify-start">
-              <input type="hidden" name="supplier_id" value={supplier.id} />
-              <input type="hidden" name="is_active" value={supplier.is_active ? "false" : "true"} />
-              <button
-                type="submit"
-                className={supplier.is_active
-                  ? "inline-flex items-center rounded-lg border border-red-700 bg-red-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-red-700"
-                  : "inline-flex items-center rounded-lg border border-green-700 bg-green-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-green-700"}
-              >
-                {supplier.is_active ? "Nonaktifkan Supplier" : "Aktifkan Supplier"}
-              </button>
-            </form>
-          )}
 
           <Section title="Produk yang Disuplai">
             <ProductSupplierManager
@@ -403,6 +379,21 @@ export default async function SupplierDetailPage({
               canUpdate={canUpdateSupplier}
             />
           </Section>
+
+          {canUpdateSupplier && (
+            <form action={updateSupplierStatusAction} className="flex justify-start">
+              <input type="hidden" name="supplier_id" value={supplier.id} />
+              <input type="hidden" name="is_active" value={supplier.is_active ? "false" : "true"} />
+              <button
+                type="submit"
+                className={supplier.is_active
+                  ? "inline-flex min-h-11 items-center justify-center rounded-lg border border-red-700 bg-red-600 px-6 py-3 text-sm font-bold text-white shadow-sm hover:bg-red-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-700"
+                  : "inline-flex min-h-11 items-center justify-center rounded-lg border border-green-700 bg-green-600 px-6 py-3 text-sm font-bold text-white shadow-sm hover:bg-green-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-700"}
+              >
+                {supplier.is_active ? "Nonaktifkan Supplier" : "Aktifkan Supplier"}
+              </button>
+            </form>
+          )}
 
           <p className="text-xs text-slate-500">
             Terakhir diperbarui:{" "}

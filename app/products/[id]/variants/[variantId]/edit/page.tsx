@@ -58,6 +58,10 @@ export default async function EditProductVariantPage({
     notFound();
   }
 
+  if (!product.is_active) {
+    redirect("/products?error=product_inactive");
+  }
+
   const { data: variant, error: variantError } = await auth.supabase
     .from("product_variants")
     .select(

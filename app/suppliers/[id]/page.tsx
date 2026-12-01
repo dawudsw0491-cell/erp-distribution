@@ -381,23 +381,18 @@ export default async function SupplierDetailPage({
           )}
 
           {canUpdateSupplier && (
-            <Section title="Pengelolaan Status">
-              <p className="mb-4 text-sm text-slate-600">
-                Supplier nonaktif tidak dapat dipilih untuk transaksi pembelian baru. Riwayat transaksi tetap dipertahankan.
-              </p>
-              <form action={updateSupplierStatusAction}>
-                <input type="hidden" name="supplier_id" value={supplier.id} />
-                <input type="hidden" name="is_active" value={supplier.is_active ? "false" : "true"} />
-                <button
-                  type="submit"
-                  className={supplier.is_active
-                    ? "inline-flex items-center rounded-lg border border-red-700 bg-red-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-red-700"
-                    : "inline-flex items-center rounded-lg border border-green-700 bg-green-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-green-700"}
-                >
-                  {supplier.is_active ? "Nonaktifkan Supplier" : "Aktifkan Supplier"}
-                </button>
-              </form>
-            </Section>
+            <form action={updateSupplierStatusAction} className="flex justify-start">
+              <input type="hidden" name="supplier_id" value={supplier.id} />
+              <input type="hidden" name="is_active" value={supplier.is_active ? "false" : "true"} />
+              <button
+                type="submit"
+                className={supplier.is_active
+                  ? "inline-flex items-center rounded-lg border border-red-700 bg-red-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-red-700"
+                  : "inline-flex items-center rounded-lg border border-green-700 bg-green-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-green-700"}
+              >
+                {supplier.is_active ? "Nonaktifkan Supplier" : "Aktifkan Supplier"}
+              </button>
+            </form>
           )}
 
           <Section title="Produk yang Disuplai">

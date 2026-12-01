@@ -94,7 +94,7 @@ export default async function MasterDataPage() {
       <main className="min-w-0 flex-1 bg-slate-100 p-5 md:p-8">
         <div className="mx-auto max-w-7xl space-y-8">
           <header>
-            <h1 className="text-2xl font-bold text-slate-900">
+            <h1 className="hexa-primary-title text-2xl font-bold text-slate-900">
               Master Data
             </h1>
 

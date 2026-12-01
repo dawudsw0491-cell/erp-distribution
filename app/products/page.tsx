@@ -498,7 +498,18 @@ async function ProductsContent({
             ) : (
               <>
                 <div className="overflow-x-auto">
-                  <table className="w-full text-center text-sm">
+                  <table className="w-full min-w-[1120px] table-fixed text-center text-sm">
+                    <colgroup>
+                      <col style={{ width: "10%" }} />
+                      <col style={{ width: "19%" }} />
+                      <col style={{ width: "12%" }} />
+                      <col style={{ width: "10%" }} />
+                      <col style={{ width: "9%" }} />
+                      <col style={{ width: "11%" }} />
+                      <col style={{ width: "8%" }} />
+                      <col style={{ width: "10%" }} />
+                      <col style={{ width: "11%" }} />
+                    </colgroup>
                     <thead className="bg-slate-50 text-slate-900">
                       <tr>
                         <th className="whitespace-nowrap px-5 py-4 font-semibold">

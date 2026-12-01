@@ -22,10 +22,10 @@ export default function VariantStatusButton({
       <button
         type="button"
         onClick={() => setShowConfirmation(true)}
-        className={`rounded-lg px-4 py-2 text-sm font-medium ${
+        className={`hexa-status-action rounded-lg px-4 py-2.5 text-sm font-bold text-white ${
           isActive
-            ? "border border-red-300 bg-white text-red-700 hover:bg-red-50"
-            : "bg-green-600 text-white hover:bg-green-700"
+            ? "border border-red-700 bg-red-600 text-white hover:bg-red-700"
+            : "border border-green-700 bg-green-600 text-white hover:bg-green-700"
         }`}
       >
         {isActive ? "Nonaktifkan Variant" : "Aktifkan Variant"}

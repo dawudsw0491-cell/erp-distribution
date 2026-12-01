@@ -1,11 +1,11 @@
 
 import { Suspense } from "react";
-import Link from "next/link";
 import { connection } from "next/server";
 import { redirect, notFound } from "next/navigation";
 import ErpSidebar from "@/components/layout/erp-sidebar";
 import { getAuthorizationContext } from "@/lib/auth/authorization";
 import EditWarehouseForm from "./edit-warehouse-form";
+import ProductBackButton from "@/app/products/product-back-button";
 
 type PageProps = {
   params: Promise<{ id: string }>;
@@ -42,22 +42,14 @@ async function EditWarehouseContent({ params }: PageProps) {
 
       <main className="min-w-0 flex-1 p-6 md:p-8">
         <div className="mx-auto max-w-4xl">
-          <div className="mb-7 flex items-start justify-between gap-4">
-            <div>
-            <h1 className="text-2xl font-bold text-slate-900">
-              Edit Warehouse
-            </h1>
-
+          <div className="mb-7">
+            <div className="flex items-center gap-2">
+              <ProductBackButton href={`/warehouses/${id}`} label="Kembali ke detail warehouse" />
+              <h1 className="text-2xl font-bold text-slate-900">Edit Warehouse</h1>
+            </div>
             <p className="mt-1 text-sm text-slate-600">
               Perbarui informasi warehouse perusahaan.
             </p>
-            </div>
-            <Link
-              href="/warehouses"
-              className="inline-flex shrink-0 items-center justify-center rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 shadow-sm hover:bg-slate-50"
-            >
-              ← Back
-            </Link>
           </div>
 
           <EditWarehouseForm warehouse={warehouse} />

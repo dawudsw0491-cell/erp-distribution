@@ -2114,3 +2114,53 @@ body:not(:has(.login-ambient)) .hexa-dashboard-header .hexa-clock-caption {
   text-shadow: none !important;
   filter: none !important;
 }
+
+
+/* Dashboard cards: unified cyan-tinted solid surfaces require dark, readable typography. */
+body:not(:has(.login-ambient)) .hexa-dashboard-content .hexa-dashboard-inventory,
+body:not(:has(.login-ambient)) .hexa-dashboard-content .hexa-dashboard-list {
+  background: #E2F2F3 !important;
+  background-color: #E2F2F3 !important;
+  background-image: none !important;
+  border-color: #B7D9DC !important;
+  color: #102A43 !important;
+}
+body:not(:has(.login-ambient)) .hexa-dashboard-content .hexa-dashboard-inventory :is(h3,p,span,strong),
+body:not(:has(.login-ambient)) .hexa-dashboard-content .hexa-dashboard-list :is(h3,p,span,strong) {
+  color: #102A43 !important;
+  -webkit-text-fill-color: #102A43 !important;
+  opacity: 1 !important;
+  text-shadow: none !important;
+}
+body:not(:has(.login-ambient)) .hexa-dashboard-content .hexa-dashboard-inventory a,
+body:not(:has(.login-ambient)) .hexa-dashboard-content .hexa-dashboard-list a {
+  color: #0756A5 !important;
+  -webkit-text-fill-color: #0756A5 !important;
+  font-weight: 800 !important;
+  text-decoration: underline;
+  text-decoration-color: #0756A5 !important;
+  text-underline-offset: 3px;
+}
+body:not(:has(.login-ambient)) .hexa-dashboard-content .hexa-dashboard-list > div:first-child {
+  background: #C9E5E8 !important;
+  border-color: #A9CFD4 !important;
+}
+body:not(:has(.login-ambient)) .hexa-dashboard-content .hexa-dashboard-list table,
+body:not(:has(.login-ambient)) .hexa-dashboard-content .hexa-dashboard-list tbody,
+body:not(:has(.login-ambient)) .hexa-dashboard-content .hexa-dashboard-list tbody tr,
+body:not(:has(.login-ambient)) .hexa-dashboard-content .hexa-dashboard-list tbody td {
+  background: #D8ECEE !important;
+  color: #102A43 !important;
+  -webkit-text-fill-color: #102A43 !important;
+}
+body:not(:has(.login-ambient)) .hexa-dashboard-content .hexa-dashboard-list thead,
+body:not(:has(.login-ambient)) .hexa-dashboard-content .hexa-dashboard-list thead th {
+  background: #123B5D !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}
+body:not(:has(.login-ambient)) .hexa-dashboard-content .hexa-dashboard-list td :is(p,span) {
+  color: #102A43 !important;
+  -webkit-text-fill-color: #102A43 !important;
+  opacity: 1 !important;
+}

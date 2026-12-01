@@ -259,40 +259,38 @@ export default async function ProductDetailPage({
 
       <main className="min-w-0 flex-1 overflow-y-auto p-4 md:p-6">
         <div className="mx-auto max-w-5xl space-y-6">
-          <header className="flex flex-wrap items-center justify-between gap-4">
+          <header className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
             <div>
-              <Link
-                href="/products"
-                className="text-sm font-medium text-blue-600 hover:underline"
-              >
-                ← Kembali ke Produk
-              </Link>
-
-              <h1 className="mt-3 text-2xl font-bold text-slate-800">
+              <h1 className="hexa-page-title text-2xl font-bold text-slate-800">
                 Detail Produk
               </h1>
-
               <p className="mt-1 text-sm text-slate-500">
                 Informasi lengkap master produk dan SKU.
               </p>
             </div>
 
-            {canUpdate.data === true && (
-              <div className="flex flex-wrap gap-3">
-                <Link href={`/products/${product.id}/variants`} className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50">Kelola SKU & Varian</Link>
-                <Link
-                  href={`/products/${product.id}/edit`}
-                  className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700"
-                >
-                  Edit Produk
-                </Link>
-
-                <ProductStatusButton
-                  productId={product.id}
-                  isActive={product.is_active}
-                />
-              </div>
-            )}
+            <div className="flex flex-wrap items-center justify-end gap-3">
+              {canUpdate.data === true && (
+                <>
+                  <Link
+                    href={`/products/${product.id}/edit`}
+                    className="inline-flex items-center justify-center rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-700"
+                  >
+                    Edit Produk
+                  </Link>
+                  <ProductStatusButton
+                    productId={product.id}
+                    isActive={product.is_active}
+                  />
+                </>
+              )}
+              <Link
+                href="/products"
+                className="hexa-back-solid inline-flex shrink-0 items-center justify-center rounded-lg px-4 py-2.5 text-sm font-semibold"
+              >
+                ← Back
+              </Link>
+            </div>
           </header>
 
           <section className="rounded-xl border border-slate-200 bg-white p-6">

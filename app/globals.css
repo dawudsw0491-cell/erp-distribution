@@ -2317,3 +2317,65 @@ body:not(:has(.login-ambient)) .hexa-dashboard-content .hexa-dashboard-rotation 
 body:not(:has(.login-ambient)) .hexa-dashboard-content .hexa-dashboard-chart .bg-blue-600 {
   background: #1769AA !important;
 }
+
+
+/* Dashboard card geometry: match every panel to the clean Rotasi Produk surface. */
+body:not(:has(.login-ambient)) .hexa-dashboard-content :is(.hexa-kpi-card,.hexa-dashboard-panel,.hexa-dashboard-chart,.hexa-dashboard-inventory,.hexa-dashboard-list,.hexa-dashboard-rotation) {
+  box-sizing: border-box !important;
+  background: #FFFFFF !important;
+  background-color: #FFFFFF !important;
+  background-image: none !important;
+  border: 1px solid #C7D5E2 !important;
+  border-radius: 10px !important;
+  box-shadow: 0 1px 4px rgba(16,42,67,.06) !important;
+  overflow: hidden !important;
+  isolation: isolate !important;
+}
+body:not(:has(.login-ambient)) .hexa-dashboard-content :is(.hexa-dashboard-panel,.hexa-dashboard-chart,.hexa-dashboard-inventory,.hexa-dashboard-list,.hexa-dashboard-rotation)::before,
+body:not(:has(.login-ambient)) .hexa-dashboard-content :is(.hexa-dashboard-panel,.hexa-dashboard-chart,.hexa-dashboard-inventory,.hexa-dashboard-list,.hexa-dashboard-rotation)::after,
+body:not(:has(.login-ambient)) .hexa-dashboard-content .hexa-kpi-card::before,
+body:not(:has(.login-ambient)) .hexa-dashboard-content .hexa-kpi-card::after {
+  content: none !important;
+  display: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+body:not(:has(.login-ambient)) .hexa-dashboard-content .hexa-dashboard-list > div,
+body:not(:has(.login-ambient)) .hexa-dashboard-content .hexa-dashboard-list > div:first-child,
+body:not(:has(.login-ambient)) .hexa-dashboard-content .hexa-dashboard-list > div:last-child,
+body:not(:has(.login-ambient)) .hexa-dashboard-content .hexa-dashboard-list > p,
+body:not(:has(.login-ambient)) .hexa-dashboard-content .hexa-dashboard-list table,
+body:not(:has(.login-ambient)) .hexa-dashboard-content .hexa-dashboard-list thead,
+body:not(:has(.login-ambient)) .hexa-dashboard-content .hexa-dashboard-list tbody,
+body:not(:has(.login-ambient)) .hexa-dashboard-content .hexa-dashboard-list tr,
+body:not(:has(.login-ambient)) .hexa-dashboard-content .hexa-dashboard-list th,
+body:not(:has(.login-ambient)) .hexa-dashboard-content .hexa-dashboard-list td {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+}
+body:not(:has(.login-ambient)) .hexa-dashboard-content .hexa-dashboard-list :is(h3,p,span,strong,td,th) {
+  color: #102A43 !important;
+  -webkit-text-fill-color: #102A43 !important;
+  opacity: 1 !important;
+  text-shadow: none !important;
+}
+body:not(:has(.login-ambient)) .hexa-dashboard-content .hexa-dashboard-list a,
+body:not(:has(.login-ambient)) .hexa-dashboard-content .hexa-dashboard-inventory a,
+body:not(:has(.login-ambient)) .hexa-dashboard-content .hexa-dashboard-rotation a {
+  color: #0756A5 !important;
+  -webkit-text-fill-color: #0756A5 !important;
+  font-weight: 800 !important;
+}
+body:not(:has(.login-ambient)) .hexa-dashboard-content .hexa-dashboard-list .divide-y > div {
+  border-color: #E2E8F0 !important;
+}
+body:not(:has(.login-ambient)) .hexa-dashboard-content .hexa-dashboard-list > div:first-child,
+body:not(:has(.login-ambient)) .hexa-dashboard-content .hexa-dashboard-list > div:last-child {
+  border-color: transparent !important;
+}
+body:not(:has(.login-ambient)) .hexa-dashboard-content .hexa-dashboard-rotation > div > div:last-child {
+  background: #F1F5F9 !important;
+  border: 1px solid #D7E1EA !important;
+  border-radius: 8px !important;
+}

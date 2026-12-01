@@ -20,7 +20,6 @@ export const metadata = {
 
 type SupplierDetailPageProps = {
   params: Promise<{ id: string }>;
-  searchParams?: Promise<Record<string, string | undefined>>;
 };
 
 function formatCurrency(value: number | null, currency: string) {
@@ -73,7 +72,6 @@ function Section({
 
 export default async function SupplierDetailPage({
   params,
-  searchParams,
 }: SupplierDetailPageProps) {
   await connection();
 

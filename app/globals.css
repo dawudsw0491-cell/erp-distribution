@@ -1893,3 +1893,40 @@ body:not(:has(.login-ambient)) main .hexa-status-action[class*="bg-green"]:hover
 body:not(:has(.login-ambient)) main .hexa-status-action[class*="border-green"]:hover {
   background: #15803D !important;
 }
+
+
+/* ERP heading hierarchy: sentence case, uniform module scale, primary-title accent only. */
+body:not(:has(.login-ambient)) main :is(h1, h2, h3) {
+  text-transform: none !important;
+}
+body:not(:has(.login-ambient)) main h1 {
+  font-size: 1.3rem !important;
+  line-height: 1.35 !important;
+  font-weight: 750 !important;
+  letter-spacing: -.02em !important;
+}
+body:not(:has(.login-ambient)) main :is(h2, h3) {
+  font-size: 1rem !important;
+  line-height: 1.4 !important;
+  font-weight: 650 !important;
+  letter-spacing: -.01em !important;
+}
+body:not(:has(.login-ambient)) main h1::before {
+  content: none !important;
+  display: none !important;
+}
+body:not(:has(.login-ambient)) main h1.hexa-primary-title {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+}
+body:not(:has(.login-ambient)) main h1.hexa-primary-title::before {
+  content: "" !important;
+  display: inline-block !important;
+  flex: 0 0 4px !important;
+  width: 4px !important;
+  height: 1.22em !important;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #5965e8 0%, #3988f5 55%, #42c5df 100%);
+  box-shadow: 0 2px 7px rgba(74,118,232,.18);
+}

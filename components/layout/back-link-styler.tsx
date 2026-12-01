@@ -61,24 +61,7 @@ export default function BackLinkStyler() {
         breadcrumb.setAttribute("aria-hidden", "true");
       }
 
-      const headingGroup = heading.parentElement ?? heading;
-      let stack = headingGroup.parentElement?.classList.contains("hexa-deep-heading-stack")
-        ? headingGroup.parentElement as HTMLElement
-        : null;
-      if (!stack) {
-        stack = document.createElement("div");
-        stack.className = "hexa-deep-heading-stack";
-        headingGroup.parentElement?.insertBefore(stack, headingGroup);
-        stack.appendChild(headingGroup);
-      }
 
-      let row = stack.querySelector(".hexa-deep-back-row") as HTMLElement | null;
-      if (!row) {
-        row = document.createElement("div");
-        row.className = "hexa-deep-back-row";
-        stack.insertBefore(row, stack.firstChild);
-      }
-      if (back.parentElement !== row) row.appendChild(back);
     };
 
     apply();

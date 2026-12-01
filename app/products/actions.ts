@@ -751,6 +751,20 @@ export async function toggleProductStatus(formData: FormData) {
 
   if (error || !updatedProduct) {
     console.error("Toggle product status failed:", error);
+
+    // Kompensasi: pulihkan SKU yang sebelumnya aktif jika Product gagal berubah.
+    if (!newStatus) {
+      const { error: rollbackError } = await auth.supabase
+        .from("product_variants")
+        .update({ is_active: true, updated_at: new Date().toISOString() })
+        .eq("product_id", productId)
+        .eq("is_active", false);
+
+      if (rollbackError) {
+        console.error("Rollback product variant status failed:", rollbackError);
+      }
+    }
+
     redirect("/products?error=status_update_failed");
   }
 

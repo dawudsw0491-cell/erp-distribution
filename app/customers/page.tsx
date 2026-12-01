@@ -348,8 +348,8 @@ async function CustomerContent({
                         data-status={customer.is_active ? "active" : "inactive"}
                         className={`rounded-none border px-2.5 py-1 text-xs font-bold text-white ${
                           customer.is_active
-                            ? "border border-green-800 bg-green-700 text-white"
-                            : "border border-gray-300 bg-gray-100 text-gray-700"
+                            ? "border-green-700 bg-green-600 text-white"
+                            : "border-red-700 bg-red-600 text-white"
                         }`}
                       >
                         {customer.is_active ? "Aktif" : "Nonaktif"}

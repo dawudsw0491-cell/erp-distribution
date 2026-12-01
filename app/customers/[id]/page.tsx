@@ -258,7 +258,7 @@ async function CustomerDetailContent({
             />
             <button
               type="submit"
-              className={`inline-flex items-center rounded-lg border px-5 py-2.5 text-sm font-bold text-white shadow-sm transition ${
+              className={`hexa-status-action inline-flex items-center rounded-lg border px-5 py-2.5 text-sm font-bold text-white shadow-sm transition ${
                 customer.is_active
                   ? "border-red-700 bg-red-600 text-white hover:bg-red-700"
                   : "border-green-700 bg-green-600 text-white hover:bg-green-700"

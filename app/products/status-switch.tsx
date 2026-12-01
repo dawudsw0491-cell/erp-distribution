@@ -63,37 +63,30 @@ export default function StatusSwitch({
   }
 
   return (
-    <span className="inline-flex flex-col items-start gap-1" aria-busy={isPending}>
-      <button
-        type="button"
-        role="switch"
-        aria-checked={isActive}
-        aria-label={`${label}: ${isActive ? "ON" : "OFF"}`}
-        title={`${label}: ${isActive ? "Nonaktifkan" : "Aktifkan"}`}
-        disabled={disabled || isPending}
-        onClick={handleToggle}
-        className="inline-flex cursor-default rounded-full border-0 bg-transparent p-0 outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-600 disabled:cursor-default"
-      >
-        <span className="inline-flex items-center gap-1.5">
+    <button
+      type="button"
+      role="switch"
+      aria-checked={isActive}
+      aria-busy={isPending}
+      aria-label={`${label}: ${isActive ? "ON" : "OFF"}`}
+      title={`${label}: ${isActive ? "Nonaktifkan" : "Aktifkan"}`}
+      disabled={disabled || isPending}
+      onClick={handleToggle}
+      className="inline-flex cursor-default rounded-full border-0 bg-transparent p-0 outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-600 disabled:cursor-default"
+    >
+      <span className="inline-flex items-center gap-1.5">
+        <span
+          aria-hidden="true"
+          className={`relative inline-flex h-5 w-9 shrink-0 items-center rounded-full ${isActive ? "bg-teal-400" : "bg-slate-300"}`}
+        >
           <span
-            aria-hidden="true"
-            className={`relative inline-flex h-5 w-9 shrink-0 items-center rounded-full ${isActive ? "bg-teal-400" : "bg-slate-300"}`}
-          >
-            <span
-              className={`absolute left-0.5 top-0.5 h-4 w-4 rounded-full bg-white shadow-sm transition-transform duration-100 ${isActive ? "translate-x-4" : "translate-x-0"}`}
-            />
-          </span>
-          <span className={`text-[10px] font-semibold uppercase leading-none ${isActive ? "text-teal-700" : "text-slate-500"}`}>
-            {isActive ? "ON" : "OFF"}
-          </span>
+            className={`absolute left-0.5 top-0.5 h-4 w-4 rounded-full bg-white shadow-sm transition-transform duration-100 ${isActive ? "translate-x-4" : "translate-x-0"}`}
+          />
         </span>
-      </button>
-
-      {isPending && (
-        <span role="status" aria-live="polite" className="text-[11px] leading-tight text-slate-500">
-          Menyimpan...
+        <span className={`text-[10px] font-semibold uppercase leading-none ${isActive ? "text-teal-700" : "text-slate-500"}`}>
+          {isActive ? "ON" : "OFF"}
         </span>
-      )}
-    </span>
+      </span>
+    </button>
   );
 }

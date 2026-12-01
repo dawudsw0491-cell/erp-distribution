@@ -2610,3 +2610,28 @@ body:not(:has(.login-ambient)) main [class*="border-t-"][class*="border-blue-"],
 body:not(:has(.login-ambient)) main [class*="border-t-"][class*="border-indigo-"] {
   border-top-width: 0 !important;
 }
+
+
+/* Final ERP-wide removal: the decorative vertical title accent bar is not used anywhere. */
+body:not(:has(.login-ambient)) main :is(
+  h1, h2, h3,
+  .hexa-page-title,
+  .hexa-primary-title,
+  .hexa-page-title-person,
+  .hexa-dashboard-title
+)::before,
+body:not(:has(.login-ambient)) .hexa-dashboard-header .hexa-dashboard-title::before {
+  content: none !important;
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  flex: 0 0 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+}
+body:not(:has(.login-ambient)) main :is(h1.hexa-page-title, h1.hexa-primary-title) {
+  gap: 0 !important;
+}
+body:not(:has(.login-ambient)) .hexa-dashboard-title {
+  gap: 0 !important;
+}

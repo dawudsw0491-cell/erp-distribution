@@ -1930,3 +1930,10 @@ body:not(:has(.login-ambient)) main h1.hexa-primary-title::before {
   background: linear-gradient(180deg, #5965e8 0%, #3988f5 55%, #42c5df 100%);
   box-shadow: 0 2px 7px rgba(74,118,232,.18);
 }
+
+
+/* Final override for legacy title selectors: preserve sentence case everywhere. */
+body:not(:has(.login-ambient)) main h1.hexa-page-title,
+body:not(:has(.login-ambient)) main .product-form-section-title {
+  text-transform: none !important;
+}

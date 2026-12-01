@@ -126,17 +126,22 @@ export default function ActionFeedback() {
         message: "Halaman berubah tanpa konfirmasi hasil transaksi. Periksa status dokumen sebelum mengulangi tindakan.",
       }
     : null;
+  const currentPendingMessage = pendingMessage?.routeKey === routeKey ? pendingMessage.message : null;
+  const visibleNotice = currentNotice ?? routeNotice ?? routeChangedWarning ?? (currentPendingMessage
+    ? { type: "warning" as const, message: currentPendingMessage }
+    : null);
+  const timedNotice = currentNotice ?? routeNotice;
 
   // Terminal feedback is transient: success/error auto-dismiss without user interaction.
   useEffect(() => {
-    if (!visibleNotice) return;
-    const duration = visibleNotice.type === "success" ? 4000 : visibleNotice.type === "error" ? 5000 : 7000;
+    if (!timedNotice) return;
+    const duration = timedNotice.type === "success" ? 4000 : timedNotice.type === "error" ? 5000 : 7000;
     const timer = window.setTimeout(() => {
       if (currentNotice) setNotice(null);
       if (routeNotice) setDismissedRouteKey(routeKey);
     }, duration);
     return () => window.clearTimeout(timer);
-  }, [visibleNotice, currentNotice, routeNotice, routeKey]);
+  }, [timedNotice, currentNotice, routeNotice, routeKey]);
 
   useEffect(() => {
     const handleSubmit = (event: Event) => {
@@ -194,11 +199,7 @@ export default function ActionFeedback() {
     };
   }, [restorePending, routeKey]);
 
-  const currentPendingMessage = pendingMessage?.routeKey === routeKey ? pendingMessage.message : null;
-  const visibleNotice = currentNotice ?? routeNotice ?? routeChangedWarning ?? (currentPendingMessage
-    ? { type: "warning" as const, message: currentPendingMessage }
-    : null);
-  const visible = visibleNotice ?? (currentPendingMessage ? { type: "warning" as const, message: currentPendingMessage } : null);
+  const visible = visibleNotice;
   if (!visible) return null;
 
   const styles = visible.type === "success"

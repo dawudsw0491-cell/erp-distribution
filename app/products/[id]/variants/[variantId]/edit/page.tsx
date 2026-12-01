@@ -5,6 +5,7 @@ import { connection } from "next/server";
 import ErpSidebar from "@/components/layout/erp-sidebar";
 import { getAuthorizationContext } from "@/lib/auth/authorization";
 import EditVariantForm from "./edit-variant-form";
+import VariantStatusButton from "../variant-status-button";
 
 export const instant = false;
 
@@ -173,6 +174,14 @@ export default async function EditProductVariantPage({
               </span>{" "}
               ({product.sku}).
             </p>
+            <div className="mt-3 flex items-center gap-3">
+              <span className="text-sm font-medium text-slate-600">Status SKU</span>
+              <VariantStatusButton
+                productId={id}
+                variantId={variantId}
+                isActive={variant.is_active}
+              />
+            </div>
           </div>
 
           {errorCode === "specifications_save_failed" && (

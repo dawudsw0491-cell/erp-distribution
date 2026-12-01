@@ -330,18 +330,18 @@ async function CustomerContent({
                         : "Perorangan"}
                     </td>
 
-                    <td className="px-5 py-4 text-gray-600">
+                    <td className="px-5 py-4 text-center text-gray-600">
                       <p>{customer.phone || "-"}</p>
                       <p className="mt-1 text-xs text-gray-500">
                         {customer.email || "-"}
                       </p>
                     </td>
 
-                    <td className="px-5 py-4 text-gray-600">
+                    <td className="px-5 py-4 text-center text-gray-600">
                       {customer.payment_term_days} hari
                     </td>
 
-                    <td className="px-5 py-4 text-gray-600">
+                    <td className="px-5 py-4 text-center text-gray-600">
                       {formatCurrency(customer.credit_limit)}
                     </td>
 

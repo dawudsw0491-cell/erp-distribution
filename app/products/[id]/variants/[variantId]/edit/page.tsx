@@ -6,6 +6,7 @@ import ErpSidebar from "@/components/layout/erp-sidebar";
 import { getAuthorizationContext } from "@/lib/auth/authorization";
 import EditVariantForm from "./edit-variant-form";
 import VariantStatusButton from "../variant-status-button";
+import ProductBackButton from "../../../../product-back-button";
 
 export const instant = false;
 
@@ -160,16 +161,12 @@ export default async function EditProductVariantPage({
       <main className="min-w-0 flex-1 p-6 lg:p-8">
         <div className="mx-auto max-w-3xl">
           <div className="mb-6">
-            <Link
-              href={`/products/${id}/variants/${variantId}`}
-              className="text-sm font-medium text-blue-600 hover:text-blue-800"
-            >
-              ← Kembali ke Detail Variant
-            </Link>
-
-            <h1 className="mt-4 text-2xl font-bold text-slate-900">
+            <div className="flex items-center gap-2">
+              <ProductBackButton href={`/products/${id}/variants/${variantId}`} label="Kembali ke Detail SKU" />
+              <h1 className="text-2xl font-bold text-slate-900">
               Edit Product Variant
-            </h1>
+              </h1>
+            </div>
 
             <p className="mt-1 text-sm text-slate-500">
               Perbarui informasi variant untuk produk{" "}

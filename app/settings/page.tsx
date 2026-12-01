@@ -123,7 +123,7 @@ export default async function SettingsPage() {
             <p className="text-xs font-semibold uppercase tracking-wider text-blue-700">
               Administration
             </p>
-            <h1 className="mt-2 text-2xl font-bold text-slate-900">Pengaturan Sistem</h1>
+            <h1 className="hexa-primary-title mt-2 text-2xl font-bold text-slate-900">Pengaturan Sistem</h1>
             <p className="mt-2 max-w-3xl text-sm leading-6 text-slate-600">
               Pusat akses ke konfigurasi dan administrasi yang sudah tersedia. Setiap menu tetap menggunakan permission dan validasi pada modul sumbernya.
             </p>

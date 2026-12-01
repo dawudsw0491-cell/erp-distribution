@@ -264,7 +264,7 @@ export default async function ProductDetailPage({
             <div>
               <div className="flex items-center gap-2">
                 <ProductBackButton href="/products" label="Kembali ke Master Product" />
-                <h1 className="hexa-page-title text-2xl font-bold text-slate-800">
+                <h1 className="text-2xl font-bold text-slate-800">
                 Detail Produk
                 </h1>
               </div>

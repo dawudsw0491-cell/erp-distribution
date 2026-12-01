@@ -5,6 +5,7 @@ import { usePathname, useSearchParams } from "next/navigation";
 
 type Notice = { type: "success" | "error" | "warning"; message: string };
 type PendingNotice = { message: string; routeKey: string };
+type RoutedNotice = Notice & { routeKey: string };
 
 const ERROR_MESSAGES: Record<string, string> = {
   permission_denied: "Aksi gagal: akun ini tidak memiliki hak akses yang diperlukan.",
@@ -89,7 +90,8 @@ export default function ActionFeedback() {
   const search = searchParams.toString();
   const [pendingMessage, setPendingMessage] = useState<PendingNotice | null>(null);
   const routeKey = `${pathname}?${search}`;
-  const [notice, setNotice] = useState<Notice | null>(null);
+  const [notice, setNotice] = useState<RoutedNotice | null>(null);
+  const [dismissedRouteKey, setDismissedRouteKey] = useState<string | null>(null);
   const pendingRef = useRef(false);
   const pendingFormRef = useRef<HTMLFormElement | null>(null);
   const pendingButtonsRef = useRef<Array<HTMLButtonElement | HTMLInputElement>>([]);
@@ -111,31 +113,30 @@ export default function ActionFeedback() {
   }, []);
 
   useEffect(() => {
-    const nextNotice = resolveNotice(search);
     const hadPending = pendingRef.current;
     restorePending();
-    if (nextNotice) {
-      setNotice(nextNotice);
-      window.scrollTo({ top: 0, left: 0, behavior: "auto" });
-    } else if (hadPending) {
-      setNotice({
-        type: "warning",
-        message: "Halaman berubah tanpa konfirmasi hasil transaksi. Periksa status dokumen sebelum mengulangi tindakan.",
-      });
-      window.scrollTo({ top: 0, left: 0, behavior: "auto" });
-    } else {
-      setNotice(null);
-    }
+    if (hadPending) window.scrollTo({ top: 0, left: 0, behavior: "auto" });
   }, [pathname, search, restorePending]);
+
+  const routeNotice = dismissedRouteKey === routeKey ? null : resolveNotice(search);
+  const currentNotice = notice?.routeKey === routeKey ? notice : null;
+  const routeChangedWarning = pendingMessage && pendingMessage.routeKey !== routeKey
+    ? {
+        type: "warning" as const,
+        message: "Halaman berubah tanpa konfirmasi hasil transaksi. Periksa status dokumen sebelum mengulangi tindakan.",
+      }
+    : null;
 
   // Terminal feedback is transient: success/error auto-dismiss without user interaction.
   useEffect(() => {
-    if (!notice) return;
-
-    const duration = notice.type === "success" ? 4000 : notice.type === "error" ? 5000 : 7000;
-    const timer = window.setTimeout(() => setNotice(null), duration);
+    if (!visibleNotice) return;
+    const duration = visibleNotice.type === "success" ? 4000 : visibleNotice.type === "error" ? 5000 : 7000;
+    const timer = window.setTimeout(() => {
+      if (currentNotice) setNotice(null);
+      if (routeNotice) setDismissedRouteKey(routeKey);
+    }, duration);
     return () => window.clearTimeout(timer);
-  }, [notice]);
+  }, [visibleNotice, currentNotice, routeNotice, routeKey]);
 
   useEffect(() => {
     const handleSubmit = (event: Event) => {
@@ -181,10 +182,7 @@ export default function ActionFeedback() {
 
         timeoutRef.current = setTimeout(() => {
           setPendingMessage(null);
-          setNotice({
-            type: "warning",
-            message: "Belum ada konfirmasi dari server. Tombol tetap dikunci untuk mencegah transaksi ganda. Periksa status dokumen sebelum memuat ulang.",
-          });
+          setNotice({ routeKey, type: "warning", message: "Belum ada konfirmasi dari server. Tombol tetap dikunci untuk mencegah transaksi ganda. Periksa status dokumen sebelum memuat ulang." });
         }, 45000);
       }, 0);
     };
@@ -197,9 +195,10 @@ export default function ActionFeedback() {
   }, [restorePending, routeKey]);
 
   const currentPendingMessage = pendingMessage?.routeKey === routeKey ? pendingMessage.message : null;
-  const visible = notice ?? (currentPendingMessage
+  const visibleNotice = currentNotice ?? routeNotice ?? routeChangedWarning ?? (currentPendingMessage
     ? { type: "warning" as const, message: currentPendingMessage }
     : null);
+  const visible = visibleNotice ?? (currentPendingMessage ? { type: "warning" as const, message: currentPendingMessage } : null);
   if (!visible) return null;
 
   const styles = visible.type === "success"
@@ -211,7 +210,7 @@ export default function ActionFeedback() {
   return (
     <div className="pointer-events-none fixed inset-x-0 top-3 z-[200] flex justify-center px-3" aria-live={visible.type === "error" ? "assertive" : "polite"}>
       <div role={visible.type === "error" ? "alert" : "status"} className={`pointer-events-auto flex w-full max-w-3xl items-start gap-3 rounded-xl border px-4 py-3 text-sm font-medium shadow-lg ${styles}`}>
-        {currentPendingMessage && !notice ? (
+        {currentPendingMessage && !visibleNotice ? (
           <span aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 animate-spin rounded-full border-2 border-current border-r-transparent" />
         ) : (
           <span aria-hidden="true" className="mt-0.5 shrink-0 font-bold">{visible.type === "success" ? "✓" : visible.type === "error" ? "!" : "•"}</span>

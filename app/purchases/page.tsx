@@ -342,7 +342,7 @@ async function PurchasesContent({
 
             <Link
               href="/purchases/new"
-              className="inline-flex items-center justify-center rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-blue-700"
+              className="group inline-flex items-center gap-1 text-sm font-bold text-[#17365D] transition-colors duration-150 hover:text-blue-700 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-4"
             >
               + Buat Purchase Order
             </Link>
@@ -437,7 +437,7 @@ async function PurchasesContent({
                 </p>
                 <Link
                   href="/purchases/new"
-                  className="mt-4 inline-block text-sm font-semibold text-blue-700 hover:underline"
+                  className="mt-4 group inline-flex items-center gap-1 text-sm font-bold text-[#17365D] hover:text-blue-700"
                 >
                   + Buat Purchase Order
                 </Link>

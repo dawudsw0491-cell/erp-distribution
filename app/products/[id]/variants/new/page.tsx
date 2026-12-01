@@ -2,6 +2,7 @@ import Link from "next/link";
 import { redirect, notFound } from "next/navigation";
 import { connection } from "next/server";
 import ErpSidebar from "@/components/layout/erp-sidebar";
+import ProductBackButton from "../../../../product-back-button";
 import { getAuthorizationContext } from "@/lib/auth/authorization";
 import { createProductVariant } from "@/app/products/actions";
 
@@ -34,7 +35,7 @@ export default async function NewProductVariantPage({params,searchParams}:PagePr
   const input="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100";
   const label="mb-1.5 block text-sm font-medium text-slate-700";
   return <div className="min-h-screen bg-slate-50 md:flex md:h-screen md:overflow-hidden"><ErpSidebar activePath="/products"/><main className="min-h-0 min-w-0 flex-1 overflow-y-auto p-4 md:h-screen md:p-6 lg:p-8"><div className="mx-auto w-full max-w-5xl space-y-6">
-    <div><Link href={`/products/${id}/variants`} className="text-sm text-blue-600 hover:text-blue-800">← Kembali ke daftar varian</Link><h1 className="mt-3 text-2xl font-bold text-slate-900">Tambah Varian Produk</h1><p className="mt-1 text-sm text-slate-500">Tambahkan varian dengan struktur yang sama seperti form Product Master.</p></div>
+    <div><div className="flex items-center gap-2"><ProductBackButton href={`/products/${id}/variants`} label="Kembali ke Daftar Varian" /><h1 className="text-2xl font-bold text-slate-900">Tambah Varian Produk</h1></div><p className="mt-1 text-sm text-slate-500">Tambahkan varian dengan struktur yang sama seperti form Product Master.</p></div>
     <div className="rounded-xl border border-slate-200 bg-white p-4 sm:p-5"><p className="text-xs font-medium uppercase tracking-wide text-slate-500">Produk Utama</p><p className="mt-2 font-semibold text-slate-900">{product.product_name}</p><p className="mt-1 text-sm text-slate-500">SKU: {product.sku}</p></div>
     {errorCode&&<div role="alert" className="rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-700">{errorMessages[errorCode]??"Terjadi kesalahan. Periksa kembali data varian."}</div>}
     <form action={createProductVariant} className="space-y-6 rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">

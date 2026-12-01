@@ -2505,3 +2505,42 @@ body:not(:has(.login-ambient)) main a.hexa-header-action-link:hover {
   color: #1D4ED8 !important;
   text-decoration: none !important;
 }
+
+
+/* Product Master title pattern for all nested detail, edit, and create pages. */
+body:not(:has(.login-ambient)) main .hexa-submodule-title-row {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 10px !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+}
+body:not(:has(.login-ambient)) main .hexa-submodule-title-row > h1 {
+  flex: 0 1 auto !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+}
+body:not(:has(.login-ambient)) main a.hexa-back-solid {
+  flex: 0 0 32px !important;
+  width: 32px !important;
+  min-width: 32px !important;
+  height: 32px !important;
+  min-height: 32px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 6px !important;
+  background: transparent !important;
+  color: #64748B !important;
+  box-shadow: none !important;
+  font-size: 0 !important;
+}
+body:not(:has(.login-ambient)) main a.hexa-back-solid:hover {
+  background: #E2E8F0 !important;
+  color: #17365D !important;
+  transform: none !important;
+  box-shadow: none !important;
+}

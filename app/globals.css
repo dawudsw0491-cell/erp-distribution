@@ -1811,3 +1811,36 @@ body:not(:has(.login-ambient)) main .hexa-deep-heading-stack {
 body:not(:has(.login-ambient)) main .hexa-deep-back-row {
   justify-content: flex-end !important;
 }
+
+/* Supplier module: summary cards remain individual surfaces without a wrapper cover. */
+body:not(:has(.login-ambient)) main .supplier-stat-grid {
+  background: transparent !important;
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+body:not(:has(.login-ambient)) main .supplier-stat-grid::before,
+body:not(:has(.login-ambient)) main .supplier-stat-grid::after {
+  content: none !important;
+  display: none !important;
+}
+body:not(:has(.login-ambient)) main .supplier-stat-grid > div {
+  position: relative;
+  z-index: 1;
+}
+/* Remove decorative cyan top rules from supplier create/edit form sections only. */
+body:not(:has(.login-ambient)) main .supplier-form-section {
+  border-top: 0 !important;
+  box-shadow: none !important;
+}
+body:not(:has(.login-ambient)) main .supplier-form-section::before,
+body:not(:has(.login-ambient)) main .supplier-form-section::after {
+  content: none !important;
+  display: none !important;
+}
+body:not(:has(.login-ambient)) main .supplier-form-section > h2 {
+  border-top: 0 !important;
+  border-bottom: 1px solid #DCE7EF !important;
+  padding-top: 0 !important;
+}

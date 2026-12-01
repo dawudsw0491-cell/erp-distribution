@@ -7,6 +7,8 @@ import { connection } from "next/server";
 
 import ErpSidebar from "@/components/layout/erp-sidebar";
 import { getAuthorizationContext } from "@/lib/auth/authorization";
+import StatusSwitch from "@/app/products/status-switch";
+import { updateSupplierStatusAction } from "./actions";
 
 export const metadata = {
   title: "Daftar Supplier | DAWUD ERP",
@@ -435,12 +437,12 @@ async function SuppliersContent({
                       {suppliers?.map((supplier) => (
                         <tr
                           key={supplier.id}
-                          className="transition hover:bg-blue-50/40"
+                          className="transition hover:bg-slate-50"
                         >
                           <td className="whitespace-nowrap px-5 py-4 font-semibold">
                             <Link
                               href={`/suppliers/${supplier.id}`}
-                              className="text-blue-700 hover:text-blue-900 hover:underline"
+                              className="text-[#17365D] hover:text-slate-900 hover:underline"
                             >
                               {supplier.supplier_code}
                             </Link>
@@ -449,7 +451,7 @@ async function SuppliersContent({
                           <td className="px-5 py-4 font-medium text-slate-900">
                             <Link
                               href={`/suppliers/${supplier.id}`}
-                              className="hover:text-blue-700 hover:underline"
+                              className="hover:text-slate-900 hover:underline"
                             >
                               {supplier.supplier_name}
                             </Link>
@@ -488,16 +490,16 @@ async function SuppliersContent({
                             )}
                           </td>
 
-                          <td className="whitespace-nowrap px-5 py-4">
-                            {supplier.is_active ? (
-                              <span data-status="active" className="font-bold text-green-700">
-                                Aktif
-                              </span>
-                            ) : (
-                              <span data-status="inactive" className="font-bold text-red-700">
-                                Nonaktif
-                              </span>
-                            )}
+                          <td className="whitespace-nowrap px-5 py-4 text-center">
+                            <StatusSwitch
+                              isActive={supplier.is_active}
+                              label={`Status supplier ${supplier.supplier_code}`}
+                              action={updateSupplierStatusAction}
+                              fields={{
+                                supplier_id: supplier.id,
+                                is_active: supplier.is_active ? "false" : "true",
+                              }}
+                            />
                           </td>
                         </tr>
                       ))}

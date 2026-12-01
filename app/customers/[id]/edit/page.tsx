@@ -1,11 +1,11 @@
 
 import { Suspense } from "react";
 import { connection } from "next/server";
-import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { getAuthorizationContext } from "@/lib/auth/authorization";
 import ErpSidebar from "@/components/layout/erp-sidebar";
 import CustomerEditForm from "./customer-edit-form";
+import ProductBackButton from "@/app/products/product-back-button";
 
 export const metadata = {
   title: "Edit Pelanggan | HEXACORE ERP",
@@ -57,22 +57,16 @@ async function CustomerEditContent({ params }: Props) {
       <main className="min-w-0 flex-1">
         <div className="mx-auto w-full max-w-6xl p-4 sm:p-6 lg:p-8">
 
-          <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <div>
-              <h1 className="text-2xl font-bold text-gray-900">
+          <div className="mb-6">
+            <div className="flex items-center gap-2">
+              <ProductBackButton href={`/customers/${id}`} label="Kembali ke detail pelanggan" />
+              <h1 className="hexa-page-title text-2xl font-bold text-gray-900">
                 Edit Pelanggan
               </h1>
-              <p className="mt-1 text-sm text-gray-500">
-                Perbarui informasi master pelanggan.
-              </p>
             </div>
-
-            <Link
-              href={`/customers/${id}`}
-              className="inline-flex items-center justify-center rounded-lg border border-gray-300 px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-100"
-            >
-              Kembali ke Detail
-            </Link>
+            <p className="mt-1 text-sm text-gray-500">
+              Perbarui informasi master pelanggan.
+            </p>
           </div>
 
           <CustomerEditForm customer={customer} />

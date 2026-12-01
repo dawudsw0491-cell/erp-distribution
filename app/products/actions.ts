@@ -728,16 +728,32 @@ export async function toggleProductStatus(formData: FormData) {
 
   // Saat Product dinonaktifkan, semua SKU turunannya ikut dinonaktifkan.
   // Aktivasi ulang Product tidak otomatis mengaktifkan SKU yang sebelumnya OFF.
+  let deactivatedVariantIds: string[] = [];
+
   if (!newStatus) {
-    const { error: variantsError } = await auth.supabase
+    const { data: activeVariants, error: variantsLookupError } = await auth.supabase
       .from("product_variants")
-      .update({ is_active: false, updated_at: now })
+      .select("id")
       .eq("product_id", productId)
       .eq("is_active", true);
 
-    if (variantsError) {
-      console.error("Deactivate product variants failed:", variantsError);
+    if (variantsLookupError) {
+      console.error("Load active product variants failed:", variantsLookupError);
       redirect("/products?error=variant_status_update_failed");
+    }
+
+    deactivatedVariantIds = (activeVariants ?? []).map((variant) => variant.id);
+
+    if (deactivatedVariantIds.length > 0) {
+      const { error: variantsError } = await auth.supabase
+        .from("product_variants")
+        .update({ is_active: false, updated_at: now })
+        .in("id", deactivatedVariantIds);
+
+      if (variantsError) {
+        console.error("Deactivate product variants failed:", variantsError);
+        redirect("/products?error=variant_status_update_failed");
+      }
     }
   }
 
@@ -757,8 +773,7 @@ export async function toggleProductStatus(formData: FormData) {
       const { error: rollbackError } = await auth.supabase
         .from("product_variants")
         .update({ is_active: true, updated_at: new Date().toISOString() })
-        .eq("product_id", productId)
-        .eq("is_active", false);
+        .in("id", deactivatedVariantIds);
 
       if (rollbackError) {
         console.error("Rollback product variant status failed:", rollbackError);

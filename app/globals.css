@@ -2544,3 +2544,39 @@ body:not(:has(.login-ambient)) main a.hexa-back-solid:hover {
   transform: none !important;
   box-shadow: none !important;
 }
+
+
+/* Consistent tactile pressed feedback for all create/new navigation actions. */
+body:not(:has(.login-ambient)) :is(
+  .hexa-create-action,
+  a[href$="/new"],
+  a[href*="/new?"],
+  a[href$="/create"],
+  a[href*="/create?"]
+) {
+  transform-origin: center;
+  transition: transform 100ms ease, filter 100ms ease, opacity 100ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+body:not(:has(.login-ambient)) :is(
+  .hexa-create-action,
+  a[href$="/new"],
+  a[href*="/new?"],
+  a[href$="/create"],
+  a[href*="/create?"]
+):active {
+  transform: scale(.96);
+  filter: brightness(.88) saturate(1.08);
+  opacity: .92;
+}
+@media (prefers-reduced-motion: reduce) {
+  body:not(:has(.login-ambient)) :is(
+    .hexa-create-action,
+    a[href$="/new"],
+    a[href*="/new?"],
+    a[href$="/create"],
+    a[href*="/create?"]
+  ) {
+    transition: none;
+  }
+}

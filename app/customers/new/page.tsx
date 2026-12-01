@@ -7,6 +7,7 @@ import { redirect } from "next/navigation";
 import ErpSidebar from "@/components/layout/erp-sidebar";
 import { getAuthorizationContext } from "@/lib/auth/authorization";
 import CustomerForm from "./customer-form";
+import ProductBackButton from "@/app/products/product-back-button";
 
 export const metadata = {
   title: "Tambah Pelanggan | HEXACORE ERP",
@@ -75,22 +76,16 @@ async function NewCustomerContent({
 
       <main className="min-w-0 flex-1">
         <div className="mx-auto max-w-5xl p-6 lg:p-8">
-          <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <div>
+          <div className="mb-6">
+            <div className="flex items-center gap-2">
+              <ProductBackButton href="/customers" label="Kembali ke daftar pelanggan" />
               <h1 className="hexa-page-title text-2xl font-bold text-gray-900">
                 Tambah Pelanggan
               </h1>
-              <p className="mt-1 text-sm text-gray-500">
-                Masukkan informasi pelanggan baru.
-              </p>
             </div>
-
-            <Link
-              href="/customers"
-              className="rounded-lg border border-gray-300 px-4 py-2 text-center text-sm font-medium text-gray-700 hover:bg-gray-100"
-            >
-              Kembali
-            </Link>
+            <p className="mt-1 text-sm text-gray-500">
+              Masukkan informasi pelanggan baru.
+            </p>
           </div>
 
           {errorMessage && (

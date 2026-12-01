@@ -2063,3 +2063,54 @@ body:not(:has(.login-ambient)) .hexa-dashboard-content :is(.text-slate-400,.text
   opacity: 1 !important;
   text-shadow: none !important;
 }
+
+
+/* FINAL CONTRAST FIX — expanded inbox detail and analog-clock digital readout. */
+body:not(:has(.login-ambient)) .hexa-dashboard-header .hexa-notification-detail {
+  background: #0B315B !important;
+  background-image: none !important;
+  border: 1px solid #0756A5 !important;
+  color: #FFFFFF !important;
+  opacity: 1 !important;
+  box-shadow: 0 3px 10px rgba(7,29,54,.18) !important;
+  text-shadow: none !important;
+  filter: none !important;
+}
+body:not(:has(.login-ambient)) .hexa-dashboard-header .hexa-notification-detail :is(p,span,time,strong) {
+  opacity: 1 !important;
+  text-shadow: none !important;
+  filter: none !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+body:not(:has(.login-ambient)) .hexa-dashboard-header .hexa-notification-detail-title {
+  color: #FFFFFF !important;
+  font-weight: 800 !important;
+}
+body:not(:has(.login-ambient)) .hexa-dashboard-header .hexa-notification-detail-body {
+  color: #FFFFFF !important;
+  font-weight: 650 !important;
+}
+body:not(:has(.login-ambient)) .hexa-dashboard-header .hexa-notification-detail-meta {
+  color: #D5E8F8 !important;
+  font-weight: 700 !important;
+}
+body:not(:has(.login-ambient)) .hexa-dashboard-header .hexa-notification-detail-read {
+  color: #67E8F9 !important;
+  font-weight: 800 !important;
+}
+body:not(:has(.login-ambient)) .hexa-dashboard-header .hexa-clock-digital {
+  color: #073B70 !important;
+  -webkit-text-fill-color: #073B70 !important;
+  opacity: 1 !important;
+  font-weight: 900 !important;
+  text-shadow: none !important;
+  filter: none !important;
+}
+body:not(:has(.login-ambient)) .hexa-dashboard-header .hexa-clock-caption {
+  color: #173B5C !important;
+  -webkit-text-fill-color: #173B5C !important;
+  opacity: 1 !important;
+  font-weight: 800 !important;
+  text-shadow: none !important;
+  filter: none !important;
+}

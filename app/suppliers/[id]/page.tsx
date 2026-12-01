@@ -386,7 +386,7 @@ export default async function SupplierDetailPage({
               <input type="hidden" name="is_active" value={supplier.is_active ? "false" : "true"} />
               <button
                 type="submit"
-                className={supplier.is_active
+                className={`hexa-status-action ${supplier.is_active
                   ? "inline-flex min-h-11 items-center justify-center rounded-lg border border-red-700 bg-red-600 px-6 py-3 text-sm font-bold text-white shadow-sm hover:bg-red-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-700"
                   : "inline-flex min-h-11 items-center justify-center rounded-lg border border-green-700 bg-green-600 px-6 py-3 text-sm font-bold text-white shadow-sm hover:bg-green-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-700"}
               >

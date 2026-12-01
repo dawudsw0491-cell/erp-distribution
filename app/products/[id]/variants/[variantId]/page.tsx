@@ -6,6 +6,7 @@ import ErpSidebar from "@/components/layout/erp-sidebar";
 import { getAuthorizationContext } from "@/lib/auth/authorization";
 import VariantStatusButton from "./variant-status-button";
 import StatusSwitch from "../../../status-switch";
+import ProductBackButton from "../../../product-back-button";
 
 export const instant = false;
 
@@ -160,18 +161,14 @@ export default async function ProductVariantDetailPage({ params, searchParams }:
           )}
 
           <div>
-            <Link
-              href={`/products/${id}/variants`}
-              className="text-sm font-medium text-blue-600 hover:underline"
-            >
-              ← Kembali ke Daftar Varian
-            </Link>
-
-            <div className="mt-4 flex flex-wrap items-center justify-between gap-4">
+            <div className="flex flex-wrap items-center justify-between gap-4">
               <div>
-                <h1 className="text-2xl font-bold text-slate-800">
+                <div className="flex items-center gap-2">
+                  <ProductBackButton href={`/products/${id}/variants`} label="Kembali ke Daftar Varian" />
+                  <h1 className="text-2xl font-bold text-slate-800">
                   Detail Variant
-                </h1>
+                  </h1>
+                </div>
                 <p className="mt-1 text-sm text-slate-500">
                   {product.product_name} · SKU Produk: {product.sku}
                 </p>

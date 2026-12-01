@@ -107,7 +107,7 @@ export default async function NewProductPage({
           <div>
             <div className="flex items-center gap-2">
               <ProductBackButton href="/products" label="Kembali ke Master Product" />
-              <h1 className="hexa-page-title hexa-page-title-deep text-2xl font-bold text-slate-900">
+              <h1 className="hexa-primary-title hexa-page-title hexa-page-title-deep text-2xl font-bold text-slate-900">
               Tambah Produk
               </h1>
             </div>

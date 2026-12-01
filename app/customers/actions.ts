@@ -201,44 +201,23 @@ export async function updateCustomerAction(
  */
 export async function updateCustomerStatusAction(
   formData: FormData
-): Promise<void> {
+): Promise<{ success: boolean; isActive?: boolean; message: string }> {
   const auth = await getAuthorizationContext("master.update");
-
-  if (!auth.user) {
-    redirect("/login");
-  }
-
+  if (!auth.user) return { success: false, message: "Sesi login tidak valid." };
   const id = getString(formData, "id");
   const status = getString(formData, "is_active");
-
-  if (!id || (status !== "true" && status !== "false")) {
-    redirect("/customers?error=invalid_data");
-  }
-
-  if (!auth.authorized) {
-    redirect(`/customers/${id}?error=forbidden`);
-  }
-
-  const { data, error } = await auth.supabase
-    .from("customers")
-    .update({ is_active: status === "true" })
-    .eq("id", id)
-    .select("id")
-    .maybeSingle();
-
+  if (!id || (status !== "true" && status !== "false")) return { success: false, message: "Data status pelanggan tidak valid." };
+  if (!auth.authorized) return { success: false, message: "Anda tidak memiliki izin mengubah status pelanggan." };
+  const nextActive = status === "true";
+  const { data, error } = await auth.supabase.from("customers").update({ is_active: nextActive }).eq("id", id).select("id").maybeSingle();
   if (error || !data) {
-    redirect(
-      `/customers/${id}?error=${encodeURIComponent(
-        "Gagal mengubah status pelanggan."
-      )}`
-    );
+    console.error("Customer status update failed:", error);
+    return { success: false, message: "Gagal mengubah status pelanggan." };
   }
-
   revalidatePath("/customers");
   revalidatePath(`/customers/${id}`);
   revalidatePath(`/customers/${id}/edit`);
-
-  redirect("/customers?success=status_updated");
+  return { success: true, isActive: nextActive, message: "Status pelanggan diperbarui." };
 }
 
 /**

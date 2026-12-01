@@ -83,7 +83,7 @@ export default function StatusSwitch({
             className={`absolute left-0.5 top-0.5 h-4 w-4 rounded-full bg-white shadow-sm transition-transform duration-100 ${isActive ? "translate-x-4" : "translate-x-0"}`}
           />
         </span>
-        <span className={`text-[10px] font-semibold uppercase leading-none ${isActive ? "text-teal-700" : "text-slate-500"}`}>
+        <span className={`w-8 text-center text-[10px] font-semibold uppercase leading-none ${isActive ? "text-teal-700" : "text-slate-500"}`}>
           {isActive ? "ON" : "OFF"}
         </span>
       </span>

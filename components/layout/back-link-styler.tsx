@@ -14,9 +14,9 @@ const MODULE_AND_SUBMODULE_INDEXES = new Set([
 ]);
 
 function isDetailOrFormRoute(pathname: string) {
-  const normalized = pathname.replace(/\\/$/, "") || "/";
+  const normalized = pathname.replace(/\/$/, "") || "/";
   const segments = normalized.split("/").filter(Boolean);
-  const isVariantIndex = /^\\/products\\/[^/]+\\/variants$/.test(normalized);
+  const isVariantIndex = /^\/products\/[^/]+\/variants$/.test(normalized);
   return segments.length >= 2 && !MODULE_AND_SUBMODULE_INDEXES.has(normalized) && !isVariantIndex;
 }
 
@@ -32,9 +32,9 @@ export default function BackLinkStyler() {
 
     const isTarget = isDetailOrFormRoute(pathname);
     const labelOf = (node: Element) =>
-      (node.textContent ?? "").replace(/\\s+/g, " ").trim();
+      (node.textContent ?? "").replace(/\s+/g, " ").trim();
     const backCandidates = Array.from(main.querySelectorAll("a[href]"))
-      .filter((node) => /^(?:←\\s*.+|Back|Kembali(?:\\s+ke)?\\b.*)$/i.test(labelOf(node)))
+      .filter((node) => /^(?:←\s*.+|Back|Kembali(?:\s+ke)?\b.*)$/i.test(labelOf(node)))
       .sort((a, b) =>
         Math.abs(a.getBoundingClientRect().top - heading.getBoundingClientRect().top) -
         Math.abs(b.getBoundingClientRect().top - heading.getBoundingClientRect().top)
@@ -47,7 +47,7 @@ export default function BackLinkStyler() {
 
     let back = backCandidates[0];
     if (!back) {
-      const segments = pathname.replace(/\\/$/, "").split("/").filter(Boolean);
+      const segments = pathname.replace(/\/$/, "").split("/").filter(Boolean);
       const parentPath = segments.length > 1 ? "/" + segments.slice(0, -1).join("/") : "/";
       back = document.createElement("a");
       back.href = parentPath;

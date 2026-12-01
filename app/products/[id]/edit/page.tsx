@@ -139,7 +139,7 @@ export default async function EditProductPage({
           <div>
             <div className="flex items-center gap-2">
               <ProductBackButton href={`/products/${id}`} label="Kembali ke Detail Produk" />
-              <h1 className="hexa-primary-title text-2xl font-bold text-slate-900">
+              <h1 className="text-2xl font-bold text-slate-900">
               Edit Produk
               </h1>
             </div>

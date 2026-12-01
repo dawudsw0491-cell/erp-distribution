@@ -251,7 +251,8 @@ async function WarehousePageContent({
                         </td>
                         <td className="px-5 py-4">
                           <span
-                            data-status={warehouse.is_active ? "active" : "inactive"}\n                            className={`rounded-none border px-3 py-1 text-xs font-bold text-white ${
+                            data-status={warehouse.is_active ? "active" : "inactive"}
+                            className={`rounded-none border px-3 py-1 text-xs font-bold text-white ${
                               warehouse.is_active
                                 ? "border-green-700 bg-green-600 text-white"
                                 : "border-red-700 bg-red-600 text-white"

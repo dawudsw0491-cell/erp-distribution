@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useTransition } from "react";
+import { useRouter } from "next/navigation";
 
 type ToggleResult = {
   success: boolean;
@@ -23,6 +24,7 @@ export default function StatusSwitch({
   action,
   fields = {},
 }: StatusSwitchProps) {
+  const router = useRouter();
   const [isActive, setIsActive] = useState(initialActive);
   const [isPending, startTransition] = useTransition();
 
@@ -44,6 +46,10 @@ export default function StatusSwitch({
           return;
         }
         setIsActive(result.isActive ?? next);
+        // Refresh the current App Router tree after the server confirms the
+        // database update. This clears stale client route data before the
+        // user navigates from the product list to its detail/SKU pages.
+        router.refresh();
       } catch {
         setIsActive(previous);
       }

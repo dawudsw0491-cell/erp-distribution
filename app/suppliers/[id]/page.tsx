@@ -9,7 +9,7 @@ import { getAuthorizationContext } from "@/lib/auth/authorization";
 import BankAccountManager from "./bank-account-manager";
 import ContactManager from "./contact-manager";
 import ProductSupplierManager from "./product-supplier-manager";
-import { updateSupplierStatusAction } from "../actions";
+import ProductBackButton from "@/app/products/product-back-button";
 
 export const instant = false;
 
@@ -20,7 +20,7 @@ export const metadata = {
 
 type SupplierDetailPageProps = {
   params: Promise<{ id: string }>;
-  searchParams: Promise<{ status_updated?: string; status_error?: string }>;
+  searchParams?: Promise<Record<string, string | undefined>>;
 };
 
 function formatCurrency(value: number | null, currency: string) {
@@ -78,7 +78,7 @@ export default async function SupplierDetailPage({
   await connection();
 
   const { id } = await params;
-  const query = await searchParams;
+
 
   const uuidPattern =
     /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
@@ -230,36 +230,24 @@ export default async function SupplierDetailPage({
         <div className="mx-auto max-w-7xl space-y-6">
           <header className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
             <div>
-              <h1 className="hexa-page-title-person flex items-center gap-2 text-xl font-bold text-slate-900">
-                <UserRound aria-hidden="true" className="h-5 w-5 shrink-0 text-slate-600" strokeWidth={2.2} />
-                <span>{supplier.supplier_name}</span>
-              </h1>
-              <p className="mt-1 text-sm text-slate-600">{supplier.supplier_code}</p>
+              <div className="flex items-center gap-2">
+                <ProductBackButton href="/suppliers" label="Kembali ke daftar supplier" />
+                <h1 className="hexa-page-title-person flex items-center gap-2 text-xl font-bold text-slate-900">
+                  <UserRound aria-hidden="true" className="h-5 w-5 shrink-0 text-slate-600" strokeWidth={2.2} />
+                  <span>Detail Supplier</span>
+                </h1>
+              </div>
+              <p className="mt-1 text-sm text-slate-600">{supplier.supplier_code} · {supplier.supplier_name}</p>
             </div>
-            <div className="flex flex-wrap items-center justify-end gap-2">
-              <Link href="/suppliers" className="hexa-back-solid inline-flex items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold">
-                ← Back
+            {canUpdateSupplier && (
+              <Link
+                href={`/suppliers/${supplier.id}/edit`}
+                className="group inline-flex items-center gap-1 text-sm font-bold text-[#17365D] transition-colors hover:text-blue-700 active:scale-[0.98]"
+              >
+                Edit Supplier
               </Link>
-              {canUpdateSupplier && (
-                <Link
-                  href={`/suppliers/${supplier.id}/edit`}
-                  className="inline-flex items-center rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-700"
-                >
-                  Edit Supplier
-                </Link>
-              )}
-            </div>
+            )}
           </header>
-          {query.status_updated === "1" && (
-            <p role="status" className="rounded-lg border border-green-200 bg-green-50 px-4 py-3 text-sm font-medium text-green-800">
-              Status supplier berhasil diperbarui.
-            </p>
-          )}
-          {query.status_error && (
-            <p role="alert" className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-800">
-              {query.status_error === "unauthorized" ? "Tidak memiliki izin mengubah status supplier." : "Gagal memperbarui status supplier."}
-            </p>
-          )}
 
           <Section title="Informasi Umum">
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -380,20 +368,7 @@ export default async function SupplierDetailPage({
             />
           </Section>
 
-          {canUpdateSupplier && (
-            <form action={updateSupplierStatusAction} className="flex justify-start">
-              <input type="hidden" name="supplier_id" value={supplier.id} />
-              <input type="hidden" name="is_active" value={supplier.is_active ? "false" : "true"} />
-              <button
-                type="submit"
-                className={supplier.is_active
-                  ? "hexa-status-action inline-flex min-h-11 items-center justify-center rounded-lg border border-red-700 bg-red-600 px-6 py-3 text-sm font-bold text-white shadow-sm hover:bg-red-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-700"
-                  : "hexa-status-action inline-flex min-h-11 items-center justify-center rounded-lg border border-green-700 bg-green-600 px-6 py-3 text-sm font-bold text-white shadow-sm hover:bg-green-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-700"}
-              >
-                {supplier.is_active ? "Nonaktifkan Supplier" : "Aktifkan Supplier"}
-              </button>
-            </form>
-          )}
+
 
           <p className="text-xs text-slate-500">
             Terakhir diperbarui:{" "}

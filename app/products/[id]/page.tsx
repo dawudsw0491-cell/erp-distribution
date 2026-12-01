@@ -5,7 +5,7 @@ import { connection } from "next/server";
 
 import ErpSidebar from "@/components/layout/erp-sidebar";
 import { getAuthorizationContext } from "@/lib/auth/authorization";
-import ProductStatusButton from "./product-status-button";
+import StatusSwitch from "../status-switch";
 
 export const instant = false;
 
@@ -278,10 +278,7 @@ export default async function ProductDetailPage({
                   >
                     Edit Produk
                   </Link>
-                  <ProductStatusButton
-                    productId={product.id}
-                    isActive={product.is_active}
-                  />
+
                 </>
               )}
               <Link
@@ -305,15 +302,7 @@ export default async function ProductDetailPage({
                 </p>
               </div>
 
-              <span
-                className={`rounded-full px-3 py-1 text-xs font-semibold ${
-                  product.is_active
-                    ? "border-green-700 bg-green-600 text-white"
-                    : "border-red-700 bg-red-600 text-white"
-                }`}
-              >
-                {product.is_active ? "Aktif" : "Nonaktif"}
-              </span>
+              <StatusSwitch isActive={product.is_active} label="Status Product" />
             </div>
           </section>
 
@@ -393,7 +382,7 @@ export default async function ProductDetailPage({
                 <h2 className="text-lg font-semibold text-slate-800">Varian, SKU, Spesifikasi & Garansi</h2>
                 <p className="mt-1 text-sm text-slate-500">Seluruh SKU dan spesifikasi yang melekat pada produk ini.</p>
               </div>
-              <Link href={`/products/${product.id}/variants`} className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700">Lihat & Kelola Varian</Link>
+              {product.is_active ? <Link href={`/products/${product.id}/variants`} className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700">Lihat & Kelola Varian</Link> : <span className="text-sm font-medium text-slate-500">Aktifkan Product dari daftar Master Product untuk mengakses SKU.</span>}
             </div>
             {productVariants && productVariants.length > 0 ? (
               <div className="mt-4 space-y-3">
@@ -427,7 +416,7 @@ export default async function ProductDetailPage({
             ) : (
               <div className="mt-4 rounded-lg border border-dashed border-slate-300 p-6 text-center text-sm text-slate-500">
                 Belum ada SKU varian untuk produk ini.
-                <div className="mt-2"><Link href={`/products/${product.id}/variants`} className="font-medium text-blue-600 hover:underline">Buka pengelolaan SKU</Link></div>
+                <div className="mt-2">{product.is_active && <Link href={`/products/${product.id}/variants`} className="font-medium text-blue-600 hover:underline">Buka pengelolaan SKU</Link>}</div>
               </div>
             )}
           </section>

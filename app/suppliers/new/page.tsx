@@ -51,22 +51,22 @@ async function NewSupplierContent() {
 
       <main className="min-w-0 flex-1 p-4 md:p-8">
         <div className="mx-auto max-w-5xl">
-          <div className="mb-6">
+          <header className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+            <div>
+              <h1 className="text-2xl font-bold text-slate-900">
+                Tambah Supplier
+              </h1>
+              <p className="mt-1 text-sm text-slate-500">
+                Masukkan informasi supplier baru ke dalam sistem ERP.
+              </p>
+            </div>
             <Link
               href="/suppliers"
-              className="text-sm font-medium text-blue-600 hover:underline"
+              className="hexa-back-solid inline-flex shrink-0 items-center justify-center rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-100"
             >
-              ← Kembali ke Daftar Supplier
+              ← Back
             </Link>
-
-            <h1 className="mt-4 text-2xl font-bold text-slate-900">
-              Tambah Supplier
-            </h1>
-
-            <p className="mt-1 text-sm text-slate-500">
-              Masukkan informasi supplier baru ke dalam sistem ERP.
-            </p>
-          </div>
+          </header>
 
           <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm md:p-8">
             <SupplierForm />

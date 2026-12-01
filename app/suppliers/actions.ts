@@ -394,3 +394,34 @@ export async function searchSupplierPostalCodeAction(villageId: string): Promise
 
   return { postalCode, error: "" };
 }
+
+/** Toggle supplier availability without deleting supplier history. */
+export async function updateSupplierStatusAction(formData: FormData): Promise<void> {
+  const supplierId = getString(formData, "supplier_id");
+  const nextStatus = getString(formData, "is_active");
+
+  const uuidPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+  if (!uuidPattern.test(supplierId) || !["true", "false"].includes(nextStatus)) {
+    throw new Error("Data perubahan status supplier tidak valid.");
+  }
+
+  const auth = await getAuthorizationContext("suppliers.update");
+  if (!auth.user) redirect("/login");
+  if (!auth.authorized) {
+    redirect(`/suppliers/${supplierId}?status_error=unauthorized`);
+  }
+
+  const { error } = await auth.supabase
+    .from("suppliers")
+    .update({ is_active: nextStatus === "true" })
+    .eq("id", supplierId);
+
+  if (error) {
+    console.error("Supplier status update failed:", error);
+    redirect(`/suppliers/${supplierId}?status_error=failed`);
+  }
+
+  revalidatePath("/suppliers");
+  revalidatePath(`/suppliers/${supplierId}`);
+  redirect(`/suppliers/${supplierId}?status_updated=1`);
+}

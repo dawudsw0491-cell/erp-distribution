@@ -77,27 +77,26 @@ export async function createWarehouseAction(
 }
 
 export async function updateWarehouseStatusAction(
-  warehouseId: string,
-  isActive: boolean,
   formData: FormData
-): Promise<void> {
-  void formData;
+): Promise<{ success: boolean; isActive?: boolean; message: string }> {
+  const warehouseId = getString(formData, "warehouse_id");
+  const nextStatus = getString(formData, "is_active");
+  if (!/^[0-9a-f-]{36}$/i.test(warehouseId) || !["true", "false"].includes(nextStatus)) {
+    return { success: false, message: "Data status warehouse tidak valid." };
+  }
   const auth = await getAuthorizationContext("master.update");
-
-  if (!auth.user || !auth.authorized) {
-    throw new Error("Anda tidak memiliki izin mengubah warehouse.");
+  if (!auth.user) return { success: false, message: "Sesi login tidak valid." };
+  if (!auth.authorized) return { success: false, message: "Anda tidak memiliki izin mengubah status warehouse." };
+  const nextActive = nextStatus === "true";
+  const { data, error } = await auth.supabase.from("warehouses").update({ is_active: nextActive }).eq("id", warehouseId).select("id").maybeSingle();
+  if (error || !data) {
+    console.error("Warehouse status update failed:", error);
+    return { success: false, message: "Gagal mengubah status warehouse." };
   }
-
-  const { error } = await auth.supabase
-    .from("warehouses")
-    .update({ is_active: isActive })
-    .eq("id", warehouseId);
-
-  if (error) {
-    throw new Error("Gagal mengubah status warehouse.");
-  }
-
   revalidatePath("/warehouses");
+  revalidatePath(`/warehouses/${warehouseId}`);
+  revalidatePath(`/warehouses/${warehouseId}/edit`);
+  return { success: true, isActive: nextActive, message: "Status warehouse diperbarui." };
 }
 
 export async function updateWarehouseAction(

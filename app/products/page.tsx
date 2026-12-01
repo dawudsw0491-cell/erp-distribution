@@ -559,6 +559,7 @@ async function ProductsContent({
                           <td className="whitespace-nowrap px-5 py-4 font-semibold">
                             <Link
                               href={`/products/${product.id}`}
+                              prefetch={false}
                               className="text-blue-700 hover:text-blue-900 hover:underline"
                               title="Lihat detail produk"
                             >

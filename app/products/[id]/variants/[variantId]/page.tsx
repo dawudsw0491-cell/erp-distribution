@@ -235,7 +235,8 @@ export default async function ProductVariantDetailPage({ params, searchParams }:
               <div>
                 <p className="text-sm text-slate-500">Status</p>
                 <span
-                  data-status={variant.is_active ? "active" : "inactive"}\n                  className={`mt-1 inline-block rounded-md border px-3 py-1 text-xs font-bold ${
+                  data-status={variant.is_active ? "active" : "inactive"}
+                  className={`mt-1 inline-block rounded-md border px-3 py-1 text-xs font-bold ${
                     variant.is_active
                       ? "border-green-700 bg-green-600 text-white"
                       : "border-red-700 bg-red-600 text-white"

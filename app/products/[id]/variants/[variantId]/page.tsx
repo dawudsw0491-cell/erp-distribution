@@ -5,6 +5,7 @@ import { connection } from "next/server";
 import ErpSidebar from "@/components/layout/erp-sidebar";
 import { getAuthorizationContext } from "@/lib/auth/authorization";
 import VariantStatusButton from "./variant-status-button";
+import StatusSwitch from "../../../status-switch";
 
 export const instant = false;
 
@@ -56,7 +57,7 @@ export default async function ProductVariantDetailPage({ params, searchParams }:
 
   const { data: product, error: productError } = await supabase
     .from("products")
-    .select("id, sku, product_name")
+    .select("id, sku, product_name, is_active")
     .eq("id", id)
     .maybeSingle();
 
@@ -66,6 +67,7 @@ export default async function ProductVariantDetailPage({ params, searchParams }:
   }
 
   if (!product) notFound();
+  if (!product.is_active) redirect("/products?error=product_inactive");
 
   const { data: variant, error: variantError } = await supabase
     .from("product_variants")
@@ -234,16 +236,7 @@ export default async function ProductVariantDetailPage({ params, searchParams }:
 
               <div>
                 <p className="text-sm text-slate-500">Status</p>
-                <span
-                  data-status={variant.is_active ? "active" : "inactive"}
-                  className={`mt-1 inline-block rounded-md border px-3 py-1 text-xs font-bold ${
-                    variant.is_active
-                      ? "border-green-700 bg-green-600 text-white"
-                      : "border-red-700 bg-red-600 text-white"
-                  }`}
-                >
-                  {variant.is_active ? "Aktif" : "Nonaktif"}
-                </span>
+                <StatusSwitch isActive={variant.is_active} label="Status SKU" />
               </div>
             </div>
           </section>

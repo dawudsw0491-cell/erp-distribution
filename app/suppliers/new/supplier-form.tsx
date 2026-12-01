@@ -353,7 +353,7 @@ export default function SupplierForm() {
   ].filter(Boolean).join(", ");
 
   return (
-    <form action={formAction} className="space-y-6">
+    <form action={formAction} className="supplier-form space-y-6">
       {state.error && (
         <div
           role="alert"
@@ -363,7 +363,7 @@ export default function SupplierForm() {
         </div>
       )}
 
-      <section className="space-y-4">
+      <section className="supplier-form-section space-y-4">
         <h2 className="border-b border-slate-200 pb-2 text-base font-semibold text-slate-800">
           Informasi Utama
         </h2>
@@ -434,7 +434,7 @@ export default function SupplierForm() {
         </div>
       </section>
 
-      <section className="space-y-4">
+      <section className="supplier-form-section space-y-4">
         <h2 className="border-b border-slate-200 pb-2 text-base font-semibold text-slate-800">
           Informasi Kontak
         </h2>

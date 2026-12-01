@@ -2599,3 +2599,28 @@ body:not(:has(.login-ambient)) main:has(.supplier-form-section) .supplier-form-s
   content: none !important;
   display: none !important;
 }
+
+
+/* Global ERP rule: no decorative horizontal cyan/blue top strips on content cards or sections.
+   Keep normal card outlines, table row separators, and the vertical primary-title marker. */
+body:not(:has(.login-ambient)) main :is(section, article, div):is(
+  :has(> h2),
+  :has(> div > h2)
+) {
+  border-top-color: transparent !important;
+  border-top-width: 0 !important;
+}
+body:not(:has(.login-ambient)) main [class*="border-t-"][class*="border-"] {
+  border-top-color: transparent !important;
+  border-top-width: 0 !important;
+}
+body:not(:has(.login-ambient)) main :is(section, article, div):is(
+  :has(> h2),
+  :has(> div > h2)
+)::before,
+body:not(:has(.login-ambient)) main :is(section, article, div):is(
+  :has(> h2),
+  :has(> div > h2)
+)::after {
+  border-top-color: transparent !important;
+}

@@ -7,6 +7,7 @@ import { redirect } from "next/navigation";
 import ErpSidebar from "@/components/layout/erp-sidebar";
 import { getAuthorizationContext } from "@/lib/auth/authorization";
 import SupplierForm from "./supplier-form";
+import ProductBackButton from "@/app/products/product-back-button";
 
 async function NewSupplierContent() {
   await connection();
@@ -51,21 +52,16 @@ async function NewSupplierContent() {
 
       <main className="min-w-0 flex-1 p-4 md:p-8">
         <div className="mx-auto max-w-5xl">
-          <header className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-            <div>
-              <h1 className="text-2xl font-bold text-slate-900">
+          <header className="mb-6">
+            <div className="flex items-center gap-2">
+              <ProductBackButton href="/suppliers" label="Kembali ke daftar supplier" />
+              <h1 className="hexa-page-title text-2xl font-bold text-slate-900">
                 Tambah Supplier
               </h1>
-              <p className="mt-1 text-sm text-slate-500">
-                Masukkan informasi supplier baru ke dalam sistem ERP.
-              </p>
             </div>
-            <Link
-              href="/suppliers"
-              className="hexa-back-solid inline-flex shrink-0 items-center justify-center rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-100"
-            >
-              ← Back
-            </Link>
+            <p className="mt-1 text-sm text-slate-500">
+              Masukkan informasi supplier baru ke dalam sistem ERP.
+            </p>
           </header>
 
           <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm md:p-8">

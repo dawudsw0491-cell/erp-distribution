@@ -2379,3 +2379,35 @@ body:not(:has(.login-ambient)) .hexa-dashboard-content .hexa-dashboard-rotation 
   border: 1px solid #D7E1EA !important;
   border-radius: 8px !important;
 }
+
+
+/* Final dashboard spacing correction: card gaps reveal the same white canvas as Rotasi Produk. */
+body:not(:has(.login-ambient)) .hexa-dashboard-page,
+body:not(:has(.login-ambient)) .hexa-dashboard-content {
+  background: #FFFFFF !important;
+  background-color: #FFFFFF !important;
+  background-image: none !important;
+}
+body:not(:has(.login-ambient)) .hexa-dashboard-content > section {
+  gap: 12px !important;
+}
+body:not(:has(.login-ambient)) .hexa-dashboard-content > section + section {
+  margin-top: 12px !important;
+}
+body:not(:has(.login-ambient)) .hexa-dashboard-content :is(.hexa-kpi-card,.hexa-dashboard-panel,.hexa-dashboard-chart,.hexa-dashboard-inventory,.hexa-dashboard-list,.hexa-dashboard-rotation) {
+  overflow: visible !important;
+  border-radius: 10px !important;
+  background: #FFFFFF !important;
+  background-color: #FFFFFF !important;
+  background-image: none !important;
+  border: 1px solid #C7D5E2 !important;
+  box-shadow: 0 1px 4px rgba(16,42,67,.06) !important;
+}
+body:not(:has(.login-ambient)) .hexa-dashboard-content .hexa-dashboard-list .divide-y > div {
+  background: transparent !important;
+  border-color: #E2E8F0 !important;
+}
+body:not(:has(.login-ambient)) .hexa-dashboard-content .hexa-dashboard-list > :is(div,p) {
+  background: transparent !important;
+  background-image: none !important;
+}

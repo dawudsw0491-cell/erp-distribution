@@ -1787,3 +1787,27 @@ body:not(:has(.login-ambient)) main .product-stat-grid > .product-stat-card-acti
   opacity: 1 !important;
   text-shadow: none !important;
 }
+
+/* Consistency pass: rectangular status badges and top-right Back controls across all nested modules. */
+body:not(:has(.login-ambient)) main :is(
+  [data-status="active"], [data-status="aktif"], [data-status="available"],
+  [data-status="posted"], [data-status="approved"], [data-status="completed"],
+  [data-status="delivered"], [data-status="success"],
+  [data-status="cancelled"], [data-status="canceled"], [data-status="dibatalkan"],
+  [data-status="rejected"], [data-status="ditolak"],
+  span[class*="rounded-full"][class*="bg-green-"],
+  span[class*="rounded-full"][class*="bg-emerald-"],
+  span[class*="rounded-full"][class*="bg-red-"],
+  span[class*="rounded-full"][class*="bg-rose-"]
+) {
+  border-radius: .375rem !important;
+  padding: .25rem .65rem !important;
+  line-height: 1.25rem !important;
+  font-weight: 700 !important;
+}
+body:not(:has(.login-ambient)) main .hexa-deep-heading-stack {
+  align-items: stretch !important;
+}
+body:not(:has(.login-ambient)) main .hexa-deep-back-row {
+  justify-content: flex-end !important;
+}

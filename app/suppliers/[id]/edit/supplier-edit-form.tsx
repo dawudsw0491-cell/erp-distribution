@@ -215,7 +215,7 @@ export default function SupplierEditForm({
   const [isPostalLookupLoading, setIsPostalLookupLoading] = useState(false);
 
   return (
-    <form action={formAction} className="space-y-8">
+    <form action={formAction} className="supplier-form space-y-8">
       <input
         type="hidden"
         name="supplier_id"
@@ -231,7 +231,7 @@ export default function SupplierEditForm({
         </div>
       )}
 
-      <section className="space-y-4">
+      <section className="supplier-form-section space-y-4">
         <div>
           <h2 className="text-lg font-semibold text-slate-900">
             Informasi Supplier
@@ -357,7 +357,7 @@ export default function SupplierEditForm({
         </div>
       </section>
 
-      <section className="space-y-4">
+      <section className="supplier-form-section space-y-4">
         <div>
           <h2 className="text-lg font-semibold text-slate-900">
             Alamat Utama

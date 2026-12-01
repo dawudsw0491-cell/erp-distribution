@@ -224,7 +224,7 @@ export default async function SupplierDetailPage({
     <div className="flex min-h-screen flex-col md:flex-row">
       <ErpSidebar activePath="/suppliers" />
 
-      <main className="min-w-0 flex-1 bg-slate-100 p-5 md:p-8">
+      <main className="supplier-detail-page min-w-0 flex-1 bg-slate-100 p-5 md:p-8">
         <div className="mx-auto max-w-7xl space-y-6">
           <header className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
             <div>

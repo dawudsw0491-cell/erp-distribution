@@ -2452,3 +2452,56 @@ body:not(:has(.login-ambient)) main :is(.overflow-x-auto,.overflow-x-scroll) {
   width: 100% !important;
   max-width: 100% !important;
 }
+
+
+/* Submodule navigation: use the same compact arrow control as Product Master. */
+body:not(:has(.login-ambient)) main a.hexa-back-solid {
+  width: 32px !important;
+  min-width: 32px !important;
+  height: 32px !important;
+  min-height: 32px !important;
+  padding: 0 !important;
+  margin: 0 .5rem 0 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border: 0 !important;
+  border-radius: 6px !important;
+  background: transparent !important;
+  color: #64748B !important;
+  box-shadow: none !important;
+  font-size: 0 !important;
+  line-height: 1 !important;
+  vertical-align: middle !important;
+}
+body:not(:has(.login-ambient)) main a.hexa-back-solid svg {
+  width: 18px !important;
+  height: 18px !important;
+  display: block !important;
+}
+body:not(:has(.login-ambient)) main a.hexa-back-solid:hover {
+  background: #E2E8F0 !important;
+  color: #17365D !important;
+  transform: none !important;
+  box-shadow: none !important;
+}
+body:not(:has(.login-ambient)) main a.hexa-header-action-link {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: .25rem !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: #17365D !important;
+  box-shadow: none !important;
+  font-size: .875rem !important;
+  font-weight: 700 !important;
+  line-height: 1.5 !important;
+  text-decoration: none !important;
+}
+body:not(:has(.login-ambient)) main a.hexa-header-action-link:hover {
+  background: transparent !important;
+  color: #1D4ED8 !important;
+  text-decoration: none !important;
+}

@@ -302,7 +302,7 @@ async function SuppliersContent({
             </Link>
           </header>
 
-          <section className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+          <section className="supplier-stat-grid grid grid-cols-1 gap-4 sm:grid-cols-3">
             <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
               <p className="text-sm font-medium text-slate-600">
                 Total Supplier
@@ -490,11 +490,11 @@ async function SuppliersContent({
 
                           <td className="whitespace-nowrap px-5 py-4">
                             {supplier.is_active ? (
-                              <span className="rounded-full bg-emerald-100 px-3 py-1 text-xs font-semibold text-emerald-800">
+                              <span data-status="active" className="rounded-md border border-green-700 bg-green-600 px-3 py-1 text-xs font-bold text-white">
                                 Aktif
                               </span>
                             ) : (
-                              <span className="rounded-full bg-red-100 px-3 py-1 text-xs font-semibold text-red-800">
+                              <span data-status="inactive" className="rounded-md border border-red-700 bg-red-600 px-3 py-1 text-xs font-bold text-white">
                                 Nonaktif
                               </span>
                             )}

@@ -1,5 +1,3 @@
-"use client";
-
 import StatusSwitch from "@/app/products/status-switch";
 import { toggleProductVariantStatus } from "@/app/products/actions";
 

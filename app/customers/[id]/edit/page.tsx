@@ -57,24 +57,6 @@ async function CustomerEditContent({ params }: Props) {
       <main className="min-w-0 flex-1">
         <div className="mx-auto w-full max-w-6xl p-4 sm:p-6 lg:p-8">
 
-          <div className="mb-6 text-sm text-gray-500">
-            <Link href="/customers" className="hover:text-blue-600">
-              Master Data
-            </Link>
-            {" / "}
-            <Link href="/customers" className="hover:text-blue-600">
-              Master Pelanggan
-            </Link>
-            {" / "}
-            <Link
-              href={`/customers/${id}`}
-              className="hover:text-blue-600"
-            >
-              Detail
-            </Link>
-            {" / Edit"}
-          </div>
-
           <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <h1 className="text-2xl font-bold text-gray-900">

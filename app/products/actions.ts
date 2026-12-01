@@ -713,10 +713,7 @@ export async function toggleProductStatus(formData: FormData) {
   if (!auth.authorized) redirect("/products?error=forbidden");
 
   const productId = String(formData.get("id") ?? "").trim();
-
-  if (!UUID_REGEX.test(productId)) {
-    redirect("/products?error=invalid_id");
-  }
+  if (!UUID_REGEX.test(productId)) redirect("/products?error=invalid_id");
 
   const { data: product, error: lookupError } = await auth.supabase
     .from("products")
@@ -724,41 +721,45 @@ export async function toggleProductStatus(formData: FormData) {
     .eq("id", productId)
     .maybeSingle();
 
-  if (lookupError || !product) {
-    redirect("/products?error=not_found");
-  }
+  if (lookupError || !product) redirect("/products?error=not_found");
 
   const newStatus = !product.is_active;
+  const now = new Date().toISOString();
+
+  // Saat Product dinonaktifkan, semua SKU turunannya ikut dinonaktifkan.
+  // Aktivasi ulang Product tidak otomatis mengaktifkan SKU yang sebelumnya OFF.
+  if (!newStatus) {
+    const { error: variantsError } = await auth.supabase
+      .from("product_variants")
+      .update({ is_active: false, updated_at: now })
+      .eq("product_id", productId)
+      .eq("is_active", true);
+
+    if (variantsError) {
+      console.error("Deactivate product variants failed:", variantsError);
+      redirect("/products?error=variant_status_update_failed");
+    }
+  }
 
   const { data: updatedProduct, error } = await auth.supabase
     .from("products")
-    .update({
-      is_active: newStatus,
-      updated_at: new Date().toISOString(),
-    })
+    .update({ is_active: newStatus, updated_at: now })
     .eq("id", productId)
     .eq("is_active", product.is_active)
     .select("id")
     .maybeSingle();
 
-  if (error) {
+  if (error || !updatedProduct) {
     console.error("Toggle product status failed:", error);
-    redirect(`/products/${productId}?error=status_update_failed`);
-  }
-
-  if (!updatedProduct) {
-    redirect(`/products/${productId}?error=status_conflict`);
+    redirect("/products?error=status_update_failed");
   }
 
   revalidatePath("/products");
   revalidatePath(`/products/${productId}`);
   revalidatePath(`/products/${productId}/edit`);
+  revalidatePath(`/products/${productId}/variants`);
 
-  redirect(
-    `/products/${productId}?status=${
-      newStatus ? "activated" : "deactivated"
-    }`
-  );
+  redirect(`/products?status=${newStatus ? "activated" : "deactivated"}`);
 }
 
 /* =========================================================

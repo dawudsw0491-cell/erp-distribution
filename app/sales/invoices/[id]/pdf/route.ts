@@ -7,7 +7,34 @@ const money=(value:unknown)=>"Rp "+new Intl.NumberFormat("id-ID",{maximumFractio
 const raw=(value:unknown)=>String(value??"—").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").replace(/[^\x20-\x7E]/g," ").replace(/\s+/g," ").trim();
 const wrap=(value:unknown,max:number)=>{const words=raw(value).split(/\s+/);const out:string[]=[];let line="";for(const word of words){const next=line?line+" "+word:word;if(next.length>max&&line){out.push(line);line=word;}else line=next;}if(line)out.push(line);return out.length?out:["—"];};
 
-function makePdf(invoice:any,customer:any,warehouse:any,items:any[],balance:number){
+type InvoicePdfRecord = {
+  invoice_number?: string | null;
+  invoice_date?: string | null;
+  status?: string | null;
+  due_date?: string | null;
+  payment_scheme?: string | null;
+  notes?: string | null;
+  subtotal?: number | string | null;
+  paid_amount?: number | string | null;
+};
+type CustomerPdfRecord = {
+  address?: string | null;
+  customer_name?: string | null;
+  phone?: string | null;
+  customer_code?: string | null;
+  tax_number?: string | null;
+};
+type WarehousePdfRecord = { warehouse_name?: string | null };
+type InvoiceItemPdfRecord = {
+  product_name_snapshot?: string | null;
+  variant_name_snapshot?: string | null;
+  variant_sku_snapshot?: string | null;
+  quantity?: number | string | null;
+  unit_price?: number | string | null;
+  line_total?: number | string | null;
+};
+
+function makePdf(invoice:InvoicePdfRecord,customer:CustomerPdfRecord | null,warehouse:WarehousePdfRecord | null,items:InvoiceItemPdfRecord[],balance:number){
  const pages:string[][]=[];let c:string[]=[];let y=0;
  const addPage=()=>{c=[];pages.push(c);y=0;};
  const text=(x:number,top:number,size:number,value:unknown,bold=false,color="0.12 0.17 0.25")=>{c.push(`BT ${color} rg /${bold?"F2":"F1"} ${size} Tf 1 0 0 1 ${x.toFixed(2)} ${(PAGE_H-top-size).toFixed(2)} Tm (${clean(value)}) Tj ET`);};

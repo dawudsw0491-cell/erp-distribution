@@ -5,6 +5,7 @@ import { connection } from "next/server";
 import ErpSidebar from "@/components/layout/erp-sidebar";
 import { getAuthorizationContext } from "@/lib/auth/authorization";
 import EditProductForm from "./edit-product-form";
+import ProductBackButton from "../../product-back-button";
 
 export const instant = false;
 
@@ -137,16 +138,12 @@ export default async function EditProductPage({
       <main className="min-h-0 min-w-0 flex-1 overflow-y-auto bg-slate-100 p-4 md:h-screen md:p-8">
         <div className="mx-auto max-w-5xl space-y-6">
           <div>
-            <Link
-              href={`/products/${id}`}
-              className="text-sm font-medium text-blue-600 hover:text-blue-800"
-            >
-              ← Kembali ke Detail Produk
-            </Link>
-
-            <h1 className="mt-3 text-2xl font-bold text-slate-900">
+            <div className="flex items-center gap-2">
+              <ProductBackButton href={`/products/${id}`} label="Kembali ke Detail Produk" />
+              <h1 className="text-2xl font-bold text-slate-900">
               Edit Produk
-            </h1>
+              </h1>
+            </div>
 
             <p className="mt-1 text-sm text-slate-500">
               Perbarui informasi master produk.

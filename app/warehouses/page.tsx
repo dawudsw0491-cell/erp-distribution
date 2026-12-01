@@ -162,19 +162,22 @@ async function WarehousePageContent({
             <form
               method="GET"
               action="/warehouses"
-              className="flex flex-col gap-3 md:flex-row"
+              className="grid w-full grid-cols-1 gap-3 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto_auto] md:items-center"
             >
               <input
                 name="q"
+                type="search"
                 defaultValue={q}
-                placeholder="Cari kode, nama, atau kota warehouse..."
-                className="min-w-0 flex-1 rounded-lg border border-slate-300 px-4 py-3 text-sm outline-none focus:border-blue-500"
+                placeholder="Kode, nama, atau kota warehouse..."
+                aria-label="Cari warehouse"
+                className="block h-11 w-full min-w-0 rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
               />
 
               <select
                 name="status"
                 defaultValue={status}
-                className="rounded-lg border border-slate-300 px-4 py-3 text-sm"
+                aria-label="Filter status warehouse"
+                className="block h-11 w-full min-w-0 rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
               >
                 <option value="all">Semua Status</option>
                 <option value="active">Aktif</option>
@@ -183,14 +186,14 @@ async function WarehousePageContent({
 
               <button
                 type="submit"
-                className="rounded-lg bg-slate-800 px-5 py-3 text-sm font-semibold text-white hover:bg-slate-700"
+                className="h-11 rounded-lg bg-slate-800 px-5 text-sm font-semibold text-white transition hover:bg-slate-700 active:scale-[0.97] active:brightness-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
               >
                 Cari
               </button>
 
               <Link
                 href="/warehouses"
-                className="rounded-lg border border-slate-300 px-5 py-3 text-center text-sm font-semibold text-slate-700 hover:bg-slate-50"
+                className="inline-flex h-11 items-center justify-center rounded-lg border border-slate-300 px-5 text-center text-sm font-semibold text-slate-700 transition hover:bg-slate-50 active:scale-[0.97] active:brightness-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
               >
                 Reset
               </Link>

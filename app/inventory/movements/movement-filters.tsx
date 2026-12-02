@@ -169,8 +169,8 @@ export default function MovementFilters({
   }
 
   return (
-    <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+    <section className="hexa-list-search-toolbar">
+      <div className="hidden">
         <div>
           <h2 className="font-semibold text-slate-900">
             Pencarian dan Filter
@@ -189,16 +189,16 @@ export default function MovementFilters({
         )}
       </div>
 
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
+      <div className="hexa-list-search-filters">
         <div>
           <label
             htmlFor="movement-search"
-            className="mb-2 block text-sm font-medium text-slate-700"
+            className="sr-only"
           >
             Kata Kunci
           </label>
 
-          <div className="relative">
+          <div className="hexa-search-input-wrap">
             <input
               id="movement-search"
               type="search"
@@ -206,10 +206,10 @@ export default function MovementFilters({
               maxLength={100}
               onChange={(event) => setQuery(event.target.value)}
               placeholder="Cari referensi, SKU, produk..."
-              className="w-full rounded-lg border border-slate-300 py-2.5 pl-3 pr-9 text-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+              className="hexa-search-input"
             />
 
-            <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-slate-400">
+            <span className="hidden">
               <svg
                 viewBox="0 0 24 24"
                 fill="none"

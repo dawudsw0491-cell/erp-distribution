@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ProductBackButton from "@/app/products/product-back-button";
 import RealtimeFilterBar from "@/components/filters/realtime-filter-bar";
 
 import { connection } from "next/server";
@@ -91,6 +92,7 @@ type GoodsReceiptSummary = {
 
 const statusLabels: Record<string, string> = {
   draft: "Draft",
+  submitted: "Diajukan",
   approved: "Disetujui",
   rejected: "Ditolak",
   partially_received: "Diterima Sebagian",
@@ -369,16 +371,12 @@ export default async function PurchaseOrderDetailPage({
           {/* Header */}
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <Link
-                href="/purchases"
-                className="text-sm font-medium text-blue-600 hover:text-blue-800"
-              >
-                ← Kembali ke Pembelian
-              </Link>
-
-              <h1 className="hexa-primary-title mt-3 text-2xl font-bold text-slate-900">
-                Detail Purchase Order
-              </h1>
+              <div className="hexa-submodule-title-row">
+                <ProductBackButton href="/purchases" label="Kembali ke Pembelian" />
+                <h1 className="hexa-primary-title hexa-page-title text-2xl font-bold text-slate-900">
+                  Detail Purchase Order
+                </h1>
+              </div>
 
               <p className="mt-1 text-sm text-slate-500">
                 Nomor PO: {order.po_number}
@@ -472,10 +470,10 @@ export default async function PurchaseOrderDetailPage({
                 atau Reject untuk menolaknya.
               </p>
 
-              <div className="mt-5 flex flex-col gap-4 sm:flex-row sm:items-end">
+              <div className="mt-5 grid grid-cols-1 items-end gap-5 lg:grid-cols-[minmax(220px,0.7fr)_minmax(0,1.3fr)]">
                 <form
                   action={approvePurchaseOrderAction}
-                  className="shrink-0"
+                  className="w-full lg:max-w-[260px]"
                 >
                   <input
                     type="hidden"
@@ -485,7 +483,7 @@ export default async function PurchaseOrderDetailPage({
 
                   <button
                     type="submit"
-                    className="w-full rounded-lg bg-green-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-green-700 sm:w-auto"
+                    className="w-full rounded-lg bg-green-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-green-700 active:scale-[.97] lg:w-full"
                   >
                     Approve Purchase Order
                   </button>
@@ -493,7 +491,7 @@ export default async function PurchaseOrderDetailPage({
 
                 <form
                   action={rejectPurchaseOrderAction}
-                  className="w-full space-y-2 sm:max-w-xl"
+                  className="grid min-w-0 grid-cols-1 gap-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end"
                 >
                   <input
                     type="hidden"
@@ -503,7 +501,7 @@ export default async function PurchaseOrderDetailPage({
 
                   <label
                     htmlFor="rejection_reason"
-                    className="block text-sm font-medium text-slate-700"
+                    className="block text-sm font-medium text-slate-700 sm:col-span-2"
                   >
                     Alasan Penolakan
                   </label>
@@ -515,12 +513,12 @@ export default async function PurchaseOrderDetailPage({
                     maxLength={1000}
                     rows={2}
                     placeholder="Tuliskan alasan penolakan Purchase Order..."
-                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-800 outline-none focus:border-red-500 focus:ring-2 focus:ring-red-100"
+                    className="min-h-11 w-full min-w-0 rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-800 outline-none focus:border-red-500 focus:ring-2 focus:ring-red-100 sm:col-span-2"
                   />
 
                   <button
                     type="submit"
-                    className="w-full rounded-lg bg-red-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-red-700 sm:w-auto"
+                    className="w-full rounded-lg bg-red-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-red-700 active:scale-[.97] sm:col-span-1"
                   >
                     Reject Purchase Order
                   </button>
@@ -573,7 +571,7 @@ export default async function PurchaseOrderDetailPage({
 
                 <button
                   type="submit"
-                  className="rounded-lg bg-red-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-red-700"
+                  className="rounded-lg bg-red-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-red-700 active:scale-[.97]"
                 >
                   Batalkan Purchase Order
                 </button>
@@ -678,8 +676,8 @@ export default async function PurchaseOrderDetailPage({
             </div>
 
             <div className="overflow-x-auto">
-              <table className="w-full min-w-[1050px] text-sm">
-                <thead className="bg-slate-50 text-left text-xs uppercase text-slate-500">
+              <table className="w-full min-w-[1050px] text-center text-sm">
+                <thead className="bg-slate-50 text-center text-xs uppercase text-slate-500">
                   <tr>
                     <th className="px-4 py-3">Produk</th>
                     <th className="px-4 py-3 text-right">Qty</th>
@@ -695,7 +693,7 @@ export default async function PurchaseOrderDetailPage({
                 <tbody className="divide-y divide-slate-100">
                   {order.items.map((item) => (
                     <tr key={item.id} className="hover:bg-slate-50">
-                      <td className="px-4 py-4">
+                      <td className="px-4 py-4 text-center">
                         <p className="font-medium text-slate-900">
                           {item.product?.product_name || "-"}
                         </p>
@@ -718,7 +716,7 @@ export default async function PurchaseOrderDetailPage({
                         )}
                       </td>
 
-                      <td className="px-4 py-4 text-right tabular-nums">
+                      <td className="px-4 py-4 text-center tabular-nums">
                         {formatQuantity(item.quantity)}
                       </td>
 
@@ -726,7 +724,7 @@ export default async function PurchaseOrderDetailPage({
                         {formatQuantity(item.received_quantity)}
                       </td>
 
-                      <td className="px-4 py-4 text-right font-medium tabular-nums text-amber-700">
+                      <td className="px-4 py-4 text-center font-medium tabular-nums text-amber-700">
                         {formatQuantity(
                           Math.max(
                             Number(item.quantity) -
@@ -748,7 +746,7 @@ export default async function PurchaseOrderDetailPage({
                         {formatCurrency(item.tax_amount, currency)}
                       </td>
 
-                      <td className="px-4 py-4 text-right font-semibold tabular-nums text-slate-900">
+                      <td className="px-4 py-4 text-center font-semibold tabular-nums text-slate-900">
                         {formatCurrency(item.line_total, currency)}
                       </td>
                     </tr>
@@ -824,7 +822,7 @@ export default async function PurchaseOrderDetailPage({
               </div>
             ) : (
               <div className="overflow-x-auto">
-                <table className="w-full min-w-[650px] text-sm">
+                <table className="w-full min-w-[650px] text-center text-sm">
                   <thead className="bg-slate-50 text-left text-xs uppercase text-slate-500">
                     <tr>
                       <th className="px-5 py-3">Nomor GR</th>
@@ -840,7 +838,7 @@ export default async function PurchaseOrderDetailPage({
                         key={receipt.id}
                         className="hover:bg-slate-50"
                       >
-                        <td className="px-5 py-4 font-semibold text-blue-700">
+                        <td className="px-5 py-4 text-center font-semibold text-blue-700">
                           <a
                             href={`/purchases/${id}/goods-receipts/${receipt.id}`}
                             className="hover:text-blue-900 hover:underline"
@@ -849,11 +847,11 @@ export default async function PurchaseOrderDetailPage({
                           </a>
                         </td>
 
-                        <td className="px-5 py-4 text-slate-600">
+                        <td className="px-5 py-4 text-center text-slate-600">
                           {formatDate(receipt.receipt_date)}
                         </td>
 
-                        <td className="px-5 py-4">
+                        <td className="px-5 py-4 text-center">
                           <span
                             className={`rounded-full px-3 py-1 text-xs font-semibold ${
                               receipt.status === "posted"
@@ -866,7 +864,7 @@ export default async function PurchaseOrderDetailPage({
                             {receipt.status === "posted"
                               ? "Diterima"
                               : receipt.status === "cancelled"
-                                ? "Cancelled"
+                                ? "Dibatalkan"
                                 : "Draft"}
                           </span>
                         </td>
@@ -884,7 +882,7 @@ export default async function PurchaseOrderDetailPage({
 
           {/* Ringkasan Total */}
           <section className="flex justify-end">
-            <div className="w-full rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:max-w-md sm:p-6">
+            <div className="w-full max-w-xl rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
               <h2 className="mb-4 text-lg font-semibold text-slate-900">
                 Ringkasan Pembayaran
               </h2>
@@ -909,7 +907,7 @@ export default async function PurchaseOrderDetailPage({
                 value={formatCurrency(order.shipping_cost, currency)}
               />
 
-              <div className="mt-4 flex justify-between gap-4 border-t border-slate-200 pt-4">
+              <div className="mt-4 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 border-t border-slate-200 pt-4">
                 <span className="font-semibold text-slate-900">
                   Grand Total
                 </span>

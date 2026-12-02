@@ -106,9 +106,9 @@ export default function ProductFilters({
         <div className="hexa-search-control">
           <label
             htmlFor="product-search"
-            className="sr-only"
+            className="mb-0 block text-xs font-semibold text-slate-700"
           >
-            Pencarian Produk
+            Kolom pencarian
           </label>
 
           <div className="hexa-search-input-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="product-search" type="search" value={keyword} onChange={(event) => setKeyword(event.target.value)} placeholder="SKU, barcode, nama, kategori, brand, IMEI..." maxLength={100} autoComplete="off" className="hexa-search-input"/><button type="button" aria-label="Bersihkan pencarian" title="Bersihkan pencarian" onClick={() => setKeyword("")} disabled={!keyword} className="hexa-search-reset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.64-6.36L3 8"/><path d="M3 3v5h5"/></svg></button></div>

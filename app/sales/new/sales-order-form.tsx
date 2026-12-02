@@ -65,7 +65,7 @@ export default function SalesOrderForm({customers,warehouses,variants,mode="crea
        <label className="flex min-w-0 flex-col gap-1 text-xs font-semibold">
         Produk / SKU
         <select value={item.product_variant_id} onChange={event=>update(index,"product_variant_id",event.target.value)} className="w-full min-w-0 rounded-lg border border-slate-300 bg-white p-2.5 text-sm font-normal text-slate-700 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100">
-         {availableVariants.map(option=><option key={option.id} value={option.id}>{compactSku(option.variant_sku)} · {((option.tracking_type==="imei"||option.tracking_type==="serial")?(option.unitsByWarehouse?.[warehouseId]?.length??0):(option.stockByWarehouse[warehouseId]?.available??0))} Unit</option>)}
+         {availableVariants.map(option=><option key={option.id} value={option.id}>{option.product_name} · {option.variant_name??"Standar"} · {compactSku(option.variant_sku)} · {((option.tracking_type==="imei"||option.tracking_type==="serial")?(option.unitsByWarehouse?.[warehouseId]?.length??0):(option.stockByWarehouse[warehouseId]?.available??0))} Unit</option>)}
         </select>
        </label>
        {availableVariants.length===0&&<p className="mt-2 text-xs font-medium text-amber-700">Tidak ada SKU dengan stok tersedia di warehouse ini.</p>}

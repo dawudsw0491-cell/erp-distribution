@@ -47,7 +47,6 @@ export default function SalesOrdersTable({ rows }: { rows: SalesRow[] }) {
             <th className="px-5 py-3 text-right">Nilai</th>
             <th className="px-5 py-3 text-left">Pembayaran</th>
             <th className="px-5 py-3 text-center">Status</th>
-            <th className="px-5 py-3 text-center">Aksi</th>
           </tr>
         </thead>
         <tbody>
@@ -63,9 +62,6 @@ export default function SalesOrdersTable({ rows }: { rows: SalesRow[] }) {
               <td className="border-b border-slate-200 px-5 py-4 text-slate-700">{row.payment}</td>
               <td className="border-b border-slate-200 px-5 py-4 text-center">
                 <span className={`whitespace-nowrap font-semibold ${statusStyles[row.status] ?? "text-slate-700"}`}>{statusLabels[row.status] ?? row.status}</span>
-              </td>
-              <td className="border-b border-slate-200 px-5 py-4 text-center">
-                <Link href={`/sales/${row.id}`} className="font-semibold text-blue-700 hover:underline">Detail</Link>
               </td>
             </tr>
           ))}

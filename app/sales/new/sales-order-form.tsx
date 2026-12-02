@@ -9,12 +9,12 @@ type Item={product_variant_id:string;quantity:string;unit_price:string;unit_ids:
 function compactSku(sku:string){const match=sku.match(/^([A-Z]{2,3})-(\d{6})-(\d{2})$/);return match?`${match[1].slice(0,2)}${match[2].slice(-3)}-${Number(match[3])}`:sku;}
 export default function SalesOrderForm({customers,warehouses,variants,mode="create",salesOrderId,initial}:{customers:Customer[];warehouses:Warehouse[];variants:Variant[];mode?:"create"|"edit";salesOrderId?:string;initial?:{customerId:string;warehouseId:string;orderDate:string;notes:string;paymentScheme:string;paymentDueDate:string|null;items:Item[]}}) {
  const [warehouseId,setWarehouseId]=useState(initial?.warehouseId??warehouses[0]?.id??"");
- const availableVariants=useMemo(()=>variants.filter(v=>{
+ const availableVariants=useMemo(()=>mode==="edit"?variants:variants.filter(v=>{
   const stock=v.stockByWarehouse[warehouseId];
   const tracked=v.tracking_type==="imei"||v.tracking_type==="serial";
   const availableUnits=v.unitsByWarehouse?.[warehouseId]??[];
   return (stock?.available??0)>0&&(!tracked||availableUnits.length>0);
- }),[variants,warehouseId]);
+ }),[variants,warehouseId,mode]);
  const [items,setItems]=useState<Item[]>(initial?.items?.length?initial.items:[{product_variant_id:availableVariants[0]?.id??"",quantity:"1",unit_price:"0",unit_ids:[]} ]);
  const [paymentScheme,setPaymentScheme]=useState(initial?.paymentScheme??"");
  const [paymentDueDate,setPaymentDueDate]=useState(initial?.paymentDueDate??"");

@@ -370,7 +370,7 @@ export default async function ProductDetailPage({
                 <h2 className="text-lg font-semibold text-slate-800">Varian, SKU, Spesifikasi & Garansi</h2>
                 <p className="mt-1 text-sm text-slate-500">Seluruh SKU dan spesifikasi yang melekat pada produk ini.</p>
               </div>
-              {product.is_active ? <Link href={`/products/${product.id}/variants`} className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700">Lihat & Kelola Varian</Link> : <span className="text-sm font-medium text-slate-500">Aktifkan Product dari daftar Master Product untuk mengakses SKU.</span>}
+              {product.is_active ? <Link href={`/products/${product.id}/variants`} className="hexa-master-product-primary-action rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700">Lihat & Kelola Varian</Link> : <span className="text-sm font-medium text-slate-500">Aktifkan Product dari daftar Master Product untuk mengakses SKU.</span>}
             </div>
             {productVariants && productVariants.length > 0 ? (
               <div className="mt-4 space-y-3">

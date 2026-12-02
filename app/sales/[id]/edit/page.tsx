@@ -2,6 +2,7 @@ import Link from "next/link";
 import {notFound,redirect} from "next/navigation";
 import {connection} from "next/server";
 import ErpSidebar from "@/components/layout/erp-sidebar";
+import ProductBackButton from "@/app/products/product-back-button";
 import {getAuthorizationContext} from "@/lib/auth/authorization";
 import SalesOrderForm from "../../new/sales-order-form";
 
@@ -60,7 +61,7 @@ export default async function EditSalesOrderPage({params,searchParams}:{params:P
     <ErpSidebar activePath="/sales"/>
     <main className="min-w-0 flex-1 p-4 md:p-8">
       <div className="mx-auto max-w-6xl space-y-5">
-        <Link href={`/sales/${id}`} className="text-sm font-semibold text-blue-700">← Kembali ke Detail Penjualan</Link>
+        <ProductBackButton href={`/sales/${id}`} label="Kembali ke Detail Penjualan" />
         <div><h1 className="text-2xl font-bold">Edit Draft Penjualan</h1><p className="mt-1 text-sm text-slate-600">Hanya Sales Order berstatus draft tanpa Delivery Order yang dapat diubah.</p></div>
         {notice.error&&<p className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700">Perubahan gagal: {notice.error}</p>}
         <SalesOrderForm

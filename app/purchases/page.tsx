@@ -353,7 +353,7 @@ async function PurchasesContent({
             </div>
           )}
 
-          <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <section className="grid grid-cols-1 gap-4 bg-transparent p-0 sm:grid-cols-2 lg:grid-cols-4">
             {[
               {
                 label: "Total Purchase Order",
@@ -378,7 +378,7 @@ async function PurchasesContent({
             ].map((item) => (
               <div
                 key={item.label}
-                className="purchase-summary-card rounded-xl bg-white p-5 shadow-sm"
+                className="purchase-summary-card rounded-xl border border-slate-200 bg-white p-5 shadow-sm"
               >
                 <p className="text-sm font-medium text-slate-600">
                   {item.label}

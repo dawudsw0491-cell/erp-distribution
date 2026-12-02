@@ -2695,13 +2695,14 @@ body:not(:has(.login-ambient)) .hexa-dashboard-content .hexa-dashboard-sales-bar
   box-shadow: none !important;
 }
 .hexa-dashboard-header .hexa-toolbar-datetime:hover,
-.hexa-dashboard-header .hexa-toolbar-datetime:focus-visible {
-  background: rgba(8, 197, 232, .10) !important;
-  box-shadow: none !important;
-}
+.hexa-dashboard-header .hexa-toolbar-datetime:focus,
+.hexa-dashboard-header .hexa-toolbar-datetime:focus-visible,
 .hexa-dashboard-header .hexa-toolbar-datetime:active {
-  transform: none !important;
+  background: transparent !important;
+  border: 0 !important;
+  outline: 0 !important;
   box-shadow: none !important;
+  transform: none !important;
 }
 .hexa-dashboard-header .hexa-toolbar-datetime svg {
   color: #08C5E8 !important;

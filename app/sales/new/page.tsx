@@ -1,4 +1,3 @@
-import Link from "next/link";
 import ProductBackButton from "@/app/products/product-back-button";
 import { redirect } from "next/navigation";
 import { connection } from "next/server";

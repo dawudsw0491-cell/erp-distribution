@@ -49,9 +49,9 @@ export default function LogoutButton() {
         type="button"
         onClick={handleLogout}
         disabled={isLoading}
-        className="group flex w-full items-center gap-3 rounded-lg border border-[#991B1B] bg-[#C62828] px-4 py-3 text-left text-sm font-bold text-white shadow-sm transition duration-150 hover:bg-[#B91C1C] active:translate-y-px active:scale-[.99] active:shadow-inner disabled:cursor-not-allowed disabled:opacity-50"
+        className="group flex w-full items-center gap-3 rounded-lg border border-[#991B1B] bg-[#C62828] px-4 py-3 text-left text-sm font-bold !text-white shadow-sm transition duration-150 hover:bg-[#B91C1C] active:translate-y-px active:scale-[.99] active:shadow-inner disabled:cursor-not-allowed disabled:opacity-50"
       >
-        <LogOut size={17} strokeWidth={2.5} className="text-white transition-transform group-hover:translate-x-0.5" />
+        <LogOut size={17} strokeWidth={2.5} className="!text-white transition-transform group-hover:translate-x-0.5" />
 
         {isLoading ? "Sedang Logout..." : "Logout"}
       </button>

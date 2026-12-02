@@ -20,7 +20,6 @@ type BalanceRow = {
   quarantine_quantity: number;
   damaged_quantity: number;
   repair_quantity: number;
-  on_hand_quantity: number;
   inventory_value: number;
   average_unit_cost: number;
 };
@@ -112,7 +111,6 @@ async function InventoryContent() {
           quarantine_quantity,
           damaged_quantity,
           repair_quantity,
-          on_hand_quantity,
           inventory_value,
           average_unit_cost
         `
@@ -176,7 +174,6 @@ async function InventoryContent() {
       result.quarantine += Number(row.quarantine_quantity || 0);
       result.damaged += Number(row.damaged_quantity || 0);
       result.repair += Number(row.repair_quantity || 0);
-      result.onHand += Number(row.on_hand_quantity || 0);
       result.value += Number(row.inventory_value || 0);
       return result;
     },
@@ -186,7 +183,6 @@ async function InventoryContent() {
       quarantine: 0,
       damaged: 0,
       repair: 0,
-      onHand: 0,
       value: 0,
     }
   );
@@ -236,8 +232,8 @@ async function InventoryContent() {
               description="Baris saldo Product-only yang belum direkonsiliasi."
             />
             <MetricCard
-              label="Total On Hand"
-              value={formatNumber(summary.onHand)}
+              label="Total Tersedia"
+              value={formatNumber(summary.available)}
               description="Seluruh unit dalam kategori persediaan."
             />
             <MetricCard

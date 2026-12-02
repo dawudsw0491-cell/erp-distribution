@@ -2635,3 +2635,40 @@ body:not(:has(.login-ambient)) main :is(h1.hexa-page-title, h1.hexa-primary-titl
 body:not(:has(.login-ambient)) .hexa-dashboard-title {
   gap: 0 !important;
 }
+
+
+/* ERP-wide card surface normalization:
+   remove parent cover/bleed between cards and use opaque, readable card surfaces. */
+body:not(:has(.login-ambient)) main :is(div,section,article)[class*="grid"]:has(> :is(div,section,article)[class*="rounded-"][class*="bg-"]) {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+body:not(:has(.login-ambient)) main :is(div,section,article)[class*="rounded-"][class*="bg-"]:not(button):not(a):not([role="status"]):not([role="alert"]) {
+  box-sizing: border-box !important;
+  background: #FFFFFF !important;
+  background-color: #FFFFFF !important;
+  background-image: none !important;
+  border: 1px solid #D5DFE9 !important;
+  box-shadow: 0 2px 7px rgba(16,42,67,.07) !important;
+}
+body:not(:has(.login-ambient)) main :is(div,section,article)[class*="rounded-"][class*="bg-"]:not(button):not(a):not([role="status"]):not([role="alert"])::before,
+body:not(:has(.login-ambient)) main :is(div,section,article)[class*="rounded-"][class*="bg-"]:not(button):not(a):not([role="status"]):not([role="alert"])::after {
+  background-image: none !important;
+  box-shadow: none !important;
+}
+body:not(:has(.login-ambient)) main :is(div,section,article)[class*="rounded-"][class*="bg-"]:not(button):not(a):not([role="status"]):not([role="alert"]) [class~="text-white"],
+body:not(:has(.login-ambient)) main :is(div,section,article)[class*="rounded-"][class*="bg-"]:not(button):not(a):not([role="status"]):not([role="alert"]) [class~="text-slate-50"],
+body:not(:has(.login-ambient)) main :is(div,section,article)[class*="rounded-"][class*="bg-"]:not(button):not(a):not([role="status"]):not([role="alert"]) [class~="text-blue-50"],
+body:not(:has(.login-ambient)) main :is(div,section,article)[class*="rounded-"][class*="bg-"]:not(button):not(a):not([role="status"]):not([role="alert"]) [class~="text-cyan-50"],
+body:not(:has(.login-ambient)) main :is(div,section,article)[class*="rounded-"][class*="bg-"]:not(button):not(a):not([role="status"]):not([role="alert"]) [class~="text-indigo-50"] {
+  color: #17365D !important;
+  -webkit-text-fill-color: #17365D !important;
+  opacity: 1 !important;
+  text-shadow: none !important;
+}
+body:not(:has(.login-ambient)) main :is(div,section,article)[class*="rounded-"][class*="bg-"]:not(button):not(a):not([role="status"]):not([role="alert"]) > :is(h1,h2,h3,h4,p,span,strong,label,small) {
+  opacity: 1 !important;
+  text-shadow: none !important;
+}

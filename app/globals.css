@@ -3202,3 +3202,56 @@ body:not(:has(.login-ambient)) main a.hexa-back-solid:hover {
   background: #E2E8F0 !important;
   color: #17365D !important;
 }
+
+
+/* =========================================================
+   HEXA CORE — UI CORRECTION 2026-12-02
+   Primary action contrast and unified cyan operational stat cards.
+   ========================================================= */
+
+/* Keep every label and icon inside primary action controls high-contrast.
+   This also fixes nested span text that previously retained dark-blue color. */
+body:not(:has(.login-ambient)) main :is(button,a).hexa-glass-action,
+body:not(:has(.login-ambient)) main :is(button,a).hexa-glass-action *,
+body:not(:has(.login-ambient)) main :is(button,a)[class*="bg-blue"],
+body:not(:has(.login-ambient)) main :is(button,a)[class*="bg-blue"] *,
+body:not(:has(.login-ambient)) main :is(button,a)[class*="bg-indigo"],
+body:not(:has(.login-ambient)) main :is(button,a)[class*="bg-indigo"] *,
+body:not(:has(.login-ambient)) main :is(button,a)[class*="bg-cyan"],
+body:not(:has(.login-ambient)) main :is(button,a)[class*="bg-cyan"] *,
+body:not(:has(.login-ambient)) main :is(button,a)[class*="bg-sky"],
+body:not(:has(.login-ambient)) main :is(button,a)[class*="bg-sky"] * {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}
+body:not(:has(.login-ambient)) main :is(button,a).hexa-glass-action svg,
+body:not(:has(.login-ambient)) main :is(button,a)[class*="bg-blue"] svg,
+body:not(:has(.login-ambient)) main :is(button,a)[class*="bg-indigo"] svg,
+body:not(:has(.login-ambient)) main :is(button,a)[class*="bg-cyan"] svg,
+body:not(:has(.login-ambient)) main :is(button,a)[class*="bg-sky"] svg {
+  stroke: #FFFFFF !important;
+}
+
+/* Operational summary cards: one consistent pale cyan surface and solid dark text.
+   Scope is limited to metric/stat grids so ordinary content cards remain unchanged. */
+body:not(:has(.login-ambient)) main :is(
+  .product-stat-grid,
+  .supplier-stat-grid
+) > div,
+body:not(:has(.login-ambient)) main div[class*="grid-cols-1"][class*="sm:grid-cols-3"] > div,
+body:not(:has(.login-ambient)) main div[class*="grid"][class*="sm:grid-cols-3"] > div:has(> p:first-child) {
+  border: 1px solid #B9E7F0 !important;
+  background: #DDF6FA !important;
+  background-image: none !important;
+  color: #111827 !important;
+  box-shadow: 0 3px 12px rgba(8, 75, 94, .07) !important;
+}
+body:not(:has(.login-ambient)) main :is(
+  .product-stat-grid,
+  .supplier-stat-grid
+) > div :is(p,span,strong,small,h1,h2,h3),
+body:not(:has(.login-ambient)) main div[class*="grid-cols-1"][class*="sm:grid-cols-3"] > div :is(p,span,strong,small,h1,h2,h3),
+body:not(:has(.login-ambient)) main div[class*="grid"][class*="sm:grid-cols-3"] > div:has(> p:first-child) :is(p,span,strong,small,h1,h2,h3) {
+  color: #111827 !important;
+  -webkit-text-fill-color: #111827 !important;
+}

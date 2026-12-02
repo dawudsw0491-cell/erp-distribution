@@ -6,6 +6,8 @@ import { getAuthorizationContext } from "@/lib/auth/authorization";
 import SalesOrderForm from "./sales-order-form";
 import SalesStockRealtime from "./sales-stock-realtime";
 
+export const instant = false;
+
 export const metadata={title:"Buat Penjualan | HEXA CORE ERP"};
 export default async function NewSalesPage({searchParams}:{searchParams:Promise<{error?:string}>}) {
  await connection();

@@ -90,11 +90,9 @@ function statusLabel(status: string) {
     received: "Selesai Diterima",
     cancelled: "Dibatalkan",
     rejected: "Ditolak",
-    failed: "Gagal",
-    error: "Gagal",
   };
 
-  return labels[status] ?? status;
+  return labels[status] ?? "Status tidak dikenali";
 }
 
 function statusClass(status: string) {
@@ -104,10 +102,9 @@ function statusClass(status: string) {
     approved: "bg-emerald-100 text-emerald-800",
     partially_received: "bg-amber-100 text-amber-800",
     received: "bg-green-100 text-green-800",
+    rejected: "border border-red-700 bg-red-600 text-white",
     cancelled: "border border-red-700 bg-red-600 text-white",
     rejected: "border border-red-700 bg-red-600 text-white",
-    failed: "border border-red-700 bg-red-600 text-white",
-    error: "border border-red-700 bg-red-600 text-white",
   };
 
   return classes[status] ?? "bg-slate-100 text-slate-700";
@@ -192,6 +189,7 @@ async function PurchasesContent({
     "approved",
     "partially_received",
     "received",
+    "rejected",
     "cancelled",
   ];
 
@@ -445,10 +443,10 @@ async function PurchasesContent({
             ) : (
               <>
                 <div className="overflow-x-auto">
-                  <table className="w-full text-left text-sm">
-                    <thead className="bg-slate-50 text-slate-700">
+                  <table className="w-full text-center text-sm">
+                    <thead className="bg-slate-50 text-center text-slate-700">
                       <tr>
-                        <th className="whitespace-nowrap px-5 py-4">Nomor PO</th>
+                        <th className="whitespace-nowrap px-5 py-4 text-center">Nomor PO</th>
                         <th className="whitespace-nowrap px-5 py-4">Supplier</th>
                         <th className="whitespace-nowrap px-5 py-4">Warehouse</th>
                         <th className="whitespace-nowrap px-5 py-4">Tanggal</th>
@@ -470,7 +468,7 @@ async function PurchasesContent({
                             </Link>
                           </td>
 
-                          <td className="px-5 py-4 text-slate-700">
+                          <td className="px-5 py-4 text-center text-slate-700">
                             {order.supplier?.[0]?.supplier_name ?? "-"}
                           </td>
 
@@ -478,7 +476,7 @@ async function PurchasesContent({
                             {order.warehouse?.[0]?.warehouse_name ?? "-"}
                           </td>
 
-                          <td className="whitespace-nowrap px-5 py-4 text-slate-700">
+                          <td className="whitespace-nowrap px-5 py-4 text-center text-slate-700">
                             {formatDate(order.order_date)}
                           </td>
 
@@ -488,7 +486,7 @@ async function PurchasesContent({
                               : "-"}
                           </td>
 
-                          <td className="whitespace-nowrap px-5 py-4 font-medium text-slate-800">
+                          <td className="whitespace-nowrap px-5 py-4 text-center font-medium text-slate-800">
                             {formatCurrency(Number(order.grand_total))}
                           </td>
 

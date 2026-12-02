@@ -1,4 +1,3 @@
-import Link from "next/link";
 import ProductBackButton from "@/app/products/product-back-button";
 import RealtimeFilterBar from "@/components/filters/realtime-filter-bar";
 

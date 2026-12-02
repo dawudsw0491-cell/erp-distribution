@@ -56,7 +56,7 @@ export default async function EditSalesOrderPage({params,searchParams}:{params:P
 
   return <div className="min-h-screen bg-slate-100 md:flex">
     <ErpSidebar activePath="/sales"/>
-    <main className="hexa-sales-theme min-w-0 flex-1 p-4 md:p-8">
+    <main className="min-w-0 flex-1 p-4 md:p-8">
       <div className="mx-auto max-w-6xl space-y-5">
         <Link href={`/sales/${id}`} className="text-sm font-semibold text-blue-700">← Kembali ke Detail Penjualan</Link>
         <div><h1 className="text-2xl font-bold">Edit Draft Penjualan</h1><p className="mt-1 text-sm text-slate-600">Hanya Sales Order berstatus draft tanpa Delivery Order yang dapat diubah.</p></div>

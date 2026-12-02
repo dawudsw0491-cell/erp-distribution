@@ -435,7 +435,7 @@ export default async function PurchaseOrderDetailPage({
                 "Approval Purchase Order gagal diproses."}
 
               {query.error === "reject_failed" &&
-                "Penolakan Purchase Order gagal diproses."}
+                "Pembatalan Purchase Order gagal diproses."}
 
               {query.error === "cancel_failed" &&
                 "Pembatalan Purchase Order gagal diproses."}
@@ -467,7 +467,7 @@ export default async function PurchaseOrderDetailPage({
               <p className="mt-1 text-sm text-slate-500">
                 Purchase Order ini menunggu keputusan akhir.
                 Pilih Approve untuk melanjutkan proses pembelian
-                atau Reject untuk menolaknya.
+                atau Batalkan untuk menghentikan Purchase Order ini.
               </p>
 
               <div className="mt-5 flex flex-wrap items-end gap-4">
@@ -503,7 +503,7 @@ export default async function PurchaseOrderDetailPage({
                     htmlFor="rejection_reason"
                     className="w-full text-sm font-medium text-slate-700"
                   >
-                    Alasan Penolakan
+                    Alasan Pembatalan
                   </label>
 
                   <textarea
@@ -512,7 +512,7 @@ export default async function PurchaseOrderDetailPage({
                     required
                     maxLength={1000}
                     rows={2}
-                    placeholder="Tuliskan alasan penolakan Purchase Order..."
+                    placeholder="Tuliskan alasan pembatalan Purchase Order..."
                     className="min-h-11 min-w-[240px] flex-1 rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-800 outline-none focus:border-red-500 focus:ring-2 focus:ring-red-100"
                   />
 
@@ -520,7 +520,7 @@ export default async function PurchaseOrderDetailPage({
                     type="submit"
                     className="w-auto min-w-[160px] shrink-0 rounded-lg bg-red-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-red-700 active:scale-[.97]"
                   >
-                    Reject Purchase Order
+                    Batalkan Purchase Order
                   </button>
                 </form>
               </div>

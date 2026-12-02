@@ -46,7 +46,7 @@ export default async function NewInvoicePage({searchParams}:{searchParams:Promis
  const remaining=lines.filter(line=>line.delivered>line.already_invoiced);
  const remainingValue=remaining.reduce((sum,line)=>sum+(line.delivered-line.already_invoiced)*line.unit_price,0);
 
- return <div className="min-h-screen bg-slate-100 md:flex"><ErpSidebar activePath="/sales"/><main className="hexa-sales-theme min-w-0 flex-1 p-4 md:p-8"><div className="mx-auto max-w-6xl space-y-5">
+ return <div className="min-h-screen bg-slate-100 md:flex"><ErpSidebar activePath="/sales"/><main className="min-w-0 flex-1 p-4 md:p-8"><div className="mx-auto max-w-6xl space-y-5">
   <Link href={`/sales/${salesOrder?.id??""}`} className="text-sm font-semibold text-blue-700">← Kembali ke Detail Penjualan</Link>
   <header><h1 className="text-2xl font-bold">Buat Invoice</h1><p className="mt-1 text-sm text-slate-500">Detail DO dimuat langsung dari transaksi yang dipilih.</p></header>
   <section className="rounded-xl border bg-white p-5 shadow-sm">
@@ -58,4 +58,4 @@ export default async function NewInvoicePage({searchParams}:{searchParams:Promis
   {!lines.length?null:!remaining.length?<p className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">Seluruh kuantitas DO sudah masuk invoice. Tidak ada sisa yang dapat ditagihkan.</p>:<InvoiceComposer key={order.id} deliveryOrderId={order.id} lines={remaining} paymentScheme={paymentScheme as "cash"|"bank_transfer"|"credit"} paymentDueDate={paymentDueDate}/>}
  </div></main></div>;
 }
-function PageError({message}:{message:string}){return <div className="min-h-screen bg-slate-100 md:flex"><ErpSidebar activePath="/sales"/><main className="hexa-sales-theme min-w-0 flex-1 p-6"><div className="mx-auto max-w-4xl space-y-4"><Link href="/sales" className="text-sm font-semibold text-blue-700">← Kembali ke Penjualan</Link><p role="alert" className="rounded-lg border border-red-200 bg-white p-4 text-sm text-red-700">{message}</p></div></main></div>}
+function PageError({message}:{message:string}){return <div className="min-h-screen bg-slate-100 md:flex"><ErpSidebar activePath="/sales"/><main className="min-w-0 flex-1 p-6"><div className="mx-auto max-w-4xl space-y-4"><Link href="/sales" className="text-sm font-semibold text-blue-700">← Kembali ke Penjualan</Link><p role="alert" className="rounded-lg border border-red-200 bg-white p-4 text-sm text-red-700">{message}</p></div></main></div>}

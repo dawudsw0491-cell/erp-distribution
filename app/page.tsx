@@ -46,11 +46,32 @@ async function DashboardContent() {
     canSales ? sales.supabase.from("sales_orders").select("id,sales_order_number,status,order_date,created_at").order("created_at", { ascending: false }).limit(8) : Promise.resolve({ data: null, error: null }),
     canPurchasing ? purchasing.supabase.from("purchase_orders").select("id,po_number,status,order_date,created_at").order("created_at", { ascending: false }).limit(8) : Promise.resolve({ data: null, error: null }),
     canPurchasing ? purchasing.supabase.from("goods_receipts").select("id,receipt_number,status,receipt_date,posted_at,created_at").order("created_at", { ascending: false }).limit(8) : Promise.resolve({ data: null, error: null }),
-    canInventory ? inventory.supabase.from("inventory_movements").select("id,movement_type,status,quantity_delta,source_reference_number,created_at").in("movement_type", ["transfer_in","transfer_out"]).order("created_at", { ascending: false }).limit(8) : Promise.resolve({ data: null, error: null }),
+    canInventory ? inventory.supabase.from("inventory_movements").select("id,movement_group_id,product_id,product_variant_id,warehouse_id,product_unit_id,movement_type,status,quantity_delta,inventory_status,source_reference_number,created_at").in("movement_type", ["transfer_in","transfer_out"]).order("created_at", { ascending: false }).limit(16) : Promise.resolve({ data: null, error: null }),
     canInventory ? inventory.supabase.from("stock_opname_sessions").select("id,opname_number,status,created_at,posted_at").order("created_at", { ascending: false }).limit(5) : Promise.resolve({ data: null, error: null }),
     dashboard.supabase.from("user_roles").select("roles(role_name,role_code)").eq("user_id", dashboard.user.id).maybeSingle(),
   ]);
 
+  const movementRows = (recentMovementResult.data ?? []) as {id:string;movement_group_id:string|null;product_id:string;product_variant_id:string|null;warehouse_id:string;product_unit_id:string|null;movement_type:string;status:string;quantity_delta:number|string;inventory_status:string|null;source_reference_number:string|null;created_at:string}[];
+  const movementProductIds=[...new Set(movementRows.map(row=>row.product_id).filter(Boolean))];
+  const movementVariantIds=[...new Set(movementRows.map(row=>row.product_variant_id).filter((value):value is string=>Boolean(value)))];
+  const movementWarehouseIds=[...new Set(movementRows.map(row=>row.warehouse_id).filter(Boolean))];
+  const movementUnitIds=[...new Set(movementRows.map(row=>row.product_unit_id).filter((value):value is string=>Boolean(value)))];
+  const [movementProductsResult,movementVariantsResult,movementWarehousesResult,movementUnitsResult,movementValuationsResult]=await Promise.all([
+    canInventory&&movementProductIds.length?inventory.supabase.from("products").select("id,sku,product_name").in("id",movementProductIds):Promise.resolve({data:[],error:null}),
+    canInventory&&movementVariantIds.length?inventory.supabase.from("product_variants").select("id,variant_sku,variant_name").in("id",movementVariantIds):Promise.resolve({data:[],error:null}),
+    canInventory&&movementWarehouseIds.length?inventory.supabase.from("warehouses").select("id,warehouse_code,warehouse_name").in("id",movementWarehouseIds):Promise.resolve({data:[],error:null}),
+    canInventory&&movementUnitIds.length?inventory.supabase.from("product_units").select("id,unit_code").in("id",movementUnitIds):Promise.resolve({data:[],error:null}),
+    canInventory&&movementRows.length?inventory.supabase.from("inventory_valuation_logs").select("inventory_movement_id,average_cost_before,average_cost_after,inventory_value_delta").in("inventory_movement_id",movementRows.map(row=>row.id)):Promise.resolve({data:[],error:null}),
+  ]);
+  const movementUnitCodes=(movementUnitsResult.data??[]) as {id:string;unit_code:string}[];
+  const movementUnitCodeMap=new Map(movementUnitCodes.map(row=>[row.id,row.unit_code]));
+  const movementIdentifierResult=canInventory&&movementUnitIds.length?await inventory.supabase.from("product_unit_identifiers").select("product_unit_id,identifier_type,identifier_value").in("product_unit_id",movementUnitIds):{data:[],error:null};
+  const movementIdentifierMap=new Map<string,string[]>();
+  for(const identifier of (movementIdentifierResult.data??[]) as {product_unit_id:string;identifier_type:string;identifier_value:string}[]){const list=movementIdentifierMap.get(identifier.product_unit_id)??[];list.push(identifier.identifier_type+": "+identifier.identifier_value);movementIdentifierMap.set(identifier.product_unit_id,list);}
+  const movementProductMap=new Map(((movementProductsResult.data??[]) as {id:string;sku:string;product_name:string}[]).map(row=>[row.id,row]));
+  const movementVariantMap=new Map(((movementVariantsResult.data??[]) as {id:string;variant_sku:string;variant_name:string}[]).map(row=>[row.id,row]));
+  const movementWarehouseMap=new Map(((movementWarehousesResult.data??[]) as {id:string;warehouse_code:string;warehouse_name:string}[]).map(row=>[row.id,row]));
+  const movementValuationMap=new Map(((movementValuationsResult.data??[]) as {inventory_movement_id:string;average_cost_before:number|string;average_cost_after:number|string;inventory_value_delta:number|string}[]).map(row=>[row.inventory_movement_id,row]));
   const products = (productResult.data ?? []) as Product[];
   const rawBalances = (balanceResult.data ?? []) as Balance[];
   const balanceWarehouseIds = Array.from(new Set(rawBalances.map((row) => row.warehouse_id).filter(Boolean)));
@@ -133,14 +154,31 @@ async function DashboardContent() {
       kind: "receipt" as const,
     })),
   ];
-  notificationRows.push(...((recentMovementResult.data ?? []) as {id:string;movement_type:string;status:string;quantity_delta:number|string;source_reference_number:string|null;created_at:string}[]).map((row) => ({
-    id: "movement-" + row.id,
-    title: (row.movement_type === "transfer_in" ? "Perpindahan barang masuk" : "Perpindahan barang keluar"),
-    detail: (row.source_reference_number || "Transfer persediaan") + " · " + Number(row.quantity_delta || 0) + " unit · " + row.status,
-    date: row.created_at,
-    href: "/inventory/transfers",
-    kind: "movement" as const,
-  })));
+  const movementGroups=new Map<string,{out?:typeof movementRows[number];in?:typeof movementRows[number]}>();
+  for(const row of movementRows){if(!row.movement_group_id)continue;const group=movementGroups.get(row.movement_group_id)??{};if(row.movement_type==="transfer_out")group.out=row;else if(row.movement_type==="transfer_in")group.in=row;movementGroups.set(row.movement_group_id,group);}
+  notificationRows.push(...Array.from(movementGroups.entries()).flatMap(([groupId,pair])=>{
+    const row=pair.out??pair.in;if(!row)return [];
+    const product=movementProductMap.get(row.product_id),variant=row.product_variant_id?movementVariantMap.get(row.product_variant_id):undefined;
+    const source=pair.out?movementWarehouseMap.get(pair.out.warehouse_id):undefined,destination=pair.in?movementWarehouseMap.get(pair.in.warehouse_id):undefined;
+    const qty=Math.abs(Number(row.quantity_delta||0)),unitId=row.product_unit_id;
+    const identifiers=unitId?movementIdentifierMap.get(unitId)??[]:[];
+    const unitCost=pair.out?movementValuationMap.get(pair.out.id)?.average_cost_before:undefined;
+    const unitCode=unitId?movementUnitCodeMap.get(unitId):undefined;
+    const details=[
+      {label:"Nomor transfer",value:row.source_reference_number||groupId},
+      {label:"Gudang asal",value:source?source.warehouse_code+" · "+source.warehouse_name:"Tidak tersedia"},
+      {label:"Gudang tujuan",value:destination?destination.warehouse_code+" · "+destination.warehouse_name:"Tidak tersedia"},
+      {label:"Produk",value:[product?.sku,product?.product_name].filter(Boolean).join(" · ")||"Tidak tersedia"},
+      {label:"SKU / Varian",value:[variant?.variant_sku,variant?.variant_name].filter(Boolean).join(" · ")||"Tidak tersedia"},
+      {label:"Kuantitas dipindahkan",value:qty.toLocaleString("id-ID")+" unit"},
+      {label:"IMEI / Serial",value:identifiers.length?identifiers.join(", "):(unitCode||"Tidak ada unit serial individual")},
+      {label:"Harga pokok per unit",value:unitCost!==undefined?money(Number(unitCost)):"Tidak tersedia pada catatan valuasi"},
+      {label:"Total nilai perpindahan",value:unitCost!==undefined?money(Number(unitCost)*qty):"Tidak tersedia pada catatan valuasi"},
+      {label:"Status persediaan",value:row.inventory_status||"Tidak tersedia"},
+      {label:"Status transfer",value:row.status},
+    ];
+    return [{id:"movement-"+groupId,title:"Perpindahan stok · "+(row.source_reference_number||groupId),detail:qty.toLocaleString("id-ID")+" unit · "+row.status,date:row.created_at,href:"/inventory/transfers",kind:"movement" as const,details}];
+  }));
   notificationRows.push(...((recentOpnameResult.data ?? []) as {id:string;opname_number:string;status:string;created_at:string;posted_at:string|null}[]).map((row) => ({
     id: "opname-" + row.id,
     title: "Aktivitas Stock Opname · " + row.opname_number,

@@ -2,6 +2,7 @@ import Link from "next/link";
 import {redirect} from "next/navigation";
 import {connection} from "next/server";
 import ErpSidebar from "@/components/layout/erp-sidebar";
+import ProductBackButton from "@/app/products/product-back-button";
 import {getAuthorizationContext} from "@/lib/auth/authorization";
 import InvoiceComposer from "../invoice-composer";
 
@@ -47,7 +48,7 @@ export default async function NewInvoicePage({searchParams}:{searchParams:Promis
  const remainingValue=remaining.reduce((sum,line)=>sum+(line.delivered-line.already_invoiced)*line.unit_price,0);
 
  return <div className="min-h-screen bg-slate-100 md:flex"><ErpSidebar activePath="/sales"/><main className="min-w-0 flex-1 p-4 md:p-8"><div className="mx-auto max-w-6xl space-y-5">
-  <Link href={`/sales/${salesOrder?.id??""}`} className="text-sm font-semibold text-blue-700">← Kembali ke Detail Penjualan</Link>
+  <ProductBackButton href={`/sales/${salesOrder?.id??""}`} label="Kembali ke Detail Penjualan" />
   <header><h1 className="text-2xl font-bold">Buat Invoice</h1><p className="mt-1 text-sm text-slate-500">Detail DO dimuat langsung dari transaksi yang dipilih.</p></header>
   <section className="rounded-xl border bg-white p-5 shadow-sm">
    <div className="flex flex-wrap items-start justify-between gap-3 border-b pb-4"><div><p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Delivery Order</p><h2 className="mt-1 text-xl font-bold">{order.delivery_order_number}</h2><p className="text-sm text-slate-500">{order.delivery_date} · Sales Order {salesOrder?.sales_order_number??"—"}</p></div><span className="rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">Posted / Selesai</span></div>

@@ -2844,3 +2844,168 @@ body:not(:has(.login-ambient)) main :is(input[type="search"], input[name="q"], i
     max-width: 100% !important;
   }
 }
+
+
+/* Shared compact search component: right-aligned above list tables. */
+body:not(:has(.login-ambient)) main .hexa-list-search-toolbar {
+  display: flex !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  align-items: flex-end !important;
+  justify-content: flex-end !important;
+  gap: 12px !important;
+  margin: 0 0 12px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+body:not(:has(.login-ambient)) main .hexa-list-search-filters {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: flex-end !important;
+  gap: 10px !important;
+  margin-right: auto !important;
+}
+body:not(:has(.login-ambient)) main .hexa-list-filter-control {
+  display: flex;
+  min-width: 150px;
+  flex-direction: column;
+  gap: 5px;
+  color: #334155;
+  font-size: 12px;
+  font-weight: 600;
+}
+body:not(:has(.login-ambient)) main .hexa-list-filter-control select,
+body:not(:has(.login-ambient)) main .hexa-search-filter {
+  box-sizing: border-box;
+  height: 38px;
+  min-width: 150px;
+  border: 1px solid #D5DFE9;
+  border-radius: 8px;
+  background: #FFFFFF;
+  padding: 0 11px;
+  color: #24364B;
+  font-size: 13px;
+}
+body:not(:has(.login-ambient)) main .hexa-search-control {
+  display: flex !important;
+  width: min(360px, 100%) !important;
+  min-width: 240px !important;
+  flex-direction: column !important;
+  gap: 5px !important;
+  margin-left: auto !important;
+  color: #334155;
+  font-size: 12px;
+  font-weight: 600;
+}
+body:not(:has(.login-ambient)) main .hexa-search-input-wrap {
+  position: relative;
+  display: flex;
+  width: 100%;
+  align-items: center;
+}
+body:not(:has(.login-ambient)) main .hexa-search-input-wrap > svg:first-child {
+  position: absolute;
+  left: 10px;
+  z-index: 1;
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: #64748B;
+  stroke-width: 1.8;
+  pointer-events: none;
+}
+body:not(:has(.login-ambient)) main :is(input.hexa-search-input, input.hexa-search-field) {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  height: 38px !important;
+  min-height: 38px !important;
+  border: 1px solid #D5DFE9 !important;
+  border-radius: 9px !important;
+  background-color: #FFFFFF !important;
+  padding: 0 42px 0 34px !important;
+  color: #24364B !important;
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  outline: none !important;
+}
+body:not(:has(.login-ambient)) main :is(input.hexa-search-input, input.hexa-search-field):focus {
+  border-color: #7CA6D4 !important;
+  box-shadow: 0 0 0 2px rgba(7,86,165,.09) !important;
+}
+body:not(:has(.login-ambient)) main .hexa-search-reset,
+body:not(:has(.login-ambient)) main .hexa-search-reset-link {
+  display: inline-flex !important;
+  width: 38px !important;
+  min-width: 38px !important;
+  height: 38px !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border: 1px solid #D5DFE9 !important;
+  border-radius: 9px !important;
+  background: #E8EEF5 !important;
+  color: #17365D !important;
+  padding: 0 !important;
+  text-decoration: none !important;
+}
+body:not(:has(.login-ambient)) main .hexa-search-reset svg,
+body:not(:has(.login-ambient)) main .hexa-search-reset-link svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+}
+body:not(:has(.login-ambient)) main .hexa-search-reset:disabled {
+  opacity: .45;
+  cursor: default;
+}
+body:not(:has(.login-ambient)) main .hexa-server-search-form {
+  display: flex !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  align-items: flex-end !important;
+  justify-content: flex-end !important;
+  gap: 10px !important;
+  flex-wrap: wrap;
+}
+body:not(:has(.login-ambient)) main .hexa-server-search-form > input.hexa-search-input {
+  width: min(360px, 100%) !important;
+}
+body:not(:has(.login-ambient)) main .hexa-warehouse-search {
+  width: 100% !important;
+}
+body:not(:has(.login-ambient)) main .hexa-warehouse-search .hexa-server-search-form {
+  justify-content: flex-end !important;
+}
+body:not(:has(.login-ambient)) main .hexa-server-search-form select {
+  height: 38px !important;
+  min-width: 150px !important;
+  border-radius: 8px !important;
+  font-size: 13px !important;
+}
+body:not(:has(.login-ambient)) main .hexa-search-pending {
+  min-height: 0;
+  font-size: 10px;
+  font-weight: 400;
+  color: #64748B;
+}
+@media (max-width: 639px) {
+  body:not(:has(.login-ambient)) main .hexa-list-search-toolbar {
+    align-items: stretch !important;
+    flex-direction: column-reverse !important;
+  }
+  body:not(:has(.login-ambient)) main .hexa-search-control,
+  body:not(:has(.login-ambient)) main .hexa-server-search-form > input.hexa-search-input {
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+  body:not(:has(.login-ambient)) main .hexa-list-search-filters {
+    width: 100%;
+    margin-right: 0 !important;
+  }
+}

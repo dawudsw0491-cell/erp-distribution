@@ -1,166 +1,60 @@
 "use client";
 
 import { useEffect, useState, useTransition } from "react";
-import {
-  usePathname,
-  useRouter,
-  useSearchParams,
-} from "next/navigation";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 
-export type RealtimeFilterOption = {
-  value: string;
-  label: string;
-};
+export type RealtimeFilterOption = { value: string; label: string };
+export type RealtimeFilterDefinition = { param: string; label: string; initialValue: string; options: RealtimeFilterOption[] };
+type RealtimeFilterBarProps = { initialKeyword: string; searchLabel: string; searchPlaceholder: string; filters: RealtimeFilterDefinition[]; helperText?: string };
 
-export type RealtimeFilterDefinition = {
-  param: string;
-  label: string;
-  initialValue: string;
-  options: RealtimeFilterOption[];
-};
-
-type RealtimeFilterBarProps = {
-  initialKeyword: string;
-  searchLabel: string;
-  searchPlaceholder: string;
-  filters: RealtimeFilterDefinition[];
-  helperText?: string;
-};
-
-export default function RealtimeFilterBar({
-  initialKeyword,
-  searchLabel,
-  searchPlaceholder,
-  filters,
-  helperText = "Hasil diperbarui otomatis saat pencarian atau filter berubah.",
-}: RealtimeFilterBarProps) {
+export default function RealtimeFilterBar({ initialKeyword, searchLabel, searchPlaceholder, filters }: RealtimeFilterBarProps) {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const [isPending, startTransition] = useTransition();
-
   const filterParamsKey = filters.map((filter) => filter.param).join("|");
-
   const [keyword, setKeyword] = useState(initialKeyword);
-  const [filterValues, setFilterValues] = useState<Record<string, string>>(
-    () =>
-      Object.fromEntries(
-        filters.map((filter) => [filter.param, filter.initialValue])
-      )
-  );
+  const [filterValues, setFilterValues] = useState<Record<string, string>>(() => Object.fromEntries(filters.map((filter) => [filter.param, filter.initialValue])));
 
-  // The parent keys this component from the URL-backed filter state.
-  // This avoids effect-driven state updates while keeping Back/Forward in sync.
-
-  // Update the query after a short debounce; no submit or reset button is needed.
   useEffect(() => {
     const normalizedKeyword = keyword.trim();
     const filterParams = filterParamsKey ? filterParamsKey.split("|") : [];
-
-    const urlAlreadyMatches =
-      (searchParams.get("q") ?? "") === normalizedKeyword &&
-      filterParams.every(
-        (param) =>
-          (searchParams.get(param) ?? "") === (filterValues[param] ?? "")
-      );
-
+    const urlAlreadyMatches = (searchParams.get("q") ?? "") === normalizedKeyword && filterParams.every((param) => (searchParams.get(param) ?? "") === (filterValues[param] ?? ""));
     if (urlAlreadyMatches) return;
-
     const timeout = window.setTimeout(() => {
       const params = new URLSearchParams();
-
-      if (normalizedKeyword) {
-        params.set("q", normalizedKeyword);
-      }
-
+      if (normalizedKeyword) params.set("q", normalizedKeyword);
       for (const param of filterParams) {
         const value = (filterValues[param] ?? "").trim();
-
-        if (value) {
-          params.set(param, value);
-        }
+        if (value) params.set(param, value);
       }
-
       params.set("page", "1");
-
-      startTransition(() => {
-        router.replace(pathname + "?" + params.toString(), {
-          scroll: false,
-        });
-      });
+      startTransition(() => router.replace(pathname + "?" + params.toString(), { scroll: false }));
     }, 350);
-
     return () => window.clearTimeout(timeout);
-  }, [
-    keyword,
-    filterValues,
-    filterParamsKey,
-    pathname,
-    router,
-    searchParams,
-  ]);
+  }, [keyword, filterValues, filterParamsKey, pathname, router, searchParams]);
 
   return (
-    <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-      <div className="mb-4">
-        <h2 className="font-semibold text-slate-900">
-          Pencarian dan Filter
-        </h2>
-        <p className="mt-1 text-sm text-slate-600">{helperText}</p>
-      </div>
-
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-        <div className={filters.length === 1 ? "md:col-span-2" : ""}>
-          <label
-            htmlFor="realtime-filter-search"
-            className="mb-2 block text-sm font-medium text-slate-700"
-          >
-            {searchLabel}
-          </label>
-          <input
-            id="realtime-filter-search"
-            type="search"
-            value={keyword}
-            onChange={(event) => setKeyword(event.target.value)}
-            maxLength={100}
-            autoComplete="off"
-            placeholder={searchPlaceholder}
-            className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm outline-none placeholder:text-slate-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
-          />
-        </div>
-
+    <section className="hexa-list-search-toolbar">
+      <div className="hexa-list-search-filters">
         {filters.map((filter) => (
-          <div key={filter.param}>
-            <label
-              htmlFor={"realtime-filter-" + filter.param}
-              className="mb-2 block text-sm font-medium text-slate-700"
-            >
-              {filter.label}
-            </label>
-            <select
-              id={"realtime-filter-" + filter.param}
-              value={filterValues[filter.param] ?? ""}
-              onChange={(event) =>
-                setFilterValues((current) => ({
-                  ...current,
-                  [filter.param]: event.target.value,
-                }))
-              }
-              className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
-            >
-              {filter.options.map((option) => (
-                <option key={option.value} value={option.value}>
-                  {option.label}
-                </option>
-              ))}
+          <label key={filter.param} className="hexa-list-filter-control">
+            <span>{filter.label}</span>
+            <select id={"realtime-filter-" + filter.param} value={filterValues[filter.param] ?? ""} onChange={(event) => setFilterValues((current) => ({ ...current, [filter.param]: event.target.value }))}>
+              {filter.options.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
             </select>
-          </div>
+          </label>
         ))}
       </div>
-
-      <p className="mt-3 text-xs text-slate-500" aria-live="polite">
-        {isPending ? "Memperbarui hasil..." : "Pencarian otomatis aktif"}
-      </p>
+      <div className="hexa-search-control">
+        <label htmlFor="realtime-filter-search">{searchLabel || "Kolom pencarian"}</label>
+        <div className="hexa-search-input-wrap">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+          <input id="realtime-filter-search" type="search" value={keyword} onChange={(event) => setKeyword(event.target.value)} maxLength={100} autoComplete="off" placeholder={searchPlaceholder} />
+          <button type="button" aria-label="Bersihkan pencarian" title="Bersihkan pencarian" onClick={() => setKeyword("")} disabled={!keyword} className="hexa-search-reset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.64-6.36L3 8"/><path d="M3 3v5h5"/></svg></button>
+        </div>
+        <span className="hexa-search-pending" aria-live="polite">{isPending ? "Memperbarui hasil..." : ""}</span>
+      </div>
     </section>
   );
 }

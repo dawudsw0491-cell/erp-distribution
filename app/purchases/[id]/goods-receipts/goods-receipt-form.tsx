@@ -632,7 +632,7 @@ export default function GoodsReceiptForm({
 
         <button
           type="submit"
-          className="rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-700"
+          className="rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-700 active:scale-[.97]"
         >
           Create Goods Receipt Draft
         </button>

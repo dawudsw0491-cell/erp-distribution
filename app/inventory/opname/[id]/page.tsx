@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { connection } from "next/server";
 
 import ErpSidebar from "@/components/layout/erp-sidebar";
+import ProductBackButton from "@/app/products/product-back-button";
 import { getAuthorizationContext } from "@/lib/auth/authorization";
 import BulkQuantityCountTable from "./BulkQuantityCountTable";
 import UnitCountForm from "./UnitCountForm";
@@ -251,12 +252,7 @@ async function StockOpnameDetailContent({
               Anda tidak memiliki permission untuk melihat Stock Opname.
             </p>
 
-            <Link
-              href="/inventory"
-              className="mt-6 inline-block rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white"
-            >
-              Kembali ke Inventory
-            </Link>
+            <ProductBackButton href="/inventory" label="Kembali ke Inventory" />
           </div>
         </main>
       </div>
@@ -317,12 +313,7 @@ async function StockOpnameDetailContent({
               untuk membacanya.
             </p>
 
-            <Link
-              href="/inventory/opname"
-              className="mt-5 inline-block rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white"
-            >
-              Kembali ke Daftar Stock Opname
-            </Link>
+            <ProductBackButton href="/inventory/opname" label="Kembali ke Daftar Stock Opname" />
           </div>
         </main>
       </div>
@@ -702,9 +693,7 @@ async function StockOpnameDetailContent({
           {/* HEADER */}
           <header>
             <div className="flex flex-wrap items-center gap-3">
-              <Link href="/inventory/opname" aria-label="Kembali ke Daftar Stock Opname" className="hexa-back-glass">
-                Back
-              </Link>
+              <ProductBackButton href="/inventory/opname" label="Kembali ke Daftar Stock Opname" />
               <span className="text-sm font-medium text-slate-600">Detail Stock Opname</span>
             </div>
 

@@ -319,7 +319,7 @@ function SaveProductButton() {
       type="submit"
       disabled={pending}
       aria-live="polite"
-      className="inline-flex min-w-36 items-center justify-center gap-2 rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-700 disabled:cursor-wait disabled:opacity-70"
+      className="hexa-master-product-primary-action inline-flex min-w-36 items-center justify-center gap-2 rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-700 disabled:cursor-wait disabled:opacity-70"
     >
       {pending ? (
         <>

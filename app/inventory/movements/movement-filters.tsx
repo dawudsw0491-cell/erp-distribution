@@ -189,8 +189,8 @@ export default function MovementFilters({
         )}
       </div>
 
-      <div className="hexa-list-search-filters">
-        <div>
+      <div className="hexa-list-search-filters hexa-movement-search-layout">
+        <div className="hexa-search-control">
           <label
             htmlFor="movement-search"
             className="sr-only"

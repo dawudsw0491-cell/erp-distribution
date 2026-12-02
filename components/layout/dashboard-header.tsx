@@ -68,7 +68,7 @@ export default function DashboardHeader({profileName,roleName,notifications}:Pro
           </div>
         </div>
         <div className="flex flex-wrap items-center justify-end gap-2">
-          <div className="relative">
+          <div className="relative order-3">
             <button type="button" onClick={()=>{const opening=panel!=="notifications";setPanel(opening?"notifications":null);if(opening)router.refresh();}} aria-expanded={panel==="notifications"} aria-label="Buka notifikasi aktivitas operasional" className="hexa-toolbar-button hexa-toolbar-notification relative flex h-10 w-10 items-center justify-center rounded-xl text-white transition active:scale-95">
               <Bell size={18}/>{unreadCount>0&&<span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#08C5E8] px-1 text-[9px] font-extrabold text-[#071D36]">{unreadCount>9?"9+":unreadCount}</span>}
             </button>
@@ -79,20 +79,17 @@ export default function DashboardHeader({profileName,roleName,notifications}:Pro
               <div className="bg-[#F7FAFC] px-4 py-2 text-[10px] text-slate-500">Klik aktivitas untuk membaca rincian. Tidak ada pengalihan halaman.</div>
             </div>}
           </div>
-          <div className="relative">
+          <div className="relative order-1">
             <button type="button" onClick={()=>setPanel(panel==="account"?null:"account")} aria-expanded={panel==="account"} className="hexa-toolbar-account flex h-[42px] items-center gap-2 rounded-xl px-3 text-left text-white transition active:scale-[.98]"><span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#0879C9] text-white"><UserRound size={16}/></span><span className="min-w-[82px] leading-tight"><span className="block max-w-[125px] truncate text-[10px] font-bold">{shortName}</span><span className="block text-[10px] font-semibold text-[#B9D8EC]">{roleName}</span></span><ChevronDown size={14} className={"transition-transform "+(panel==="account"?"rotate-180":"")}/></button>
             {panel==="account"&&<div className="absolute right-0 top-full z-[90] mt-2 w-60 overflow-hidden rounded-xl border border-[#D8E3EC] bg-white py-1 text-[#071D36] shadow-2xl"><div className="border-b border-slate-100 px-4 py-3"><p className="text-xs font-extrabold text-[#071D36]">{shortName}</p><p className="text-[11px] font-semibold text-[#36536D]">{roleName}</p></div><Link href="/users" onClick={close} className="flex items-center gap-2 px-4 py-3 text-xs font-semibold hover:bg-[#F2F7FA]"><Users size={15} className="text-[#0756A5]"/>Kelola User & Role</Link><Link href="/users/new" onClick={close} className="flex items-center gap-2 px-4 py-3 text-xs font-semibold hover:bg-[#F2F7FA]"><UserPlus size={15} className="text-[#0799B8]"/>Tambah User</Link><div className="px-3 pb-3"><LogoutButton/></div></div>}
           </div>
-                  <div className="relative">
-            <div className="group relative">
-            <button type="button" onClick={()=>setPanel(panel==="datetime"?null:"datetime")} aria-expanded={panel==="datetime"} aria-label={`Tanggal dan waktu: ${fullDateTimeText}. Klik untuk membuka kalender dan jam.`} title={fullDateTimeText} className="hexa-toolbar-datetime flex min-h-[42px] items-center gap-3 rounded-xl px-3 py-2 transition active:scale-[.98]">
+                  <div className="relative order-2" onMouseEnter={()=>setPanel("datetime")} onMouseLeave={()=>setPanel(null)}>
+            <div className="relative">
+            <button type="button" onClick={()=>setPanel("datetime")} aria-expanded={panel==="datetime"} aria-label={`Tanggal dan waktu: ${fullDateTimeText}. Klik untuk membuka kalender dan jam.`} title={fullDateTimeText} className="hexa-toolbar-datetime flex min-h-[42px] items-center gap-3 rounded-xl px-3 py-2 transition active:scale-[.98]">
               <span className="flex items-center gap-2"><CalendarDays size={16}/><span className="text-xs font-bold">{dateText}</span></span>
               <span className="h-5 w-px bg-[#6D91AD]/60"/>
               <span className="flex items-center gap-2"><Clock3 size={16}/><span className="text-xs font-bold tabular-nums">{timeText}</span><span className="text-[10px] font-semibold">WIB</span></span>
             </button>
-            <div role="tooltip" className="pointer-events-none invisible absolute right-0 top-full z-[95] mt-2 whitespace-nowrap rounded-lg border border-[#D8E3EC] bg-[#071D36] px-3 py-2 text-xs font-semibold text-white opacity-0 shadow-xl transition-opacity duration-150 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
-              {fullDateTimeText}
-            </div>
             {panel==="datetime"&&now&&<div className="absolute right-0 top-full z-[90] mt-2 grid w-[min(92vw,620px)] grid-cols-1 gap-4 rounded-xl border border-[#D8E3EC] bg-white p-4 text-[#071D36] shadow-2xl sm:grid-cols-[minmax(0,1fr)_220px]">
               <CalendarPanel now={now}/>
               <div className="flex flex-col items-center justify-center rounded-lg bg-[#F7FAFC] p-3">

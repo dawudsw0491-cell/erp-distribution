@@ -347,9 +347,6 @@ export default async function ReportsPage({
             >
               Terapkan Periode
             </button>
-            <p className="text-xs text-slate-500">
-              Periode menggunakan zona waktu Asia/Jakarta. Maksimal 100 dokumen per sumber.
-            </p>
           </form>
 
           <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
@@ -409,13 +406,13 @@ export default async function ReportsPage({
               <EmptyState message="Tidak ada Purchase Order pada periode dan warehouse yang dapat diakses." />
             ) : (
               <div className="overflow-x-auto">
-                <table className="w-full min-w-[640px] text-left text-sm">
+                <table className="w-full min-w-[640px] text-center text-sm">
                   <thead className="border-b border-slate-200 text-xs uppercase text-slate-500">
                     <tr>
                       <th className="px-3 py-3">Nomor PO</th>
                       <th className="px-3 py-3">Tanggal</th>
                       <th className="px-3 py-3">Status</th>
-                      <th className="px-3 py-3 text-right">Nilai</th>
+                      <th className="px-3 py-3">Nilai</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100">
@@ -424,7 +421,7 @@ export default async function ReportsPage({
                         <td className="px-3 py-3 font-medium text-slate-900">{row.po_number}</td>
                         <td className="px-3 py-3 text-slate-600">{formatDate(row.order_date)}</td>
                         <td className="px-3 py-3 text-slate-600">{row.status}</td>
-                        <td className="px-3 py-3 text-right tabular-nums text-slate-900">{formatCurrency(row.grand_total)}</td>
+                        <td className="px-3 py-3 tabular-nums text-slate-900">{formatCurrency(row.grand_total)}</td>
                       </tr>
                     ))}
                   </tbody>

@@ -102,7 +102,7 @@ export default function ProductFilters({
         </p>
       </div>
 
-      <div className="hexa-list-search-filters">
+      <div className="hexa-list-search-filters hexa-product-search-layout">
         <div className="hexa-search-control">
           <label
             htmlFor="product-search"

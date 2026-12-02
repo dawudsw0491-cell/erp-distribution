@@ -8,15 +8,14 @@ import { getAuthorizationContext } from "@/lib/auth/authorization";
 export const metadata={title:"Penjualan | HEXA CORE ERP",description:"Pengelolaan Sales Order dan Delivery Order"};
 
 const labels:Record<string,string>={draft:"Draft",confirmed:"Dikonfirmasi",partially_delivered:"Terkirim Sebagian",delivered:"Selesai",cancelled:"Dibatalkan"};
-const money=(v:number|string|null)=>new Intl.NumberFormat("id-ID",{style:"currency",currency:"IDR",maximumFractionDigits:0}).format(Number(v??0));
-const date=(v:string)=>new Intl.DateTimeFormat("id-ID",{day:"2-digit",month:"short",year:"numeric"}).format(new Date(v));
 
 export default async function SalesPage({searchParams}:{searchParams:Promise<{q?:string;status?:string;page?:string;error?:string}>}) {
   await connection();
   const {supabase,user,profile,authorized}=await getAuthorizationContext("sales.view");
   if(!user) redirect("/login");
   if(!profile||!authorized) return <div className="min-h-screen bg-slate-100 md:flex"><ErpSidebar activePath="/sales"/><main className="p-8">Akses penjualan ditolak.</main></div>;
-  const params=await searchParams, q=(params.q??"").trim().replace(/[,%()]/g,"").slice(0,80);
+  const params=await searchParams;
+  const q=(params.q??"").trim().replace(/[,%()]/g,"").slice(0,80);
   const pageSize=50, requestedPage=Number.parseInt(params.page??"1",10);
   const page=Number.isSafeInteger(requestedPage)&&requestedPage>0?requestedPage:1;
   const allowed=["draft","confirmed","partially_delivered","delivered","cancelled"];

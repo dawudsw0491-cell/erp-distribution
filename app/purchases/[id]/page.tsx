@@ -883,40 +883,38 @@ export default async function PurchaseOrderDetailPage({
 
           {/* Ringkasan Total */}
           <section className="flex justify-end">
-            <div className="w-full max-w-xl rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
-              <h2 className="mb-4 text-lg font-semibold text-slate-900">
+            <div className="w-full max-w-xl overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+              <h2 className="px-5 py-4 text-lg font-semibold text-slate-900">
                 Ringkasan Pembayaran
               </h2>
-
-              <DetailRow
-                label="Subtotal"
-                value={formatCurrency(order.subtotal, currency)}
-              />
-
-              <DetailRow
-                label="Total Diskon"
-                value={formatCurrency(order.discount_amount, currency)}
-              />
-
-              <DetailRow
-                label="Total Pajak"
-                value={formatCurrency(order.tax_amount, currency)}
-              />
-
-              <DetailRow
-                label="Biaya Pengiriman"
-                value={formatCurrency(order.shipping_cost, currency)}
-              />
-
-              <div className="mt-4 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 border-t border-slate-200 pt-4">
-                <span className="font-semibold text-slate-900">
-                  Grand Total
-                </span>
-
-                <span className="text-lg font-bold text-blue-700">
-                  {formatCurrency(order.grand_total, currency)}
-                </span>
-              </div>
+              <table className="w-full table-fixed text-sm">
+                <colgroup>
+                  <col className="w-[55%]" />
+                  <col className="w-[45%]" />
+                </colgroup>
+                <tbody>
+                  <tr className="border-t border-slate-100">
+                    <th scope="row" className="px-5 py-3 text-left font-normal text-slate-600">Subtotal</th>
+                    <td className="px-5 py-3 text-right tabular-nums text-slate-900">{formatCurrency(order.subtotal, currency)}</td>
+                  </tr>
+                  <tr className="border-t border-slate-100">
+                    <th scope="row" className="px-5 py-3 text-left font-normal text-slate-600">Total Diskon</th>
+                    <td className="px-5 py-3 text-right tabular-nums text-slate-900">{formatCurrency(order.discount_amount, currency)}</td>
+                  </tr>
+                  <tr className="border-t border-slate-100">
+                    <th scope="row" className="px-5 py-3 text-left font-normal text-slate-600">Total Pajak</th>
+                    <td className="px-5 py-3 text-right tabular-nums text-slate-900">{formatCurrency(order.tax_amount, currency)}</td>
+                  </tr>
+                  <tr className="border-t border-slate-100">
+                    <th scope="row" className="px-5 py-3 text-left font-normal text-slate-600">Biaya Pengiriman</th>
+                    <td className="px-5 py-3 text-right tabular-nums text-slate-900">{formatCurrency(order.shipping_cost, currency)}</td>
+                  </tr>
+                  <tr className="border-t border-slate-200 bg-slate-50">
+                    <th scope="row" className="px-5 py-4 text-left font-bold text-slate-900">Grand Total</th>
+                    <td className="px-5 py-4 text-right text-base font-extrabold tabular-nums text-[#0756A5]">{formatCurrency(order.grand_total, currency)}</td>
+                  </tr>
+                </tbody>
+              </table>
             </div>
           </section>
 

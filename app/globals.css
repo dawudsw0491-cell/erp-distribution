@@ -2826,3 +2826,21 @@ body:not(:has(.login-ambient)) main form:has(input[placeholder*="Cari"]) button[
 body:not(:has(.login-ambient)) main form:has(input[placeholder*="Cari"]) button[data-action="search"] {
   display: none !important;
 }
+
+
+/* ERP search field sizing standard: Master Pelanggan is the reference (24rem / sm:max-w-sm). */
+body:not(:has(.login-ambient)) main :is(input[type="search"], input[name="q"], input[id*="search"], input[placeholder*="Cari"]) {
+  box-sizing: border-box !important;
+  width: 24rem !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  min-height: 38px !important;
+  padding: .5rem .75rem !important;
+  font-size: .875rem !important;
+}
+@media (max-width: 639px) {
+  body:not(:has(.login-ambient)) main :is(input[type="search"], input[name="q"], input[id*="search"], input[placeholder*="Cari"]) {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+}

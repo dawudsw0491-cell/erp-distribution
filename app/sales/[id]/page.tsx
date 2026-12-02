@@ -32,13 +32,16 @@ export default async function SalesDetailPage({params,searchParams}:{params:Prom
   console.error("Sales detail relation query failed",{lines:linesResult.error,fulfillment:fulfillmentResult.error,deliveries:deliveriesResult.error});
   return <div className="min-h-screen bg-slate-100 p-8"><p className="rounded-lg border border-red-200 bg-white p-5 text-sm text-red-700">Detail penjualan tidak dapat dimuat lengkap. Tidak ada data transaksi yang diubah. Periksa izin baca dan relasi database.</p></div>;
  }
- const soUnitsResult=await supabase.from("sales_order_item_units").select("sales_order_item_id,product_unit_id,product_units(unit_code,unit_status)").in("sales_order_item_id",(linesResult.data??[]).map(x=>x.id));
+ const lines=linesResult.data??[], fulfillment=fulfillmentResult.data??[];
+ const serializedVariantIds=[...new Set(lines.filter((line)=>{const product=Array.isArray(line.products)?line.products[0]:line.products;return product?.tracking_type==="serial"||product?.tracking_type==="imei";}).map((line)=>line.product_variant_id).filter((value):value is string=>Boolean(value)))];
+ const [soUnitsResult,unitsResult]=await Promise.all([
+  lines.length?supabase.from("sales_order_item_units").select("sales_order_item_id,product_unit_id,product_units(unit_code,unit_status)").in("sales_order_item_id",lines.map(x=>x.id)):Promise.resolve({data:[],error:null}),
+  unitsPermission.data===true&&serializedVariantIds.length?supabase.from("product_units").select("id,product_variant_id,unit_code,unit_status").eq("warehouse_id",order.warehouse_id).eq("unit_status","available").in("product_variant_id",serializedVariantIds):Promise.resolve({data:[],error:null})
+ ]);
  if(soUnitsResult.error){console.error("Sales Order unit mapping query failed",soUnitsResult.error);return <div className="p-8 text-red-700">Identitas unit Sales Order gagal dimuat.</div>;}
  const customer=Array.isArray(order.customers)?order.customers[0]:order.customers;
  const warehouse=Array.isArray(order.warehouses)?order.warehouses[0]:order.warehouses;
- const lines=linesResult.data??[], fulfillment=fulfillmentResult.data??[];
  const outstanding=new Map(fulfillment.map((f)=>[f.sales_order_item_id,Number(f.outstanding_quantity)]));
- const unitsResult=unitsPermission.data===true?await supabase.from("product_units").select("id,product_variant_id,unit_code,unit_status").eq("warehouse_id",order.warehouse_id).eq("unit_status","available"):{data:[],error:null};
  const units=(unitsResult.data??[]).map((u)=>({id:u.id,product_variant_id:u.product_variant_id,unit_code:u.unit_code??u.id.slice(0,8)}));
  const selectedUnitsByLine:Record<string,string[]>={};
  for(const row of soUnitsResult.data??[]){const unit=Array.isArray(row.product_units)?row.product_units[0]:row.product_units;if(unit?.unit_status==="available")selectedUnitsByLine[row.sales_order_item_id]=[...(selectedUnitsByLine[row.sales_order_item_id]??[]),row.product_unit_id];}

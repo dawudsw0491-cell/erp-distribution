@@ -2682,3 +2682,36 @@ body:not(:has(.login-ambient)) .hexa-dashboard-content .hexa-dashboard-sales-bar
   opacity: 1 !important;
   box-shadow: 0 2px 8px rgba(37,99,235,.22) !important;
 }
+
+
+/* Dashboard utility order: account, unboxed date/time, notifications. */
+.hexa-dashboard-header .hexa-toolbar-datetime {
+  min-height: 42px;
+  padding: 0 8px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: #FFFFFF !important;
+  box-shadow: none !important;
+}
+.hexa-dashboard-header .hexa-toolbar-datetime:hover,
+.hexa-dashboard-header .hexa-toolbar-datetime:focus-visible {
+  background: rgba(8, 197, 232, .10) !important;
+  box-shadow: none !important;
+}
+.hexa-dashboard-header .hexa-toolbar-datetime:active {
+  transform: none !important;
+  box-shadow: none !important;
+}
+.hexa-dashboard-header .hexa-toolbar-datetime svg {
+  color: #08C5E8 !important;
+}
+.hexa-dashboard-header .hexa-toolbar-datetime + [role="tooltip"] {
+  display: none !important;
+}
+@media (max-width: 640px) {
+  .hexa-dashboard-header .hexa-toolbar-datetime {
+    padding-inline: 4px !important;
+    gap: 6px !important;
+  }
+}

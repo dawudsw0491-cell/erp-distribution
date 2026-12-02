@@ -5,6 +5,7 @@ import { notFound, redirect } from "next/navigation";
 
 import { getAuthorizationContext } from "@/lib/auth/authorization";
 import ErpSidebar from "@/components/layout/erp-sidebar";
+import ProductBackButton from "@/app/products/product-back-button";
 
 import GoodsReceiptForm, {
   type GoodsReceiptFormItem,
@@ -380,40 +381,19 @@ export default async function NewGoodsReceiptPage({
       <ErpSidebar />
 
       <main className="min-w-0 flex-1 space-y-6 p-6">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <div className="mb-2 text-sm text-slate-500">
-              <Link
-                href="/purchases"
-                className="hover:underline"
-              >
-                Purchases
-              </Link>
-              {" / "}
-              <Link
-                href={`/purchases/${id}`}
-                className="hover:underline"
-              >
-                {purchaseOrder.po_number}
-              </Link>
-              {" / Goods Receipt"}
-            </div>
-
-            <h1 className="text-2xl font-semibold text-slate-900">
-              Create Goods Receipt
+        <div>
+          <div className="hexa-submodule-title-row">
+            <ProductBackButton href={`/purchases/${id}`} label="Kembali ke Purchase Order" />
+            <h1 className="hexa-primary-title hexa-page-title text-2xl font-bold text-slate-900">
+              Buat Goods Receipt
             </h1>
-
-            <p className="mt-1 text-sm text-slate-500">
-              Catat barang yang benar-benar diterima dari supplier.
-            </p>
           </div>
-
-          <Link
-            href={`/purchases/${id}`}
-            className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
-          >
-            Kembali ke Purchase Order
-          </Link>
+          <p className="mt-1 text-sm text-slate-500">
+            Catat barang yang benar-benar diterima dari supplier.
+          </p>
+          <p className="mt-1 text-xs font-medium text-slate-500">
+            Purchase Order: {purchaseOrder.po_number}
+          </p>
         </div>
 
         <section className="rounded-xl border border-slate-200 bg-white p-5">

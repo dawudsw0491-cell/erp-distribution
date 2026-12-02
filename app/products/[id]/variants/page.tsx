@@ -37,9 +37,7 @@ export default async function ProductVariantsPage({ params }: Props) {
           <p className="mt-2 text-sm text-slate-600">
             Anda tidak memiliki izin melihat varian produk.
           </p>
-          <Link href={`/products/${id}`} className="mt-4 inline-block text-blue-600">
-            Kembali ke Detail Produk
-          </Link>
+          <ProductBackButton href={`/products/${id}`} label="Kembali ke Detail Produk" />
         </main>
       </div>
     );

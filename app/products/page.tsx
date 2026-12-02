@@ -1,3 +1,4 @@
+import ProductBackButton from "./product-back-button";
 import { Suspense } from "react";
 import Link from "next/link";
 import { redirect } from "next/navigation";
@@ -80,7 +81,7 @@ async function ProductsContent({
           <div className="w-full max-w-md rounded-xl border border-slate-200 bg-white p-8 text-center shadow-sm">
             <h1 className="text-xl font-bold text-slate-800">Akses Ditolak</h1>
             <p className="mt-3 text-sm text-slate-600">Anda tidak memiliki permission untuk melihat master data produk. Silakan hubungi administrator sistem.</p>
-            <Link href="/" className="mt-6 inline-block rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-700">Kembali ke Dashboard</Link>
+            <ProductBackButton href="/" label="Kembali ke Dashboard" />
           </div>
         </main>
       </div>

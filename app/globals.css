@@ -3128,12 +3128,14 @@ body:not(:has(.login-ambient)) main form.hexa-server-search-form[action="/sales"
    Applied globally to module action controls only.
    ========================================================= */
 body:not(:has(.login-ambient)) main :is(button,a).hexa-glass-action,
-body:not(:has(.login-ambient)) main :is(button,a).hexa-create-action,
-body:not(:has(.login-ambient)) main :is(button,a)[class*="bg-blue-600"],
-body:not(:has(.login-ambient)) main :is(button,a)[class*="bg-blue-700"],
-body:not(:has(.login-ambient)) main :is(button,a)[class*="bg-cyan-"],
-body:not(:has(.login-ambient)) main :is(button,a)[class*="bg-sky-"],
-body:not(:has(.login-ambient)) main :is(button,a)[class*="bg-teal-"] {
+body:not(:has(.login-ambient)) main a[class*="bg-blue"],
+body:not(:has(.login-ambient)) main button[class*="bg-blue"],
+body:not(:has(.login-ambient)) main a[class*="bg-indigo"],
+body:not(:has(.login-ambient)) main button[class*="bg-indigo"],
+body:not(:has(.login-ambient)) main a[class*="bg-cyan"],
+body:not(:has(.login-ambient)) main button[class*="bg-cyan"],
+body:not(:has(.login-ambient)) main a[class*="bg-sky"],
+body:not(:has(.login-ambient)) main button[class*="bg-sky"] {
   border-color: #071D36 !important;
   background: #071D36 !important;
   background-image: none !important;
@@ -3142,23 +3144,29 @@ body:not(:has(.login-ambient)) main :is(button,a)[class*="bg-teal-"] {
   box-shadow: 0 3px 9px rgba(7,29,54,.16) !important;
 }
 body:not(:has(.login-ambient)) main :is(button,a).hexa-glass-action:hover,
-body:not(:has(.login-ambient)) main :is(button,a).hexa-create-action:hover,
-body:not(:has(.login-ambient)) main :is(button,a)[class*="bg-blue-600"]:hover,
-body:not(:has(.login-ambient)) main :is(button,a)[class*="bg-blue-700"]:hover,
-body:not(:has(.login-ambient)) main :is(button,a)[class*="bg-cyan-"]:hover,
-body:not(:has(.login-ambient)) main :is(button,a)[class*="bg-sky-"]:hover,
-body:not(:has(.login-ambient)) main :is(button,a)[class*="bg-teal-"]:hover {
+body:not(:has(.login-ambient)) main a[class*="bg-blue"]:hover,
+body:not(:has(.login-ambient)) main button[class*="bg-blue"]:hover,
+body:not(:has(.login-ambient)) main a[class*="bg-indigo"]:hover,
+body:not(:has(.login-ambient)) main button[class*="bg-indigo"]:hover,
+body:not(:has(.login-ambient)) main a[class*="bg-cyan"]:hover,
+body:not(:has(.login-ambient)) main button[class*="bg-cyan"]:hover,
+body:not(:has(.login-ambient)) main a[class*="bg-sky"]:hover,
+body:not(:has(.login-ambient)) main button[class*="bg-sky"]:hover {
   border-color: #0B315B !important;
   background: #0B315B !important;
+  background-image: none !important;
   color: #FFFFFF !important;
   -webkit-text-fill-color: #FFFFFF !important;
 }
 body:not(:has(.login-ambient)) main :is(button,a).hexa-glass-action svg,
-body:not(:has(.login-ambient)) main :is(button,a).hexa-create-action svg,
-body:not(:has(.login-ambient)) main :is(button,a)[class*="bg-blue-600"] svg,
-body:not(:has(.login-ambient)) main :is(button,a)[class*="bg-cyan-"] svg,
-body:not(:has(.login-ambient)) main :is(button,a)[class*="bg-sky-"] svg,
-body:not(:has(.login-ambient)) main :is(button,a)[class*="bg-teal-"] svg {
+body:not(:has(.login-ambient)) main a[class*="bg-blue"] svg,
+body:not(:has(.login-ambient)) main button[class*="bg-blue"] svg,
+body:not(:has(.login-ambient)) main a[class*="bg-indigo"] svg,
+body:not(:has(.login-ambient)) main button[class*="bg-indigo"] svg,
+body:not(:has(.login-ambient)) main a[class*="bg-cyan"] svg,
+body:not(:has(.login-ambient)) main button[class*="bg-cyan"] svg,
+body:not(:has(.login-ambient)) main a[class*="bg-sky"] svg,
+body:not(:has(.login-ambient)) main button[class*="bg-sky"] svg {
   color: #FFFFFF !important;
   stroke: #FFFFFF !important;
 }

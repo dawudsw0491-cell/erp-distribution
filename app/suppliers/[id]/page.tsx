@@ -111,12 +111,7 @@ export default async function SupplierDetailPage({
               Anda tidak memiliki permission untuk melihat detail supplier.
             </p>
 
-            <Link
-              href="/"
-              className="mt-6 inline-block rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white"
-            >
-              Kembali ke Dashboard
-            </Link>
+            <ProductBackButton href="/" label="Kembali ke Dashboard" />
           </div>
         </main>
       </div>

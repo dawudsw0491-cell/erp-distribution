@@ -2767,3 +2767,20 @@ body:not(:has(.login-ambient)) main :is(button,a).hexa-solid-action svg {
   color: #FFFFFF !important;
   -webkit-text-fill-color: #FFFFFF !important;
 }
+
+/* Solid status badges on dark fills must keep high-contrast white labels. */
+body:not(:has(.login-ambient)) main :is(span,div)[role="status"][class*="bg-blue-600"],
+body:not(:has(.login-ambient)) main :is(span,div)[role="status"][class*="bg-blue-700"],
+body:not(:has(.login-ambient)) main :is(span,div)[role="status"][class*="bg-green-600"],
+body:not(:has(.login-ambient)) main :is(span,div)[role="status"][class*="bg-green-700"],
+body:not(:has(.login-ambient)) main :is(span,div)[role="status"][class*="bg-emerald-600"],
+body:not(:has(.login-ambient)) main :is(span,div)[role="status"][class*="bg-red-600"],
+body:not(:has(.login-ambient)) main :is(span,div)[role="status"][class*="bg-red-700"],
+body:not(:has(.login-ambient)) main :is(span,div)[role="status"][class*="bg-rose-600"],
+body:not(:has(.login-ambient)) main :is(span,div)[role="status"][class*="bg-amber-600"],
+body:not(:has(.login-ambient)) main :is(span,div)[role="status"][class*="bg-[#0"],
+body:not(:has(.login-ambient)) main :is(span,div)[role="status"][class*="bg-[#1"],
+body:not(:has(.login-ambient)) main :is(span,div)[role="status"][class*="bg-[#2"] {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}

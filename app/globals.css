@@ -3009,3 +3009,52 @@ body:not(:has(.login-ambient)) main .hexa-search-pending {
     margin-right: 0 !important;
   }
 }
+
+
+/* Search icon for server-rendered list filters using a standalone input. */
+body:not(:has(.login-ambient)) main .hexa-server-search-form > input.hexa-search-input {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%2364758B' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-4-4'/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important;
+  background-position: 10px center !important;
+  padding-left: 34px !important;
+}
+body:not(:has(.login-ambient)) main .hexa-server-search-form::before {
+  content: "Kolom pencarian";
+  display: block;
+  flex: 0 0 100%;
+  margin-bottom: -5px;
+  color: #334155;
+  font-size: 12px;
+  font-weight: 600;
+}
+body:not(:has(.login-ambient)) main .hexa-server-search-form > select {
+  order: 1;
+}
+body:not(:has(.login-ambient)) main .hexa-server-search-form > input {
+  order: 2;
+}
+body:not(:has(.login-ambient)) main .hexa-server-search-form > .hexa-search-reset-link {
+  order: 3;
+}
+body:not(:has(.login-ambient)) main .hexa-server-search-form > .hexa-search-control {
+  order: 2;
+}
+body:not(:has(.login-ambient)) main .hexa-server-search-form > .hexa-search-filter {
+  order: 1;
+}
+body:not(:has(.login-ambient)) main .hexa-server-search-form > .hexa-search-control + .hexa-search-reset-link {
+  order: 3;
+}
+body:not(:has(.login-ambient)) main .hexa-search-control > label {
+  color: #334155;
+  font-size: 12px;
+  font-weight: 600;
+}
+body:not(:has(.login-ambient)) main .hexa-search-control .hexa-search-pending {
+  font-weight: 400;
+}
+@media (max-width: 639px) {
+  body:not(:has(.login-ambient)) main .hexa-server-search-form::before {
+    margin-bottom: 0;
+  }
+}

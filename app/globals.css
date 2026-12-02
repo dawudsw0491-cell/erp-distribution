@@ -3255,3 +3255,18 @@ body:not(:has(.login-ambient)) main div[class*="grid"][class*="sm:grid-cols-3"] 
   color: #111827 !important;
   -webkit-text-fill-color: #111827 !important;
 }
+
+/* Custom HEXA navy action variants (including inline utility colors) also inherit white text. */
+body:not(:has(.login-ambient)) main :is(button,a).hexa-solid-action,
+body:not(:has(.login-ambient)) main :is(button,a).hexa-solid-action *,
+body:not(:has(.login-ambient)) main :is(button,a)[class*="bg-[#071D36"],
+body:not(:has(.login-ambient)) main :is(button,a)[class*="bg-[#071D36"] *,
+body:not(:has(.login-ambient)) main :is(button,a)[class*="bg-[#0B315B"],
+body:not(:has(.login-ambient)) main :is(button,a)[class*="bg-[#0B315B"] * {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}
+body:not(:has(.login-ambient)) main :is(button,a).hexa-solid-action svg {
+  color: #FFFFFF !important;
+  stroke: #FFFFFF !important;
+}

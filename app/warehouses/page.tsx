@@ -162,7 +162,7 @@ async function WarehousePageContent({
             <form
               method="GET"
               action="/warehouses"
-              className="grid w-full grid-cols-1 gap-3 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto_auto] md:items-center"
+              className="grid w-full grid-cols-1 gap-3 md:grid-cols-[minmax(0,24rem)_minmax(0,1fr)_auto] md:items-center"
             >
               <input
                 name="q"
@@ -183,13 +183,6 @@ async function WarehousePageContent({
                 <option value="active">Aktif</option>
                 <option value="inactive">Nonaktif</option>
               </select>
-
-              <button
-                type="submit"
-                className="h-11 rounded-lg bg-slate-800 px-5 text-sm font-semibold text-white transition hover:bg-slate-700 active:scale-[0.97] active:brightness-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
-              >
-                Cari
-              </button>
 
               <Link
                 href="/warehouses"

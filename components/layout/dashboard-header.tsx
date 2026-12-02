@@ -8,7 +8,6 @@ import { Bell, CalendarDays, Clock3, UserRound, Users, UserPlus, ChevronDown, X,
 
 export type DashboardNotification = { id: string; title: string; detail: string; date: string; href: string; kind: "sales" | "receipt" | "purchase" | "movement" | "opname" };
 type Props = { profileName: string; roleName: string; notifications: DashboardNotification[] };
-const pad = (value: number) => String(value).padStart(2, "0");
 
 export default function DashboardHeader({profileName,roleName,notifications}:Props) {
   const router=useRouter();

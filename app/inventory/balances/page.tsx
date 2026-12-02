@@ -310,7 +310,6 @@ async function StockBalanceContent({
             quarantine_quantity,
             damaged_quantity,
             repair_quantity,
-            on_hand_quantity,
             inventory_value,
             average_unit_cost
           `)
@@ -661,7 +660,7 @@ async function StockBalanceContent({
                         <th className="whitespace-nowrap px-3 py-4 text-right font-semibold">Reserved</th>
                         <th className="whitespace-nowrap px-3 py-4 text-right font-semibold">Damaged</th>
                         <th className="whitespace-nowrap px-3 py-4 text-right font-semibold">Repair</th>
-                                                <th className="whitespace-nowrap px-3 py-4 text-right font-semibold">Harga Modal / Unit</th>
+                        <th className="whitespace-nowrap px-3 py-4 text-right font-semibold">Harga Modal / Unit</th>
                         <th className="whitespace-nowrap px-3 py-4 text-right font-semibold">Total Value</th>
                       </tr>
                     </thead>

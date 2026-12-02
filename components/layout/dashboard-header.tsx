@@ -54,6 +54,7 @@ export default function DashboardHeader({profileName,roleName,notifications}:Pro
   useEffect(()=>{const timer=window.setInterval(()=>router.refresh(),60000);return()=>window.clearInterval(timer);},[router]);
   const dateText=now?new Intl.DateTimeFormat("id-ID",{day:"2-digit",month:"short",year:"numeric",timeZone:"Asia/Jakarta"}).format(now):"--";
   const timeText=now?new Intl.DateTimeFormat("id-ID",{hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false,timeZone:"Asia/Jakarta"}).format(now):"--:--:--";
+  const fullDateTimeText=now?new Intl.DateTimeFormat("id-ID",{weekday:"long",day:"2-digit",month:"long",year:"numeric",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false,timeZone:"Asia/Jakarta"}).format(now)+" WIB":"Tanggal dan waktu belum tersedia";
   const shortName=profileName.trim()||"Pengguna";
   const close=()=>setPanel(null);
   return (
@@ -83,11 +84,15 @@ export default function DashboardHeader({profileName,roleName,notifications}:Pro
             {panel==="account"&&<div className="absolute right-0 top-full z-[90] mt-2 w-60 overflow-hidden rounded-xl border border-[#D8E3EC] bg-white py-1 text-[#071D36] shadow-2xl"><div className="border-b border-slate-100 px-4 py-3"><p className="text-xs font-extrabold text-[#071D36]">{shortName}</p><p className="text-[11px] font-semibold text-[#36536D]">{roleName}</p></div><Link href="/users" onClick={close} className="flex items-center gap-2 px-4 py-3 text-xs font-semibold hover:bg-[#F2F7FA]"><Users size={15} className="text-[#0756A5]"/>Kelola User & Role</Link><Link href="/users/new" onClick={close} className="flex items-center gap-2 px-4 py-3 text-xs font-semibold hover:bg-[#F2F7FA]"><UserPlus size={15} className="text-[#0799B8]"/>Tambah User</Link><div className="px-3 pb-3"><LogoutButton/></div></div>}
           </div>
                   <div className="relative">
-            <button type="button" onClick={()=>setPanel(panel==="datetime"?null:"datetime")} aria-expanded={panel==="datetime"} aria-label="Buka kalender dan jam" className="hexa-toolbar-datetime flex min-h-[42px] items-center gap-3 rounded-xl px-3 py-2 transition active:scale-[.98]">
+            <div className="group relative">
+            <button type="button" onClick={()=>setPanel(panel==="datetime"?null:"datetime")} aria-expanded={panel==="datetime"} aria-label={`Tanggal dan waktu: ${fullDateTimeText}. Klik untuk membuka kalender dan jam.`} title={fullDateTimeText} className="hexa-toolbar-datetime flex min-h-[42px] items-center gap-3 rounded-xl px-3 py-2 transition active:scale-[.98]">
               <span className="flex items-center gap-2"><CalendarDays size={16}/><span className="text-xs font-bold">{dateText}</span></span>
               <span className="h-5 w-px bg-[#6D91AD]/60"/>
               <span className="flex items-center gap-2"><Clock3 size={16}/><span className="text-xs font-bold tabular-nums">{timeText}</span><span className="text-[10px] font-semibold">WIB</span></span>
             </button>
+            <div role="tooltip" className="pointer-events-none invisible absolute right-0 top-full z-[95] mt-2 whitespace-nowrap rounded-lg border border-[#D8E3EC] bg-[#071D36] px-3 py-2 text-xs font-semibold text-white opacity-0 shadow-xl transition-opacity duration-150 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+              {fullDateTimeText}
+            </div>
             {panel==="datetime"&&now&&<div className="absolute right-0 top-full z-[90] mt-2 grid w-[min(92vw,620px)] grid-cols-1 gap-4 rounded-xl border border-[#D8E3EC] bg-white p-4 text-[#071D36] shadow-2xl sm:grid-cols-[minmax(0,1fr)_220px]">
               <CalendarPanel now={now}/>
               <div className="flex flex-col items-center justify-center rounded-lg bg-[#F7FAFC] p-3">
@@ -96,6 +101,7 @@ export default function DashboardHeader({profileName,roleName,notifications}:Pro
                 <p className="hexa-clock-caption text-[11px] font-bold">Waktu Indonesia Barat</p>
               </div>
             </div>}
+            </div>
           </div> </div>
       </div>
     </header>

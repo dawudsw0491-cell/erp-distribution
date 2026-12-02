@@ -386,15 +386,15 @@ export default async function GoodsReceiptDetailPage({
             </div>
 
             <div className="overflow-x-auto">
-              <table className="w-full min-w-[900px] text-center text-sm">
-                <thead className="bg-slate-50 text-center text-xs uppercase text-slate-500">
+              <table className="w-full min-w-[900px] text-sm text-slate-700">
+                <thead className="bg-slate-50 text-xs font-semibold uppercase tracking-wide text-slate-600">
                   <tr>
-                    <th className="px-5 py-3">Produk</th>
-                    <th className="px-5 py-3 text-center">Quantity</th>
-                    <th className="px-5 py-3 text-center">Harga Satuan</th>
-                    <th className="px-5 py-3 text-center">Diskon</th>
-                    <th className="px-5 py-3 text-center">Pajak</th>
-                    <th className="px-5 py-3">Status Inventory</th>
+                    <th className="px-5 py-3 text-left">Produk</th>
+                    <th className="px-5 py-3 text-right">Quantity</th>
+                    <th className="px-5 py-3 text-right">Harga Satuan</th>
+                    <th className="px-5 py-3 text-right">Diskon</th>
+                    <th className="px-5 py-3 text-right">Pajak</th>
+                    <th className="px-5 py-3 text-center">Status Inventory</th>
                   </tr>
                 </thead>
 
@@ -405,7 +405,7 @@ export default async function GoodsReceiptDetailPage({
 
                     return (
                       <tr key={item.id}>
-                        <td className="px-5 py-4 text-center">
+                        <td className="px-5 py-3 text-left align-middle">
                           <p className="font-medium text-slate-900">
                             {product?.product_name || "-"}
                           </p>
@@ -431,7 +431,7 @@ export default async function GoodsReceiptDetailPage({
                           )}
                         </td>
 
-                        <td className="px-5 py-4 text-center tabular-nums">
+                        <td className="whitespace-nowrap px-5 py-3 text-right align-middle tabular-nums">
                           {formatQuantity(item.quantity_received)}
                         </td>
 

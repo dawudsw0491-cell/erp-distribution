@@ -50,12 +50,7 @@ export default async function EditSupplierPage({
             <p className="mt-3 text-sm text-slate-600">
               Anda tidak memiliki permission untuk mengubah data supplier.
             </p>
-            <Link
-              href="/suppliers"
-              className="mt-6 inline-block rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white"
-            >
-              Kembali ke Daftar Supplier
-            </Link>
+            <ProductBackButton href="/suppliers" label="Kembali ke Daftar Supplier" />
           </div>
         </main>
       </div>

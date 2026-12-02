@@ -146,7 +146,7 @@ export default function ErpSidebar({
     }
   }
 
-  const [expandedGroups, setExpandedGroups] = useState<Record<string, boolean>>({ "Master Data": true, Inventory: true });
+  const [expandedGroups, setExpandedGroups] = useState<Record<string, boolean>>({});
 
   if (!persistent) return null;
 

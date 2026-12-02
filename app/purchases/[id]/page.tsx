@@ -102,6 +102,7 @@ const statusLabels: Record<string, string> = {
 
 const statusStyles: Record<string, string> = {
   draft: "bg-slate-100 text-slate-700",
+  submitted: "bg-blue-100 text-blue-800",
   approved: "bg-indigo-100 text-indigo-700",
   rejected: "bg-red-100 text-red-700",
   partially_received: "bg-amber-100 text-amber-700",
@@ -631,8 +632,8 @@ export default async function PurchaseOrderDetailPage({
           </section>
 
           {/* Ringkasan Penerimaan */}
-          <section className="grid gap-4 sm:grid-cols-3">
-            <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+          <section className="grid grid-cols-1 overflow-hidden rounded-xl border border-slate-200 bg-white sm:grid-cols-3">
+            <div className="border-b border-slate-200 p-5 sm:border-b-0 sm:border-r">
               <p className="text-sm text-slate-500">
                 Total Dipesan
               </p>
@@ -642,7 +643,7 @@ export default async function PurchaseOrderDetailPage({
               </p>
             </div>
 
-            <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+            <div className="border-b border-slate-200 p-5 sm:border-b-0 sm:border-r">
               <p className="text-sm text-slate-500">
                 Total Diterima
               </p>
@@ -652,7 +653,7 @@ export default async function PurchaseOrderDetailPage({
               </p>
             </div>
 
-            <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+            <div className="p-5">
               <p className="text-sm text-slate-500">
                 Sisa Belum Diterima
               </p>

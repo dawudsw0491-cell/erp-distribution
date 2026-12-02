@@ -203,7 +203,7 @@ async function CustomerContent({
 
       <div className="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
         <div className="rounded-xl border border-gray-200 bg-white p-5">
-          <p className="text-sm text-gray-500">Total Pelanggan</p>
+          <p className="hexa-list-count text-sm text-gray-500">Total Pelanggan</p>
           <p className="mt-2 text-2xl font-bold text-gray-900">
             {activeCount !== null && inactiveCount !== null
               ? activeCount + inactiveCount
@@ -231,7 +231,7 @@ async function CustomerContent({
           <form
             action="/customers"
             method="GET"
-            className="hexa-list-search-toolbar hexa-server-search-form"
+            className="hexa-list-search-toolbar hexa-server-search-form hexa-customer-search-form"
           >
             <input
               type="text"
@@ -254,9 +254,7 @@ async function CustomerContent({
             <Link
               href="/customers"
               className="hexa-search-reset-link rounded-lg border border-gray-300 px-4 py-2 text-center text-sm font-medium text-gray-700 hover:bg-gray-50"
-            >
-              Reset
-            </Link>
+            ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.64-6.36L3 8"/><path d="M3 3v5h5"/></svg></Link>
           </form>
 
           <p className="text-sm text-gray-500">

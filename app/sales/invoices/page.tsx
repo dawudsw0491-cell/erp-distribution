@@ -4,6 +4,8 @@ import {connection} from "next/server";
 import ErpSidebar from "@/components/layout/erp-sidebar";
 import {getAuthorizationContext} from "@/lib/auth/authorization";
 
+export const instant = false;
+
 export const metadata={title:"Invoice Penjualan | HEXA CORE ERP"};
 const money=(v:number|string)=>new Intl.NumberFormat("id-ID",{style:"currency",currency:"IDR",maximumFractionDigits:0}).format(Number(v??0));
 const labels:Record<string,string>={issued:"Belum lunas",partially_paid:"Dibayar sebagian",paid:"Lunas",void:"Void"};

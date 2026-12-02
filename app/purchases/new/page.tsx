@@ -2,7 +2,6 @@
 export const instant = false;
 
 import { Suspense } from "react";
-import Link from "next/link";
 import { redirect } from "next/navigation";
 import { connection } from "next/server";
 
@@ -10,6 +9,7 @@ import ErpSidebar from "@/components/layout/erp-sidebar";
 import { getAuthorizationContext } from "@/lib/auth/authorization";
 
 import PurchaseOrderForm from "./purchase-order-form";
+import ProductBackButton from "@/app/products/product-back-button";
 
 export const metadata = {
   title: "Buat Purchase Order | HEXACORE ERP",
@@ -92,16 +92,12 @@ async function PurchaseOrderPageContent() {
   return (
     <div className="mx-auto max-w-6xl space-y-6">
       <div>
-        <Link
-          href="/purchases"
-          className="text-sm font-medium text-blue-700 hover:underline"
-        >
-          ← Kembali ke Purchase Order
-        </Link>
-
-        <h1 className="mt-3 text-2xl font-bold text-slate-900">
-          Buat Purchase Order
-        </h1>
+        <div className="hexa-submodule-title-row">
+          <ProductBackButton href="/purchases" label="Kembali ke Purchase Order" />
+          <h1 className="hexa-primary-title hexa-page-title text-2xl font-bold text-slate-900">
+            Buat Purchase Order
+          </h1>
+        </div>
 
         <p className="mt-1 text-sm text-slate-600">
           Masukkan informasi supplier dan daftar produk yang akan dibeli.
@@ -144,10 +140,10 @@ function PurchaseOrderLoading() {
   return (
     <div className="mx-auto max-w-6xl space-y-6" role="status" aria-live="polite">
       <header className="space-y-2">
-        <Link href="/purchases" className="text-sm font-medium text-blue-700 hover:underline">
-          ← Kembali ke Purchase Order
-        </Link>
-        <h1 className="hexa-primary-title mt-3 text-2xl font-bold text-slate-900">Buat Purchase Order</h1>
+        <div className="hexa-submodule-title-row">
+          <ProductBackButton href="/purchases" label="Kembali ke Purchase Order" />
+          <h1 className="hexa-primary-title hexa-page-title text-2xl font-bold text-slate-900">Buat Purchase Order</h1>
+        </div>
         <p className="text-sm text-slate-600">Masukkan informasi supplier dan daftar produk yang akan dibeli.</p>
       </header>
       <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">

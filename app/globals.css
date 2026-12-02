@@ -3121,3 +3121,76 @@ body:not(:has(.login-ambient)) main .hexa-server-search-form > .hexa-search-rese
 body:not(:has(.login-ambient)) main form.hexa-server-search-form[action="/sales"]::before {
   display: none !important;
 }
+
+
+/* =========================================================
+   HEXA CORE UI CONSISTENCY — ACTIONS, INACTIVE CARDS, BACK
+   Applied globally to module action controls only.
+   ========================================================= */
+body:not(:has(.login-ambient)) main :is(button,a).hexa-glass-action,
+body:not(:has(.login-ambient)) main :is(button,a).hexa-create-action,
+body:not(:has(.login-ambient)) main :is(button,a)[class*="bg-blue-600"],
+body:not(:has(.login-ambient)) main :is(button,a)[class*="bg-blue-700"],
+body:not(:has(.login-ambient)) main :is(button,a)[class*="bg-cyan-"],
+body:not(:has(.login-ambient)) main :is(button,a)[class*="bg-sky-"],
+body:not(:has(.login-ambient)) main :is(button,a)[class*="bg-teal-"] {
+  border-color: #071D36 !important;
+  background: #071D36 !important;
+  background-image: none !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  box-shadow: 0 3px 9px rgba(7,29,54,.16) !important;
+}
+body:not(:has(.login-ambient)) main :is(button,a).hexa-glass-action:hover,
+body:not(:has(.login-ambient)) main :is(button,a).hexa-create-action:hover,
+body:not(:has(.login-ambient)) main :is(button,a)[class*="bg-blue-600"]:hover,
+body:not(:has(.login-ambient)) main :is(button,a)[class*="bg-blue-700"]:hover,
+body:not(:has(.login-ambient)) main :is(button,a)[class*="bg-cyan-"]:hover,
+body:not(:has(.login-ambient)) main :is(button,a)[class*="bg-sky-"]:hover,
+body:not(:has(.login-ambient)) main :is(button,a)[class*="bg-teal-"]:hover {
+  border-color: #0B315B !important;
+  background: #0B315B !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}
+body:not(:has(.login-ambient)) main :is(button,a).hexa-glass-action svg,
+body:not(:has(.login-ambient)) main :is(button,a).hexa-create-action svg,
+body:not(:has(.login-ambient)) main :is(button,a)[class*="bg-blue-600"] svg,
+body:not(:has(.login-ambient)) main :is(button,a)[class*="bg-cyan-"] svg,
+body:not(:has(.login-ambient)) main :is(button,a)[class*="bg-sky-"] svg,
+body:not(:has(.login-ambient)) main :is(button,a)[class*="bg-teal-"] svg {
+  color: #FFFFFF !important;
+  stroke: #FFFFFF !important;
+}
+body:not(:has(.login-ambient)) main .hexa-status-card-inactive {
+  border-color: #B91C1C !important;
+  background: #B91C1C !important;
+  color: #FFFFFF !important;
+}
+body:not(:has(.login-ambient)) main .hexa-status-card-inactive :is(p,span,strong,small) {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}
+body:not(:has(.login-ambient)) main a.hexa-back-solid {
+  display: inline-flex !important;
+  flex: 0 0 32px !important;
+  width: 32px !important;
+  min-width: 32px !important;
+  height: 32px !important;
+  min-height: 32px !important;
+  align-items: center !important;
+  justify-content: center !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 6px !important;
+  background: transparent !important;
+  color: #64748B !important;
+  box-shadow: none !important;
+  font-size: 0 !important;
+  text-decoration: none !important;
+}
+body:not(:has(.login-ambient)) main a.hexa-back-solid:hover {
+  background: #E2E8F0 !important;
+  color: #17365D !important;
+}

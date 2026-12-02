@@ -2672,3 +2672,13 @@ body:not(:has(.login-ambient)) main :is(div,section,article)[class*="rounded-"][
   opacity: 1 !important;
   text-shadow: none !important;
 }
+
+
+/* Dashboard sales chart: opaque blue gradient bars, never white. */
+body:not(:has(.login-ambient)) .hexa-dashboard-content .hexa-dashboard-sales-bar {
+  background: linear-gradient(180deg, #60A5FA 0%, #2563EB 48%, #123F91 100%) !important;
+  background-color: #2563EB !important;
+  background-image: linear-gradient(180deg, #60A5FA 0%, #2563EB 48%, #123F91 100%) !important;
+  opacity: 1 !important;
+  box-shadow: 0 2px 8px rgba(37,99,235,.22) !important;
+}

@@ -7,6 +7,8 @@ import {getAuthorizationContext} from "@/lib/auth/authorization";
 import {cancelSalesOrderAction,completeDeliveryOrderAction,cancelDeliveryOrderAction} from "../actions";
 import DeliveryOrderComposer from "./delivery-order-composer";
 
+export const instant = false;
+
 export const metadata={title:"Detail Penjualan | HEXA CORE ERP"};
 
 const statusLabels:Record<string,string>={draft:"Draft",confirmed:"Dikonfirmasi",partially_delivered:"Terkirim Sebagian",delivered:"Selesai",partially_returned:"Retur Sebagian",returned:"Diretur",cancelled:"Dibatalkan"};

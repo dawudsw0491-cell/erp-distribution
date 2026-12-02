@@ -5,6 +5,8 @@ import ErpSidebar from "@/components/layout/erp-sidebar";
 import SalesOrdersTable from "./sales-orders-table";
 import { getAuthorizationContext } from "@/lib/auth/authorization";
 
+export const instant = false;
+
 export const metadata={title:"Penjualan | HEXA CORE ERP",description:"Pengelolaan Sales Order dan Delivery Order"};
 
 const labels:Record<string,string>={draft:"Draft",confirmed:"Dikonfirmasi",partially_delivered:"Terkirim Sebagian",delivered:"Selesai",cancelled:"Dibatalkan"};

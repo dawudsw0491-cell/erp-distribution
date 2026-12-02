@@ -2784,3 +2784,37 @@ body:not(:has(.login-ambient)) main :is(span,div)[role="status"][class*="bg-[#2"
   color: #FFFFFF !important;
   -webkit-text-fill-color: #FFFFFF !important;
 }
+
+
+/* Settings administration: remove the white wrapper bleed while preserving each setting card. */
+body:not(:has(.login-ambient)) main .settings-admin-section {
+  display: block !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  outline: 0 !important;
+}
+body:not(:has(.login-ambient)) main .settings-admin-section::before,
+body:not(:has(.login-ambient)) main .settings-admin-section::after {
+  content: none !important;
+  display: none !important;
+}
+body:not(:has(.login-ambient)) main .settings-admin-grid {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+body:not(:has(.login-ambient)) main .settings-admin-grid > a {
+  background: #FFFFFF !important;
+  background-color: #FFFFFF !important;
+  border: 1px solid #DCE7EF !important;
+  border-radius: .75rem !important;
+  box-shadow: 0 3px 12px rgba(20,55,82,.045) !important;
+}

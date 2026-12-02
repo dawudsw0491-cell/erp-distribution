@@ -6,6 +6,8 @@ import {getAuthorizationContext} from "@/lib/auth/authorization";
 import {recordInvoicePaymentAction} from "../actions";
 import InvoicePrintButton from "../print-button";
 
+export const instant = false;
+
 export const metadata={title:"Detail Invoice | HEXA CORE ERP"};
 const money=(v:number|string)=>new Intl.NumberFormat("id-ID",{style:"currency",currency:"IDR",maximumFractionDigits:0}).format(Number(v??0));
 const status:Record<string,string>={issued:"Belum lunas",partially_paid:"Dibayar sebagian",paid:"Lunas",void:"Void"};

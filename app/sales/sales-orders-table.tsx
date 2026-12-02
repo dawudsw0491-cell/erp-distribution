@@ -73,14 +73,14 @@ export default function SalesOrdersTable({ rows }: { rows: SalesRow[] }) {
             <th className="w-14 px-4 py-4 text-center">
               <input aria-label="Pilih semua penjualan pada halaman ini" type="checkbox" checked={allSelected} onChange={toggleAll} className="h-4 w-4 cursor-pointer accent-blue-700" />
             </th>
-            <th className="px-4 py-4 text-center">Nomor SO</th>
-            <th className="px-4 py-4 text-center">Pelanggan</th>
-            <th className="px-4 py-4 text-center">Warehouse</th>
-            <th className="px-4 py-4 text-center">Tanggal</th>
-            <th className="px-4 py-4 text-center">Nilai</th>
-            <th className="px-4 py-4 text-center">Pembayaran</th>
-            <th className="px-4 py-4 text-center">Status</th>
-            <th className="w-14 px-4 py-4 text-center">Aksi</th>
+            <th className="px-4 py-3 text-center">Nomor SO</th>
+            <th className="px-4 py-3 text-center">Pelanggan</th>
+            <th className="px-4 py-3 text-center">Warehouse</th>
+            <th className="px-4 py-3 text-center">Tanggal</th>
+            <th className="px-4 py-3 text-center">Nilai</th>
+            <th className="px-4 py-3 text-center">Pembayaran</th>
+            <th className="px-4 py-3 text-center">Status</th>
+            <th className="w-14 px-4 py-3 text-center">Aksi</th>
           </tr>
         </thead>
         <tbody>
@@ -91,12 +91,12 @@ export default function SalesOrdersTable({ rows }: { rows: SalesRow[] }) {
                 <td className="border-b border-slate-200 px-4 py-4 text-center">
                   <input aria-label={`Pilih ${row.sales_order_number}`} type="checkbox" checked={checked} onChange={() => toggleOne(row.id)} className="h-4 w-4 cursor-pointer accent-blue-700" />
                 </td>
-                <td className="border-b border-slate-200 px-4 py-5 text-center font-semibold">
+                <td className="border-b border-slate-200 px-4 py-4 text-center font-semibold">
                   <Link href={`/sales/${row.id}`} className="text-[#0759A5] hover:text-blue-800 hover:underline">{row.sales_order_number}</Link>
                 </td>
-                <td className="border-b border-slate-200 px-4 py-5 text-center text-slate-800">{row.customer}</td>
+                <td className="border-b border-slate-200 px-4 py-4 text-center text-slate-800">{row.customer}</td>
                 <td className="border-b border-slate-200 px-4 py-3 text-slate-700">{row.warehouse}</td>
-                <td className="border-b border-slate-200 px-4 py-5 whitespace-nowrap text-slate-700">{date(row.order_date)}</td>
+                <td className="border-b border-slate-200 px-4 py-4 whitespace-nowrap text-center text-slate-700">{date(row.order_date)}</td>
                 <td className="border-b border-slate-200 px-4 py-3 whitespace-nowrap text-right font-medium tabular-nums text-slate-900">{money(row.total)}</td>
                 <td className="border-b border-slate-200 px-4 py-3 text-slate-700">{row.payment}</td>
                 <td className="border-b border-slate-200 px-4 py-3">

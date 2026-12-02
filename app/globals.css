@@ -1567,9 +1567,9 @@ body:not(:has(.login-ambient)) main [class*="border-t-"][class*="border-teal-"] 
   border-top-width: 0 !important;
 }
 
-/* Purchase summary cards retain their existing fill, shadow and spacing. */
+/* Purchase summary cards remain individually separated; no shared cover behind the group. */
 body:not(:has(.login-ambient)) main .purchase-summary-card {
-  border: 0 !important;
+  border: 1px solid #E2E8F0 !important;
   outline: 0 !important;
 }
 

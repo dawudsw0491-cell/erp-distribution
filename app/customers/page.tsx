@@ -231,14 +231,14 @@ async function CustomerContent({
           <form
             action="/customers"
             method="GET"
-            className="flex flex-1 flex-col gap-2 sm:flex-row"
+            className="hexa-list-search-toolbar hexa-server-search-form"
           >
             <input
               type="text"
               name="q"
               defaultValue={query}
               placeholder="Cari kode atau nama pelanggan..."
-              className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm outline-none focus:border-blue-500 sm:max-w-sm"
+              className="hexa-search-input"
             />
 
             <select
@@ -253,7 +253,7 @@ async function CustomerContent({
 
             <Link
               href="/customers"
-              className="rounded-lg border border-gray-300 px-4 py-2 text-center text-sm font-medium text-gray-700 hover:bg-gray-50"
+              className="hexa-search-reset-link rounded-lg border border-gray-300 px-4 py-2 text-center text-sm font-medium text-gray-700 hover:bg-gray-50"
             >
               Reset
             </Link>

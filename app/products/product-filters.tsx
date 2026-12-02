@@ -91,8 +91,8 @@ export default function ProductFilters({
   ]);
 
   return (
-    <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-      <div className="mb-4">
+    <section className="hexa-list-search-toolbar">
+      <div className="hidden">
         <h2 className="font-semibold text-slate-900">
           Pencarian dan Filter
         </h2>
@@ -102,11 +102,11 @@ export default function ProductFilters({
         </p>
       </div>
 
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-4">
-        <div className="md:col-span-3">
+      <div className="hexa-list-search-filters">
+        <div className="hexa-search-control">
           <label
             htmlFor="product-search"
-            className="mb-2 block text-sm font-medium text-slate-700"
+            className="sr-only"
           >
             Pencarian Produk
           </label>
@@ -119,7 +119,7 @@ export default function ProductFilters({
             placeholder="SKU, barcode, nama, kategori, brand, Barang, IMEI..."
             maxLength={100}
             autoComplete="off"
-            className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 outline-none placeholder:text-slate-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+            className="hexa-search-input"
           />
 
           {keyword.trim().length > 0 &&
@@ -150,7 +150,7 @@ export default function ProductFilters({
           </select>
         </div>
 
-        <div className="md:col-span-4">
+        <div className="hidden">
           <span
             className="text-xs text-slate-500"
             aria-live="polite"

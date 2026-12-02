@@ -218,9 +218,9 @@ async function CustomerContent({
           </p>
         </div>
 
-        <div className="rounded-xl border border-gray-200 bg-white p-5">
-          <p className="text-sm text-gray-500">Pelanggan Nonaktif</p>
-          <p className="mt-2 text-2xl font-bold text-gray-500">
+        <div className="hexa-status-card-inactive rounded-xl border p-5">
+          <p className="text-sm font-semibold">Pelanggan Nonaktif</p>
+          <p className="mt-2 text-2xl font-bold">
             {inactiveCount ?? "—"}
           </p>
         </div>

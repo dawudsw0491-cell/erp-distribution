@@ -251,13 +251,6 @@ async function CustomerContent({
               <option value="inactive">Nonaktif</option>
             </select>
 
-            <button
-              type="submit"
-              className="rounded-lg bg-gray-800 px-4 py-2 text-sm font-medium text-white hover:bg-gray-700"
-            >
-              Cari
-            </button>
-
             <Link
               href="/customers"
               className="rounded-lg border border-gray-300 px-4 py-2 text-center text-sm font-medium text-gray-700 hover:bg-gray-50"

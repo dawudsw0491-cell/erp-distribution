@@ -3,6 +3,7 @@ import { connection } from "next/server";
 import { notFound, redirect } from "next/navigation";
 
 import ErpSidebar from "@/components/layout/erp-sidebar";
+import ProductBackButton from "@/app/products/product-back-button";
 import { getAuthorizationContext } from "@/lib/auth/authorization";
 import { confirmGoodsReceiptAction, recoverPostedGoodsReceiptImeiAction } from "../../../actions";
 
@@ -252,16 +253,12 @@ export default async function GoodsReceiptDetailPage({
 
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <a
-                href={`/purchases/${id}`}
-                className="text-sm font-medium text-blue-600 hover:text-blue-800"
-              >
-                ← Kembali ke Purchase Order
-              </a>
-
-              <h1 className="mt-3 text-2xl font-bold text-slate-900">
-                Detail Goods Receipt
-              </h1>
+              <div className="hexa-submodule-title-row">
+                <ProductBackButton href={`/purchases/${id}`} label="Kembali ke Purchase Order" />
+                <h1 className="hexa-primary-title hexa-page-title text-2xl font-bold text-slate-900">
+                  Detail Goods Receipt
+                </h1>
+              </div>
 
               <p className="mt-1 text-sm text-slate-500">
                 Nomor GR: {receipt.receipt_number}
@@ -389,8 +386,8 @@ export default async function GoodsReceiptDetailPage({
             </div>
 
             <div className="overflow-x-auto">
-              <table className="w-full min-w-[900px] text-sm">
-                <thead className="bg-slate-50 text-left text-xs uppercase text-slate-500">
+              <table className="w-full min-w-[900px] text-center text-sm">
+                <thead className="bg-slate-50 text-center text-xs uppercase text-slate-500">
                   <tr>
                     <th className="px-5 py-3">Produk</th>
                     <th className="px-5 py-3 text-right">Quantity</th>
@@ -408,7 +405,7 @@ export default async function GoodsReceiptDetailPage({
 
                     return (
                       <tr key={item.id}>
-                        <td className="px-5 py-4">
+                        <td className="px-5 py-4 text-center">
                           <p className="font-medium text-slate-900">
                             {product?.product_name || "-"}
                           </p>
@@ -434,7 +431,7 @@ export default async function GoodsReceiptDetailPage({
                           )}
                         </td>
 
-                        <td className="px-5 py-4 text-right tabular-nums">
+                        <td className="px-5 py-4 text-center tabular-nums">
                           {formatQuantity(item.quantity_received)}
                         </td>
 
@@ -531,7 +528,7 @@ export default async function GoodsReceiptDetailPage({
                         className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-mono outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100" />
                     </label>
                     <button type="submit"
-                      className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700">
+                      className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-blue-700 active:scale-[.97]">
                       Pulihkan IMEI
                     </button>
                   </form>

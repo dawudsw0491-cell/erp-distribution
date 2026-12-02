@@ -1,6 +1,5 @@
 
 import { Suspense } from "react";
-import Link from "next/link";
 import RealtimeFilterBar from "@/components/filters/realtime-filter-bar";
 import { redirect } from "next/navigation";
 import { connection } from "next/server";

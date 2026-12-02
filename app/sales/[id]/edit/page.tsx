@@ -5,6 +5,8 @@ import ErpSidebar from "@/components/layout/erp-sidebar";
 import {getAuthorizationContext} from "@/lib/auth/authorization";
 import SalesOrderForm from "../../new/sales-order-form";
 
+export const instant = false;
+
 export const metadata={title:"Edit Draft Penjualan | HEXA CORE ERP"};
 
 export default async function EditSalesOrderPage({params,searchParams}:{params:Promise<{id:string}>;searchParams:Promise<{error?:string}>}) {

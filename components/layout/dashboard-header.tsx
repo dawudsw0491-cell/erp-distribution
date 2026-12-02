@@ -90,6 +90,7 @@ export default function DashboardHeader({profileName,roleName,notifications}:Pro
               <span className="flex items-center gap-2"><Clock3 size={16}/><span className="text-xs font-bold tabular-nums">{timeText}</span><span className="text-[10px] font-semibold">WIB</span></span>
             </div>
           </div>
+        </div>
       </div>
     </header>
   );

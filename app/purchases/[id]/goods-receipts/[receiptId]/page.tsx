@@ -390,10 +390,10 @@ export default async function GoodsReceiptDetailPage({
                 <thead className="bg-slate-50 text-center text-xs uppercase text-slate-500">
                   <tr>
                     <th className="px-5 py-3">Produk</th>
-                    <th className="px-5 py-3 text-right">Quantity</th>
-                    <th className="px-5 py-3 text-right">Harga Satuan</th>
-                    <th className="px-5 py-3 text-right">Diskon</th>
-                    <th className="px-5 py-3 text-right">Pajak</th>
+                    <th className="px-5 py-3 text-center">Quantity</th>
+                    <th className="px-5 py-3 text-center">Harga Satuan</th>
+                    <th className="px-5 py-3 text-center">Diskon</th>
+                    <th className="px-5 py-3 text-center">Pajak</th>
                     <th className="px-5 py-3">Status Inventory</th>
                   </tr>
                 </thead>
@@ -435,15 +435,15 @@ export default async function GoodsReceiptDetailPage({
                           {formatQuantity(item.quantity_received)}
                         </td>
 
-                        <td className="px-5 py-4 text-right tabular-nums">
+                        <td className="px-5 py-4 text-center tabular-nums">
                           {formatCurrency(item.unit_cost)}
                         </td>
 
-                        <td className="px-5 py-4 text-right tabular-nums">
+                        <td className="px-5 py-4 text-center tabular-nums">
                           {formatCurrency(item.discount_amount)}
                         </td>
 
-                        <td className="px-5 py-4 text-right tabular-nums">
+                        <td className="px-5 py-4 text-center tabular-nums">
                           {formatCurrency(item.tax_amount)}
                         </td>
 

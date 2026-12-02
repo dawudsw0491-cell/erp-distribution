@@ -104,7 +104,6 @@ function statusClass(status: string) {
     received: "bg-green-100 text-green-800",
     rejected: "border border-red-700 bg-red-600 text-white",
     cancelled: "border border-red-700 bg-red-600 text-white",
-    rejected: "border border-red-700 bg-red-600 text-white",
   };
 
   return classes[status] ?? "bg-slate-100 text-slate-700";

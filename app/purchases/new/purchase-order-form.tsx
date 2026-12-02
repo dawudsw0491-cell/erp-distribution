@@ -47,7 +47,7 @@ function PurchaseSubmitButton({ disabled }: { disabled: boolean }) {
       type="submit"
       disabled={disabled || pending}
       aria-disabled={disabled || pending}
-      className="rounded-lg bg-blue-600 px-6 py-3 text-sm font-semibold text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
+      className="rounded-lg bg-blue-600 px-6 py-3 text-sm font-semibold text-white hover:bg-blue-700 active:scale-[.97] disabled:cursor-not-allowed disabled:opacity-50"
     >
       {pending ? "Menyimpan Purchase Order..." : "Simpan sebagai Draft"}
     </button>
@@ -330,7 +330,7 @@ export default function PurchaseOrderForm({
           <button
             type="button"
             onClick={addItem}
-            className="rounded-lg border border-blue-600 px-4 py-2 text-sm font-semibold text-blue-700 hover:bg-blue-50"
+            className="rounded-lg border border-blue-600 px-4 py-2 text-sm font-semibold text-blue-700 hover:bg-blue-50 active:scale-[.97]"
           >
             + Tambah Item
           </button>
@@ -365,7 +365,7 @@ export default function PurchaseOrderForm({
                     <button
                       type="button"
                       onClick={() => removeItem(index)}
-                      className="text-sm font-medium text-red-600 hover:underline"
+                      className="text-sm font-medium text-red-600 hover:underline active:scale-[.97]"
                     >
                       Hapus
                     </button>
@@ -627,7 +627,7 @@ export default function PurchaseOrderForm({
       <div className="flex flex-col-reverse justify-end gap-3 sm:flex-row">
         <Link
           href="/purchases"
-          className="rounded-lg border border-slate-300 bg-white px-5 py-3 text-center text-sm font-semibold text-slate-700 hover:bg-slate-50"
+          className="rounded-lg border border-slate-300 bg-white px-5 py-3 text-center text-sm font-semibold text-slate-700 hover:bg-slate-50 active:scale-[.97]"
         >
           Batal
         </Link>

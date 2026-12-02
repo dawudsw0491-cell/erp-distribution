@@ -129,14 +129,14 @@ export default async function SettingsPage() {
             </p>
           </header>
 
-          <section>
+          <section className="settings-admin-section">
             <div className="mb-4">
               <h2 className="font-semibold text-slate-900">Administrasi yang tersedia</h2>
               <p className="mt-1 text-sm text-slate-500">
                 Menu ditampilkan berdasarkan permission akun yang sedang login.
               </p>
             </div>
-            <div className="grid gap-4 md:grid-cols-2">
+            <div className="settings-admin-grid grid gap-4 md:grid-cols-2">
               {availableItems.map((item) => (
                 <SettingCard key={item.href} item={item} />
               ))}

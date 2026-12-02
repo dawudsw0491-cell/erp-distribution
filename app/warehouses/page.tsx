@@ -158,11 +158,11 @@ async function WarehousePageContent({
             </div>
           </div>
 
-          <div className="mb-5 rounded-xl border border-slate-200 bg-white p-5">
+          <div className="hexa-list-search-toolbar hexa-warehouse-search">
             <form
               method="GET"
               action="/warehouses"
-              className="grid w-full grid-cols-1 gap-3 md:grid-cols-[minmax(0,24rem)_minmax(0,1fr)_auto] md:items-center"
+              className="hexa-server-search-form"
             >
               <input
                 name="q"
@@ -170,14 +170,14 @@ async function WarehousePageContent({
                 defaultValue={q}
                 placeholder="Kode, nama, atau kota warehouse..."
                 aria-label="Cari warehouse"
-                className="block h-11 w-full min-w-0 rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+                className="hexa-search-input"
               />
 
               <select
                 name="status"
                 defaultValue={status}
                 aria-label="Filter status warehouse"
-                className="block h-11 w-full min-w-0 rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+                className="hexa-search-filter"
               >
                 <option value="all">Semua Status</option>
                 <option value="active">Aktif</option>
@@ -186,7 +186,7 @@ async function WarehousePageContent({
 
               <Link
                 href="/warehouses"
-                className="inline-flex h-11 items-center justify-center rounded-lg border border-slate-300 px-5 text-center text-sm font-semibold text-slate-700 transition hover:bg-slate-50 active:scale-[0.97] active:brightness-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
+                className="hexa-search-reset-link inline-flex h-9 items-center justify-center rounded-lg border border-slate-300 px-3 text-center text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
               >
                 Reset
               </Link>

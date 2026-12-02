@@ -150,9 +150,9 @@ async function WarehousePageContent({
               </p>
             </div>
 
-            <div className="rounded-xl border border-slate-200 bg-white p-5">
-              <p className="text-sm text-slate-500">Warehouse Nonaktif</p>
-              <p className="mt-2 text-2xl font-bold text-slate-500">
+            <div className="hexa-status-card-inactive rounded-xl border p-5">
+              <p className="text-sm font-semibold">Warehouse Nonaktif</p>
+              <p className="mt-2 text-2xl font-bold">
                 {inactiveCount ?? "-"}
               </p>
             </div>

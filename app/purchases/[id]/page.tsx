@@ -93,7 +93,7 @@ const statusLabels: Record<string, string> = {
   draft: "Draft",
   submitted: "Diajukan",
   approved: "Disetujui",
-  rejected: "Ditolak",
+  rejected: "Dibatalkan",
   partially_received: "Diterima Sebagian",
   received: "Selesai Diterima",
   cancelled: "Dibatalkan",
@@ -470,10 +470,10 @@ export default async function PurchaseOrderDetailPage({
                 atau Reject untuk menolaknya.
               </p>
 
-              <div className="mt-5 grid grid-cols-1 items-end gap-5 lg:grid-cols-[minmax(220px,0.7fr)_minmax(0,1.3fr)]">
+              <div className="mt-5 flex flex-wrap items-end gap-4">
                 <form
                   action={approvePurchaseOrderAction}
-                  className="w-full lg:max-w-[260px]"
+                  className="w-auto shrink-0"
                 >
                   <input
                     type="hidden"
@@ -483,7 +483,7 @@ export default async function PurchaseOrderDetailPage({
 
                   <button
                     type="submit"
-                    className="w-full rounded-lg bg-green-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-green-700 active:scale-[.97] lg:w-full"
+                    className="w-auto min-w-[180px] rounded-lg bg-green-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-green-700 active:scale-[.97]"
                   >
                     Approve Purchase Order
                   </button>
@@ -491,7 +491,7 @@ export default async function PurchaseOrderDetailPage({
 
                 <form
                   action={rejectPurchaseOrderAction}
-                  className="grid min-w-0 grid-cols-1 gap-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end"
+                  className="flex min-w-0 flex-1 flex-wrap items-end gap-3"
                 >
                   <input
                     type="hidden"
@@ -501,7 +501,7 @@ export default async function PurchaseOrderDetailPage({
 
                   <label
                     htmlFor="rejection_reason"
-                    className="block text-sm font-medium text-slate-700 sm:col-span-2"
+                    className="w-full text-sm font-medium text-slate-700"
                   >
                     Alasan Penolakan
                   </label>
@@ -513,12 +513,12 @@ export default async function PurchaseOrderDetailPage({
                     maxLength={1000}
                     rows={2}
                     placeholder="Tuliskan alasan penolakan Purchase Order..."
-                    className="min-h-11 w-full min-w-0 rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-800 outline-none focus:border-red-500 focus:ring-2 focus:ring-red-100 sm:col-span-2"
+                    className="min-h-11 min-w-[240px] flex-1 rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-800 outline-none focus:border-red-500 focus:ring-2 focus:ring-red-100"
                   />
 
                   <button
                     type="submit"
-                    className="w-full rounded-lg bg-red-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-red-700 active:scale-[.97] sm:col-span-1"
+                    className="w-auto min-w-[160px] shrink-0 rounded-lg bg-red-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-red-700 active:scale-[.97]"
                   >
                     Reject Purchase Order
                   </button>
@@ -693,7 +693,7 @@ export default async function PurchaseOrderDetailPage({
                 <tbody className="divide-y divide-slate-100">
                   {order.items.map((item) => (
                     <tr key={item.id} className="hover:bg-slate-50">
-                      <td className="px-4 py-4 text-center">
+                      <td className="px-4 py-4 text-left">
                         <p className="font-medium text-slate-900">
                           {item.product?.product_name || "-"}
                         </p>
@@ -881,8 +881,8 @@ export default async function PurchaseOrderDetailPage({
           </section>
 
           {/* Ringkasan Total */}
-          <section className="flex justify-end">
-            <div className="w-full max-w-xl overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+          <section className="w-full">
+            <div className="w-full overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
               <h2 className="px-5 py-4 text-lg font-semibold text-slate-900">
                 Ringkasan Pembayaran
               </h2>
@@ -945,13 +945,13 @@ export default async function PurchaseOrderDetailPage({
             />
 
             <DetailRow
-              label="Ditolak"
+              label="Dibatalkan"
               value={formatDateTime(order.rejected_at)}
             />
 
             {order.status === "rejected" && (
               <DetailRow
-                label="Alasan Penolakan"
+                label="Alasan Pembatalan"
                 value={
                   <span className="whitespace-pre-wrap text-red-700">
                     {order.rejection_reason || "-"}

@@ -108,7 +108,7 @@ function formatQuantity(value: number): string {
 const statusLabels: Record<string, string> = {
   draft: "Draft",
   posted: "Diterima",
-  cancelled: "Cancelled",
+  cancelled: "Dibatalkan",
 };
 
 export default async function GoodsReceiptDetailPage({
@@ -272,7 +272,7 @@ export default async function GoodsReceiptDetailPage({
                   ? "bg-red-100 text-red-700"
                   : "bg-amber-100 text-amber-700"
             }`}>
-              {statusLabels[receipt.status] || receipt.status}
+              {statusLabels[receipt.status] || "Status tidak dikenali"}
             </span>
           </div>
 

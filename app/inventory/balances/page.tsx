@@ -31,7 +31,6 @@ type BalanceRow = {
   quarantine_quantity: number;
   damaged_quantity: number;
   repair_quantity: number;
-  on_hand_quantity: number;
   inventory_value: number;
   average_unit_cost: number;
 };
@@ -79,7 +78,6 @@ type StockDisplayRow = {
   reserved: number;
   damaged: number;
   repair: number;
-  onHand: number;
   value: number;
   averageCost: number;
   minimumStock: number;
@@ -419,7 +417,6 @@ async function StockBalanceContent({
       reserved: Number(balance.reserved_quantity ?? 0),
       damaged: Number(balance.damaged_quantity ?? 0),
       repair: Number(balance.repair_quantity ?? 0),
-      onHand: Number(balance.on_hand_quantity ?? 0),
       value: Number(balance.inventory_value ?? 0),
       averageCost: Number(balance.average_unit_cost ?? 0),
       minimumStock: Number(product.minimum_stock ?? 0),
@@ -441,7 +438,7 @@ async function StockBalanceContent({
   }
 
   if (statusFilter === "zero") {
-    rows = rows.filter((row) => row.onHand === 0);
+    rows = rows.filter((row) => row.available === 0);
   } else if (statusFilter !== "all") {
     const column = STATUS_COLUMNS[statusFilter];
     rows = rows.filter((row) => row[column] > 0);
@@ -475,13 +472,11 @@ async function StockBalanceContent({
     (result, row) => ({
       available: result.available + row.available,
       reserved: result.reserved + row.reserved,
-      onHand: result.onHand + row.onHand,
       value: result.value + row.value,
     }),
     {
       available: 0,
       reserved: 0,
-      onHand: 0,
       value: 0,
     }
   );
@@ -550,16 +545,6 @@ async function StockBalanceContent({
               </p>
               <p className="mt-1 text-xs text-slate-500">
                 Kombinasi produk dan gudang
-              </p>
-            </div>
-
-            <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-              <p className="text-sm text-slate-500">Total On Hand</p>
-              <p className="mt-2 text-2xl font-bold text-slate-900">
-                {numberFormat(totals.onHand)}
-              </p>
-              <p className="mt-1 text-xs text-slate-500">
-                Seluruh kategori persediaan
               </p>
             </div>
 
@@ -676,8 +661,7 @@ async function StockBalanceContent({
                         <th className="whitespace-nowrap px-3 py-4 text-right font-semibold">Reserved</th>
                         <th className="whitespace-nowrap px-3 py-4 text-right font-semibold">Damaged</th>
                         <th className="whitespace-nowrap px-3 py-4 text-right font-semibold">Repair</th>
-                        <th className="whitespace-nowrap px-3 py-4 text-right font-semibold">On Hand</th>
-                        <th className="whitespace-nowrap px-3 py-4 text-right font-semibold">Harga Modal / Unit</th>
+                                                <th className="whitespace-nowrap px-3 py-4 text-right font-semibold">Harga Modal / Unit</th>
                         <th className="whitespace-nowrap px-3 py-4 text-right font-semibold">Total Value</th>
                       </tr>
                     </thead>
@@ -686,7 +670,7 @@ async function StockBalanceContent({
                       {displayRows.map((row) => {
                         const belowMinimum =
                           row.minimumStock > 0 &&
-                          row.onHand < row.minimumStock;
+                          row.available < row.minimumStock;
 
                         return (
                           <tr
@@ -699,13 +683,13 @@ async function StockBalanceContent({
                               </p>
 
                               <div className="mt-2 flex flex-wrap gap-1.5">
-                                {row.onHand === 0 && (
+                                {row.available === 0 && (
                                   <span className="rounded-md bg-red-100 px-2 py-1 text-xs font-medium text-red-700">
                                     Stok Kosong
                                   </span>
                                 )}
 
-                                {belowMinimum && row.onHand > 0 && (
+                                {belowMinimum && row.available > 0 && (
                                   <span className="rounded-md bg-amber-100 px-2 py-1 text-xs font-medium text-amber-700">
                                     Di bawah minimum
                                   </span>
@@ -771,7 +755,6 @@ async function StockBalanceContent({
                               {numberFormat(row.repair)}
                             </td>
                             <td className="whitespace-nowrap px-3 py-4 text-right align-top font-bold tabular-nums text-slate-900">
-                              {numberFormat(row.onHand)}
                             </td>
                             <td className="whitespace-nowrap px-3 py-4 text-right align-top tabular-nums">
                               {currencyFormat(row.averageCost)}

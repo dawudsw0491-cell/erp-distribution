@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { connection } from "next/server";
 
 import ErpSidebar from "@/components/layout/erp-sidebar";
+import ProductBackButton from "@/app/products/product-back-button";
 import { getAuthorizationContext } from "@/lib/auth/authorization";
 
 export const metadata = {
@@ -172,12 +173,7 @@ export default async function ReportsPage({
             <p className="mt-3 text-sm text-slate-600">
               Akun ini tidak memiliki permission reports.view.
             </p>
-            <Link
-              href="/"
-              className="mt-6 inline-flex rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700"
-            >
-              Kembali ke Dashboard
-            </Link>
+            <ProductBackButton href="/" label="Kembali ke Dashboard" />
           </section>
         </main>
       </div>

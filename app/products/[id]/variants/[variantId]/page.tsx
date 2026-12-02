@@ -45,12 +45,7 @@ export default async function ProductVariantDetailPage({ params, searchParams }:
           <p className="mt-2 text-sm text-slate-600">
             Anda tidak memiliki izin melihat detail varian.
           </p>
-          <Link
-            href={`/products/${id}/variants`}
-            className="mt-4 inline-block text-blue-600"
-          >
-            Kembali ke Daftar Varian
-          </Link>
+          <ProductBackButton href={`/products/${id}/variants`} label="Kembali ke Daftar Varian" />
         </main>
       </div>
     );

@@ -2818,3 +2818,11 @@ body:not(:has(.login-ambient)) main .settings-admin-grid > a {
   border-radius: .75rem !important;
   box-shadow: 0 3px 12px rgba(20,55,82,.045) !important;
 }
+
+
+/* Search/filter forms with a Cari input submit automatically; remove redundant Cari buttons ERP-wide. */
+body:not(:has(.login-ambient)) main form:has(input[placeholder^="Cari"]) button[type="submit"],
+body:not(:has(.login-ambient)) main form:has(input[placeholder*="Cari"]) button[aria-label="Cari"],
+body:not(:has(.login-ambient)) main form:has(input[placeholder*="Cari"]) button[data-action="search"] {
+  display: none !important;
+}

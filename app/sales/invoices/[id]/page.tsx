@@ -27,7 +27,7 @@ export default async function InvoiceDetailPage({params,searchParams}:{params:Pr
  const customer=Array.isArray(invoice.customers)?invoice.customers[0]:invoice.customers;
  const warehouse=Array.isArray(invoice.warehouses)?invoice.warehouses[0]:invoice.warehouses;
  const balance=Number(invoice.subtotal)-Number(invoice.paid_amount);
- return <div className="min-h-screen bg-slate-100 md:flex print:min-h-0 print:bg-white"><div className="print:hidden"><ErpSidebar activePath="/sales"/></div><main className="hexa-sales-theme min-w-0 flex-1 p-4 md:p-8 print:p-0"><div className="mx-auto max-w-5xl space-y-5 print:max-w-none print:space-y-0">
+ return <div className="min-h-screen bg-slate-100 md:flex print:min-h-0 print:bg-white"><div className="print:hidden"><ErpSidebar activePath="/sales"/></div><main className="min-w-0 flex-1 p-4 md:p-8 print:p-0"><div className="mx-auto max-w-5xl space-y-5 print:max-w-none print:space-y-0">
  <div className="flex flex-wrap items-center justify-between gap-3 print:hidden"><Link href="/sales/invoices" className="text-sm font-semibold text-blue-700">← Daftar Invoice</Link><InvoicePrintButton invoiceId={id}/></div>
  {notice.error&&<p className="rounded-lg border border-red-200 bg-white p-3 text-sm text-red-700">Aksi gagal ({notice.error}).</p>}{notice.created&&<p className="rounded-lg border border-emerald-200 bg-white p-3 text-sm text-emerald-700">Invoice diterbitkan.</p>}{notice.paid&&<p className="rounded-lg border border-emerald-200 bg-white p-3 text-sm text-emerald-700">Pembayaran dicatat.</p>}
  <article id="invoice-print" className="border bg-white p-8 shadow-sm print:m-0 print:w-full print:border-0 print:p-0 print:shadow-none">

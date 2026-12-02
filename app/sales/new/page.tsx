@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ProductBackButton from "@/app/products/product-back-button";
 import { redirect } from "next/navigation";
 import { connection } from "next/server";
 import ErpSidebar from "@/components/layout/erp-sidebar";
@@ -36,5 +37,5 @@ export default async function NewSalesPage({searchParams}:{searchParams:Promise<
  const unitsByVariant=new Map<string,Record<string,Array<{id:string;unit_code:string}>>>();
  for(const unit of unitsResult.data??[]){const map=unitsByVariant.get(unit.product_variant_id)??{};const list=map[unit.warehouse_id]??[];list.push({id:unit.id,unit_code:unit.unit_code});map[unit.warehouse_id]=list;unitsByVariant.set(unit.product_variant_id,map);}
  const itemsWithUnits=items.map(item=>({...item,unitsByWarehouse:unitsByVariant.get(item.id)??{}}));
- return <div className="min-h-screen bg-slate-100 md:flex"><ErpSidebar activePath="/sales"/><main className="min-w-0 flex-1 p-4 md:p-8"><div className="mx-auto max-w-6xl space-y-5"><Link href="/sales" className="text-sm font-semibold text-blue-700">← Kembali ke Penjualan</Link><div><h1 className="hexa-primary-title text-2xl font-bold">Buat Penjualan</h1><p className="mt-1 text-sm text-slate-600">Catat pelanggan, warehouse, dan detail produk.</p></div>{notice.error&&<p className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700">Draft tidak tersimpan. Periksa kembali data penjualan ({notice.error}).</p>}<SalesStockRealtime/><SalesOrderForm customers={customers.data??[]} warehouses={warehouses.data??[]} variants={itemsWithUnits}/></div></main></div>;
+ return <div className="min-h-screen bg-slate-100 md:flex"><ErpSidebar activePath="/sales"/><main className="min-w-0 flex-1 p-4 md:p-8"><div className="mx-auto max-w-6xl space-y-5"><div><div className="hexa-submodule-title-row"><ProductBackButton href="/sales" label="Kembali ke Penjualan" /><h1 className="hexa-primary-title hexa-page-title text-2xl font-bold text-slate-900">Buat Penjualan</h1></div><p className="mt-1 text-sm text-slate-600">Catat pelanggan, warehouse, dan detail produk.</p></div>{notice.error&&<p className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700">Draft tidak tersimpan. Periksa kembali data penjualan ({notice.error}).</p>}<SalesStockRealtime/><SalesOrderForm customers={customers.data??[]} warehouses={warehouses.data??[]} variants={itemsWithUnits}/></div></main></div>;
 }

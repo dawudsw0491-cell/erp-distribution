@@ -2682,3 +2682,50 @@ body:not(:has(.login-ambient)) .hexa-dashboard-content .hexa-dashboard-sales-bar
   opacity: 1 !important;
   box-shadow: 0 2px 8px rgba(37,99,235,.22) !important;
 }
+
+
+/* Sales module palette: pale-blue table headers, navy selection toolbar,
+   blue-to-violet primary accents, and solid high-contrast text. */
+body:not(:has(.login-ambient)) main.hexa-sales-theme {
+  --sales-blue: #2563EB;
+  --sales-violet: #6D28D9;
+  --sales-navy: #101321;
+  --sales-header: #EAF1F7;
+  --sales-ink: #17365D;
+}
+body:not(:has(.login-ambient)) main.hexa-sales-theme a[class*="text-blue-"],
+body:not(:has(.login-ambient)) main.hexa-sales-theme a[class*="text-indigo-"] {
+  color: #0759A5 !important;
+}
+body:not(:has(.login-ambient)) main.hexa-sales-theme button[class*="bg-blue-"],
+body:not(:has(.login-ambient)) main.hexa-sales-theme a[class*="bg-blue-"],
+body:not(:has(.login-ambient)) main.hexa-sales-theme button[class*="bg-indigo-"],
+body:not(:has(.login-ambient)) main.hexa-sales-theme a[class*="bg-indigo-"] {
+  background: linear-gradient(105deg, #2563EB 0%, #4F46E5 58%, #6D28D9 100%) !important;
+  color: #FFFFFF !important;
+  border-color: #4338CA !important;
+}
+body:not(:has(.login-ambient)) main.hexa-sales-theme button[class*="bg-blue-"]:hover,
+body:not(:has(.login-ambient)) main.hexa-sales-theme a[class*="bg-blue-"]:hover,
+body:not(:has(.login-ambient)) main.hexa-sales-theme button[class*="bg-indigo-"]:hover,
+body:not(:has(.login-ambient)) main.hexa-sales-theme a[class*="bg-indigo-"]:hover {
+  filter: brightness(.94);
+}
+body:not(:has(.login-ambient)) main.hexa-sales-theme button[class*="bg-blue-"]:active,
+body:not(:has(.login-ambient)) main.hexa-sales-theme a[class*="bg-blue-"]:active,
+body:not(:has(.login-ambient)) main.hexa-sales-theme button[class*="bg-indigo-"]:active,
+body:not(:has(.login-ambient)) main.hexa-sales-theme a[class*="bg-indigo-"]:active {
+  transform: translateY(1px) scale(.98);
+}
+body:not(:has(.login-ambient)) main.hexa-sales-theme :is(th)[class*="bg-blue-"],
+body:not(:has(.login-ambient)) main.hexa-sales-theme :is(th)[class*="bg-slate-"] {
+  background-color: #EAF1F7 !important;
+  color: #17365D !important;
+}
+body:not(:has(.login-ambient)) main.hexa-sales-theme [class*="bg-gradient-to-"] {
+  color: #FFFFFF;
+}
+body:not(:has(.login-ambient)) main.hexa-sales-theme [class*="text-blue-"]:not(a):not(button),
+body:not(:has(.login-ambient)) main.hexa-sales-theme [class*="text-indigo-"]:not(a):not(button) {
+  color: #0759A5;
+}

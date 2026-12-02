@@ -3270,3 +3270,31 @@ body:not(:has(.login-ambient)) main :is(button,a).hexa-solid-action svg {
   color: #FFFFFF !important;
   stroke: #FFFFFF !important;
 }
+
+
+/* MASTER DATA > MASTER PRODUCT — explicit component-level visual contract */
+body:not(:has(.login-ambient)) .hexa-master-product-primary-action,
+body:not(:has(.login-ambient)) .hexa-master-product-primary-action *,
+body:not(:has(.login-ambient)) .hexa-master-product-primary-action:visited,
+body:not(:has(.login-ambient)) .hexa-master-product-primary-action:hover,
+body:not(:has(.login-ambient)) .hexa-master-product-primary-action:focus {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}
+body:not(:has(.login-ambient)) .hexa-master-product-primary-action svg {
+  color: #FFFFFF !important;
+  stroke: #FFFFFF !important;
+}
+body:not(:has(.login-ambient)) .hexa-master-product-stat-card {
+  background: #DDF6FA !important;
+  background-color: #DDF6FA !important;
+  background-image: none !important;
+  border: 1px solid #B9E7F0 !important;
+  color: #111827 !important;
+  box-shadow: 0 3px 12px rgba(8, 75, 94, .07) !important;
+}
+body:not(:has(.login-ambient)) .hexa-master-product-stat-card * {
+  color: #111827 !important;
+  -webkit-text-fill-color: #111827 !important;
+  font-weight: 700 !important;
+}

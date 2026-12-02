@@ -516,7 +516,7 @@ export default function ProductForm({
                     <button
                       type="button"
                       onClick={applyRecommendation}
-                      className="mt-3 rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700"
+                      className="hexa-master-product-primary-action mt-3 rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700"
                     >
                       Gunakan Rekomendasi
                     </button>

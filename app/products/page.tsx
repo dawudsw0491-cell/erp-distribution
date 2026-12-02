@@ -241,15 +241,15 @@ async function ProductsContent({
           )}
 
           <section className="product-stat-grid grid grid-cols-1 gap-4 sm:grid-cols-3">
-            <div className="rounded-xl border border-slate-300 bg-slate-100 p-5 shadow-sm">
+            <div className="hexa-master-product-stat-card rounded-xl border p-5 shadow-sm">
               <p className="text-sm font-bold text-slate-800">Total Produk</p>
               <p className="mt-2 text-2xl font-bold text-slate-900">{totalProducts}</p>
             </div>
-            <div className="product-stat-card-active rounded-xl border p-5 shadow-sm" style={{ backgroundColor: "#15803D", borderColor: "#15803D", color: "#FFFFFF" }}>
+            <div className="hexa-master-product-stat-card rounded-xl border p-5 shadow-sm">
               <p className="text-sm font-bold" style={{ color: "#FFFFFF" }}>Produk Aktif</p>
               <p className="mt-2 text-2xl font-bold" style={{ color: "#FFFFFF" }}>{activeProducts}</p>
             </div>
-            <div className="hexa-status-card-inactive rounded-xl border p-5 shadow-sm">
+            <div className="hexa-master-product-stat-card rounded-xl border p-5 shadow-sm">
               <p className="text-sm font-bold">Produk Nonaktif</p>
               <p className="mt-2 text-2xl font-bold">{inactiveProducts}</p>
             </div>

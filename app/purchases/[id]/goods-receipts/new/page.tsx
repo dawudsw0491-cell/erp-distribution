@@ -1,6 +1,5 @@
 
 import { connection } from "next/server";
-import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 
 import { getAuthorizationContext } from "@/lib/auth/authorization";

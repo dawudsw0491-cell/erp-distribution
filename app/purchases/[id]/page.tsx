@@ -400,7 +400,7 @@ export default async function PurchaseOrderDetailPage({
                   "bg-slate-100 text-slate-700"
                 }`}
               >
-                {statusLabels[order.status] || order.status}
+                {statusLabels[order.status] || "Status tidak dikenali"}
               </span>
             </div>
           </div>
@@ -681,13 +681,13 @@ export default async function PurchaseOrderDetailPage({
                 <thead className="bg-slate-50 text-center text-xs uppercase text-slate-500">
                   <tr>
                     <th className="px-4 py-3">Produk</th>
-                    <th className="px-4 py-3 text-right">Qty</th>
-                    <th className="px-4 py-3 text-right">Diterima</th>
-                    <th className="px-4 py-3 text-right">Sisa</th>
-                    <th className="px-4 py-3 text-right">Harga Satuan</th>
-                    <th className="px-4 py-3 text-right">Diskon</th>
-                    <th className="px-4 py-3 text-right">Pajak</th>
-                    <th className="px-4 py-3 text-right">Total</th>
+                    <th className="px-4 py-3 text-center">Qty</th>
+                    <th className="px-4 py-3 text-center">Diterima</th>
+                    <th className="px-4 py-3 text-center">Sisa</th>
+                    <th className="px-4 py-3 text-center">Harga Satuan</th>
+                    <th className="px-4 py-3 text-center">Diskon</th>
+                    <th className="px-4 py-3 text-center">Pajak</th>
+                    <th className="px-4 py-3 text-center">Total</th>
                   </tr>
                 </thead>
 
@@ -721,7 +721,7 @@ export default async function PurchaseOrderDetailPage({
                         {formatQuantity(item.quantity)}
                       </td>
 
-                      <td className="px-4 py-4 text-right tabular-nums">
+                      <td className="px-4 py-4 text-center tabular-nums">
                         {formatQuantity(item.received_quantity)}
                       </td>
 
@@ -735,15 +735,15 @@ export default async function PurchaseOrderDetailPage({
                         )}
                       </td>
 
-                      <td className="px-4 py-4 text-right tabular-nums">
+                      <td className="px-4 py-4 text-center tabular-nums">
                         {formatCurrency(item.unit_cost, currency)}
                       </td>
 
-                      <td className="px-4 py-4 text-right tabular-nums">
+                      <td className="px-4 py-4 text-center tabular-nums">
                         {formatCurrency(item.discount_amount, currency)}
                       </td>
 
-                      <td className="px-4 py-4 text-right tabular-nums">
+                      <td className="px-4 py-4 text-center tabular-nums">
                         {formatCurrency(item.tax_amount, currency)}
                       </td>
 
@@ -824,7 +824,7 @@ export default async function PurchaseOrderDetailPage({
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[650px] text-center text-sm">
-                  <thead className="bg-slate-50 text-left text-xs uppercase text-slate-500">
+                  <thead className="bg-slate-50 text-center text-xs uppercase text-slate-500">
                     <tr>
                       <th className="px-5 py-3">Nomor GR</th>
                       <th className="px-5 py-3">Tanggal</th>

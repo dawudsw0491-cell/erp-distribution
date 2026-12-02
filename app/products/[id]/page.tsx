@@ -81,12 +81,7 @@ export default async function ProductDetailPage({
               Anda tidak memiliki izin untuk melihat detail produk.
             </p>
 
-            <Link
-              href="/products"
-              className="mt-4 inline-block text-sm font-medium text-blue-600 hover:underline"
-            >
-              Kembali ke Produk
-            </Link>
+            <ProductBackButton href="/products" label="Kembali ke Produk" />
           </div>
         </main>
       </div>
@@ -132,12 +127,7 @@ export default async function ProductDetailPage({
               Terjadi kesalahan saat mengambil data produk.
             </p>
 
-            <Link
-              href="/products"
-              className="mt-4 inline-block text-sm font-medium text-blue-600 hover:underline"
-            >
-              Kembali ke Produk
-            </Link>
+            <ProductBackButton href="/products" label="Kembali ke Produk" />
           </div>
         </main>
       </div>

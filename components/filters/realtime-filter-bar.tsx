@@ -47,7 +47,7 @@ export default function RealtimeFilterBar({ initialKeyword, searchLabel, searchP
         ))}
       </div>
       <div className="hexa-search-control">
-        <label htmlFor="realtime-filter-search">{searchLabel || "Kolom pencarian"}</label>
+        <label htmlFor="realtime-filter-search">{"Kolom pencarian"}</label>
         <div className="hexa-search-input-wrap">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
           <input id="realtime-filter-search" type="search" value={keyword} onChange={(event) => setKeyword(event.target.value)} maxLength={100} autoComplete="off" placeholder={searchPlaceholder} />

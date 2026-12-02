@@ -325,7 +325,7 @@ export default async function ReportsPage({
               <input
                 type="date"
                 name="from"
-                value={dateFrom}
+                defaultValue={dateFrom}
                 max={dateTo}
                 className="rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900"
               />
@@ -335,7 +335,7 @@ export default async function ReportsPage({
               <input
                 type="date"
                 name="to"
-                value={dateTo}
+                defaultValue={dateTo}
                 min={dateFrom}
                 max={today}
                 className="rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900"

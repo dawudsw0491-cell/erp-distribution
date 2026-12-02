@@ -23,7 +23,7 @@ export default async function NewSalesPage({searchParams}:{searchParams:Promise<
  ]);
  if(customers.error||warehouses.error||products.error||variants.error||balances.error||units.error){
   console.error("Sales master data load failed",{customers:customers.error,warehouses:warehouses.error,products:products.error,variants:variants.error,balances:balances.error,units:units.error});
-  return <div className="min-h-screen bg-slate-100 md:flex"><ErpSidebar activePath="/sales"/><main className="min-w-0 flex-1 p-8"><div className="rounded-xl border border-red-200 bg-white p-5 text-sm text-red-700">Form penjualan tidak dapat dimuat lengkap karena data master gagal dibaca. Tidak ada transaksi yang dibuat.</div></main></div>;
+  return <div className="min-h-screen bg-slate-100 md:flex"><ErpSidebar activePath="/sales"/><main className="hexa-sales-theme" className="min-w-0 flex-1 p-8"><div className="rounded-xl border border-red-200 bg-white p-5 text-sm text-red-700">Form penjualan tidak dapat dimuat lengkap karena data master gagal dibaca. Tidak ada transaksi yang dibuat.</div></main></div>;
  }
  const productMap=new Map((products.data??[]).map(p=>[p.id,p]));
  const stockByVariant=new Map<string,Record<string,{available:number;reserved:number;onHand:number}>>();

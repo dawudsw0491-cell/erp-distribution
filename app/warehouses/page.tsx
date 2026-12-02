@@ -187,9 +187,7 @@ async function WarehousePageContent({
               <Link
                 href="/warehouses"
                 className="hexa-search-reset-link inline-flex h-9 items-center justify-center rounded-lg border border-slate-300 px-3 text-center text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
-              >
-                Reset
-              </Link>
+              ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.64-6.36L3 8"/><path d="M3 3v5h5"/></svg></Link>
             </form>
           </div>
 

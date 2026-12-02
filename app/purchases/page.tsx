@@ -89,7 +89,7 @@ function statusLabel(status: string) {
     partially_received: "Diterima Sebagian",
     received: "Selesai Diterima",
     cancelled: "Dibatalkan",
-    rejected: "Ditolak",
+    rejected: "Dibatalkan",
   };
 
   return labels[status] ?? "Status tidak dikenali";
@@ -188,12 +188,12 @@ async function PurchasesContent({
     "approved",
     "partially_received",
     "received",
-    "rejected",
     "cancelled",
   ];
 
-  const status = allowedStatuses.includes(params.status ?? "")
-    ? params.status!
+  const requestedStatus = params.status === "rejected" ? "cancelled" : params.status ?? "";
+  const status = allowedStatuses.includes(requestedStatus)
+    ? requestedStatus
     : "";
 
   const requestedPage = Math.max(
@@ -225,7 +225,9 @@ async function PurchasesContent({
     query = query.ilike("po_number", `%${safeKeyword}%`);
   }
 
-  if (status) {
+  if (status === "cancelled") {
+    query = query.in("status", ["cancelled", "rejected"]);
+  } else if (status) {
     query = query.eq("status", status);
   }
 

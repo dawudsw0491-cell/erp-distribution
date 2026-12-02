@@ -15,7 +15,7 @@ export default async function SalesPage({searchParams}:{searchParams:Promise<{q?
   await connection();
   const {supabase,user,profile,authorized}=await getAuthorizationContext("sales.view");
   if(!user) redirect("/login");
-  if(!profile||!authorized) return <div className="min-h-screen bg-slate-100 md:flex"><ErpSidebar activePath="/sales"/><main className="p-8">Akses penjualan ditolak.</main></div>;
+  if(!profile||!authorized) return <div className="min-h-screen bg-slate-100 md:flex"><ErpSidebar activePath="/sales"/><main className="hexa-sales-theme" className="p-8">Akses penjualan ditolak.</main></div>;
   const params=await searchParams, q=(params.q??"").trim().replace(/[,%()]/g,"").slice(0,80);
   const pageSize=50, requestedPage=Number.parseInt(params.page??"1",10);
   const page=Number.isSafeInteger(requestedPage)&&requestedPage>0?requestedPage:1;

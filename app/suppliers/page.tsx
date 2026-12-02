@@ -323,11 +323,9 @@ async function SuppliersContent({
               </p>
             </div>
 
-            <div className="rounded-xl border border-red-200 bg-white p-5 shadow-sm">
-              <p className="text-sm font-medium text-slate-600">
-                Supplier Nonaktif
-              </p>
-              <p className="mt-2 text-2xl font-bold text-red-700">
+            <div className="hexa-status-card-inactive rounded-xl border p-5 shadow-sm">
+              <p className="text-sm font-semibold">Supplier Nonaktif</p>
+              <p className="mt-2 text-2xl font-bold">
                 {inactiveSuppliers}
               </p>
             </div>

@@ -6,6 +6,7 @@ import { redirect } from "next/navigation";
 import { connection } from "next/server";
 
 import ErpSidebar from "@/components/layout/erp-sidebar";
+import ProductBackButton from "@/app/products/product-back-button";
 import { getAuthorizationContext } from "@/lib/auth/authorization";
 import StatusSwitch from "@/app/products/status-switch";
 import { updateSupplierStatusAction } from "./actions";
@@ -93,12 +94,7 @@ async function SuppliersContent({
               Silakan hubungi administrator sistem.
             </p>
 
-            <Link
-              href="/"
-              className="mt-6 inline-block rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-700"
-            >
-              Kembali ke Dashboard
-            </Link>
+            <ProductBackButton href="/" label="Kembali ke Dashboard" />
           </div>
         </main>
       </div>

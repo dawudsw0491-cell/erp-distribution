@@ -10,35 +10,6 @@ export type DashboardNotification = { id: string; title: string; detail: string;
 type Props = { profileName: string; roleName: string; notifications: DashboardNotification[] };
 const pad = (value: number) => String(value).padStart(2, "0");
 
-function AnalogClock({ now }: { now: Date }) {
-  const hour = (now.getHours() % 12) * 30 + now.getMinutes() * .5;
-  const minute = now.getMinutes() * 6;
-  const second = now.getSeconds() * 6;
-  return <div className="mx-auto flex h-44 w-44 items-center justify-center rounded-full border border-[#B9D8EC] bg-white shadow-inner">
-    <svg viewBox="0 0 160 160" className="h-40 w-40" role="img" aria-label="Jam analog">
-      <circle cx="80" cy="80" r="73" fill="#F7FAFC" stroke="#D8E3EC" strokeWidth="2"/>
-      {Array.from({length:12},(_,i)=>{const a=(i*30-90)*Math.PI/180;return <g key={i}><line x1={80+Math.cos(a)*62} y1={80+Math.sin(a)*62} x2={80+Math.cos(a)*68} y2={80+Math.sin(a)*68} stroke="#0756A5" strokeWidth="2.5" strokeLinecap="round"/><text x={80+Math.cos(a)*51} y={80+Math.sin(a)*51+3.5} textAnchor="middle" fontSize="9" fontWeight="700" fill="#071D36">{i||12}</text></g>;})}
-      <line x1="80" y1="80" x2="80" y2="42" stroke="#071D36" strokeWidth="5" strokeLinecap="round" transform={"rotate("+hour+" 80 80)"}/>
-      <line x1="80" y1="84" x2="80" y2="29" stroke="#0756A5" strokeWidth="3.2" strokeLinecap="round" transform={"rotate("+minute+" 80 80)"}/>
-      <line x1="80" y1="88" x2="80" y2="22" stroke="#08C5E8" strokeWidth="1.5" strokeLinecap="round" transform={"rotate("+second+" 80 80)"}/>
-      <circle cx="80" cy="80" r="4" fill="#08C5E8"/>
-    </svg>
-  </div>;
-}
-
-function CalendarPanel({ now }: { now: Date }) {
-  const [month,setMonth]=useState(new Date(now.getFullYear(),now.getMonth(),1));
-  const firstDay=new Date(month.getFullYear(),month.getMonth(),1).getDay();
-  const count=new Date(month.getFullYear(),month.getMonth()+1,0).getDate();
-  const label=new Intl.DateTimeFormat("id-ID",{month:"long",year:"numeric",timeZone:"Asia/Jakarta"}).format(month);
-  const today=now.getFullYear()+"-"+pad(now.getMonth()+1)+"-"+pad(now.getDate());
-  return <div className="w-[min(286px,calc(100vw-2rem))] rounded-xl border border-[#D8E3EC] bg-white p-4 text-[#071D36] shadow-xl">
-    <div className="mb-3 flex items-center justify-between"><button type="button" aria-label="Bulan sebelumnya" onClick={()=>setMonth(new Date(month.getFullYear(),month.getMonth()-1,1))} className="rounded-lg px-2 py-1 text-[#0756A5] hover:bg-[#EAF3F8]">‹</button><strong className="text-sm capitalize">{label}</strong><button type="button" aria-label="Bulan berikutnya" onClick={()=>setMonth(new Date(month.getFullYear(),month.getMonth()+1,1))} className="rounded-lg px-2 py-1 text-[#0756A5] hover:bg-[#EAF3F8]">›</button></div>
-    <div className="grid grid-cols-7 gap-1 text-center text-[10px] font-bold text-slate-500">{["Min","Sen","Sel","Rab","Kam","Jum","Sab"].map(d=><span key={d} className="py-1">{d}</span>)}{Array.from({length:firstDay},(_,i)=><span key={"empty"+i}/>)}{Array.from({length:count},(_,i)=>{const day=i+1,key=month.getFullYear()+"-"+pad(month.getMonth()+1)+"-"+pad(day);return <span key={day} className={"rounded-lg py-2 text-xs "+(key===today?"bg-[#0756A5] font-bold text-white":"text-[#071D36]")}>{day}</span>;})}</div>
-    <p className="mt-3 flex items-center gap-2 text-[11px] font-medium text-slate-500"><CalendarCheck size={13} className="text-[#0799B8]"/> Kalender · WIB</p>
-  </div>;
-}
-
 export default function DashboardHeader({profileName,roleName,notifications}:Props) {
   const router=useRouter();
   const [now,setNow]=useState<Date|null>(null);

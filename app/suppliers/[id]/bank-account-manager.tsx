@@ -4,7 +4,6 @@ import { useCallback, useEffect, useState } from "react";
 import {
   createSupplierBankAccountAction,
   getSupplierBankAccountsAction,
-  setPrimarySupplierBankAccountAction,
   updateSupplierBankAccountAction,
 } from "../bank-actions";
 
@@ -33,7 +32,6 @@ type FormState = {
   accountName: string;
   accountNumber: string;
   currencyCode: string;
-  isPrimary: boolean;
   isActive: boolean;
   notes: string;
 };
@@ -44,7 +42,6 @@ const emptyForm: FormState = {
   accountName: "",
   accountNumber: "",
   currencyCode: "IDR",
-  isPrimary: false,
   isActive: true,
   notes: "",
 };
@@ -111,10 +108,7 @@ export default function BankAccountManager({ supplierId }: Props) {
 
   function openCreateForm() {
     setEditingId(null);
-    setForm({
-      ...emptyForm,
-      isPrimary: accounts.length === 0,
-    });
+    setForm(emptyForm);
     setMessage("");
     setError("");
     setShowForm(true);
@@ -128,7 +122,6 @@ export default function BankAccountManager({ supplierId }: Props) {
       accountName: account.account_name,
       accountNumber: account.account_number,
       currencyCode: account.currency_code,
-      isPrimary: account.is_primary,
       isActive: account.is_active,
       notes: account.notes ?? "",
     });
@@ -164,26 +157,6 @@ export default function BankAccountManager({ supplierId }: Props) {
           return;
         }
 
-        if (
-          form.isPrimary &&
-          !accounts.find((account) => account.id === editingId)?.is_primary
-        ) {
-          const primaryResult =
-            await setPrimarySupplierBankAccountAction(
-              supplierId,
-              editingId
-            );
-
-          if (!primaryResult.success) {
-            setError(
-              "Data rekening tersimpan, tetapi penetapan rekening utama gagal: " +
-                primaryResult.message
-            );
-            await loadAccounts();
-            return;
-          }
-        }
-
         setMessage(result.message);
       } else {
         const result = await createSupplierBankAccountAction({
@@ -193,7 +166,6 @@ export default function BankAccountManager({ supplierId }: Props) {
           accountName: form.accountName,
           accountNumber: form.accountNumber,
           currencyCode: form.currencyCode,
-          isPrimary: form.isPrimary,
           notes: form.notes,
         });
 
@@ -373,25 +345,7 @@ export default function BankAccountManager({ supplierId }: Props) {
                 </div>
               )}
             </div>
-          </section>
-
-          {!editingId && (
-            <label className="hexa-supplier-option-card flex cursor-pointer items-center gap-3 rounded-lg border border-blue-200 bg-blue-50 p-4">
-              <input
-                type="checkbox"
-                checked={form.isPrimary}
-                onChange={(e) =>
-                  updateField("isPrimary", e.target.checked)
-                }
-                className="h-5 w-5 rounded border-slate-400 text-blue-700 focus:ring-blue-500"
-              />
-              <span className="text-sm font-medium text-slate-700">
-                Tetapkan sebagai rekening utama
-              </span>
-            </label>
-          )}
-
-          <section className="space-y-2">
+          </section><section className="space-y-2">
             <label className={labelClass}>Catatan</label>
             <textarea
               rows={3}
@@ -441,7 +395,6 @@ export default function BankAccountManager({ supplierId }: Props) {
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2">
                   <h4 className="font-semibold text-slate-900">{account.bank_name}</h4>
-                  {account.is_primary && <span className="rounded-md bg-blue-100 px-2 py-1 text-xs font-semibold text-blue-800">Rekening Utama</span>}
                   <span className={account.is_active ? "rounded-md bg-green-600 px-2 py-1 text-xs font-bold text-white" : "rounded-md bg-slate-200 px-2 py-1 text-xs font-bold text-slate-700"}>
                     {account.is_active ? "Aktif" : "Nonaktif"}
                   </span>
@@ -452,14 +405,6 @@ export default function BankAccountManager({ supplierId }: Props) {
                 {account.notes && <p className="mt-2 text-xs text-slate-500">{account.notes}</p>}
               </div>
               <div className="flex shrink-0 flex-wrap gap-2">
-                {!account.is_primary && account.is_active && (
-                  <button type="button" disabled={saving} onClick={async () => {
-                    setSaving(true); setError(""); setMessage("");
-                    const result = await setPrimarySupplierBankAccountAction(supplierId, account.id);
-                    if (result.success) setMessage(result.message); else setError(result.message);
-                    await loadAccounts(); setSaving(false);
-                  }} className="rounded-lg border border-blue-200 px-3 py-2 text-xs font-semibold text-blue-700 hover:bg-blue-50 disabled:opacity-50">Jadikan Utama</button>
-                )}
                 <button type="button" disabled={saving} onClick={() => openEditForm(account)} className="rounded-lg border border-slate-300 px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-50">Edit</button>
               </div>
             </article>

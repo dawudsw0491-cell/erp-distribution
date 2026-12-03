@@ -3676,3 +3676,18 @@ html body:not(:has(.login-ambient)) main .hexa-po-receipt-metric-card {
   background: #071D36 !important;
   border-color: #071D36 !important;
 }
+
+
+/* PO badge text: explicit tone contract on the actual label node. */
+html body:not(:has(.login-ambient)) main table tbody tr td span.hexa-po-status-badge[data-po-text-tone="light"] span.hexa-po-status-label,
+html body:not(:has(.login-ambient)) main span.hexa-po-status-badge[data-po-text-tone="light"] span.hexa-po-status-label {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  opacity: 1 !important;
+}
+html body:not(:has(.login-ambient)) main table tbody tr td span.hexa-po-status-badge[data-po-text-tone="dark"] span.hexa-po-status-label,
+html body:not(:has(.login-ambient)) main span.hexa-po-status-badge[data-po-text-tone="dark"] span.hexa-po-status-label {
+  color: #071D36 !important;
+  -webkit-text-fill-color: #071D36 !important;
+  opacity: 1 !important;
+}

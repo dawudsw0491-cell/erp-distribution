@@ -241,7 +241,7 @@ export default function CustomerEditForm({
 
         <button
           type="submit"
-          className="rounded-lg bg-blue-600 px-6 py-2.5 text-sm font-semibold text-white hover:bg-blue-700"
+          className="hexa-customer-primary-action rounded-lg border px-6 py-2.5 text-sm font-semibold transition duration-150 active:scale-[0.97] active:translate-y-px focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#071D36] focus-visible:ring-offset-2"
         >
           Simpan Perubahan
         </button>

@@ -377,25 +377,31 @@ export default async function ProductDetailPage({
                 {productVariants.map((variant) => {
                   const specs = specificationsByVariant.get(variant.id) ?? {};
                   return (
-                    <div key={variant.id}>
+                    <div key={variant.id} className="py-2">
                       <div className="flex flex-wrap items-start justify-between gap-3">
-                        <div>
-                          <p className="font-semibold text-slate-800">{variant.variant_name}</p>
-                          <p className="mt-1 text-base font-semibold text-blue-700">{variant.variant_sku}</p>
-                          <p className="mt-1 text-xs text-slate-500">Barcode: {variant.barcode || "-"}</p>
+                        <div className="flex flex-wrap items-center gap-2">
+                          {(["RAM", "ROM", "COLOR"] as const).map((code) => (
+                            <div key={code} className="min-w-[104px] rounded-md bg-blue-700 px-3 py-2 text-white">
+                              <p className="text-xs font-medium text-white">{code === "COLOR" ? "Warna" : code}</p>
+                              <p className="mt-1 text-sm font-semibold text-white">{specs[code] || "-"}</p>
+                            </div>
+                          ))}
                         </div>
                         <div className="flex items-center gap-2">
                           <StatusSwitch isActive={variant.is_active} label={`SKU ${variant.variant_sku}`} />
                           {product.is_active ? <Link href={`/products/${product.id}/variants/${variant.id}`} className="text-sm text-blue-600 hover:underline">Detail SKU</Link> : <span className="text-sm text-slate-400">SKU terkunci</span>}
                         </div>
                       </div>
-                      <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
-                        {(["COLOR", "WARRANTY"] as const).map((code) => (
-                          <div key={code} className="min-w-[100px] border-r border-slate-200 pr-4 last:border-r-0 last:pr-0">
-                            <p className="text-xs text-slate-500">{code === "COLOR" ? "Warna" : code === "WARRANTY" ? "Garansi" : code}</p>
-                            <p className="mt-1 text-sm font-medium text-slate-800">{specs[code] || "-"}</p>
-                          </div>
-                        ))}
+                      <p className="mt-2 text-lg font-semibold text-blue-700">{variant.variant_sku}</p>
+                      <div className="mt-2 flex flex-wrap items-center gap-3 text-sm">
+                        <div className="min-w-[120px]">
+                          <p className="text-xs text-slate-500">Barcode</p>
+                          <p className="mt-1 font-medium text-slate-800">{variant.barcode || "-"}</p>
+                        </div>
+                        <div className="min-h-9 border-l border-slate-300 pl-3">
+                          <p className="text-xs text-slate-500">Garansi</p>
+                          <p className="mt-1 font-medium text-slate-800">{specs.WARRANTY || "-"}</p>
+                        </div>
                       </div>
                     </div>
                   );

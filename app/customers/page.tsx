@@ -219,7 +219,7 @@ async function CustomerContent({
           </p>
         </div>
 
-        <div className={`hexa-customer-stat-card rounded-xl border p-5 ${(inactiveCount ?? 0) === 0 ? "hexa-customer-stat-zero" : (inactiveCount ?? 0) === 1 ? "hexa-customer-stat-one" : "hexa-customer-stat-many"}`}>
+        <div className="hexa-customer-stat-card rounded-xl border p-5">
           <p className="text-sm font-semibold">Pelanggan Nonaktif</p>
           <p className="mt-2 text-2xl font-bold">
             {inactiveCount ?? "—"}

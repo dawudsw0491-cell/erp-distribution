@@ -3376,3 +3376,55 @@ body:not(:has(.login-ambient)) main:has(.hexa-customer-search-form) .hexa-search
 body:not(:has(.login-ambient)) main:has(.hexa-customer-search-form) .hexa-search-results-label {
   display: none !important;
 }
+
+/* CUSTOMER STAT CARDS — override legacy global pastel summary-card rules. */
+body:not(:has(.login-ambient)) main .hexa-customer-stat-card.hexa-customer-stat-zero,
+body:not(:has(.login-ambient)) main .hexa-customer-stat-card.hexa-customer-stat-zero:hover {
+  background: #DC2626 !important;
+  background-color: #DC2626 !important;
+  background-image: none !important;
+  border-color: #DC2626 !important;
+  color: #FFFFFF !important;
+  box-shadow: none !important;
+}
+body:not(:has(.login-ambient)) main .hexa-customer-stat-card.hexa-customer-stat-one,
+body:not(:has(.login-ambient)) main .hexa-customer-stat-card.hexa-customer-stat-one:hover {
+  background: #22C55E !important;
+  background-color: #22C55E !important;
+  background-image: none !important;
+  border-color: #22C55E !important;
+  color: #FFFFFF !important;
+  box-shadow: none !important;
+}
+body:not(:has(.login-ambient)) main .hexa-customer-stat-card.hexa-customer-stat-many,
+body:not(:has(.login-ambient)) main .hexa-customer-stat-card.hexa-customer-stat-many:hover {
+  background: #071D36 !important;
+  background-color: #071D36 !important;
+  background-image: none !important;
+  border-color: #071D36 !important;
+  color: #FFFFFF !important;
+  box-shadow: none !important;
+}
+body:not(:has(.login-ambient)) main .hexa-customer-stat-card.hexa-customer-stat-zero *,
+body:not(:has(.login-ambient)) main .hexa-customer-stat-card.hexa-customer-stat-one *,
+body:not(:has(.login-ambient)) main .hexa-customer-stat-card.hexa-customer-stat-many * {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  font-weight: 700 !important;
+}
+body:not(:has(.login-ambient)) main .hexa-customer-search-form {
+  justify-content: flex-start !important;
+  flex-direction: row !important;
+  flex-wrap: wrap !important;
+  margin: 0 !important;
+}
+body:not(:has(.login-ambient)) main .hexa-customer-search-form::before {
+  display: none !important;
+}
+body:not(:has(.login-ambient)) main .hexa-customer-search-form > input.hexa-search-input {
+  order: 1 !important;
+  width: min(360px, 48vw) !important;
+}
+body:not(:has(.login-ambient)) main .hexa-customer-search-form > select {
+  order: 2 !important;
+}

@@ -639,16 +639,16 @@ async function StockBalanceContent({
 
                     <thead className="bg-slate-50 text-slate-700">
                       <tr>
-                        <th className="px-4 py-4 text-left font-semibold">Produk</th>
-                        <th className="px-4 py-4 text-left font-semibold">SKU</th>
-                        <th className="px-4 py-4 text-left font-semibold">Gudang</th>
-                        <th className="px-4 py-4 text-left font-semibold">IMEI / Serial</th>
-                        <th className="whitespace-nowrap px-3 py-4 text-right font-semibold">Available</th>
-                        <th className="whitespace-nowrap px-3 py-4 text-right font-semibold">Reserved</th>
-                        <th className="whitespace-nowrap px-3 py-4 text-right font-semibold">Damaged</th>
-                        <th className="whitespace-nowrap px-3 py-4 text-right font-semibold">Repair</th>
-                        <th className="whitespace-nowrap px-3 py-4 text-right font-semibold">Harga Modal / Unit</th>
-                        <th className="whitespace-nowrap px-3 py-4 text-right font-semibold">Total Value</th>
+                        <th className="px-4 py-4 text-center font-semibold">Produk</th>
+                        <th className="px-4 py-4 text-center font-semibold">SKU</th>
+                        <th className="px-4 py-4 text-center font-semibold">Gudang</th>
+                        <th className="px-4 py-4 text-center font-semibold">IMEI / Serial</th>
+                        <th className="whitespace-nowrap px-3 py-4 text-center font-semibold">Available</th>
+                        <th className="whitespace-nowrap px-3 py-4 text-center font-semibold">Reserved</th>
+                        <th className="whitespace-nowrap px-3 py-4 text-center font-semibold">Damaged</th>
+                        <th className="whitespace-nowrap px-3 py-4 text-center font-semibold">Repair</th>
+                        <th className="whitespace-nowrap px-3 py-4 text-center font-semibold">Harga Modal / Unit</th>
+                        <th className="whitespace-nowrap px-3 py-4 text-center font-semibold">Total Value</th>
                       </tr>
                     </thead>
 
@@ -663,7 +663,7 @@ async function StockBalanceContent({
                             key={`${row.product.id}:${row.warehouse.id}`}
                             className="align-top hover:bg-blue-50/40"
                           >
-                            <td className="px-4 py-4 align-top">
+                            <td className="px-4 py-4 align-top text-left">
                               <p className="whitespace-normal break-words font-semibold leading-5 text-slate-900">
                                 {row.product.product_name}
                               </p>
@@ -690,13 +690,13 @@ async function StockBalanceContent({
 
                             </td>
 
-                            <td className="px-4 py-4 text-left align-top font-medium text-slate-800">
+                            <td className="px-4 py-4 text-center align-top font-medium text-slate-800">
                               <span className="block whitespace-normal break-all leading-5">
                                 {row.product.sku}
                               </span>
                             </td>
 
-                            <td className="px-4 py-4 text-left align-top text-slate-700">
+                            <td className="px-4 py-4 text-center align-top text-slate-700">
                               <p className="whitespace-normal break-words font-medium leading-5">
                                 {row.warehouse.warehouse_name}
                               </p>
@@ -704,7 +704,7 @@ async function StockBalanceContent({
                                 {row.warehouse.warehouse_code}
                               </p>
                             </td>
-                            <td className="px-4 py-4 align-top">
+                            <td className="px-4 py-4 align-top text-left">
                               {row.product.tracking_type === "quantity" ? (
                                 <span className="text-xs text-slate-400">—</span>
                               ) : (
@@ -728,22 +728,22 @@ async function StockBalanceContent({
                               )}
                             </td>
 
-                            <td className="whitespace-nowrap px-3 py-4 text-right align-top font-semibold tabular-nums text-emerald-700">
+                            <td className="whitespace-nowrap px-3 py-4 text-center align-top font-semibold tabular-nums text-emerald-700">
                               {numberFormat(row.available)}
                             </td>
-                            <td className="whitespace-nowrap px-3 py-4 text-right align-top tabular-nums">
+                            <td className="whitespace-nowrap px-3 py-4 text-center align-top tabular-nums">
                               {numberFormat(row.reserved)}
                             </td>
-                            <td className="whitespace-nowrap px-3 py-4 text-right align-top tabular-nums">
+                            <td className="whitespace-nowrap px-3 py-4 text-center align-top tabular-nums">
                               {numberFormat(row.damaged)}
                             </td>
-                            <td className="whitespace-nowrap px-3 py-4 text-right align-top tabular-nums">
+                            <td className="whitespace-nowrap px-3 py-4 text-center align-top tabular-nums">
                               {numberFormat(row.repair)}
                             </td>
-                            <td className="whitespace-nowrap px-3 py-4 text-right align-top tabular-nums">
+                            <td className="whitespace-nowrap px-3 py-4 text-center align-top tabular-nums">
                               {currencyFormat(row.averageCost)}
                             </td>
-                            <td className="whitespace-nowrap px-3 py-4 text-right align-top font-semibold tabular-nums text-slate-900">
+                            <td className="whitespace-nowrap px-3 py-4 text-center align-top font-semibold tabular-nums text-slate-900">
                               {currencyFormat(row.value)}
                             </td>
                           </tr>

@@ -235,7 +235,7 @@ export default async function SupplierDetailPage({
             {canUpdateSupplier && (
               <Link
                 href={`/suppliers/${supplier.id}/edit`}
-                className="group inline-flex items-center gap-1 text-sm font-bold text-[#17365D] transition-colors hover:text-blue-700 active:scale-[0.98]"
+                className="hexa-supplier-primary-action inline-flex items-center justify-center rounded-lg border px-5 py-2.5 text-sm font-semibold transition duration-150 active:scale-[0.97]"
               >
                 Edit Supplier
               </Link>
@@ -270,7 +270,7 @@ export default async function SupplierDetailPage({
           </Section>
 
           <Section title="Informasi Pembayaran">
-            <div className="grid grid-cols-1 gap-5 sm:grid-cols-3">
+            <div className="supplier-payment-detail-grid grid grid-cols-1 gap-5 sm:grid-cols-3">
               <DetailItem
                 label="Termin Pembayaran"
                 value={`${supplier.payment_term_days} hari`}

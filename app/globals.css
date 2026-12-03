@@ -3494,3 +3494,44 @@ body:not(:has(.login-ambient)) main .hexa-supplier-search-form .hexa-search-rese
 body:not(:has(.login-ambient)) main .hexa-supplier-search-form .hexa-search-pending {
   display: none !important;
 }
+
+
+/* SUPPLIER FOLLOW-UP — align the three section actions to the Contact button width. */
+body:not(:has(.login-ambient)) main .hexa-supplier-header-action {
+  box-sizing: border-box !important;
+  width: 140px !important;
+  min-width: 140px !important;
+  min-height: 41px !important;
+  flex: 0 0 140px !important;
+  white-space: nowrap !important;
+}
+body:not(:has(.login-ambient)) main .hexa-supplier-header-action > :first-child,
+body:not(:has(.login-ambient)) main .hexa-supplier-header-action > :first-child * {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  stroke: #FFFFFF !important;
+}
+/* Override the legacy operational cyan-grid rule on supplier payment detail values. */
+html body:not(:has(.login-ambient)) main.supplier-detail-page div.supplier-payment-detail-grid > div,
+html body:not(:has(.login-ambient)) main.supplier-detail-page div.supplier-payment-detail-grid > div:hover {
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+/* Keep Edit Supplier submit visible and consistent even when its action is temporarily unavailable. */
+html body:not(:has(.login-ambient)) main .supplier-form button.hexa-supplier-primary-action[type="submit"],
+html body:not(:has(.login-ambient)) main .supplier-form button.hexa-supplier-primary-action[type="submit"]:disabled {
+  display: inline-flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  min-width: 160px !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  background: #071D36 !important;
+  background-color: #071D36 !important;
+  border-color: #071D36 !important;
+}

@@ -3642,3 +3642,37 @@ html body:not(:has(.login-ambient)) main .hexa-po-pagination-next * {
   color: #FFFFFF !important;
   -webkit-text-fill-color: #FFFFFF !important;
 }
+
+
+/* Purchase Order visual contract: status colors and separate navy receipt metrics. */
+html body:not(:has(.login-ambient)) main .hexa-po-status-badge[data-po-status="draft"],
+html body:not(:has(.login-ambient)) main .hexa-po-status-badge[data-po-status="submitted"],
+html body:not(:has(.login-ambient)) main .hexa-po-status-badge[data-po-status="rejected"],
+html body:not(:has(.login-ambient)) main .hexa-po-status-badge[data-po-status="cancelled"] {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}
+html body:not(:has(.login-ambient)) main .hexa-po-status-badge[data-po-status="received"] {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}
+html body:not(:has(.login-ambient)) main .hexa-po-status-badge[data-po-status="approved"],
+html body:not(:has(.login-ambient)) main .hexa-po-status-badge[data-po-status="partially_received"] {
+  color: #071D36 !important;
+  -webkit-text-fill-color: #071D36 !important;
+}
+html body:not(:has(.login-ambient)) main .hexa-po-create-action,
+html body:not(:has(.login-ambient)) main .hexa-po-create-action * {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}
+html body:not(:has(.login-ambient)) main .hexa-po-receipt-metric-card,
+html body:not(:has(.login-ambient)) main .hexa-po-receipt-metric-card * {
+  background-color: #071D36 !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}
+html body:not(:has(.login-ambient)) main .hexa-po-receipt-metric-card {
+  background: #071D36 !important;
+  border-color: #071D36 !important;
+}

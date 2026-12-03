@@ -632,35 +632,20 @@ export default async function PurchaseOrderDetailPage({
           </section>
 
           {/* Ringkasan Penerimaan */}
-          <section className="grid grid-cols-1 overflow-hidden rounded-xl border border-slate-200 bg-white sm:grid-cols-3">
-            <div className="border-b border-slate-200 p-5 sm:border-b-0 sm:border-r">
-              <p className="text-sm text-slate-500">
-                Total Dipesan
-              </p>
-
-              <p className="mt-2 text-2xl font-bold text-slate-900">
-                {formatQuantity(totalOrdered)}
-              </p>
+          <section className="grid grid-cols-1 gap-4 sm:grid-cols-3" aria-label="Ringkasan penerimaan Purchase Order">
+            <div className="hexa-po-receipt-metric-card rounded-xl border border-[#071D36] bg-[#071D36] p-5 shadow-sm">
+              <p className="text-sm font-medium text-white">Total Dipesan</p>
+              <p className="mt-2 text-2xl font-bold text-white">{formatQuantity(totalOrdered)}</p>
             </div>
 
-            <div className="border-b border-slate-200 p-5 sm:border-b-0 sm:border-r">
-              <p className="text-sm text-slate-500">
-                Total Diterima
-              </p>
-
-              <p className="mt-2 text-2xl font-bold text-emerald-700">
-                {formatQuantity(totalReceived)}
-              </p>
+            <div className="hexa-po-receipt-metric-card rounded-xl border border-[#071D36] bg-[#071D36] p-5 shadow-sm">
+              <p className="text-sm font-medium text-white">Total Diterima</p>
+              <p className="mt-2 text-2xl font-bold text-white">{formatQuantity(totalReceived)}</p>
             </div>
 
-            <div className="p-5">
-              <p className="text-sm text-slate-500">
-                Sisa Belum Diterima
-              </p>
-
-              <p className="mt-2 text-2xl font-bold text-amber-600">
-                {formatQuantity(totalRemaining)}
-              </p>
+            <div className="hexa-po-receipt-metric-card rounded-xl border border-[#071D36] bg-[#071D36] p-5 shadow-sm">
+              <p className="text-sm font-medium text-white">Sisa Belum Diterima</p>
+              <p className="mt-2 text-2xl font-bold text-white">{formatQuantity(totalRemaining)}</p>
             </div>
           </section>
 

@@ -766,13 +766,13 @@ async function StockBalanceContent({
                           warehouse: effectiveWarehouseFilter,
                           status: statusFilter,
                         })}
-                        className="hexa-stock-pagination-prev rounded-lg border border-[#071D36] bg-white px-4 py-2 text-sm font-semibold text-[#071D36] hover:bg-slate-50"
+                        className="hexa-stock-pagination-prev is-active rounded-lg border border-[#071D36] bg-white px-4 py-2 text-sm font-semibold text-[#071D36] hover:bg-slate-50"
                       >
-                        Sebelumnya
+                        <span className="hexa-stock-pagination-label">Sebelumnya</span>
                       </Link>
                     ) : (
-                      <span aria-disabled="true" className="hexa-stock-pagination-prev is-disabled rounded-lg border border-[#071D36] bg-slate-100 px-4 py-2 text-sm font-semibold text-[#071D36]">
-                        Sebelumnya
+                      <span aria-disabled="true" className="hexa-stock-pagination-prev is-disabled rounded-lg border border-slate-300 bg-slate-100 px-4 py-2 text-sm font-semibold text-slate-400">
+                        <span className="hexa-stock-pagination-label">Sebelumnya</span>
                       </span>
                     )}
 
@@ -783,13 +783,13 @@ async function StockBalanceContent({
                           warehouse: effectiveWarehouseFilter,
                           status: statusFilter,
                         })}
-                        className="hexa-stock-pagination-next rounded-lg border border-[#071D36] bg-[#071D36] px-4 py-2 text-sm font-semibold text-white hover:bg-[#102B4C]"
+                        className="hexa-stock-pagination-next is-active rounded-lg border border-[#071D36] bg-[#071D36] px-4 py-2 text-sm font-semibold hover:bg-[#102B4C]"
                       >
-                        Berikutnya
+                        <span className="hexa-stock-pagination-label">Berikutnya</span>
                       </Link>
                     ) : (
-                      <span aria-disabled="true" className="hexa-stock-pagination-next is-disabled rounded-lg border border-[#071D36] bg-[#071D36] px-4 py-2 text-sm font-semibold text-white">
-                        Berikutnya
+                      <span aria-disabled="true" className="hexa-stock-pagination-next is-disabled rounded-lg border border-slate-300 bg-slate-100 px-4 py-2 text-sm font-semibold text-slate-400">
+                        <span className="hexa-stock-pagination-label">Berikutnya</span>
                       </span>
                     )}
                   </div>

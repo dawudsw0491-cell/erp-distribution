@@ -382,23 +382,27 @@ export default async function ProductDetailPage({
                         <StatusSwitch isActive={variant.is_active} label={`SKU ${variant.variant_sku}`} />
                         {product.is_active ? <Link href={`/products/${product.id}/variants/${variant.id}`} className="text-sm text-blue-600 hover:underline">Detail SKU</Link> : <span className="text-sm text-slate-400">SKU terkunci</span>}
                       </div>
-                      <div className="grid grid-cols-3 gap-2">
+                      <div className="grid w-fit grid-cols-[88px_88px_120px] gap-2">
                         {(["RAM", "ROM", "COLOR"] as const).map((code) => (
-                          <div key={code} className="hexa-variant-spec-card flex min-w-0 flex-col rounded-md px-2.5 py-2">
-                            <p className="text-[11px] font-medium">{code === "COLOR" ? "Warna" : code}</p>
-                            <p className="mt-0.5 text-xs font-semibold">{specs[code] || "-"}</p>
+                          <div
+                            key={code}
+                            className="hexa-variant-spec-card flex min-w-0 flex-col rounded-md px-2.5 py-1.5"
+                            style={{ backgroundColor: "#0756A5", borderColor: "#0756A5", color: "#FFFFFF" }}
+                          >
+                            <p className="text-[11px] font-medium" style={{ color: "#FFFFFF", WebkitTextFillColor: "#FFFFFF" }}>{code === "COLOR" ? "Warna" : code}</p>
+                            <p className="mt-0.5 text-xs font-semibold" style={{ color: "#FFFFFF", WebkitTextFillColor: "#FFFFFF" }}>{specs[code] || "-"}</p>
                           </div>
                         ))}
                       </div>
                       <div className="mt-2">
                         <p className="text-base font-semibold text-blue-700">{variant.variant_sku}</p>
                       </div>
-                      <div className="mt-2 grid grid-cols-3 gap-2 text-sm">
-                        <div className="col-span-1 min-w-0">
+                      <div className="mt-2 grid w-fit grid-cols-[88px_88px_120px] gap-2 text-sm">
+                        <div className="col-start-1 min-w-0">
                           <p className="text-[11px] text-slate-500">Barcode</p>
                           <p className="mt-0.5 text-xs font-medium text-slate-800">{variant.barcode || "-"}</p>
                         </div>
-                        <div className="col-start-3 min-w-0 border-l border-slate-300 pl-2.5">
+                        <div className="col-start-3 min-w-0">
                           <p className="text-[11px] text-slate-500">Garansi</p>
                           <p className="mt-0.5 text-xs font-medium text-slate-800">{specs.WARRANTY || "-"}</p>
                         </div>

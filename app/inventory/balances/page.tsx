@@ -536,35 +536,21 @@ async function StockBalanceContent({
             </div>
           </header>
 
-          <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-            <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-              <p className="text-sm text-slate-500">Total Baris</p>
-              <p className="mt-2 text-2xl font-bold text-slate-900">
-                {numberFormat(totalRows)}
-              </p>
-              <p className="mt-1 text-xs text-slate-500">
-                Kombinasi produk dan gudang
-              </p>
+          <section id="stock-balance-metric-cards" className="grid grid-cols-1 gap-4 sm:grid-cols-3 xl:grid-cols-3">
+            <div className="hexa-stock-balance-metric-card rounded-xl border p-5 shadow-sm">
+              <p className="hexa-stock-balance-metric-label text-sm font-medium">Total Baris</p>
+              <p className="hexa-stock-balance-metric-value mt-2 text-2xl font-bold">{numberFormat(totalRows)}</p>
+              <p className="hexa-stock-balance-metric-description mt-1 text-xs">Kombinasi produk dan gudang</p>
             </div>
-
-            <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-              <p className="text-sm text-slate-500">Available</p>
-              <p className="mt-2 text-2xl font-bold text-emerald-700">
-                {numberFormat(totals.available)}
-              </p>
-              <p className="mt-1 text-xs text-slate-500">
-                Siap digunakan atau dijual
-              </p>
+            <div className="hexa-stock-balance-metric-card rounded-xl border p-5 shadow-sm">
+              <p className="hexa-stock-balance-metric-label text-sm font-medium">Available</p>
+              <p className="hexa-stock-balance-metric-value mt-2 text-2xl font-bold">{numberFormat(totals.available)}</p>
+              <p className="hexa-stock-balance-metric-description mt-1 text-xs">Siap digunakan atau dijual</p>
             </div>
-
-            <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-              <p className="text-sm text-slate-500">Nilai Persediaan</p>
-              <p className="mt-2 break-words text-xl font-bold text-slate-900">
-                {currencyFormat(totals.value)}
-              </p>
-              <p className="mt-1 text-xs text-slate-500">
-                Berdasarkan penilaian persediaan
-              </p>
+            <div className="hexa-stock-balance-metric-card rounded-xl border p-5 shadow-sm">
+              <p className="hexa-stock-balance-metric-label text-sm font-medium">Nilai Persediaan</p>
+              <p className="hexa-stock-balance-metric-value mt-2 break-words text-xl font-bold">{currencyFormat(totals.value)}</p>
+              <p className="hexa-stock-balance-metric-description mt-1 text-xs">Berdasarkan penilaian persediaan</p>
             </div>
           </section>
 
@@ -576,6 +562,8 @@ async function StockBalanceContent({
             ].join("|")}
             initialKeyword={keyword}
             searchLabel="Pencarian Stock Balance"
+            hideSearchLabel
+            hideResetButton
             searchPlaceholder="SKU, nama produk, kode gudang, nama gudang..."
             helperText="Pencarian dan filter gudang serta status persediaan diperbarui otomatis."
             filters={[
@@ -645,7 +633,6 @@ async function StockBalanceContent({
                       <col style={{ width: "105px" }} />
                       <col style={{ width: "105px" }} />
                       <col style={{ width: "105px" }} />
-                      <col style={{ width: "120px" }} />
                       <col style={{ width: "150px" }} />
                       <col style={{ width: "170px" }} />
                     </colgroup>
@@ -752,8 +739,6 @@ async function StockBalanceContent({
                             </td>
                             <td className="whitespace-nowrap px-3 py-4 text-right align-top tabular-nums">
                               {numberFormat(row.repair)}
-                            </td>
-                            <td className="whitespace-nowrap px-3 py-4 text-right align-top font-bold tabular-nums text-slate-900">
                             </td>
                             <td className="whitespace-nowrap px-3 py-4 text-right align-top tabular-nums">
                               {currencyFormat(row.averageCost)}

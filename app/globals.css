@@ -3287,34 +3287,35 @@ body:not(:has(.login-ambient)) .hexa-master-product-primary-action svg {
   stroke: #FFFFFF !important;
 }
 body:not(:has(.login-ambient)) .hexa-master-product-stat-card {
-  background: #DDF6FA !important;
-  background-color: #DDF6FA !important;
+  background: #071D36 !important;
+  background-color: #071D36 !important;
   background-image: none !important;
-  border: 1px solid #B9E7F0 !important;
-  color: #111827 !important;
-  box-shadow: 0 3px 12px rgba(8, 75, 94, .07) !important;
+  border: 1px solid #071D36 !important;
+  color: #FFFFFF !important;
+  box-shadow: none !important;
 }
 body:not(:has(.login-ambient)) .hexa-master-product-stat-card * {
-  color: #111827 !important;
-  -webkit-text-fill-color: #111827 !important;
-  font-weight: 700 !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
 }
 
 
 /* MASTER PRODUCT — final scoped contrast rules.
    Higher specificity intentionally overrides legacy nth-child card palette and inherited text utilities. */
-body:not(:has(.login-ambient)) main .product-stat-grid > div.hexa-master-product-stat-card,
-body:not(:has(.login-ambient)) main .product-stat-grid > div.hexa-master-product-stat-card:hover {
-  background: #DDF6FA !important;
-  background-color: #DDF6FA !important;
+html body:not(:has(.login-ambient)) main #product-stat-cards > .hexa-master-product-stat-card,
+html body:not(:has(.login-ambient)) main #product-stat-cards > .hexa-master-product-stat-card:hover,
+html body:not(:has(.login-ambient)) main .product-stat-grid > div.hexa-master-product-stat-card,
+html body:not(:has(.login-ambient)) main .product-stat-grid > div.hexa-master-product-stat-card:hover {
+  background: #071D36 !important;
+  background-color: #071D36 !important;
   background-image: none !important;
-  border: 1px solid #B9E7F0 !important;
-  color: #111827 !important;
+  border: 1px solid #071D36 !important;
+  color: #FFFFFF !important;
+  box-shadow: none !important;
 }
-body:not(:has(.login-ambient)) main .product-stat-grid > div.hexa-master-product-stat-card :is(p,span,strong,small,h1,h2,h3) {
-  color: #111827 !important;
-  -webkit-text-fill-color: #111827 !important;
-  font-weight: 700 !important;
+html body:not(:has(.login-ambient)) main .product-stat-grid > div.hexa-master-product-stat-card :is(p,span,strong,small,h1,h2,h3) {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
 }
 body:not(:has(.login-ambient)) main :is(button,a).hexa-master-product-primary-action,
 body:not(:has(.login-ambient)) main :is(button,a).hexa-master-product-primary-action *,
@@ -3431,8 +3432,8 @@ body:not(:has(.login-ambient)) main #customer-stat-cards > .hexa-customer-stat-c
 
 
 /* MASTER WAREHOUSE — match Customer and Supplier navy metric cards. */
-body:not(:has(.login-ambient)) main #warehouse-stat-cards > .hexa-warehouse-stat-card,
-body:not(:has(.login-ambient)) main #warehouse-stat-cards > .hexa-warehouse-stat-card:hover {
+html body:not(:has(.login-ambient)) main #warehouse-stat-cards > .hexa-warehouse-stat-card,
+html body:not(:has(.login-ambient)) main #warehouse-stat-cards > .hexa-warehouse-stat-card:hover {
   background: #071D36 !important;
   background-color: #071D36 !important;
   background-image: none !important;
@@ -3440,10 +3441,37 @@ body:not(:has(.login-ambient)) main #warehouse-stat-cards > .hexa-warehouse-stat
   color: #FFFFFF !important;
   box-shadow: none !important;
 }
-body:not(:has(.login-ambient)) main #warehouse-stat-cards > .hexa-warehouse-stat-card * {
+html body:not(:has(.login-ambient)) main #warehouse-stat-cards > .hexa-warehouse-stat-card *,
+html body:not(:has(.login-ambient)) main #warehouse-stat-cards > .hexa-warehouse-stat-card :is(p,span,strong,small,h1,h2,h3) {
   color: #FFFFFF !important;
   -webkit-text-fill-color: #FFFFFF !important;
   opacity: 1 !important;
+}
+
+/* MASTER PRODUCT + WAREHOUSE — final shared navy metric-card typography. */
+html body:not(:has(.login-ambient)) main :is(#product-stat-cards, .product-stat-grid, #warehouse-stat-cards) > :is(.hexa-master-product-stat-card, .hexa-warehouse-stat-card) {
+  background: #071D36 !important;
+  background-color: #071D36 !important;
+  background-image: none !important;
+  border: 1px solid #071D36 !important;
+  color: #FFFFFF !important;
+  box-shadow: none !important;
+}
+html body:not(:has(.login-ambient)) main :is(#product-stat-cards, .product-stat-grid, #warehouse-stat-cards) > :is(.hexa-master-product-stat-card, .hexa-warehouse-stat-card) * {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  opacity: 1 !important;
+}
+html body:not(:has(.login-ambient)) main :is(#product-stat-cards, .product-stat-grid, #warehouse-stat-cards) > :is(.hexa-master-product-stat-card, .hexa-warehouse-stat-card) > p:first-child {
+  font-size: 13px !important;
+  line-height: 1.25 !important;
+  font-weight: 600 !important;
+}
+html body:not(:has(.login-ambient)) main :is(#product-stat-cards, .product-stat-grid, #warehouse-stat-cards) > :is(.hexa-master-product-stat-card, .hexa-warehouse-stat-card) > p:nth-child(2) {
+  margin-top: 8px !important;
+  font-size: 24px !important;
+  line-height: 1.2 !important;
+  font-weight: 700 !important;
 }
 
 /* SUPPLIER MODULE — fixed navy summary cards and solid navy primary actions. */

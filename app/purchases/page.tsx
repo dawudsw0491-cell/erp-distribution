@@ -494,6 +494,7 @@ async function PurchasesContent({
 
                           <td className="whitespace-nowrap px-5 py-4">
                             <span
+                              data-po-status={order.status}
                               className={`inline-flex w-fit items-center justify-center whitespace-nowrap rounded-md px-3 py-1 text-xs font-semibold hexa-po-status-badge ${statusClass(order.status)}`}
                             >
                               {statusLabel(order.status)}

@@ -376,7 +376,7 @@ export default function BankAccountManager({ supplierId }: Props) {
           </section>
 
           {!editingId && (
-            <label className="flex cursor-pointer items-center gap-3 rounded-lg border border-blue-200 bg-blue-50 p-4">
+            <label className="hexa-supplier-option-card flex cursor-pointer items-center gap-3 rounded-lg border border-blue-200 bg-blue-50 p-4">
               <input
                 type="checkbox"
                 checked={form.isPrimary}

@@ -3427,3 +3427,70 @@ body:not(:has(.login-ambient)) main #customer-stat-cards > .hexa-customer-stat-c
   -webkit-text-fill-color: #FFFFFF !important;
   opacity: 1 !important;
 }
+
+
+/* SUPPLIER MODULE — fixed navy summary cards and solid navy primary actions. */
+body:not(:has(.login-ambient)) main #supplier-stat-cards > .hexa-supplier-stat-card,
+body:not(:has(.login-ambient)) main #supplier-stat-cards > .hexa-supplier-stat-card:hover {
+  background: #071D36 !important;
+  background-color: #071D36 !important;
+  background-image: none !important;
+  border: 1px solid #071D36 !important;
+  color: #FFFFFF !important;
+  box-shadow: none !important;
+}
+body:not(:has(.login-ambient)) main #supplier-stat-cards > .hexa-supplier-stat-card * {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  opacity: 1 !important;
+}
+body:not(:has(.login-ambient)) main .hexa-supplier-primary-action,
+body:not(:has(.login-ambient)) main .hexa-supplier-primary-action:hover,
+body:not(:has(.login-ambient)) main .hexa-supplier-primary-action:focus,
+body:not(:has(.login-ambient)) main .hexa-supplier-primary-action:active,
+body:not(:has(.login-ambient)) main .hexa-supplier-primary-action:disabled {
+  background: #071D36 !important;
+  background-color: #071D36 !important;
+  background-image: none !important;
+  border-color: #071D36 !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  opacity: 1 !important;
+  filter: none !important;
+  box-shadow: 0 3px 9px rgba(7,29,54,.18) !important;
+}
+body:not(:has(.login-ambient)) main .hexa-supplier-primary-action:hover {
+  background: #0B315B !important;
+  background-color: #0B315B !important;
+  border-color: #0B315B !important;
+}
+body:not(:has(.login-ambient)) main .hexa-supplier-primary-action *,
+body:not(:has(.login-ambient)) main .hexa-supplier-primary-action:disabled * {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  opacity: 1 !important;
+}
+/* Supplier payment detail: retain labels and values without individual tile backgrounds. */
+body:not(:has(.login-ambient)) main.supplier-detail-page .supplier-payment-detail-grid > div {
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+body:not(:has(.login-ambient)) main .hexa-supplier-search-form {
+  display: flex !important;
+  align-items: flex-end !important;
+  justify-content: flex-start !important;
+  flex-wrap: wrap !important;
+  gap: 12px !important;
+}
+body:not(:has(.login-ambient)) main .hexa-supplier-search-form .hexa-search-control {
+  min-width: min(360px, 100%) !important;
+}
+body:not(:has(.login-ambient)) main .hexa-supplier-search-form .hexa-search-reset,
+body:not(:has(.login-ambient)) main .hexa-supplier-search-form .hexa-search-pending {
+  display: none !important;
+}

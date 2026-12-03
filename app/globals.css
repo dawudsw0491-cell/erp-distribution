@@ -2657,11 +2657,11 @@ body:not(:has(.login-ambient)) main :is(div,section,article)[class*="grid"]:has(
   background-image: none !important;
   box-shadow: none !important;
 }
-body:not(:has(.login-ambient)) main :is(div,section,article)[class*="rounded-"][class*="bg-"]:not(button):not(a):not([role="status"]):not([role="alert"]):not(.hexa-variant-spec-card):not(:has(.hexa-supplier-header-action)) [class~="text-white"]:not(.hexa-po-status-badge):not(.hexa-po-approve-action):not(.hexa-po-cancel-action):not(.hexa-po-pagination-next),
-body:not(:has(.login-ambient)) main :is(div,section,article)[class*="rounded-"][class*="bg-"]:not(button):not(a):not([role="status"]):not([role="alert"]):not(.hexa-variant-spec-card):not(:has(.hexa-supplier-header-action)) [class~="text-slate-50"]:not(.hexa-po-status-badge):not(.hexa-po-approve-action):not(.hexa-po-cancel-action):not(.hexa-po-pagination-next),
-body:not(:has(.login-ambient)) main :is(div,section,article)[class*="rounded-"][class*="bg-"]:not(button):not(a):not([role="status"]):not([role="alert"]):not(.hexa-variant-spec-card):not(:has(.hexa-supplier-header-action)) [class~="text-blue-50"]:not(.hexa-po-status-badge):not(.hexa-po-approve-action):not(.hexa-po-cancel-action):not(.hexa-po-pagination-next),
-body:not(:has(.login-ambient)) main :is(div,section,article)[class*="rounded-"][class*="bg-"]:not(button):not(a):not([role="status"]):not([role="alert"]):not(.hexa-variant-spec-card):not(:has(.hexa-supplier-header-action)) [class~="text-cyan-50"]:not(.hexa-po-status-badge):not(.hexa-po-approve-action):not(.hexa-po-cancel-action):not(.hexa-po-pagination-next),
-body:not(:has(.login-ambient)) main :is(div,section,article)[class*="rounded-"][class*="bg-"]:not(button):not(a):not([role="status"]):not([role="alert"]):not(.hexa-variant-spec-card):not(:has(.hexa-supplier-header-action)) [class~="text-indigo-50"]:not(.hexa-po-status-badge):not(.hexa-po-approve-action):not(.hexa-po-cancel-action):not(.hexa-po-pagination-next) {
+body:not(:has(.login-ambient)) main :is(div,section,article)[class*="rounded-"][class*="bg-"]:not(button):not(a):not([role="status"]):not([role="alert"]):not(.hexa-variant-spec-card):not(.purchase-summary-card):not(.hexa-po-receipt-metric-card):not(:has(.hexa-supplier-header-action)) [class~="text-white"]:not(.hexa-po-status-badge):not(.hexa-po-approve-action):not(.hexa-po-cancel-action):not(.hexa-po-pagination-next),
+body:not(:has(.login-ambient)) main :is(div,section,article)[class*="rounded-"][class*="bg-"]:not(button):not(a):not([role="status"]):not([role="alert"]):not(.hexa-variant-spec-card):not(.purchase-summary-card):not(.hexa-po-receipt-metric-card):not(:has(.hexa-supplier-header-action)) [class~="text-slate-50"]:not(.hexa-po-status-badge):not(.hexa-po-approve-action):not(.hexa-po-cancel-action):not(.hexa-po-pagination-next),
+body:not(:has(.login-ambient)) main :is(div,section,article)[class*="rounded-"][class*="bg-"]:not(button):not(a):not([role="status"]):not([role="alert"]):not(.hexa-variant-spec-card):not(.purchase-summary-card):not(.hexa-po-receipt-metric-card):not(:has(.hexa-supplier-header-action)) [class~="text-blue-50"]:not(.hexa-po-status-badge):not(.hexa-po-approve-action):not(.hexa-po-cancel-action):not(.hexa-po-pagination-next),
+body:not(:has(.login-ambient)) main :is(div,section,article)[class*="rounded-"][class*="bg-"]:not(button):not(a):not([role="status"]):not([role="alert"]):not(.hexa-variant-spec-card):not(.purchase-summary-card):not(.hexa-po-receipt-metric-card):not(:has(.hexa-supplier-header-action)) [class~="text-cyan-50"]:not(.hexa-po-status-badge):not(.hexa-po-approve-action):not(.hexa-po-cancel-action):not(.hexa-po-pagination-next),
+body:not(:has(.login-ambient)) main :is(div,section,article)[class*="rounded-"][class*="bg-"]:not(button):not(a):not([role="status"]):not([role="alert"]):not(.hexa-variant-spec-card):not(.purchase-summary-card):not(.hexa-po-receipt-metric-card):not(:has(.hexa-supplier-header-action)) [class~="text-indigo-50"]:not(.hexa-po-status-badge):not(.hexa-po-approve-action):not(.hexa-po-cancel-action):not(.hexa-po-pagination-next) {
   color: #17365D !important;
   -webkit-text-fill-color: #17365D !important;
   opacity: 1 !important;
@@ -3711,6 +3711,23 @@ html body:not(:has(.login-ambient)) main .hexa-po-receipt-metric-card > p * {
   color: #FFFFFF !important;
   -webkit-text-fill-color: #FFFFFF !important;
   opacity: 1 !important;
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+
+/* PO metric cards: explicit component-scoped surfaces and text. */
+html body:not(:has(.login-ambient)) main #purchase-summary-cards > .purchase-summary-card,
+html body:not(:has(.login-ambient)) main #purchase-receipt-metric-cards > .hexa-po-receipt-metric-card {
+  background: #071D36 !important;
+  background-color: #071D36 !important;
+  background-image: none !important;
+  border: 1px solid #071D36 !important;
+}
+html body:not(:has(.login-ambient)) main #purchase-summary-cards > .purchase-summary-card > p,
+html body:not(:has(.login-ambient)) main #purchase-receipt-metric-cards > .hexa-po-receipt-metric-card > p {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
   background: transparent !important;
   background-color: transparent !important;
 }

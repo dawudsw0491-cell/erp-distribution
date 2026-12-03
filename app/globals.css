@@ -3364,3 +3364,15 @@ body:not(:has(.login-ambient)) main .hexa-customer-primary-action:active { backg
 body:not(:has(.login-ambient)) main .hexa-customer-primary-action:hover { background:#0B315B !important; background-color:#0B315B !important; border-color:#0B315B !important; }
 body:not(:has(.login-ambient)) main .hexa-customer-primary-action:active { transform:translateY(1px) scale(.97); box-shadow:0 1px 3px rgba(7,29,54,.22) !important; }
 body:not(:has(.login-ambient)) main .hexa-customer-search-form { justify-content:flex-start !important; margin-right:auto !important; }
+
+/* Customer module: keep search controls left-aligned and suppress result-count helper text. */
+body:not(:has(.login-ambient)) main:has(.hexa-customer-search-form) .hexa-customer-search-form {
+  justify-content: flex-start !important;
+  margin-left: 0 !important;
+  margin-right: auto !important;
+}
+body:not(:has(.login-ambient)) main:has(.hexa-customer-search-form) .hexa-search-pending,
+body:not(:has(.login-ambient)) main:has(.hexa-customer-search-form) .hexa-search-result-count,
+body:not(:has(.login-ambient)) main:has(.hexa-customer-search-form) .hexa-search-results-label {
+  display: none !important;
+}

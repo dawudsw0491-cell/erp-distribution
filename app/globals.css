@@ -2939,7 +2939,7 @@ body:not(:has(.login-ambient)) main :is(input.hexa-search-input, input.hexa-sear
   border: 1px solid #D5DFE9 !important;
   border-radius: 9px !important;
   background-color: #FFFFFF !important;
-  padding: 0 42px 0 34px !important;
+  padding: 0 12px 0 34px !important;
   color: #24364B !important;
   font-size: 13px !important;
   font-weight: 400 !important;
@@ -3031,13 +3031,8 @@ body:not(:has(.login-ambient)) main .hexa-server-search-form > input.hexa-search
   padding-left: 34px !important;
 }
 body:not(:has(.login-ambient)) main .hexa-server-search-form::before {
-  content: "Kolom pencarian";
-  display: block;
-  flex: 0 0 100%;
-  margin-bottom: -5px;
-  color: #334155;
-  font-size: 12px;
-  font-weight: 600;
+  content: none !important;
+  display: none !important;
 }
 body:not(:has(.login-ambient)) main .hexa-server-search-form > select {
   order: 1;

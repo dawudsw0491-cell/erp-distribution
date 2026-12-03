@@ -633,7 +633,7 @@ export default async function PurchaseOrderDetailPage({
           </section>
 
           {/* Ringkasan Penerimaan */}
-          <section className="grid grid-cols-1 gap-4 sm:grid-cols-3" aria-label="Ringkasan penerimaan Purchase Order">
+          <section id="purchase-receipt-metric-cards" className="grid grid-cols-1 gap-4 sm:grid-cols-3" aria-label="Ringkasan penerimaan Purchase Order">
             <div className="hexa-po-receipt-metric-card rounded-xl border border-[#071D36] bg-[#071D36] p-5 shadow-sm">
               <p className="hexa-po-metric-label text-sm font-medium text-white">Total Dipesan</p>
               <p className="hexa-po-metric-value mt-2 text-2xl font-bold text-white">{formatQuantity(totalOrdered)}</p>

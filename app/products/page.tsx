@@ -246,8 +246,8 @@ async function ProductsContent({
               <p className="mt-2 text-2xl font-bold text-slate-900">{totalProducts}</p>
             </div>
             <div className="hexa-master-product-stat-card rounded-xl border p-5 shadow-sm">
-              <p className="text-sm font-bold" style={{ color: "#FFFFFF" }}>Produk Aktif</p>
-              <p className="mt-2 text-2xl font-bold" style={{ color: "#FFFFFF" }}>{activeProducts}</p>
+              <p className="text-sm font-bold">Produk Aktif</p>
+              <p className="mt-2 text-2xl font-bold">{activeProducts}</p>
             </div>
             <div className="hexa-master-product-stat-card rounded-xl border p-5 shadow-sm">
               <p className="text-sm font-bold">Produk Nonaktif</p>

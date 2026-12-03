@@ -3298,3 +3298,36 @@ body:not(:has(.login-ambient)) .hexa-master-product-stat-card * {
   -webkit-text-fill-color: #111827 !important;
   font-weight: 700 !important;
 }
+
+
+/* MASTER PRODUCT — final scoped contrast rules.
+   Higher specificity intentionally overrides legacy nth-child card palette and inherited text utilities. */
+body:not(:has(.login-ambient)) main .product-stat-grid > div.hexa-master-product-stat-card,
+body:not(:has(.login-ambient)) main .product-stat-grid > div.hexa-master-product-stat-card:hover {
+  background: #DDF6FA !important;
+  background-color: #DDF6FA !important;
+  background-image: none !important;
+  border: 1px solid #B9E7F0 !important;
+  color: #111827 !important;
+}
+body:not(:has(.login-ambient)) main .product-stat-grid > div.hexa-master-product-stat-card :is(p,span,strong,small,h1,h2,h3) {
+  color: #111827 !important;
+  -webkit-text-fill-color: #111827 !important;
+  font-weight: 700 !important;
+}
+body:not(:has(.login-ambient)) main :is(button,a).hexa-master-product-primary-action,
+body:not(:has(.login-ambient)) main :is(button,a).hexa-master-product-primary-action *,
+body:not(:has(.login-ambient)) main :is(button,a).hexa-master-product-primary-action:visited,
+body:not(:has(.login-ambient)) main :is(button,a).hexa-master-product-primary-action:hover,
+body:not(:has(.login-ambient)) main :is(button,a).hexa-master-product-primary-action:focus,
+body:not(:has(.login-ambient)) main :is(button,a).hexa-master-product-primary-action:active {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  text-shadow: none !important;
+  opacity: 1 !important;
+}
+body:not(:has(.login-ambient)) main :is(button,a).hexa-master-product-primary-action svg,
+body:not(:has(.login-ambient)) main :is(button,a).hexa-master-product-primary-action * svg {
+  color: #FFFFFF !important;
+  stroke: #FFFFFF !important;
+}

@@ -7,6 +7,7 @@ import ErpSidebar from "@/components/layout/erp-sidebar";
 import { getAuthorizationContext } from "@/lib/auth/authorization";
 import { updateWarehouseStatusAction } from "./actions";
 import StatusSwitch from "@/app/products/status-switch";
+import WarehouseSearchForm from "./warehouse-search-form";
 
 type Warehouse = {
   id: string;
@@ -158,38 +159,7 @@ async function WarehousePageContent({
             </div>
           </div>
 
-          <div className="hexa-list-search-toolbar hexa-warehouse-search">
-            <form
-              method="GET"
-              action="/warehouses"
-              className="hexa-server-search-form"
-            >
-              <input
-                name="q"
-                type="search"
-                defaultValue={q}
-                placeholder="Kode, nama, atau kota warehouse..."
-                aria-label="Cari warehouse"
-                className="hexa-search-input"
-              />
-
-              <select
-                name="status"
-                defaultValue={status}
-                aria-label="Filter status warehouse"
-                className="hexa-search-filter"
-              >
-                <option value="all">Semua Status</option>
-                <option value="active">Aktif</option>
-                <option value="inactive">Nonaktif</option>
-              </select>
-
-              <Link
-                href="/warehouses"
-                className="hexa-search-reset-link inline-flex h-9 items-center justify-center rounded-lg border border-slate-300 px-3 text-center text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
-              ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.64-6.36L3 8"/><path d="M3 3v5h5"/></svg></Link>
-            </form>
-          </div>
+          <WarehouseSearchForm initialKeyword={q} initialStatus={status} />
 
           <div className="overflow-hidden rounded-xl border border-slate-200 bg-white">
             <div className="overflow-x-auto">

@@ -378,29 +378,36 @@ export default async function ProductDetailPage({
                   const specs = specificationsByVariant.get(variant.id) ?? {};
                   return (
                     <div key={variant.id} className="py-2">
-                      <div className="flex flex-wrap items-start justify-between gap-3">
-                        <div className="flex flex-wrap items-center gap-2">
-                          {(["RAM", "ROM", "COLOR"] as const).map((code) => (
-                            <div key={code} className="min-w-[104px] rounded-md bg-blue-700 px-3 py-2 text-white">
-                              <p className="text-xs font-medium text-white">{code === "COLOR" ? "Warna" : code}</p>
-                              <p className="mt-1 text-sm font-semibold text-white">{specs[code] || "-"}</p>
-                            </div>
-                          ))}
-                        </div>
+                      <div className="mb-2 flex items-center justify-between gap-3">
+                        <h3 className="text-sm font-semibold text-slate-800">1. RAM, ROM, Warna</h3>
                         <div className="flex items-center gap-2">
                           <StatusSwitch isActive={variant.is_active} label={`SKU ${variant.variant_sku}`} />
                           {product.is_active ? <Link href={`/products/${product.id}/variants/${variant.id}`} className="text-sm text-blue-600 hover:underline">Detail SKU</Link> : <span className="text-sm text-slate-400">SKU terkunci</span>}
                         </div>
                       </div>
-                      <p className="mt-2 text-lg font-semibold text-blue-700">{variant.variant_sku}</p>
-                      <div className="mt-2 flex flex-wrap items-center gap-3 text-sm">
-                        <div className="min-w-[120px]">
-                          <p className="text-xs text-slate-500">Barcode</p>
-                          <p className="mt-1 font-medium text-slate-800">{variant.barcode || "-"}</p>
-                        </div>
-                        <div className="min-h-9 border-l border-slate-300 pl-3">
-                          <p className="text-xs text-slate-500">Garansi</p>
-                          <p className="mt-1 font-medium text-slate-800">{specs.WARRANTY || "-"}</p>
+                      <div className="grid grid-cols-3 gap-2">
+                        {(["RAM", "ROM", "COLOR"] as const).map((code) => (
+                          <div key={code} className="hexa-variant-spec-card rounded-md px-3 py-2">
+                            <p className="text-xs font-medium">{code === "COLOR" ? "Warna" : code}</p>
+                            <p className="mt-1 text-sm font-semibold">{specs[code] || "-"}</p>
+                          </div>
+                        ))}
+                      </div>
+                      <div className="mt-3">
+                        <h3 className="text-sm font-semibold text-slate-800">2. Kode SKU</h3>
+                        <p className="mt-1 text-lg font-semibold text-blue-700">{variant.variant_sku}</p>
+                      </div>
+                      <div className="mt-3">
+                        <h3 className="text-sm font-semibold text-slate-800">3. Barcode dan Garansi</h3>
+                        <div className="mt-2 flex flex-wrap items-center gap-3 text-sm">
+                          <div className="min-w-[120px]">
+                            <p className="text-xs text-slate-500">Barcode</p>
+                            <p className="mt-1 font-medium text-slate-800">{variant.barcode || "-"}</p>
+                          </div>
+                          <div className="min-h-9 border-l border-slate-300 pl-3">
+                            <p className="text-xs text-slate-500">Garansi</p>
+                            <p className="mt-1 font-medium text-slate-800">{specs.WARRANTY || "-"}</p>
+                          </div>
                         </div>
                       </div>
                     </div>

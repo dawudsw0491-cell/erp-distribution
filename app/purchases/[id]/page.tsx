@@ -635,18 +635,18 @@ export default async function PurchaseOrderDetailPage({
           {/* Ringkasan Penerimaan */}
           <section className="grid grid-cols-1 gap-4 sm:grid-cols-3" aria-label="Ringkasan penerimaan Purchase Order">
             <div className="hexa-po-receipt-metric-card rounded-xl border border-[#071D36] bg-[#071D36] p-5 shadow-sm">
-              <p className="text-sm font-medium text-white">Total Dipesan</p>
-              <p className="mt-2 text-2xl font-bold text-white">{formatQuantity(totalOrdered)}</p>
+              <p className="hexa-po-metric-label text-sm font-medium text-white">Total Dipesan</p>
+              <p className="hexa-po-metric-value mt-2 text-2xl font-bold text-white">{formatQuantity(totalOrdered)}</p>
             </div>
 
             <div className="hexa-po-receipt-metric-card rounded-xl border border-[#071D36] bg-[#071D36] p-5 shadow-sm">
-              <p className="text-sm font-medium text-white">Total Diterima</p>
-              <p className="mt-2 text-2xl font-bold text-white">{formatQuantity(totalReceived)}</p>
+              <p className="hexa-po-metric-label text-sm font-medium text-white">Total Diterima</p>
+              <p className="hexa-po-metric-value mt-2 text-2xl font-bold text-white">{formatQuantity(totalReceived)}</p>
             </div>
 
             <div className="hexa-po-receipt-metric-card rounded-xl border border-[#071D36] bg-[#071D36] p-5 shadow-sm">
-              <p className="text-sm font-medium text-white">Sisa Belum Diterima</p>
-              <p className="mt-2 text-2xl font-bold text-white">{formatQuantity(totalRemaining)}</p>
+              <p className="hexa-po-metric-label text-sm font-medium text-white">Sisa Belum Diterima</p>
+              <p className="hexa-po-metric-value mt-2 text-2xl font-bold text-white">{formatQuantity(totalRemaining)}</p>
             </div>
           </section>
 

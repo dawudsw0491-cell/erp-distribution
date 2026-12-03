@@ -763,7 +763,7 @@ export default function ProductSupplierManager({
                 />
               </div>
 
-              <div className="space-y-3 rounded-lg border border-slate-200 p-3">
+              <div className="hexa-supplier-option-card space-y-3 rounded-lg border border-slate-200 p-3">
                 <label className="flex items-start gap-3">
                   <input
                     type="checkbox"

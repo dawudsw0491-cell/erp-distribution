@@ -3535,3 +3535,60 @@ html body:not(:has(.login-ambient)) main .supplier-form button.hexa-supplier-pri
   background-color: #071D36 !important;
   border-color: #071D36 !important;
 }
+
+
+/* SUPPLIER DETAIL — final alignment and contrast contract for section actions. */
+html body:not(:has(.login-ambient)) main .hexa-supplier-header-action,
+html body:not(:has(.login-ambient)) main button.hexa-supplier-header-action {
+  box-sizing: border-box !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 164px !important;
+  min-width: 164px !important;
+  max-width: 164px !important;
+  height: 42px !important;
+  min-height: 42px !important;
+  flex: 0 0 164px !important;
+  padding: 0 12px !important;
+  text-align: center !important;
+  white-space: nowrap !important;
+  background: #071D36 !important;
+  background-color: #071D36 !important;
+  background-image: none !important;
+  border: 1px solid #071D36 !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  opacity: 1 !important;
+  filter: none !important;
+}
+html body:not(:has(.login-ambient)) main .hexa-supplier-header-action *,
+html body:not(:has(.login-ambient)) main button.hexa-supplier-header-action *,
+html body:not(:has(.login-ambient)) main .hexa-supplier-header-action > span,
+html body:not(:has(.login-ambient)) main button.hexa-supplier-header-action > span {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  opacity: 1 !important;
+}
+html body:not(:has(.login-ambient)) main .hexa-supplier-header-action:hover,
+html body:not(:has(.login-ambient)) main button.hexa-supplier-header-action:hover {
+  background: #0B315B !important;
+  background-color: #0B315B !important;
+  border-color: #0B315B !important;
+}
+/* Remove the cyan metric tiles at their actual component roots and all nested wrappers. */
+html body:not(:has(.login-ambient)) main.supplier-detail-page .supplier-payment-detail-grid,
+html body:not(:has(.login-ambient)) main.supplier-detail-page .supplier-payment-detail-grid > div,
+html body:not(:has(.login-ambient)) main.supplier-detail-page .supplier-payment-detail-grid > div > *,
+html body:not(:has(.login-ambient)) main.supplier-detail-page .supplier-payment-detail-grid > div p {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+html body:not(:has(.login-ambient)) main.supplier-detail-page .supplier-payment-detail-grid > div {
+  border: 0 !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+}

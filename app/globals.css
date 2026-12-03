@@ -3611,3 +3611,47 @@ html body:not(:has(.login-ambient)) main button.hexa-supplier-header-action .hex
   color: #FFFFFF !important;
   -webkit-text-fill-color: #FFFFFF !important;
 }
+
+
+/* PURCHASE ORDER — consistent status badge radius and action text contrast. */
+html body:not(:has(.login-ambient)) main .hexa-po-status-badge {
+  border-radius: 4px !important;
+  display: inline-flex !important;
+  width: fit-content !important;
+  max-width: 100% !important;
+  white-space: nowrap !important;
+  padding: 4px 10px !important;
+  font-size: 12px !important;
+  line-height: 1.25 !important;
+  font-weight: 600 !important;
+}
+html body:not(:has(.login-ambient)) main .hexa-po-approve-action,
+html body:not(:has(.login-ambient)) main .hexa-po-approve-action *,
+html body:not(:has(.login-ambient)) main .hexa-po-approve-action:hover,
+html body:not(:has(.login-ambient)) main .hexa-po-approve-action:focus,
+html body:not(:has(.login-ambient)) main .hexa-po-approve-action:active {
+  background-color: #16A34A !important;
+  border-color: #16A34A !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}
+html body:not(:has(.login-ambient)) main .hexa-po-cancel-action,
+html body:not(:has(.login-ambient)) main .hexa-po-cancel-action *,
+html body:not(:has(.login-ambient)) main .hexa-po-cancel-action:hover,
+html body:not(:has(.login-ambient)) main .hexa-po-cancel-action:focus,
+html body:not(:has(.login-ambient)) main .hexa-po-cancel-action:active {
+  background-color: #DC2626 !important;
+  border-color: #DC2626 !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}
+html body:not(:has(.login-ambient)) main .hexa-po-pagination-prev,
+html body:not(:has(.login-ambient)) main .hexa-po-pagination-prev * {
+  color: #071D36 !important;
+  -webkit-text-fill-color: #071D36 !important;
+}
+html body:not(:has(.login-ambient)) main .hexa-po-pagination-next,
+html body:not(:has(.login-ambient)) main .hexa-po-pagination-next * {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}

@@ -373,41 +373,38 @@ export default async function ProductDetailPage({
               {product.is_active ? <Link href={`/products/${product.id}/variants`} className="hexa-master-product-primary-action rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700">Lihat & Kelola Varian</Link> : <span className="text-sm font-medium text-slate-500">Aktifkan Product dari daftar Master Product untuk mengakses SKU.</span>}
             </div>
             {productVariants && productVariants.length > 0 ? (
-              <div className="mt-4 space-y-3">
+              <div className="mt-3 space-y-2">
                 {productVariants.map((variant) => {
                   const specs = specificationsByVariant.get(variant.id) ?? {};
                   return (
-                    <div key={variant.id} className="py-2">
-                      <div className="mb-2 flex items-center justify-between gap-3">
-                        <h3 className="text-sm font-semibold text-slate-800">1. RAM, ROM, Warna</h3>
+                    <div key={variant.id} className="py-1">
+                      <div className="mb-1 flex items-center justify-between gap-3">
+                        <h3 className="text-xs font-semibold text-slate-700">RAM, ROM, Warna</h3>
                         <div className="flex items-center gap-2">
                           <StatusSwitch isActive={variant.is_active} label={`SKU ${variant.variant_sku}`} />
                           {product.is_active ? <Link href={`/products/${product.id}/variants/${variant.id}`} className="text-sm text-blue-600 hover:underline">Detail SKU</Link> : <span className="text-sm text-slate-400">SKU terkunci</span>}
                         </div>
                       </div>
-                      <div className="grid grid-cols-3 gap-2">
+                      <div className="flex flex-wrap items-center gap-2">
                         {(["RAM", "ROM", "COLOR"] as const).map((code) => (
-                          <div key={code} className="hexa-variant-spec-card rounded-md px-3 py-2">
-                            <p className="text-xs font-medium">{code === "COLOR" ? "Warna" : code}</p>
-                            <p className="mt-1 text-sm font-semibold">{specs[code] || "-"}</p>
+                          <div key={code} className="hexa-variant-spec-card inline-flex min-w-[88px] flex-col rounded-md px-2.5 py-1.5">
+                            <p className="text-[11px] font-medium">{code === "COLOR" ? "Warna" : code}</p>
+                            <p className="mt-0.5 text-xs font-semibold">{specs[code] || "-"}</p>
                           </div>
                         ))}
                       </div>
-                      <div className="mt-3">
-                        <h3 className="text-sm font-semibold text-slate-800">2. Kode SKU</h3>
-                        <p className="mt-1 text-lg font-semibold text-blue-700">{variant.variant_sku}</p>
+                      <div className="mt-2">
+                        <p className="text-[11px] font-medium text-slate-500">Kode SKU</p>
+                        <p className="mt-0.5 text-base font-semibold text-blue-700">{variant.variant_sku}</p>
                       </div>
-                      <div className="mt-3">
-                        <h3 className="text-sm font-semibold text-slate-800">3. Barcode dan Garansi</h3>
-                        <div className="mt-2 flex flex-wrap items-center gap-3 text-sm">
-                          <div className="min-w-[120px]">
-                            <p className="text-xs text-slate-500">Barcode</p>
-                            <p className="mt-1 font-medium text-slate-800">{variant.barcode || "-"}</p>
-                          </div>
-                          <div className="min-h-9 border-l border-slate-300 pl-3">
-                            <p className="text-xs text-slate-500">Garansi</p>
-                            <p className="mt-1 font-medium text-slate-800">{specs.WARRANTY || "-"}</p>
-                          </div>
+                      <div className="mt-2 flex flex-wrap items-center gap-3 text-sm">
+                        <div className="min-w-[104px]">
+                          <p className="text-[11px] text-slate-500">Barcode</p>
+                          <p className="mt-0.5 text-xs font-medium text-slate-800">{variant.barcode || "-"}</p>
+                        </div>
+                        <div className="min-h-8 border-l border-slate-300 pl-3">
+                          <p className="text-[11px] text-slate-500">Garansi</p>
+                          <p className="mt-0.5 text-xs font-medium text-slate-800">{specs.WARRANTY || "-"}</p>
                         </div>
                       </div>
                     </div>

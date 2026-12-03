@@ -704,7 +704,7 @@ async function StockBalanceContent({
                                 {row.warehouse.warehouse_code}
                               </p>
                             </td>
-                            <td className="px-4 py-4 align-top text-left">
+                            <td className="px-4 py-4 align-top text-center">
                               {row.product.tracking_type === "quantity" ? (
                                 <span className="text-xs text-slate-400">—</span>
                               ) : (

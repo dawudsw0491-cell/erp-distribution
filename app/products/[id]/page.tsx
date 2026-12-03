@@ -395,12 +395,12 @@ export default async function ProductDetailPage({
                       </div>
                       <div className="mt-2 grid w-fit grid-cols-[88px_88px_120px] gap-2 text-sm">
                         <div className="col-start-1 min-w-0">
-                          <p className="text-[11px] text-slate-500">Barcode</p>
-                          <p className="mt-0.5 text-xs font-medium text-slate-800">{variant.barcode || "-"}</p>
+                          <p className="text-xs font-bold text-slate-600">Barcode</p>
+                          <p className="mt-0.5 text-sm font-bold text-slate-900">{variant.barcode || "-"}</p>
                         </div>
                         <div className="col-start-3 min-w-0">
-                          <p className="text-[11px] text-slate-500">Garansi</p>
-                          <p className="mt-0.5 text-xs font-medium text-slate-800">{specs.WARRANTY || "-"}</p>
+                          <p className="text-xs font-bold text-slate-600">Garansi</p>
+                          <p className="mt-0.5 text-sm font-bold text-slate-900">{specs.WARRANTY || "-"}</p>
                         </div>
                       </div>
                     </div>

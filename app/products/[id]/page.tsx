@@ -378,31 +378,27 @@ export default async function ProductDetailPage({
                   const specs = specificationsByVariant.get(variant.id) ?? {};
                   return (
                     <div key={variant.id} className="py-1">
-                      <div className="mb-1 flex items-center justify-between gap-3">
-                        <h3 className="text-xs font-semibold text-slate-700">RAM, ROM, Warna</h3>
-                        <div className="flex items-center gap-2">
-                          <StatusSwitch isActive={variant.is_active} label={`SKU ${variant.variant_sku}`} />
-                          {product.is_active ? <Link href={`/products/${product.id}/variants/${variant.id}`} className="text-sm text-blue-600 hover:underline">Detail SKU</Link> : <span className="text-sm text-slate-400">SKU terkunci</span>}
-                        </div>
+                      <div className="mb-1 flex items-center justify-end gap-2">
+                        <StatusSwitch isActive={variant.is_active} label={`SKU ${variant.variant_sku}`} />
+                        {product.is_active ? <Link href={`/products/${product.id}/variants/${variant.id}`} className="text-sm text-blue-600 hover:underline">Detail SKU</Link> : <span className="text-sm text-slate-400">SKU terkunci</span>}
                       </div>
-                      <div className="flex flex-wrap items-center gap-2">
+                      <div className="grid grid-cols-3 gap-2">
                         {(["RAM", "ROM", "COLOR"] as const).map((code) => (
-                          <div key={code} className="hexa-variant-spec-card inline-flex min-w-[88px] flex-col rounded-md px-2.5 py-1.5">
+                          <div key={code} className="hexa-variant-spec-card flex min-w-0 flex-col rounded-md px-2.5 py-2">
                             <p className="text-[11px] font-medium">{code === "COLOR" ? "Warna" : code}</p>
                             <p className="mt-0.5 text-xs font-semibold">{specs[code] || "-"}</p>
                           </div>
                         ))}
                       </div>
                       <div className="mt-2">
-                        <p className="text-[11px] font-medium text-slate-500">Kode SKU</p>
-                        <p className="mt-0.5 text-base font-semibold text-blue-700">{variant.variant_sku}</p>
+                        <p className="text-base font-semibold text-blue-700">{variant.variant_sku}</p>
                       </div>
-                      <div className="mt-2 flex flex-wrap items-center gap-3 text-sm">
-                        <div className="min-w-[104px]">
+                      <div className="mt-2 grid grid-cols-3 gap-2 text-sm">
+                        <div className="col-span-1 min-w-0">
                           <p className="text-[11px] text-slate-500">Barcode</p>
                           <p className="mt-0.5 text-xs font-medium text-slate-800">{variant.barcode || "-"}</p>
                         </div>
-                        <div className="min-h-8 border-l border-slate-300 pl-3">
+                        <div className="col-start-3 min-w-0 border-l border-slate-300 pl-2.5">
                           <p className="text-[11px] text-slate-500">Garansi</p>
                           <p className="mt-0.5 text-xs font-medium text-slate-800">{specs.WARRANTY || "-"}</p>
                         </div>

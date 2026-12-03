@@ -3243,10 +3243,7 @@ body:not(:has(.login-ambient)) main div[class*="grid"][class*="sm:grid-cols-3"] 
   color: #111827 !important;
   box-shadow: 0 3px 12px rgba(8, 75, 94, .07) !important;
 }
-body:not(:has(.login-ambient)) main :is(
-  .product-stat-grid,
-  .supplier-stat-grid
-) > div :is(p,span,strong,small,h1,h2,h3),
+body:not(:has(.login-ambient)) main .product-stat-grid > div :is(p,span,strong,small,h1,h2,h3),
 body:not(:has(.login-ambient)) main div[class*="grid-cols-1"][class*="sm:grid-cols-3"] > div:not(.hexa-customer-stat-card) :is(p,span,strong,small,h1,h2,h3),
 body:not(:has(.login-ambient)) main div[class*="grid"][class*="sm:grid-cols-3"] > div:not(.hexa-customer-stat-card):has(> p:first-child) :is(p,span,strong,small,h1,h2,h3) {
   color: #111827 !important;
@@ -3467,35 +3464,6 @@ body:not(:has(.login-ambient)) main .hexa-supplier-primary-action:disabled * {
   -webkit-text-fill-color: #FFFFFF !important;
   opacity: 1 !important;
 }
-/* Supplier payment detail: retain labels and values without individual tile backgrounds. */
-/* Supplier payment detail: retain labels and values without individual tile backgrounds. */
-body:not(:has(.login-ambient)) main.supplier-detail-page .supplier-payment-detail-grid > div {
-  padding: 0 !important;
-  border: 0 !important;
-  border-radius: 0 !important;
-  background: transparent !important;
-  background-color: transparent !important;
-  background-image: none !important;
-  box-shadow: none !important;
-}
-body:not(:has(.login-ambient)) main .hexa-supplier-search-form {
-  display: flex !important;
-  align-items: flex-end !important;
-  justify-content: flex-start !important;
-  flex-wrap: wrap !important;
-  gap: 12px !important;
-}
-body:not(:has(.login-ambient)) main .hexa-supplier-search-form .hexa-search-control {
-  min-width: min(360px, 100%) !important;
-}
-body:not(:has(.login-ambient)) main .hexa-supplier-search-form .hexa-search-reset,
-body:not(:has(.login-ambient)) main .hexa-supplier-search-form .hexa-search-pending {
-  display: none !important;
-}
-
-
-
-
 /* SUPPLIER COMPONENT CONTRACT — remove legacy inherited colors; center action content. */
 html body:not(:has(.login-ambient)) main .hexa-supplier-header-action,
 html body:not(:has(.login-ambient)) main button.hexa-supplier-header-action {

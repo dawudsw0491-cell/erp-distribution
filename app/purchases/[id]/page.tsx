@@ -394,7 +394,7 @@ export default async function PurchaseOrderDetailPage({
               )}
 
               <span
-                className={`inline-flex w-fit items-center justify-center whitespace-nowrap rounded-none px-3 py-1.5 text-xs font-semibold ${
+                className={`inline-flex w-fit items-center justify-center whitespace-nowrap rounded-md px-3 py-1.5 text-xs font-semibold hexa-po-status-badge ${
                   statusStyles[order.status] ||
                   "bg-slate-100 text-slate-700"
                 }`}
@@ -483,7 +483,7 @@ export default async function PurchaseOrderDetailPage({
 
                   <button
                     type="submit"
-                    className="w-auto min-w-[140px] rounded-lg bg-green-600 px-3 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-green-700 active:scale-[.97]"
+                    className="hexa-po-approve-action w-auto min-w-[140px] rounded-md bg-green-600 px-3 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-green-700 active:scale-[.97]"
                   >
                     Approve Purchase Order
                   </button>
@@ -518,7 +518,7 @@ export default async function PurchaseOrderDetailPage({
 
                   <button
                     type="submit"
-                    className="w-auto min-w-[140px] shrink-0 rounded-lg bg-red-600 px-3 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-red-700 active:scale-[.97]"
+                    className="hexa-po-cancel-action w-auto min-w-[140px] shrink-0 rounded-md bg-red-600 px-3 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-red-700 active:scale-[.97]"
                   >
                     Batalkan Purchase Order
                   </button>

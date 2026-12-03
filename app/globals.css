@@ -3428,3 +3428,38 @@ body:not(:has(.login-ambient)) main .hexa-customer-search-form > input.hexa-sear
 body:not(:has(.login-ambient)) main .hexa-customer-search-form > select {
   order: 2 !important;
 }
+
+/* FINAL OVERRIDE: customer stat cards must win over the global pastel 3-card grid rule. */
+body:not(:has(.login-ambient)) main div[class*="grid-cols-1"][class*="sm:grid-cols-3"] > div.hexa-customer-stat-card.hexa-customer-stat-zero,
+body:not(:has(.login-ambient)) main div[class*="grid-cols-1"][class*="sm:grid-cols-3"] > div.hexa-customer-stat-card.hexa-customer-stat-zero:hover {
+  background: #DC2626 !important;
+  background-color: #DC2626 !important;
+  background-image: none !important;
+  border: 1px solid #DC2626 !important;
+  color: #FFFFFF !important;
+  box-shadow: none !important;
+}
+body:not(:has(.login-ambient)) main div[class*="grid-cols-1"][class*="sm:grid-cols-3"] > div.hexa-customer-stat-card.hexa-customer-stat-one,
+body:not(:has(.login-ambient)) main div[class*="grid-cols-1"][class*="sm:grid-cols-3"] > div.hexa-customer-stat-card.hexa-customer-stat-one:hover {
+  background: #22C55E !important;
+  background-color: #22C55E !important;
+  background-image: none !important;
+  border: 1px solid #22C55E !important;
+  color: #FFFFFF !important;
+  box-shadow: none !important;
+}
+body:not(:has(.login-ambient)) main div[class*="grid-cols-1"][class*="sm:grid-cols-3"] > div.hexa-customer-stat-card.hexa-customer-stat-many,
+body:not(:has(.login-ambient)) main div[class*="grid-cols-1"][class*="sm:grid-cols-3"] > div.hexa-customer-stat-card.hexa-customer-stat-many:hover {
+  background: #071D36 !important;
+  background-color: #071D36 !important;
+  background-image: none !important;
+  border: 1px solid #071D36 !important;
+  color: #FFFFFF !important;
+  box-shadow: none !important;
+}
+body:not(:has(.login-ambient)) main div[class*="grid-cols-1"][class*="sm:grid-cols-3"] > div.hexa-customer-stat-card :is(p,span,strong,small,h1,h2,h3) {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  font-weight: 700 !important;
+  opacity: 1 !important;
+}

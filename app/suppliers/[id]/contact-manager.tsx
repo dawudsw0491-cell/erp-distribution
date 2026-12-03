@@ -6,7 +6,6 @@ import {
   createSupplierContactAction,
   deleteSupplierContactAction,
   getSupplierContactsAction,
-  setPrimarySupplierContactAction,
   updateSupplierContactAction,
 } from "../contact-actions";
 
@@ -32,7 +31,6 @@ type FormState = {
   position: string;
   phone: string;
   email: string;
-  isPrimary: boolean;
   notes: string;
 };
 
@@ -41,7 +39,6 @@ const emptyForm: FormState = {
   position: "",
   phone: "",
   email: "",
-  isPrimary: false,
   notes: "",
 };
 
@@ -109,10 +106,7 @@ export default function ContactManager({ supplierId }: Props) {
 
   function openCreateForm() {
     setEditingId(null);
-    setForm({
-      ...emptyForm,
-      isPrimary: contacts.length === 0,
-    });
+    setForm(emptyForm);
     setMessage("");
     setError("");
     setShowForm(true);
@@ -125,7 +119,6 @@ export default function ContactManager({ supplierId }: Props) {
       position: contact.position ?? "",
       phone: contact.phone ?? "",
       email: contact.email ?? "",
-      isPrimary: contact.is_primary,
       notes: contact.notes ?? "",
     });
     setMessage("");
@@ -149,7 +142,6 @@ export default function ContactManager({ supplierId }: Props) {
         position: form.position,
         phone: form.phone,
         email: form.email,
-        isPrimary: form.isPrimary,
         notes: form.notes,
       };
 
@@ -170,39 +162,6 @@ export default function ContactManager({ supplierId }: Props) {
       await loadContacts();
     } catch {
       setError("Terjadi kesalahan saat menyimpan data kontak supplier.");
-    } finally {
-      setSaving(false);
-    }
-  }
-
-  async function handleSetPrimary(contactId: string) {
-    if (saving) return;
-
-    const confirmed = window.confirm(
-      "Tetapkan kontak ini sebagai kontak utama supplier?"
-    );
-
-    if (!confirmed) return;
-
-    setSaving(true);
-    setError("");
-    setMessage("");
-
-    try {
-      const result = await setPrimarySupplierContactAction(
-        supplierId,
-        contactId
-      );
-
-      if (!result.success) {
-        setError(result.message);
-        return;
-      }
-
-      setMessage(result.message);
-      await loadContacts();
-    } catch {
-      setError("Gagal menetapkan kontak utama.");
     } finally {
       setSaving(false);
     }
@@ -367,24 +326,7 @@ export default function ContactManager({ supplierId }: Props) {
                 />
               </div>
             </div>
-          </section>
-
-          <label className="hexa-supplier-option-card flex cursor-pointer items-center gap-3 rounded-lg border border-blue-200 bg-blue-50 p-4">
-            <input
-              type="checkbox"
-              checked={form.isPrimary}
-              onChange={(e) =>
-                updateField("isPrimary", e.target.checked)
-              }
-              className="h-4 w-4 shrink-0 rounded border-slate-400 text-blue-700 focus:ring-blue-500"
-            />
-
-            <span className="text-sm font-medium text-slate-700">
-              Tetapkan sebagai kontak utama supplier
-            </span>
-          </label>
-
-          <section className="space-y-2">
+          </section><section className="space-y-2">
             <label className={labelClass}>Catatan</label>
 
             <textarea
@@ -447,9 +389,7 @@ export default function ContactManager({ supplierId }: Props) {
               <th className="px-5 py-4">Nama Kontak</th>
               <th className="px-5 py-4">Jabatan</th>
               <th className="px-5 py-4">Telepon</th>
-              <th className="px-5 py-4">Email</th>
-              <th className="px-5 py-4">Status</th>
-              <th className="px-5 py-4">Aksi</th>
+              <th className="px-5 py-4">Email</th><th className="px-5 py-4">Aksi</th>
             </tr>
           </thead>
 
@@ -462,13 +402,7 @@ export default function ContactManager({ supplierId }: Props) {
                 <td className="px-5 py-4">
                   <p className="font-semibold text-slate-800">
                     {contact.contact_name}
-                  </p>
-                  {contact.is_primary && (
-                    <span className="mt-2 inline-flex rounded-full border border-blue-200 bg-blue-50 px-2.5 py-1 text-xs font-semibold text-blue-700">
-                      Kontak Utama
-                    </span>
-                  )}
-                </td>
+                  </p></td>
 
                 <td className="px-5 py-4 text-slate-700">
                   {contact.position || "-"}
@@ -480,21 +414,7 @@ export default function ContactManager({ supplierId }: Props) {
 
                 <td className="px-5 py-4 text-slate-700">
                   {contact.email || "-"}
-                </td>
-
-                <td className="px-5 py-4">
-                  <span
-                    className={
-                      contact.is_primary
-                        ? "inline-flex rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700"
-                        : "inline-flex rounded-full border border-slate-200 bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-600"
-                    }
-                  >
-                    {contact.is_primary ? "Utama" : "Kontak"}
-                  </span>
-                </td>
-
-                <td className="px-5 py-4">
+                </td><td className="px-5 py-4">
                   <div className="flex flex-wrap gap-2">
                     <button
                       type="button"
@@ -503,20 +423,7 @@ export default function ContactManager({ supplierId }: Props) {
                       className="rounded-md border border-blue-200 bg-blue-50 px-3 py-2 text-xs font-semibold text-blue-700 hover:bg-blue-100 disabled:opacity-50"
                     >
                       Edit
-                    </button>
-
-                    {!contact.is_primary && (
-                      <button
-                        type="button"
-                        disabled={saving}
-                        onClick={() => handleSetPrimary(contact.id)}
-                        className="rounded-md border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs font-semibold text-emerald-700 hover:bg-emerald-100 disabled:opacity-50"
-                      >
-                        Jadikan Utama
-                      </button>
-                    )}
-
-                    <button
+                    </button><button
                       type="button"
                       disabled={saving}
                       onClick={() => handleDelete(contact)}
@@ -549,14 +456,7 @@ export default function ContactManager({ supplierId }: Props) {
                     {contact.position}
                   </p>
                 )}
-              </div>
-
-              {contact.is_primary && (
-  <span className="shrink-0 self-center rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">
-    Kontak Utama
-  </span>
-)}
-            </div>
+              </div></div>
 
             <div className="mt-4 space-y-3">
               <div>
@@ -597,20 +497,7 @@ export default function ContactManager({ supplierId }: Props) {
                 className="rounded-lg border border-blue-200 bg-blue-50 px-4 py-2.5 text-xs font-semibold text-blue-700 disabled:opacity-50"
               >
                 Edit
-              </button>
-
-              {!contact.is_primary && (
-                <button
-                  type="button"
-                  disabled={saving}
-                  onClick={() => handleSetPrimary(contact.id)}
-                  className="rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-2.5 text-xs font-semibold text-emerald-700 disabled:opacity-50"
-                >
-                  Jadikan Utama
-                </button>
-              )}
-
-              <button
+              </button><button
                 type="button"
                 disabled={saving}
                 onClick={() => handleDelete(contact)}

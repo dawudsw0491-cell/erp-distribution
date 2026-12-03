@@ -2821,9 +2821,9 @@ body:not(:has(.login-ambient)) main .settings-admin-grid > a {
 
 
 /* Search/filter forms with a Cari input submit automatically; remove redundant Cari buttons ERP-wide. */
-body:not(:has(.login-ambient)) main form:has(input[placeholder^="Cari"]) button[type="submit"],
-body:not(:has(.login-ambient)) main form:has(input[placeholder*="Cari"]) button[aria-label="Cari"],
-body:not(:has(.login-ambient)) main form:has(input[placeholder*="Cari"]) button[data-action="search"] {
+body:not(:has(.login-ambient)) main form:not(.supplier-form):has(input[placeholder^="Cari"]) button[type="submit"],
+body:not(:has(.login-ambient)) main form:not(.supplier-form):has(input[placeholder*="Cari"]) button[aria-label="Cari"],
+body:not(:has(.login-ambient)) main form:not(.supplier-form):has(input[placeholder*="Cari"]) button[data-action="search"] {
   display: none !important;
 }
 
@@ -3511,4 +3511,23 @@ html body:not(:has(.login-ambient)) main.supplier-detail-page .supplier-payment-
   background-color: transparent !important;
   background-image: none !important;
   box-shadow: none !important;
+}
+
+
+/* Supplier Edit: the save submit button is a form action, never a search control. */
+html body:not(:has(.login-ambient)) main form.supplier-form button[type="submit"].hexa-supplier-primary-action {
+  display: inline-flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  position: relative !important;
+  width: auto !important;
+  min-width: 160px !important;
+  height: 42px !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: #071D36 !important;
+  background-color: #071D36 !important;
+  border: 1px solid #071D36 !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
 }

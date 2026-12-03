@@ -2645,7 +2645,7 @@ body:not(:has(.login-ambient)) main :is(div,section,article)[class*="grid"]:has(
   background-image: none !important;
   box-shadow: none !important;
 }
-body:not(:has(.login-ambient)) main :is(div,section,article)[class*="rounded-"][class*="bg-"]:not(button):not(a):not([role="status"]):not([role="alert"]) {
+body:not(:has(.login-ambient)) main :is(div,section,article)[class*="rounded-"][class*="bg-"]:not(button):not(a):not([role="status"]):not([role="alert"]):not(.hexa-variant-spec-card) {
   box-sizing: border-box !important;
   background: #FFFFFF !important;
   background-color: #FFFFFF !important;
@@ -2653,22 +2653,22 @@ body:not(:has(.login-ambient)) main :is(div,section,article)[class*="rounded-"][
   border: 1px solid #D5DFE9 !important;
   box-shadow: 0 2px 7px rgba(16,42,67,.07) !important;
 }
-body:not(:has(.login-ambient)) main :is(div,section,article)[class*="rounded-"][class*="bg-"]:not(button):not(a):not([role="status"]):not([role="alert"])::before,
-body:not(:has(.login-ambient)) main :is(div,section,article)[class*="rounded-"][class*="bg-"]:not(button):not(a):not([role="status"]):not([role="alert"])::after {
+body:not(:has(.login-ambient)) main :is(div,section,article)[class*="rounded-"][class*="bg-"]:not(button):not(a):not([role="status"]):not([role="alert"]):not(.hexa-variant-spec-card)::before,
+body:not(:has(.login-ambient)) main :is(div,section,article)[class*="rounded-"][class*="bg-"]:not(button):not(a):not([role="status"]):not([role="alert"]):not(.hexa-variant-spec-card)::after {
   background-image: none !important;
   box-shadow: none !important;
 }
-body:not(:has(.login-ambient)) main :is(div,section,article)[class*="rounded-"][class*="bg-"]:not(button):not(a):not([role="status"]):not([role="alert"]) [class~="text-white"],
-body:not(:has(.login-ambient)) main :is(div,section,article)[class*="rounded-"][class*="bg-"]:not(button):not(a):not([role="status"]):not([role="alert"]) [class~="text-slate-50"],
-body:not(:has(.login-ambient)) main :is(div,section,article)[class*="rounded-"][class*="bg-"]:not(button):not(a):not([role="status"]):not([role="alert"]) [class~="text-blue-50"],
-body:not(:has(.login-ambient)) main :is(div,section,article)[class*="rounded-"][class*="bg-"]:not(button):not(a):not([role="status"]):not([role="alert"]) [class~="text-cyan-50"],
-body:not(:has(.login-ambient)) main :is(div,section,article)[class*="rounded-"][class*="bg-"]:not(button):not(a):not([role="status"]):not([role="alert"]) [class~="text-indigo-50"] {
+body:not(:has(.login-ambient)) main :is(div,section,article)[class*="rounded-"][class*="bg-"]:not(button):not(a):not([role="status"]):not([role="alert"]):not(.hexa-variant-spec-card) [class~="text-white"],
+body:not(:has(.login-ambient)) main :is(div,section,article)[class*="rounded-"][class*="bg-"]:not(button):not(a):not([role="status"]):not([role="alert"]):not(.hexa-variant-spec-card) [class~="text-slate-50"],
+body:not(:has(.login-ambient)) main :is(div,section,article)[class*="rounded-"][class*="bg-"]:not(button):not(a):not([role="status"]):not([role="alert"]):not(.hexa-variant-spec-card) [class~="text-blue-50"],
+body:not(:has(.login-ambient)) main :is(div,section,article)[class*="rounded-"][class*="bg-"]:not(button):not(a):not([role="status"]):not([role="alert"]):not(.hexa-variant-spec-card) [class~="text-cyan-50"],
+body:not(:has(.login-ambient)) main :is(div,section,article)[class*="rounded-"][class*="bg-"]:not(button):not(a):not([role="status"]):not([role="alert"]):not(.hexa-variant-spec-card) [class~="text-indigo-50"] {
   color: #17365D !important;
   -webkit-text-fill-color: #17365D !important;
   opacity: 1 !important;
   text-shadow: none !important;
 }
-body:not(:has(.login-ambient)) main :is(div,section,article)[class*="rounded-"][class*="bg-"]:not(button):not(a):not([role="status"]):not([role="alert"]) > :is(h1,h2,h3,h4,p,span,strong,label,small) {
+body:not(:has(.login-ambient)) main :is(div,section,article)[class*="rounded-"][class*="bg-"]:not(button):not(a):not([role="status"]):not([role="alert"]):not(.hexa-variant-spec-card) > :is(h1,h2,h3,h4,p,span,strong,label,small) {
   opacity: 1 !important;
   text-shadow: none !important;
 }
@@ -3330,4 +3330,20 @@ body:not(:has(.login-ambient)) main :is(button,a).hexa-master-product-primary-ac
 body:not(:has(.login-ambient)) main :is(button,a).hexa-master-product-primary-action * svg {
   color: #FFFFFF !important;
   stroke: #FFFFFF !important;
+}
+
+
+/* Master Product variant attribute cards: preserve the requested blue surface and solid white labels. */
+body:not(:has(.login-ambient)) main .hexa-variant-spec-card {
+  background: #0756A5 !important;
+  background-color: #0756A5 !important;
+  background-image: none !important;
+  border: 1px solid #0756A5 !important;
+  color: #FFFFFF !important;
+  box-shadow: none !important;
+}
+body:not(:has(.login-ambient)) main .hexa-variant-spec-card :is(p,span,strong,small,label) {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  opacity: 1 !important;
 }

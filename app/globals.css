@@ -2657,11 +2657,11 @@ body:not(:has(.login-ambient)) main :is(div,section,article)[class*="grid"]:has(
   background-image: none !important;
   box-shadow: none !important;
 }
-body:not(:has(.login-ambient)) main :is(div,section,article)[class*="rounded-"][class*="bg-"]:not(button):not(a):not([role="status"]):not([role="alert"]):not(.hexa-variant-spec-card):not(.purchase-summary-card):not(.hexa-po-receipt-metric-card):not(.hexa-stock-balance-metric-card):not(:has(.hexa-supplier-header-action)) [class~="text-white"]:not(.hexa-po-status-badge):not(.hexa-po-approve-action):not(.hexa-po-cancel-action):not(.hexa-po-pagination-next),
-body:not(:has(.login-ambient)) main :is(div,section,article)[class*="rounded-"][class*="bg-"]:not(button):not(a):not([role="status"]):not([role="alert"]):not(.hexa-variant-spec-card):not(.purchase-summary-card):not(.hexa-po-receipt-metric-card):not(.hexa-stock-balance-metric-card):not(:has(.hexa-supplier-header-action)) [class~="text-slate-50"]:not(.hexa-po-status-badge):not(.hexa-po-approve-action):not(.hexa-po-cancel-action):not(.hexa-po-pagination-next),
-body:not(:has(.login-ambient)) main :is(div,section,article)[class*="rounded-"][class*="bg-"]:not(button):not(a):not([role="status"]):not([role="alert"]):not(.hexa-variant-spec-card):not(.purchase-summary-card):not(.hexa-po-receipt-metric-card):not(.hexa-stock-balance-metric-card):not(:has(.hexa-supplier-header-action)) [class~="text-blue-50"]:not(.hexa-po-status-badge):not(.hexa-po-approve-action):not(.hexa-po-cancel-action):not(.hexa-po-pagination-next),
-body:not(:has(.login-ambient)) main :is(div,section,article)[class*="rounded-"][class*="bg-"]:not(button):not(a):not([role="status"]):not([role="alert"]):not(.hexa-variant-spec-card):not(.purchase-summary-card):not(.hexa-po-receipt-metric-card):not(.hexa-stock-balance-metric-card):not(:has(.hexa-supplier-header-action)) [class~="text-cyan-50"]:not(.hexa-po-status-badge):not(.hexa-po-approve-action):not(.hexa-po-cancel-action):not(.hexa-po-pagination-next),
-body:not(:has(.login-ambient)) main :is(div,section,article)[class*="rounded-"][class*="bg-"]:not(button):not(a):not([role="status"]):not([role="alert"]):not(.hexa-variant-spec-card):not(.purchase-summary-card):not(.hexa-po-receipt-metric-card):not(.hexa-stock-balance-metric-card):not(:has(.hexa-supplier-header-action)) [class~="text-indigo-50"]:not(.hexa-po-status-badge):not(.hexa-po-approve-action):not(.hexa-po-cancel-action):not(.hexa-po-pagination-next) {
+body:not(:has(.login-ambient)) main :is(div,section,article)[class*="rounded-"][class*="bg-"]:not(button):not(a):not([role="status"]):not([role="alert"]):not(.hexa-variant-spec-card):not(.purchase-summary-card):not(.hexa-po-receipt-metric-card):not(.hexa-stock-balance-metric-card):not(.hexa-stock-pagination-next):not(:has(.hexa-supplier-header-action)) [class~="text-white"]:not(.hexa-po-status-badge):not(.hexa-po-approve-action):not(.hexa-po-cancel-action):not(.hexa-po-pagination-next),
+body:not(:has(.login-ambient)) main :is(div,section,article)[class*="rounded-"][class*="bg-"]:not(button):not(a):not([role="status"]):not([role="alert"]):not(.hexa-variant-spec-card):not(.purchase-summary-card):not(.hexa-po-receipt-metric-card):not(.hexa-stock-balance-metric-card):not(.hexa-stock-pagination-next):not(:has(.hexa-supplier-header-action)) [class~="text-slate-50"]:not(.hexa-po-status-badge):not(.hexa-po-approve-action):not(.hexa-po-cancel-action):not(.hexa-po-pagination-next),
+body:not(:has(.login-ambient)) main :is(div,section,article)[class*="rounded-"][class*="bg-"]:not(button):not(a):not([role="status"]):not([role="alert"]):not(.hexa-variant-spec-card):not(.purchase-summary-card):not(.hexa-po-receipt-metric-card):not(.hexa-stock-balance-metric-card):not(.hexa-stock-pagination-next):not(:has(.hexa-supplier-header-action)) [class~="text-blue-50"]:not(.hexa-po-status-badge):not(.hexa-po-approve-action):not(.hexa-po-cancel-action):not(.hexa-po-pagination-next),
+body:not(:has(.login-ambient)) main :is(div,section,article)[class*="rounded-"][class*="bg-"]:not(button):not(a):not([role="status"]):not([role="alert"]):not(.hexa-variant-spec-card):not(.purchase-summary-card):not(.hexa-po-receipt-metric-card):not(.hexa-stock-balance-metric-card):not(.hexa-stock-pagination-next):not(:has(.hexa-supplier-header-action)) [class~="text-cyan-50"]:not(.hexa-po-status-badge):not(.hexa-po-approve-action):not(.hexa-po-cancel-action):not(.hexa-po-pagination-next),
+body:not(:has(.login-ambient)) main :is(div,section,article)[class*="rounded-"][class*="bg-"]:not(button):not(a):not([role="status"]):not([role="alert"]):not(.hexa-variant-spec-card):not(.purchase-summary-card):not(.hexa-po-receipt-metric-card):not(.hexa-stock-balance-metric-card):not(.hexa-stock-pagination-next):not(:has(.hexa-supplier-header-action)) [class~="text-indigo-50"]:not(.hexa-po-status-badge):not(.hexa-po-approve-action):not(.hexa-po-cancel-action):not(.hexa-po-pagination-next) {
   color: #17365D !important;
   -webkit-text-fill-color: #17365D !important;
   opacity: 1 !important;
@@ -3749,4 +3749,31 @@ html body:not(:has(.login-ambient)) main #stock-balance-metric-cards > .hexa-sto
   opacity: 1 !important;
   background: transparent !important;
   background-color: transparent !important;
+}
+
+
+/* Stock Balance pagination: muted only when navigation is unavailable. */
+html body:not(:has(.login-ambient)) main .hexa-stock-pagination-prev.is-disabled,
+html body:not(:has(.login-ambient)) main .hexa-stock-pagination-next.is-disabled {
+  background: #F1F5F9 !important;
+  background-color: #F1F5F9 !important;
+  border-color: #CBD5E1 !important;
+  color: #94A3B8 !important;
+  cursor: not-allowed !important;
+  opacity: 1 !important;
+}
+html body:not(:has(.login-ambient)) main .hexa-stock-pagination-prev.is-disabled .hexa-stock-pagination-label,
+html body:not(:has(.login-ambient)) main .hexa-stock-pagination-next.is-disabled .hexa-stock-pagination-label {
+  color: #94A3B8 !important;
+  -webkit-text-fill-color: #94A3B8 !important;
+}
+html body:not(:has(.login-ambient)) main .hexa-stock-pagination-next.is-active {
+  background: #071D36 !important;
+  background-color: #071D36 !important;
+  border-color: #071D36 !important;
+  color: #FFFFFF !important;
+}
+html body:not(:has(.login-ambient)) main .hexa-stock-pagination-next.is-active .hexa-stock-pagination-label {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
 }

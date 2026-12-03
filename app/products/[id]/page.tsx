@@ -384,7 +384,7 @@ export default async function ProductDetailPage({
                       </div>
                       <div className="flex flex-wrap items-center gap-1.5">
                         {(["RAM", "ROM", "COLOR"] as const).map((code) => (
-                          <span key={code} className="inline-flex items-center gap-1 rounded-full border border-blue-700 bg-blue-700 px-2.5 py-1 text-xs text-white" style={{ color: "#FFFFFF", WebkitTextFillColor: "#FFFFFF" }}>
+                          <span key={code} className="inline-flex items-center gap-1 rounded-full border border-[#071D36] bg-[#071D36] px-2.5 py-1 text-xs text-white" style={{ color: "#FFFFFF", WebkitTextFillColor: "#FFFFFF" }}>
                             <span className="font-medium" style={{ color: "#FFFFFF", WebkitTextFillColor: "#FFFFFF" }}>{code === "COLOR" ? "Warna" : code}</span>
                             <span className="font-semibold" style={{ color: "#FFFFFF", WebkitTextFillColor: "#FFFFFF" }}>{specs[code] || "-"}</span>
                           </span>

@@ -56,7 +56,6 @@ export default function SupplierSearchForm({ initialKeyword, initialType, initia
         </select>
       </label>
       <div className="hexa-search-control">
-        <label htmlFor="supplier-search-input">Kolom pencarian</label>
         <div className="hexa-search-input-wrap">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
           <input

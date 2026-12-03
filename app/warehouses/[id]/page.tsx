@@ -34,7 +34,7 @@ export default async function WarehouseDetailPage({ params }: PageProps) {
               </div>
               <p className="mt-1 text-sm text-slate-600">Informasi lengkap lokasi penyimpanan warehouse.</p>
             </div>
-            <Link href={`/warehouses/${id}/edit`} className="inline-flex items-center text-sm font-bold text-[#17365D] transition hover:text-slate-900 active:scale-[0.97]">
+            <Link href={`/warehouses/${id}/edit`} className="hexa-customer-primary-action inline-flex items-center justify-center rounded-lg border px-5 py-2.5 text-sm font-semibold transition active:scale-[0.97]">
               Edit Warehouse
             </Link>
           </header>

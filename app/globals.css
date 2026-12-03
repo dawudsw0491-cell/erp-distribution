@@ -3349,13 +3349,6 @@ body:not(:has(.login-ambient)) main .hexa-variant-spec-card :is(p,span,strong,sm
 }
 
 
-/* MASTER DATA > PELANGGAN — explicit solid status and action styling */
-body:not(:has(.login-ambient)) main .hexa-customer-stat-card,
-body:not(:has(.login-ambient)) main .hexa-customer-stat-card:hover { background-image:none !important; box-shadow:none !important; color:#FFFFFF !important; }
-body:not(:has(.login-ambient)) main .hexa-customer-stat-card :is(p,span,strong,small,h1,h2,h3) { color:#FFFFFF !important; -webkit-text-fill-color:#FFFFFF !important; font-weight:700 !important; }
-body:not(:has(.login-ambient)) main .hexa-customer-stat-zero { background:#DC2626 !important; background-color:#DC2626 !important; border-color:#DC2626 !important; }
-body:not(:has(.login-ambient)) main .hexa-customer-stat-one { background:#22C55E !important; background-color:#22C55E !important; border-color:#22C55E !important; }
-body:not(:has(.login-ambient)) main .hexa-customer-stat-many { background:#071D36 !important; background-color:#071D36 !important; border-color:#071D36 !important; }
 body:not(:has(.login-ambient)) main .hexa-customer-primary-action,
 body:not(:has(.login-ambient)) main .hexa-customer-primary-action *,
 body:not(:has(.login-ambient)) main .hexa-customer-primary-action:hover,
@@ -3377,41 +3370,6 @@ body:not(:has(.login-ambient)) main:has(.hexa-customer-search-form) .hexa-search
   display: none !important;
 }
 
-/* CUSTOMER STAT CARDS — override legacy global pastel summary-card rules. */
-body:not(:has(.login-ambient)) main .hexa-customer-stat-card.hexa-customer-stat-zero,
-body:not(:has(.login-ambient)) main .hexa-customer-stat-card.hexa-customer-stat-zero:hover {
-  background: #DC2626 !important;
-  background-color: #DC2626 !important;
-  background-image: none !important;
-  border-color: #DC2626 !important;
-  color: #FFFFFF !important;
-  box-shadow: none !important;
-}
-body:not(:has(.login-ambient)) main .hexa-customer-stat-card.hexa-customer-stat-one,
-body:not(:has(.login-ambient)) main .hexa-customer-stat-card.hexa-customer-stat-one:hover {
-  background: #22C55E !important;
-  background-color: #22C55E !important;
-  background-image: none !important;
-  border-color: #22C55E !important;
-  color: #FFFFFF !important;
-  box-shadow: none !important;
-}
-body:not(:has(.login-ambient)) main .hexa-customer-stat-card.hexa-customer-stat-many,
-body:not(:has(.login-ambient)) main .hexa-customer-stat-card.hexa-customer-stat-many:hover {
-  background: #071D36 !important;
-  background-color: #071D36 !important;
-  background-image: none !important;
-  border-color: #071D36 !important;
-  color: #FFFFFF !important;
-  box-shadow: none !important;
-}
-body:not(:has(.login-ambient)) main .hexa-customer-stat-card.hexa-customer-stat-zero *,
-body:not(:has(.login-ambient)) main .hexa-customer-stat-card.hexa-customer-stat-one *,
-body:not(:has(.login-ambient)) main .hexa-customer-stat-card.hexa-customer-stat-many * {
-  color: #FFFFFF !important;
-  -webkit-text-fill-color: #FFFFFF !important;
-  font-weight: 700 !important;
-}
 body:not(:has(.login-ambient)) main .hexa-customer-search-form {
   justify-content: flex-start !important;
   flex-direction: row !important;
@@ -3429,27 +3387,11 @@ body:not(:has(.login-ambient)) main .hexa-customer-search-form > select {
   order: 2 !important;
 }
 
-/* FINAL OVERRIDE: customer stat cards must win over the global pastel 3-card grid rule. */
-body:not(:has(.login-ambient)) main div[class*="grid-cols-1"][class*="sm:grid-cols-3"] > div.hexa-customer-stat-card.hexa-customer-stat-zero,
-body:not(:has(.login-ambient)) main div[class*="grid-cols-1"][class*="sm:grid-cols-3"] > div.hexa-customer-stat-card.hexa-customer-stat-zero:hover {
-  background: #DC2626 !important;
-  background-color: #DC2626 !important;
-  background-image: none !important;
-  border: 1px solid #DC2626 !important;
-  color: #FFFFFF !important;
-  box-shadow: none !important;
-}
-body:not(:has(.login-ambient)) main div[class*="grid-cols-1"][class*="sm:grid-cols-3"] > div.hexa-customer-stat-card.hexa-customer-stat-one,
-body:not(:has(.login-ambient)) main div[class*="grid-cols-1"][class*="sm:grid-cols-3"] > div.hexa-customer-stat-card.hexa-customer-stat-one:hover {
-  background: #22C55E !important;
-  background-color: #22C55E !important;
-  background-image: none !important;
-  border: 1px solid #22C55E !important;
-  color: #FFFFFF !important;
-  box-shadow: none !important;
-}
-body:not(:has(.login-ambient)) main div[class*="grid-cols-1"][class*="sm:grid-cols-3"] > div.hexa-customer-stat-card.hexa-customer-stat-many,
-body:not(:has(.login-ambient)) main div[class*="grid-cols-1"][class*="sm:grid-cols-3"] > div.hexa-customer-stat-card.hexa-customer-stat-many:hover {
+
+
+/* MASTER PELANGGAN — single fixed navy card treatment; no count-based colors. */
+body:not(:has(.login-ambient)) main #customer-stat-cards > .hexa-customer-stat-card,
+body:not(:has(.login-ambient)) main #customer-stat-cards > .hexa-customer-stat-card:hover {
   background: #071D36 !important;
   background-color: #071D36 !important;
   background-image: none !important;
@@ -3457,45 +3399,7 @@ body:not(:has(.login-ambient)) main div[class*="grid-cols-1"][class*="sm:grid-co
   color: #FFFFFF !important;
   box-shadow: none !important;
 }
-body:not(:has(.login-ambient)) main div[class*="grid-cols-1"][class*="sm:grid-cols-3"] > div.hexa-customer-stat-card :is(p,span,strong,small,h1,h2,h3) {
-  color: #FFFFFF !important;
-  -webkit-text-fill-color: #FFFFFF !important;
-  font-weight: 700 !important;
-  opacity: 1 !important;
-}
-
-/* CUSTOMER MASTER: all three summary cards use one solid navy treatment. */
-body:not(:has(.login-ambient)) main .hexa-customer-stat-card,
-body:not(:has(.login-ambient)) main .hexa-customer-stat-card:hover,
-body:not(:has(.login-ambient)) main .hexa-customer-stat-card.hexa-customer-stat-zero,
-body:not(:has(.login-ambient)) main .hexa-customer-stat-card.hexa-customer-stat-one,
-body:not(:has(.login-ambient)) main .hexa-customer-stat-card.hexa-customer-stat-many {
-  background: #071D36 !important;
-  background-color: #071D36 !important;
-  background-image: none !important;
-  border: 1px solid #071D36 !important;
-  color: #FFFFFF !important;
-  box-shadow: none !important;
-}
-body:not(:has(.login-ambient)) main .hexa-customer-stat-card *,
-body:not(:has(.login-ambient)) main .hexa-customer-stat-card:hover * {
-  color: #FFFFFF !important;
-  -webkit-text-fill-color: #FFFFFF !important;
-  opacity: 1 !important;
-}
-
-/* CUSTOMER STAT CARDS: ID-scoped override to defeat legacy global grid-card !important rules. */
-html body:not(:has(.login-ambient)) main #customer-stat-cards > div,
-html body:not(:has(.login-ambient)) main #customer-stat-cards > div:hover {
-  background: #071D36 !important;
-  background-color: #071D36 !important;
-  background-image: none !important;
-  border-color: #071D36 !important;
-  color: #FFFFFF !important;
-  box-shadow: none !important;
-}
-html body:not(:has(.login-ambient)) main #customer-stat-cards > div *,
-html body:not(:has(.login-ambient)) main #customer-stat-cards > div *:hover {
+body:not(:has(.login-ambient)) main #customer-stat-cards > .hexa-customer-stat-card * {
   color: #FFFFFF !important;
   -webkit-text-fill-color: #FFFFFF !important;
   opacity: 1 !important;

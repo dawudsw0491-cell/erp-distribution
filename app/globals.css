@@ -3483,3 +3483,20 @@ body:not(:has(.login-ambient)) main .hexa-customer-stat-card:hover * {
   -webkit-text-fill-color: #FFFFFF !important;
   opacity: 1 !important;
 }
+
+/* CUSTOMER STAT CARDS: ID-scoped override to defeat legacy global grid-card !important rules. */
+html body:not(:has(.login-ambient)) main #customer-stat-cards > div,
+html body:not(:has(.login-ambient)) main #customer-stat-cards > div:hover {
+  background: #071D36 !important;
+  background-color: #071D36 !important;
+  background-image: none !important;
+  border-color: #071D36 !important;
+  color: #FFFFFF !important;
+  box-shadow: none !important;
+}
+html body:not(:has(.login-ambient)) main #customer-stat-cards > div *,
+html body:not(:has(.login-ambient)) main #customer-stat-cards > div *:hover {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  opacity: 1 !important;
+}

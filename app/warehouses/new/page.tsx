@@ -3,6 +3,7 @@
 
 import Link from "next/link";
 import ProductBackButton from "@/app/products/product-back-button";
+import ErpSidebar from "@/components/layout/erp-sidebar";
 import { useActionState } from "react";
 import {
   createWarehouseAction,
@@ -18,8 +19,10 @@ export default function NewWarehousePage() {
   );
 
   return (
-    <div className="min-h-screen bg-slate-100 p-6 md:p-8">
-      <div className="mx-auto max-w-4xl">
+    <div className="flex min-h-screen flex-col bg-slate-100 md:flex-row">
+      <ErpSidebar activePath="/warehouses" />
+      <main className="min-w-0 flex-1 p-6 md:p-8">
+      <div className="mx-auto w-full max-w-5xl">
         <div className="mb-6">
           <div className="flex items-center gap-2">
             <ProductBackButton href="/warehouses" label="Kembali ke daftar warehouse" />
@@ -211,13 +214,14 @@ export default function NewWarehousePage() {
             <button
               type="submit"
               disabled={isPending}
-              className="rounded-lg bg-blue-600 px-6 py-3 text-sm font-semibold text-white transition active:scale-[0.97] active:brightness-90 hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
+              className="hexa-customer-primary-action inline-flex items-center justify-center rounded-lg border px-6 py-3 text-sm font-semibold transition active:scale-[0.97] disabled:cursor-not-allowed"
             >
               {isPending ? "Menyimpan..." : "Simpan Warehouse"}
             </button>
           </div>
         </form>
       </div>
+      </main>
     </div>
   );
 }

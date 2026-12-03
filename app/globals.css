@@ -2658,11 +2658,11 @@ body:not(:has(.login-ambient)) main :is(div,section,article)[class*="rounded-"][
   background-image: none !important;
   box-shadow: none !important;
 }
-body:not(:has(.login-ambient)) main :is(div,section,article)[class*="rounded-"][class*="bg-"]:not(button):not(a):not([role="status"]):not([role="alert"]):not(.hexa-variant-spec-card) [class~="text-white"],
-body:not(:has(.login-ambient)) main :is(div,section,article)[class*="rounded-"][class*="bg-"]:not(button):not(a):not([role="status"]):not([role="alert"]):not(.hexa-variant-spec-card) [class~="text-slate-50"],
-body:not(:has(.login-ambient)) main :is(div,section,article)[class*="rounded-"][class*="bg-"]:not(button):not(a):not([role="status"]):not([role="alert"]):not(.hexa-variant-spec-card) [class~="text-blue-50"],
-body:not(:has(.login-ambient)) main :is(div,section,article)[class*="rounded-"][class*="bg-"]:not(button):not(a):not([role="status"]):not([role="alert"]):not(.hexa-variant-spec-card) [class~="text-cyan-50"],
-body:not(:has(.login-ambient)) main :is(div,section,article)[class*="rounded-"][class*="bg-"]:not(button):not(a):not([role="status"]):not([role="alert"]):not(.hexa-variant-spec-card) [class~="text-indigo-50"] {
+body:not(:has(.login-ambient)) main :is(div,section,article)[class*="rounded-"][class*="bg-"]:not(button):not(a):not([role="status"]):not([role="alert"]):not(.hexa-variant-spec-card):not(:has(.hexa-supplier-header-action)) [class~="text-white"],
+body:not(:has(.login-ambient)) main :is(div,section,article)[class*="rounded-"][class*="bg-"]:not(button):not(a):not([role="status"]):not([role="alert"]):not(.hexa-variant-spec-card):not(:has(.hexa-supplier-header-action)) [class~="text-slate-50"],
+body:not(:has(.login-ambient)) main :is(div,section,article)[class*="rounded-"][class*="bg-"]:not(button):not(a):not([role="status"]):not([role="alert"]):not(.hexa-variant-spec-card):not(:has(.hexa-supplier-header-action)) [class~="text-blue-50"],
+body:not(:has(.login-ambient)) main :is(div,section,article)[class*="rounded-"][class*="bg-"]:not(button):not(a):not([role="status"]):not([role="alert"]):not(.hexa-variant-spec-card):not(:has(.hexa-supplier-header-action)) [class~="text-cyan-50"],
+body:not(:has(.login-ambient)) main :is(div,section,article)[class*="rounded-"][class*="bg-"]:not(button):not(a):not([role="status"]):not([role="alert"]):not(.hexa-variant-spec-card):not(:has(.hexa-supplier-header-action)) [class~="text-indigo-50"] {
   color: #17365D !important;
   -webkit-text-fill-color: #17365D !important;
   opacity: 1 !important;
@@ -3234,12 +3234,9 @@ body:not(:has(.login-ambient)) main :is(button,a)[class*="bg-sky"] svg {
 
 /* Operational summary cards: one consistent pale cyan surface and solid dark text.
    Scope is limited to metric/stat grids so ordinary content cards remain unchanged. */
-body:not(:has(.login-ambient)) main :is(
-  .product-stat-grid,
-  .supplier-stat-grid
-) > div,
-body:not(:has(.login-ambient)) main div[class*="grid-cols-1"][class*="sm:grid-cols-3"] > div:not(.hexa-customer-stat-card),
-body:not(:has(.login-ambient)) main div[class*="grid"][class*="sm:grid-cols-3"] > div:not(.hexa-customer-stat-card):has(> p:first-child) {
+body:not(:has(.login-ambient)) main .product-stat-grid > div,
+body:not(:has(.login-ambient)) main div[class*="grid-cols-1"][class*="sm:grid-cols-3"] > div:not(.hexa-customer-stat-card):not(.hexa-supplier-stat-card):not(.supplier-payment-detail-grid > div),
+body:not(:has(.login-ambient)) main div[class*="grid"][class*="sm:grid-cols-3"] > div:not(.hexa-customer-stat-card):not(.hexa-supplier-stat-card):not(.supplier-payment-detail-grid > div):has(> p:first-child) {
   border: 1px solid #B9E7F0 !important;
   background: #DDF6FA !important;
   background-image: none !important;
@@ -3471,6 +3468,7 @@ body:not(:has(.login-ambient)) main .hexa-supplier-primary-action:disabled * {
   opacity: 1 !important;
 }
 /* Supplier payment detail: retain labels and values without individual tile backgrounds. */
+/* Supplier payment detail: retain labels and values without individual tile backgrounds. */
 body:not(:has(.login-ambient)) main.supplier-detail-page .supplier-payment-detail-grid > div {
   padding: 0 !important;
   border: 0 !important;
@@ -3496,54 +3494,16 @@ body:not(:has(.login-ambient)) main .hexa-supplier-search-form .hexa-search-pend
 }
 
 
-/* SUPPLIER FOLLOW-UP — align the three section actions to the Contact button width. */
-body:not(:has(.login-ambient)) main .hexa-supplier-header-action {
-  box-sizing: border-box !important;
-  width: 140px !important;
-  min-width: 140px !important;
-  min-height: 41px !important;
-  flex: 0 0 140px !important;
-  white-space: nowrap !important;
-}
-body:not(:has(.login-ambient)) main .hexa-supplier-header-action > :first-child,
-body:not(:has(.login-ambient)) main .hexa-supplier-header-action > :first-child * {
-  color: #FFFFFF !important;
-  -webkit-text-fill-color: #FFFFFF !important;
-  stroke: #FFFFFF !important;
-}
-/* Override the legacy operational cyan-grid rule on supplier payment detail values. */
-html body:not(:has(.login-ambient)) main.supplier-detail-page div.supplier-payment-detail-grid > div,
-html body:not(:has(.login-ambient)) main.supplier-detail-page div.supplier-payment-detail-grid > div:hover {
-  padding: 0 !important;
-  border: 0 !important;
-  border-radius: 0 !important;
-  background: transparent !important;
-  background-color: transparent !important;
-  background-image: none !important;
-  box-shadow: none !important;
-}
-/* Keep Edit Supplier submit visible and consistent even when its action is temporarily unavailable. */
-html body:not(:has(.login-ambient)) main .supplier-form button.hexa-supplier-primary-action[type="submit"],
-html body:not(:has(.login-ambient)) main .supplier-form button.hexa-supplier-primary-action[type="submit"]:disabled {
-  display: inline-flex !important;
-  visibility: visible !important;
-  opacity: 1 !important;
-  min-width: 160px !important;
-  color: #FFFFFF !important;
-  -webkit-text-fill-color: #FFFFFF !important;
-  background: #071D36 !important;
-  background-color: #071D36 !important;
-  border-color: #071D36 !important;
-}
 
 
-/* SUPPLIER DETAIL — final alignment and contrast contract for section actions. */
+/* SUPPLIER COMPONENT CONTRACT — remove legacy inherited colors; center action content. */
 html body:not(:has(.login-ambient)) main .hexa-supplier-header-action,
 html body:not(:has(.login-ambient)) main button.hexa-supplier-header-action {
   box-sizing: border-box !important;
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
+  gap: 8px !important;
   width: 164px !important;
   min-width: 164px !important;
   max-width: 164px !important;
@@ -3563,32 +3523,24 @@ html body:not(:has(.login-ambient)) main button.hexa-supplier-header-action {
   filter: none !important;
 }
 html body:not(:has(.login-ambient)) main .hexa-supplier-header-action *,
-html body:not(:has(.login-ambient)) main button.hexa-supplier-header-action *,
-html body:not(:has(.login-ambient)) main .hexa-supplier-header-action > span,
-html body:not(:has(.login-ambient)) main button.hexa-supplier-header-action > span {
+html body:not(:has(.login-ambient)) main button.hexa-supplier-header-action * {
   color: #FFFFFF !important;
   -webkit-text-fill-color: #FFFFFF !important;
   opacity: 1 !important;
 }
-html body:not(:has(.login-ambient)) main .hexa-supplier-header-action:hover,
-html body:not(:has(.login-ambient)) main button.hexa-supplier-header-action:hover {
+html body:not(:has(.login-ambient)) main .hexa-supplier-header-action:hover {
   background: #0B315B !important;
   background-color: #0B315B !important;
   border-color: #0B315B !important;
 }
-/* Remove the cyan metric tiles at their actual component roots and all nested wrappers. */
-html body:not(:has(.login-ambient)) main.supplier-detail-page .supplier-payment-detail-grid,
-html body:not(:has(.login-ambient)) main.supplier-detail-page .supplier-payment-detail-grid > div,
-html body:not(:has(.login-ambient)) main.supplier-detail-page .supplier-payment-detail-grid > div > *,
-html body:not(:has(.login-ambient)) main.supplier-detail-page .supplier-payment-detail-grid > div p {
+/* Payment values are plain detail text, not cyan cards. No card wrapper styling is applied. */
+html body:not(:has(.login-ambient)) main.supplier-detail-page .supplier-payment-detail-grid > div {
+  display: block !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
   background: transparent !important;
   background-color: transparent !important;
   background-image: none !important;
-  border-color: transparent !important;
   box-shadow: none !important;
-}
-html body:not(:has(.login-ambient)) main.supplier-detail-page .supplier-payment-detail-grid > div {
-  border: 0 !important;
-  padding: 0 !important;
-  border-radius: 0 !important;
 }

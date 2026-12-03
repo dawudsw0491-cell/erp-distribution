@@ -258,7 +258,7 @@ export default function BankAccountManager({ supplierId }: Props) {
           type="button"
           onClick={openCreateForm}
           disabled={loading || saving}
-          className={`${primaryButtonClass} shrink-0`}
+          className={`${primaryButtonClass} hexa-supplier-header-action shrink-0`}
         >
           <span className="text-base font-bold text-white">+</span>
           <span>Tambah Rekening</span>

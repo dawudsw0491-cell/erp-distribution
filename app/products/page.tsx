@@ -230,7 +230,7 @@ async function ProductsContent({
               <h1 className="hexa-primary-title hexa-page-title text-2xl font-bold text-slate-900">Master Data Produk</h1>
               <p className="mt-1 text-sm text-slate-600">Pengelolaan barang dan jasa perusahaan.</p>
             </div>
-            {canCreate && <Link href="/products/new" className="group inline-flex items-center gap-1 text-sm font-bold text-[#17365D] transition-colors duration-150 hover:text-blue-700 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-4">+ Buat Product</Link>}
+            {canCreate && <Link href="/products/new" className="hexa-customer-primary-action inline-flex items-center justify-center rounded-lg border px-5 py-2.5 text-sm font-semibold transition active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2">+ Buat Product</Link>}
           </header>
 
           {params.created === "1" && (

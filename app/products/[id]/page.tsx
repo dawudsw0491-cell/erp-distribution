@@ -381,7 +381,7 @@ export default async function ProductDetailPage({
                       <div className="flex flex-wrap items-start justify-between gap-3">
                         <div>
                           <p className="font-semibold text-slate-800">{variant.variant_name}</p>
-                          <p className="mt-1 text-sm text-blue-700">{variant.variant_sku}</p>
+                          <p className="mt-1 text-base font-semibold text-blue-700">{variant.variant_sku}</p>
                           <p className="mt-1 text-xs text-slate-500">Barcode: {variant.barcode || "-"}</p>
                         </div>
                         <div className="flex items-center gap-2">
@@ -390,7 +390,7 @@ export default async function ProductDetailPage({
                         </div>
                       </div>
                       <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
-                        {(["RAM", "ROM", "COLOR", "WARRANTY"] as const).map((code) => (
+                        {(["COLOR", "WARRANTY"] as const).map((code) => (
                           <div key={code} className="min-w-[100px] border-r border-slate-200 pr-4 last:border-r-0 last:pr-0">
                             <p className="text-xs text-slate-500">{code === "COLOR" ? "Warna" : code === "WARRANTY" ? "Garansi" : code}</p>
                             <p className="mt-1 text-sm font-medium text-slate-800">{specs[code] || "-"}</p>

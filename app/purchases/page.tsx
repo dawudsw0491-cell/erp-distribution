@@ -97,16 +97,16 @@ function statusLabel(status: string) {
 
 function statusClass(status: string) {
   const classes: Record<string, string> = {
-    draft: "bg-slate-100 text-slate-700",
-    submitted: "bg-blue-100 text-blue-800",
-    approved: "bg-emerald-100 text-emerald-800",
-    partially_received: "bg-amber-100 text-amber-800",
-    received: "bg-green-100 text-green-800",
-    rejected: "border border-red-700 bg-red-600 text-white",
-    cancelled: "border border-red-700 bg-red-600 text-white",
+    draft: "border border-[#071D36] bg-[#071D36] text-white",
+    submitted: "border border-[#071D36] bg-[#071D36] text-white",
+    approved: "border border-blue-200 bg-blue-100 text-[#071D36]",
+    partially_received: "border border-blue-200 bg-blue-100 text-[#071D36]",
+    received: "border border-green-600 bg-green-600 text-white",
+    rejected: "border border-red-600 bg-red-600 text-white",
+    cancelled: "border border-red-600 bg-red-600 text-white",
   };
 
-  return classes[status] ?? "bg-slate-100 text-slate-700";
+  return classes[status] ?? "border border-slate-300 bg-slate-100 text-slate-800";
 }
 
 function buildPageUrl(
@@ -395,7 +395,8 @@ async function PurchasesContent({
             initialKeyword={keyword}
             searchLabel="Nomor Purchase Order"
             searchPlaceholder="Cari nomor PO..."
-            helperText="Pencarian nomor PO dan filter status diperbarui otomatis."
+            hideSearchLabel
+            hideResetButton
             filters={[
               {
                 param: "status",
@@ -493,7 +494,7 @@ async function PurchasesContent({
 
                           <td className="whitespace-nowrap px-5 py-4">
                             <span
-                              className={`rounded-full px-3 py-1 text-xs font-semibold ${statusClass(order.status)}`}
+                              className={`inline-flex w-fit items-center justify-center whitespace-nowrap rounded-none px-3 py-1 text-xs font-semibold ${statusClass(order.status)}`}
                             >
                               {statusLabel(order.status)}
                             </span>

@@ -394,6 +394,7 @@ export default async function PurchaseOrderDetailPage({
               )}
 
               <span
+                data-po-status={order.status}
                 className={`inline-flex w-fit items-center justify-center whitespace-nowrap rounded-md px-3 py-1.5 text-xs font-semibold hexa-po-status-badge ${
                   statusStyles[order.status] ||
                   "bg-slate-100 text-slate-700"

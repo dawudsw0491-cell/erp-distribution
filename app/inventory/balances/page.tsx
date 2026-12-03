@@ -669,12 +669,6 @@ async function StockBalanceContent({
                               </p>
 
                               <div className="mt-2 flex flex-wrap gap-1.5">
-                                {row.available === 0 && (
-                                  <span className="rounded-md bg-red-100 px-2 py-1 text-xs font-medium text-red-700">
-                                    Stok Kosong
-                                  </span>
-                                )}
-
                                 {belowMinimum && row.available > 0 && (
                                   <span className="rounded-md bg-amber-100 px-2 py-1 text-xs font-medium text-amber-700">
                                     Di bawah minimum

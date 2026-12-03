@@ -2435,11 +2435,23 @@ body:not(:has(.login-ambient)) main form {
   min-width: 0 !important;
   box-sizing: border-box !important;
 }
-body:not(:has(.login-ambient)) main form :is(input,select,textarea) {
+/* Form controls fill their column, but checkbox/radio controls retain intrinsic compact sizing. */
+body:not(:has(.login-ambient)) main form :is(input:not([type="checkbox"]):not([type="radio"]),select,textarea) {
   width: 100% !important;
   max-width: 100% !important;
   min-width: 0 !important;
   box-sizing: border-box !important;
+}
+/* Compact option controls: keep the checkbox immediately beside its label. */
+body:not(:has(.login-ambient)) main form input[type="checkbox"],
+body:not(:has(.login-ambient)) main form input[type="radio"] {
+  width: 16px !important;
+  min-width: 16px !important;
+  max-width: 16px !important;
+  height: 16px !important;
+  min-height: 16px !important;
+  flex: 0 0 16px !important;
+  margin: 0 !important;
 }
 body:not(:has(.login-ambient)) main form :is(.grid, [class*="grid-cols-"]) > * {
   min-width: 0 !important;

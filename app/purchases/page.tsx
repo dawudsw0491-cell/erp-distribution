@@ -353,7 +353,7 @@ async function PurchasesContent({
             </div>
           )}
 
-          <section className="grid grid-cols-1 gap-4 bg-transparent p-0 sm:grid-cols-2 lg:grid-cols-4">
+          <section id="purchase-summary-cards" className="grid grid-cols-1 gap-4 bg-transparent p-0 sm:grid-cols-2 lg:grid-cols-4">
             {[
               {
                 label: "Total Purchase Order",

@@ -3356,6 +3356,29 @@ body:not(:has(.login-ambient)) main .hexa-customer-primary-action:focus,
 body:not(:has(.login-ambient)) main .hexa-customer-primary-action:active { background:#071D36 !important; background-color:#071D36 !important; background-image:none !important; border-color:#071D36 !important; color:#FFFFFF !important; -webkit-text-fill-color:#FFFFFF !important; text-decoration:none !important; box-shadow:0 3px 9px rgba(7,29,54,.18) !important; }
 body:not(:has(.login-ambient)) main .hexa-customer-primary-action:hover { background:#0B315B !important; background-color:#0B315B !important; border-color:#0B315B !important; }
 body:not(:has(.login-ambient)) main .hexa-customer-primary-action:active { transform:translateY(1px) scale(.97); box-shadow:0 1px 3px rgba(7,29,54,.22) !important; }
+/* Customer save action: disabled form state must retain the same solid navy appearance. */
+body:not(:has(.login-ambient)) main button.hexa-customer-primary-action:disabled,
+body:not(:has(.login-ambient)) main button.hexa-customer-primary-action[disabled] {
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  background: #071D36 !important;
+  background-color: #071D36 !important;
+  background-image: none !important;
+  border-color: #071D36 !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  opacity: 1 !important;
+  filter: none !important;
+  box-shadow: 0 3px 9px rgba(7,29,54,.18) !important;
+  cursor: not-allowed !important;
+}
+body:not(:has(.login-ambient)) main button.hexa-customer-primary-action:disabled *,
+body:not(:has(.login-ambient)) main button.hexa-customer-primary-action[disabled] * {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  opacity: 1 !important;
+}
+
 body:not(:has(.login-ambient)) main .hexa-customer-search-form { justify-content:flex-start !important; margin-right:auto !important; }
 
 /* Customer module: keep search controls left-aligned and suppress result-count helper text. */

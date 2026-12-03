@@ -494,7 +494,7 @@ async function PurchasesContent({
 
                           <td className="whitespace-nowrap px-5 py-4">
                             <span
-                              className={`inline-flex w-fit items-center justify-center whitespace-nowrap rounded-none px-3 py-1 text-xs font-semibold ${statusClass(order.status)}`}
+                              className={`inline-flex w-fit items-center justify-center whitespace-nowrap rounded-md px-3 py-1 text-xs font-semibold hexa-po-status-badge ${statusClass(order.status)}`}
                             >
                               {statusLabel(order.status)}
                             </span>
@@ -514,12 +514,12 @@ async function PurchasesContent({
                     {currentPage > 1 ? (
                       <Link
                         href={buildPageUrl(currentPage - 1, filters)}
-                        className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+                        className="hexa-po-pagination-prev rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-[#071D36] hover:bg-slate-50"
                       >
                         Sebelumnya
                       </Link>
                     ) : (
-                      <span className="rounded-lg border border-slate-200 px-4 py-2 text-sm text-slate-400">
+                      <span className="hexa-po-pagination-prev rounded-lg border border-slate-200 px-4 py-2 text-sm text-[#071D36]">
                         Sebelumnya
                       </span>
                     )}
@@ -527,12 +527,12 @@ async function PurchasesContent({
                     {currentPage < totalPages ? (
                       <Link
                         href={buildPageUrl(currentPage + 1, filters)}
-                        className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700"
+                        className="hexa-po-pagination-next rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700"
                       >
                         Berikutnya
                       </Link>
                     ) : (
-                      <span className="rounded-lg border border-slate-200 px-4 py-2 text-sm text-slate-400">
+                      <span className="hexa-po-pagination-next rounded-lg border border-slate-200 px-4 py-2 text-sm text-white">
                         Berikutnya
                       </span>
                     )}

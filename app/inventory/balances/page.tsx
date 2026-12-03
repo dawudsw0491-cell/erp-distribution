@@ -766,12 +766,12 @@ async function StockBalanceContent({
                           warehouse: effectiveWarehouseFilter,
                           status: statusFilter,
                         })}
-                        className="rounded-lg border border-slate-300 px-4 py-2 text-sm hover:bg-slate-50"
+                        className="hexa-stock-pagination-prev rounded-lg border border-[#071D36] bg-white px-4 py-2 text-sm font-semibold text-[#071D36] hover:bg-slate-50"
                       >
                         Sebelumnya
                       </Link>
                     ) : (
-                      <span className="rounded-lg border border-slate-200 px-4 py-2 text-sm text-slate-400">
+                      <span aria-disabled="true" className="hexa-stock-pagination-prev is-disabled rounded-lg border border-[#071D36] bg-white px-4 py-2 text-sm font-semibold text-[#071D36] opacity-60">
                         Sebelumnya
                       </span>
                     )}
@@ -783,12 +783,12 @@ async function StockBalanceContent({
                           warehouse: effectiveWarehouseFilter,
                           status: statusFilter,
                         })}
-                        className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700"
+                        className="hexa-stock-pagination-next rounded-lg border border-[#071D36] bg-[#071D36] px-4 py-2 text-sm font-semibold text-white hover:bg-[#102B4C]"
                       >
                         Berikutnya
                       </Link>
                     ) : (
-                      <span className="rounded-lg border border-slate-200 px-4 py-2 text-sm text-slate-400">
+                      <span aria-disabled="true" className="hexa-stock-pagination-next is-disabled rounded-lg border border-[#071D36] bg-[#071D36] px-4 py-2 text-sm font-semibold text-white opacity-60">
                         Berikutnya
                       </span>
                     )}

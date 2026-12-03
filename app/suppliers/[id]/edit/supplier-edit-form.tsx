@@ -556,21 +556,15 @@ export default function SupplierEditForm({
       <div className="flex flex-col-reverse gap-3 border-t border-slate-200 pt-5 sm:flex-row sm:justify-end">
         <a
           href={`/suppliers/${initialData.id}`}
-          className="rounded-lg border border-slate-300 px-5 py-2.5 text-center text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
+          className="inline-flex items-center justify-center rounded-lg border border-slate-300 px-5 py-2.5 text-center text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
         >
           Batal
         </a>
 
         <button
           type="submit"
-          disabled={
-            isPending ||
-            !province ||
-            !regency ||
-            !district ||
-            !village
-          }
-          className="hexa-supplier-primary-action inline-flex items-center justify-center rounded-lg border px-5 py-2.5 text-sm font-semibold transition duration-150 active:scale-[0.97] disabled:cursor-not-allowed"
+          disabled={isPending}
+          className="hexa-supplier-primary-action inline-flex min-w-[160px] !visible !items-center !justify-center !opacity-100 rounded-lg border px-5 py-2.5 text-sm font-semibold transition duration-150 active:scale-[0.97] disabled:cursor-not-allowed"
         >
           {isPending ? "Menyimpan..." : "Simpan Perubahan"}
         </button>

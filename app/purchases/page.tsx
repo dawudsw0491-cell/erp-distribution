@@ -378,12 +378,12 @@ async function PurchasesContent({
             ].map((item) => (
               <div
                 key={item.label}
-                className="purchase-summary-card rounded-xl border border-slate-200 bg-white p-5 shadow-sm"
+                className="purchase-summary-card rounded-xl border border-[#071D36] bg-[#071D36] p-5 shadow-sm"
               >
-                <p className="text-sm font-medium text-slate-600">
+                <p className="text-sm font-medium text-white">
                   {item.label}
                 </p>
-                <p className={`mt-2 text-2xl font-bold ${item.color}`}>
+                <p className="mt-2 text-2xl font-bold text-white">
                   {item.value}
                 </p>
               </div>

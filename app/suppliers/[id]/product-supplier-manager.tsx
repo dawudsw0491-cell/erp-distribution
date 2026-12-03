@@ -837,7 +837,7 @@ export default function ProductSupplierManager({
                 type="button"
                 onClick={handleSave}
                 disabled={saving || (!editing && !selectedProduct)}
-                className="rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
+                className="hexa-supplier-primary-action cursor-pointer rounded-lg border px-5 py-2.5 text-sm font-semibold transition duration-150 active:scale-[0.97] disabled:cursor-not-allowed"
               >
                 {saving
                   ? "Menyimpan..."

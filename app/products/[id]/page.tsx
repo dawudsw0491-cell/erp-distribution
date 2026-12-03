@@ -391,7 +391,7 @@ export default async function ProductDetailPage({
                       </div>
                       <div className="mt-3 grid grid-cols-2 gap-3 md:grid-cols-4">
                         {(["RAM", "ROM", "COLOR", "WARRANTY"] as const).map((code) => (
-                          <div key={code} className="rounded-md bg-slate-50 p-3">
+                          <div key={code}>
                             <p className="text-xs text-slate-500">{code === "COLOR" ? "Warna" : code === "WARRANTY" ? "Garansi" : code}</p>
                             <p className="mt-1 text-sm font-medium text-slate-800">{specs[code] || "-"}</p>
                           </div>

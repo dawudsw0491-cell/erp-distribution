@@ -389,9 +389,9 @@ export default async function ProductDetailPage({
                           {product.is_active ? <Link href={`/products/${product.id}/variants/${variant.id}`} className="text-sm text-blue-600 hover:underline">Detail SKU</Link> : <span className="text-sm text-slate-400">SKU terkunci</span>}
                         </div>
                       </div>
-                      <div className="mt-3 grid grid-cols-2 gap-3 md:grid-cols-4">
+                      <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
                         {(["RAM", "ROM", "COLOR", "WARRANTY"] as const).map((code) => (
-                          <div key={code}>
+                          <div key={code} className="min-w-[100px] border-r border-slate-200 pr-4 last:border-r-0 last:pr-0">
                             <p className="text-xs text-slate-500">{code === "COLOR" ? "Warna" : code === "WARRANTY" ? "Garansi" : code}</p>
                             <p className="mt-1 text-sm font-medium text-slate-800">{specs[code] || "-"}</p>
                           </div>

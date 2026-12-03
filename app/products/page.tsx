@@ -240,7 +240,7 @@ async function ProductsContent({
             </div>
           )}
 
-          <section className="product-stat-grid grid grid-cols-1 gap-4 sm:grid-cols-3">
+          <section id="product-stat-cards" className="grid grid-cols-1 gap-4 sm:grid-cols-3">
             <div className="hexa-master-product-stat-card rounded-xl border p-5 shadow-sm">
               <p className="text-sm font-bold text-slate-800">Total Produk</p>
               <p className="mt-2 text-2xl font-bold text-slate-900">{totalProducts}</p>

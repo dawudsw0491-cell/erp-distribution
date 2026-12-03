@@ -3531,3 +3531,34 @@ html body:not(:has(.login-ambient)) main form.supplier-form button[type="submit"
   color: #FFFFFF !important;
   -webkit-text-fill-color: #FFFFFF !important;
 }
+
+/* SUPPLIER FORM OPTION CARDS — keep every label and helper line navy on cyan-blue surfaces. */
+html body:not(:has(.login-ambient)) main .hexa-supplier-option-card,
+html body:not(:has(.login-ambient)) main .hexa-supplier-option-card *,
+html body:not(:has(.login-ambient)) main .hexa-supplier-option-card :is(span,p,label,strong,small) {
+  color: #071D36 !important;
+  -webkit-text-fill-color: #071D36 !important;
+  opacity: 1 !important;
+}
+
+/* Product-supplier modal action — solid navy with white text in every interaction state. */
+html body:not(:has(.login-ambient)) main button.hexa-supplier-header-action,
+html body:not(:has(.login-ambient)) main button.hexa-supplier-header-action:is(:hover,:focus,:focus-visible,:active,:disabled),
+html body:not(:has(.login-ambient)) main button.hexa-supplier-header-action *,
+html body:not(:has(.login-ambient)) main button.hexa-supplier-header-action:is(:hover,:focus,:focus-visible,:active,:disabled) * {
+  background-color: #071D36 !important;
+  background-image: none !important;
+  border-color: #071D36 !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  opacity: 1 !important;
+  text-shadow: none !important;
+}
+html body:not(:has(.login-ambient)) main button.hexa-supplier-header-action:hover {
+  background-color: #0B315B !important;
+  border-color: #0B315B !important;
+}
+html body:not(:has(.login-ambient)) main button.hexa-supplier-header-action .hexa-supplier-action-icon {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}

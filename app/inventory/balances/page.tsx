@@ -702,21 +702,27 @@ async function StockBalanceContent({
                               {row.product.tracking_type === "quantity" ? (
                                 <span className="text-xs text-slate-400">—</span>
                               ) : (
-                                <details className="rounded-md border border-slate-200 bg-slate-50 p-2">
-                                  <summary className="cursor-pointer select-none text-xs font-semibold text-blue-700">
+                                <details className="min-w-[300px] text-left">
+                                  <summary className="cursor-pointer select-none text-xs font-semibold text-[#0756A5]">
                                     {row.units?.length ?? 0} unit terdaftar · Lihat IMEI
                                   </summary>
                                   {(row.units?.length ?? 0) > 0 ? (
-                                    <ul className="mt-2 max-h-48 min-w-[220px] space-y-1 overflow-y-auto text-xs text-slate-700">
-                                      {row.units?.map((unit) => (
-                                        <li key={unit.id} className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 pt-1.5">
-                                          <span className="font-mono">{(unit.product_unit_identifiers ?? []).map((identifier) => identifier.identifier_value).join(" / ") || unit.unit_code}</span>
-                                          <span className="text-slate-500">{unit.unit_status}</span>
-                                        </li>
-                                      ))}
-                                    </ul>
+                                    <div className="mt-2 max-h-48 overflow-y-auto border-t border-slate-200 pt-2">
+                                      <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-4 border-b border-slate-200 pb-1.5 text-[11px] font-semibold text-slate-500">
+                                        <span>IMEI / Serial</span>
+                                        <span className="text-center">Status Unit</span>
+                                      </div>
+                                      <div className="space-y-0">
+                                        {row.units?.map((unit) => (
+                                          <div key={unit.id} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 border-b border-slate-100 py-2 text-xs last:border-b-0">
+                                            <span className="break-all font-mono text-slate-800">{(unit.product_unit_identifiers ?? []).map((identifier) => identifier.identifier_value).join(" / ") || unit.unit_code}</span>
+                                            <span className="whitespace-nowrap text-center font-medium text-slate-700">{unit.unit_status}</span>
+                                          </div>
+                                        ))}
+                                      </div>
+                                    </div>
                                   ) : (
-                                    <p className="mt-2 min-w-[220px] text-xs text-amber-700">Belum ada IMEI/unit tersimpan untuk varian dan gudang ini.</p>
+                                    <p className="mt-2 border-t border-slate-200 pt-2 text-xs text-slate-500">Belum ada IMEI/unit tersimpan untuk varian dan gudang ini.</p>
                                   )}
                                 </details>
                               )}

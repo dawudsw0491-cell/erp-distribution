@@ -3655,3 +3655,61 @@ html body:not(:has(.login-ambient)) main .hexa-po-pagination-next * {
   color: #FFFFFF !important;
   -webkit-text-fill-color: #FFFFFF !important;
 }
+
+
+/* Purchase Order: enforce exact status/action text colors above legacy global rules. */
+html body:not(:has(.login-ambient)) main table tbody td span.hexa-po-status-badge[data-po-status="draft"],
+html body:not(:has(.login-ambient)) main table tbody td span.hexa-po-status-badge[data-po-status="submitted"],
+html body:not(:has(.login-ambient)) main span.hexa-po-status-badge[data-po-status="draft"],
+html body:not(:has(.login-ambient)) main span.hexa-po-status-badge[data-po-status="submitted"] {
+  background: #071D36 !important;
+  background-color: #071D36 !important;
+  border-color: #071D36 !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}
+html body:not(:has(.login-ambient)) main span.hexa-po-status-badge[data-po-status="approved"],
+html body:not(:has(.login-ambient)) main span.hexa-po-status-badge[data-po-status="partially_received"] {
+  background: #DBEAFE !important;
+  background-color: #DBEAFE !important;
+  border-color: #BFDBFE !important;
+  color: #071D36 !important;
+  -webkit-text-fill-color: #071D36 !important;
+}
+html body:not(:has(.login-ambient)) main span.hexa-po-status-badge[data-po-status="received"] {
+  background: #16A34A !important;
+  background-color: #16A34A !important;
+  border-color: #16A34A !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}
+html body:not(:has(.login-ambient)) main span.hexa-po-status-badge[data-po-status="cancelled"],
+html body:not(:has(.login-ambient)) main span.hexa-po-status-badge[data-po-status="rejected"] {
+  background: #DC2626 !important;
+  background-color: #DC2626 !important;
+  border-color: #DC2626 !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}
+html body:not(:has(.login-ambient)) main button.hexa-po-approve-action,
+html body:not(:has(.login-ambient)) main button.hexa-po-approve-action *,
+html body:not(:has(.login-ambient)) main button.hexa-po-cancel-action,
+html body:not(:has(.login-ambient)) main button.hexa-po-cancel-action * {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}
+html body:not(:has(.login-ambient)) main button.hexa-po-approve-action {
+  background-color: #16A34A !important;
+  border-color: #16A34A !important;
+}
+html body:not(:has(.login-ambient)) main button.hexa-po-cancel-action {
+  background-color: #DC2626 !important;
+  border-color: #DC2626 !important;
+}
+html body:not(:has(.login-ambient)) main a.hexa-po-pagination-next,
+html body:not(:has(.login-ambient)) main a.hexa-po-pagination-next *,
+html body:not(:has(.login-ambient)) main span.hexa-po-pagination-next,
+html body:not(:has(.login-ambient)) main span.hexa-po-pagination-next * {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}

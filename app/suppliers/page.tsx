@@ -1,6 +1,6 @@
 
 import { Suspense } from "react";
-import RealtimeFilterBar from "@/components/filters/realtime-filter-bar";
+import SupplierSearchForm from "./supplier-search-form";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { connection } from "next/server";
@@ -300,8 +300,8 @@ async function SuppliersContent({
             </Link>
           </header>
 
-          <section className="supplier-stat-grid grid grid-cols-1 gap-4 sm:grid-cols-3">
-            <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+          <section id="supplier-stat-cards" className="supplier-stat-grid grid grid-cols-1 gap-4 sm:grid-cols-3">
+            <div className="hexa-supplier-stat-card rounded-xl border p-5">
               <p className="text-sm font-medium text-slate-600">
                 Total Supplier
               </p>
@@ -310,7 +310,7 @@ async function SuppliersContent({
               </p>
             </div>
 
-            <div className="rounded-xl border border-emerald-200 bg-white p-5 shadow-sm">
+            <div className="hexa-supplier-stat-card rounded-xl border p-5">
               <p className="text-sm font-medium text-slate-600">
                 Supplier Aktif
               </p>
@@ -319,7 +319,7 @@ async function SuppliersContent({
               </p>
             </div>
 
-            <div className="hexa-status-card-inactive rounded-xl border p-5 shadow-sm">
+            <div className="hexa-supplier-stat-card rounded-xl border p-5">
               <p className="text-sm font-semibold">Supplier Nonaktif</p>
               <p className="mt-2 text-2xl font-bold">
                 {inactiveSuppliers}
@@ -327,37 +327,7 @@ async function SuppliersContent({
             </div>
           </section>
 
-          <Suspense fallback={<div className="h-36 animate-pulse rounded-xl border border-slate-200 bg-white" />}>
-            <RealtimeFilterBar
-              key={`${keyword}|${supplierType}|${status}`}
-              initialKeyword={keyword}
-              searchLabel="Kata Kunci"
-              searchPlaceholder="Kode, nama, telepon, atau email..."
-              filters={[
-                {
-                  param: "type",
-                  label: "Jenis Supplier",
-                  initialValue: supplierType,
-                  options: [
-                    { value: "", label: "Semua Jenis" },
-                    { value: "company", label: "Perusahaan" },
-                    { value: "individual", label: "Perorangan" },
-                  ],
-                },
-                {
-                  param: "status",
-                  label: "Status",
-                  initialValue: status,
-                  options: [
-                    { value: "", label: "Semua Status" },
-                    { value: "active", label: "Aktif" },
-                    { value: "inactive", label: "Nonaktif" },
-                  ],
-                },
-              ]}
-              helperText="Hasil diperbarui otomatis saat kata kunci, jenis, atau status berubah. Filter yang dipilih tetap dipertahankan."
-            />
-          </Suspense>
+          <SupplierSearchForm initialKeyword={keyword} initialType={supplierType} initialStatus={status} />
 
           <section className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
             <div className="flex flex-col justify-between gap-2 border-b border-slate-200 px-5 py-4 sm:flex-row sm:items-center">

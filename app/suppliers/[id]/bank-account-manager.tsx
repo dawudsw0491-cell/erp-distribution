@@ -260,7 +260,7 @@ export default function BankAccountManager({ supplierId }: Props) {
           disabled={loading || saving}
           className={`${primaryButtonClass} hexa-supplier-header-action shrink-0`}
         >
-          <span className="text-base font-bold text-white">+</span>
+          <span className="hexa-supplier-action-icon text-base font-bold text-white">+</span>
           <span>Tambah Rekening</span>
         </button>
       </div>

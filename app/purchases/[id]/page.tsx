@@ -395,12 +395,13 @@ export default async function PurchaseOrderDetailPage({
 
               <span
                 data-po-status={order.status}
+                data-po-text-tone={["draft", "submitted", "received", "rejected", "cancelled"].includes(order.status) ? "light" : "dark"}
                 className={`inline-flex w-fit items-center justify-center whitespace-nowrap rounded-md px-3 py-1.5 text-xs font-semibold hexa-po-status-badge ${
                   statusStyles[order.status] ||
                   "bg-slate-100 text-slate-700"
                 }`}
               >
-                {statusLabels[order.status] || "Status tidak dikenali"}
+                <span className="hexa-po-status-label">{statusLabels[order.status] || "Status tidak dikenali"}</span>
               </span>
             </div>
           </div>

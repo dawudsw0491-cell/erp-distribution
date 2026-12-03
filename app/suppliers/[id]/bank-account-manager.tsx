@@ -58,7 +58,7 @@ const labelClass =
 
 // Disamakan dengan tombol utama SupplierForm
 const primaryButtonClass =
-  "inline-flex items-center justify-center gap-2 rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50";
+  "hexa-supplier-primary-action inline-flex items-center justify-center gap-2 rounded-lg border px-5 py-2.5 text-sm font-semibold transition duration-150 active:scale-[0.97] disabled:cursor-not-allowed";
 
 export default function BankAccountManager({ supplierId }: Props) {
   const [accounts, setAccounts] = useState<BankAccount[]>([]);

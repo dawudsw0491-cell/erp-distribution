@@ -3347,3 +3347,20 @@ body:not(:has(.login-ambient)) main .hexa-variant-spec-card :is(p,span,strong,sm
   -webkit-text-fill-color: #FFFFFF !important;
   opacity: 1 !important;
 }
+
+
+/* MASTER DATA > PELANGGAN — explicit solid status and action styling */
+body:not(:has(.login-ambient)) main .hexa-customer-stat-card,
+body:not(:has(.login-ambient)) main .hexa-customer-stat-card:hover { background-image:none !important; box-shadow:none !important; color:#FFFFFF !important; }
+body:not(:has(.login-ambient)) main .hexa-customer-stat-card :is(p,span,strong,small,h1,h2,h3) { color:#FFFFFF !important; -webkit-text-fill-color:#FFFFFF !important; font-weight:700 !important; }
+body:not(:has(.login-ambient)) main .hexa-customer-stat-zero { background:#DC2626 !important; background-color:#DC2626 !important; border-color:#DC2626 !important; }
+body:not(:has(.login-ambient)) main .hexa-customer-stat-one { background:#22C55E !important; background-color:#22C55E !important; border-color:#22C55E !important; }
+body:not(:has(.login-ambient)) main .hexa-customer-stat-many { background:#071D36 !important; background-color:#071D36 !important; border-color:#071D36 !important; }
+body:not(:has(.login-ambient)) main .hexa-customer-primary-action,
+body:not(:has(.login-ambient)) main .hexa-customer-primary-action *,
+body:not(:has(.login-ambient)) main .hexa-customer-primary-action:hover,
+body:not(:has(.login-ambient)) main .hexa-customer-primary-action:focus,
+body:not(:has(.login-ambient)) main .hexa-customer-primary-action:active { background:#071D36 !important; background-color:#071D36 !important; background-image:none !important; border-color:#071D36 !important; color:#FFFFFF !important; -webkit-text-fill-color:#FFFFFF !important; text-decoration:none !important; box-shadow:0 3px 9px rgba(7,29,54,.18) !important; }
+body:not(:has(.login-ambient)) main .hexa-customer-primary-action:hover { background:#0B315B !important; background-color:#0B315B !important; border-color:#0B315B !important; }
+body:not(:has(.login-ambient)) main .hexa-customer-primary-action:active { transform:translateY(1px) scale(.97); box-shadow:0 1px 3px rgba(7,29,54,.22) !important; }
+body:not(:has(.login-ambient)) main .hexa-customer-search-form { justify-content:flex-start !important; margin-right:auto !important; }

@@ -203,7 +203,7 @@ async function CustomerContent({
       </div>
 
       <div id="customer-stat-cards" className="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
-        <div className={`hexa-customer-stat-card rounded-xl border p-5 ${((activeCount ?? 0) + (inactiveCount ?? 0)) === 0 ? "hexa-customer-stat-zero" : ((activeCount ?? 0) + (inactiveCount ?? 0)) === 1 ? "hexa-customer-stat-one" : "hexa-customer-stat-many"}`}>
+        <div className="hexa-customer-stat-card rounded-xl border p-5">
           <p className="hexa-list-count text-sm text-gray-500">Total Pelanggan</p>
           <p className="mt-2 text-2xl font-bold text-gray-900">
             {activeCount !== null && inactiveCount !== null
@@ -212,7 +212,7 @@ async function CustomerContent({
           </p>
         </div>
 
-        <div className={`hexa-customer-stat-card rounded-xl border p-5 ${(activeCount ?? 0) === 0 ? "hexa-customer-stat-zero" : (activeCount ?? 0) === 1 ? "hexa-customer-stat-one" : "hexa-customer-stat-many"}`}>
+        <div className="hexa-customer-stat-card rounded-xl border p-5">
           <p className="text-sm text-gray-500">Pelanggan Aktif</p>
           <p className="mt-2 text-2xl font-bold text-green-600">
             {activeCount ?? "—"}

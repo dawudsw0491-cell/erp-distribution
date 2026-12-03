@@ -377,7 +377,7 @@ export default async function ProductDetailPage({
                 {productVariants.map((variant) => {
                   const specs = specificationsByVariant.get(variant.id) ?? {};
                   return (
-                    <div key={variant.id} className="rounded-lg border border-slate-200 p-4">
+                    <div key={variant.id}>
                       <div className="flex flex-wrap items-start justify-between gap-3">
                         <div>
                           <p className="font-semibold text-slate-800">{variant.variant_name}</p>

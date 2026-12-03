@@ -3241,18 +3241,16 @@ body:not(:has(.login-ambient)) main :is(button,a)[class*="bg-sky"] svg {
 
 /* Operational summary cards: one consistent pale cyan surface and solid dark text.
    Scope is limited to metric/stat grids so ordinary content cards remain unchanged. */
-body:not(:has(.login-ambient)) main .product-stat-grid > div,
-body:not(:has(.login-ambient)) main div[class*="grid-cols-1"][class*="sm:grid-cols-3"] > div:not(.hexa-customer-stat-card):not(.hexa-supplier-stat-card):not(.hexa-warehouse-stat-card):not(.supplier-payment-detail-grid > div),
-body:not(:has(.login-ambient)) main div[class*="grid"][class*="sm:grid-cols-3"] > div:not(.hexa-customer-stat-card):not(.hexa-supplier-stat-card):not(.hexa-warehouse-stat-card):not(.supplier-payment-detail-grid > div):has(> p:first-child) {
+body:not(:has(.login-ambient)) main div[class*="grid-cols-1"][class*="sm:grid-cols-3"] > div:not(.hexa-customer-stat-card):not(.hexa-supplier-stat-card):not(.hexa-warehouse-stat-card):not(.hexa-master-product-stat-card):not(.supplier-payment-detail-grid > div),
+body:not(:has(.login-ambient)) main div[class*="grid"][class*="sm:grid-cols-3"] > div:not(.hexa-customer-stat-card):not(.hexa-supplier-stat-card):not(.hexa-warehouse-stat-card):not(.hexa-master-product-stat-card):not(.supplier-payment-detail-grid > div):has(> p:first-child) {
   border: 1px solid #B9E7F0 !important;
   background: #DDF6FA !important;
   background-image: none !important;
   color: #111827 !important;
   box-shadow: 0 3px 12px rgba(8, 75, 94, .07) !important;
 }
-body:not(:has(.login-ambient)) main .product-stat-grid > div :is(p,span,strong,small,h1,h2,h3),
-body:not(:has(.login-ambient)) main div[class*="grid-cols-1"][class*="sm:grid-cols-3"] > div:not(.hexa-customer-stat-card):not(.hexa-warehouse-stat-card) :is(p,span,strong,small,h1,h2,h3),
-body:not(:has(.login-ambient)) main div[class*="grid"][class*="sm:grid-cols-3"] > div:not(.hexa-customer-stat-card):not(.hexa-warehouse-stat-card):has(> p:first-child) :is(p,span,strong,small,h1,h2,h3) {
+body:not(:has(.login-ambient)) main div[class*="grid-cols-1"][class*="sm:grid-cols-3"] > div:not(.hexa-customer-stat-card):not(.hexa-supplier-stat-card):not(.hexa-warehouse-stat-card):not(.hexa-master-product-stat-card) :is(p,span,strong,small,h1,h2,h3),
+body:not(:has(.login-ambient)) main div[class*="grid"][class*="sm:grid-cols-3"] > div:not(.hexa-customer-stat-card):not(.hexa-supplier-stat-card):not(.hexa-warehouse-stat-card):not(.hexa-master-product-stat-card):has(> p:first-child) :is(p,span,strong,small,h1,h2,h3) {
   color: #111827 !important;
   -webkit-text-fill-color: #111827 !important;
 }

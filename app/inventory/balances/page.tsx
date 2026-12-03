@@ -640,7 +640,7 @@ async function StockBalanceContent({
                     <thead className="bg-slate-50 text-slate-700">
                       <tr>
                         <th className="px-4 py-4 text-center font-semibold">Produk</th>
-                        <th className="px-4 py-4 text-center font-semibold">SKU</th>
+                        <th className="px-4 py-4 text-center font-semibold">Kode SKU</th>
                         <th className="px-4 py-4 text-center font-semibold">Gudang</th>
                         <th className="px-4 py-4 text-center font-semibold">IMEI / Serial</th>
                         <th className="whitespace-nowrap px-3 py-4 text-center font-semibold">Available</th>
@@ -771,7 +771,7 @@ async function StockBalanceContent({
                         Sebelumnya
                       </Link>
                     ) : (
-                      <span aria-disabled="true" className="hexa-stock-pagination-prev is-disabled rounded-lg border border-[#071D36] bg-white px-4 py-2 text-sm font-semibold text-[#071D36] opacity-60">
+                      <span aria-disabled="true" className="hexa-stock-pagination-prev is-disabled rounded-lg border border-[#071D36] bg-slate-100 px-4 py-2 text-sm font-semibold text-[#071D36]">
                         Sebelumnya
                       </span>
                     )}
@@ -788,7 +788,7 @@ async function StockBalanceContent({
                         Berikutnya
                       </Link>
                     ) : (
-                      <span aria-disabled="true" className="hexa-stock-pagination-next is-disabled rounded-lg border border-[#071D36] bg-[#071D36] px-4 py-2 text-sm font-semibold text-white opacity-60">
+                      <span aria-disabled="true" className="hexa-stock-pagination-next is-disabled rounded-lg border border-[#071D36] bg-[#071D36] px-4 py-2 text-sm font-semibold text-white">
                         Berikutnya
                       </span>
                     )}

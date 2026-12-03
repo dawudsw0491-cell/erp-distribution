@@ -376,7 +376,7 @@ export default function ContactManager({ supplierId }: Props) {
               onChange={(e) =>
                 updateField("isPrimary", e.target.checked)
               }
-              className="h-5 w-5 rounded border-slate-400 text-blue-700 focus:ring-blue-500"
+              className="h-4 w-4 shrink-0 rounded border-slate-400 text-blue-700 focus:ring-blue-500"
             />
 
             <span className="text-sm font-medium text-slate-700">

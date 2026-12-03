@@ -5,6 +5,7 @@ import { getAuthorizationContext } from "@/lib/auth/authorization";
 import MasterDataLoading from "@/components/layout/master-data-loading";
 import StatusSwitch from "@/app/products/status-switch";
 import { updateCustomerStatusAction } from "./actions";
+import CustomerSearchForm from "./customer-search-form";
 
 export const metadata = {
   title: "Master Pelanggan | HEXACORE ERP",
@@ -228,34 +229,7 @@ async function CustomerContent({
 
       <div className="rounded-xl border border-gray-200 bg-white">
         <div className="flex flex-col gap-3 border-b border-gray-200 p-4 lg:flex-row lg:items-center lg:justify-between">
-          <form
-            action="/customers"
-            method="GET"
-            className="hexa-list-search-toolbar hexa-server-search-form hexa-customer-search-form"
-          >
-            <input
-              type="text"
-              name="q"
-              defaultValue={query}
-              placeholder="Cari kode atau nama pelanggan..."
-              className="hexa-search-input"
-            />
-
-            <select
-              name="status"
-              defaultValue={status}
-              className="rounded-lg border border-gray-300 px-3 py-2 text-sm"
-            >
-              <option value="all">Semua Status</option>
-              <option value="active">Aktif</option>
-              <option value="inactive">Nonaktif</option>
-            </select>
-
-            <Link
-              href="/customers"
-              className="hexa-search-reset-link rounded-lg border border-gray-300 px-4 py-2 text-center text-sm font-medium text-gray-700 hover:bg-gray-50"
-            ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.64-6.36L3 8"/><path d="M3 3v5h5"/></svg></Link>
-          </form>
+          <CustomerSearchForm initialQuery={query} initialStatus={status} />
 
         </div>
 

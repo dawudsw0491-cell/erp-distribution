@@ -3691,3 +3691,26 @@ html body:not(:has(.login-ambient)) main span.hexa-po-status-badge[data-po-text-
   -webkit-text-fill-color: #071D36 !important;
   opacity: 1 !important;
 }
+
+
+/* Purchase Order summary cards: enforce navy surface and white text on actual content nodes. */
+html body:not(:has(.login-ambient)) main .purchase-summary-card,
+html body:not(:has(.login-ambient)) main .hexa-po-receipt-metric-card {
+  background: #071D36 !important;
+  background-color: #071D36 !important;
+  background-image: none !important;
+  border-color: #071D36 !important;
+  color: #FFFFFF !important;
+}
+html body:not(:has(.login-ambient)) main .purchase-summary-card > p,
+html body:not(:has(.login-ambient)) main .purchase-summary-card > p *,
+html body:not(:has(.login-ambient)) main .hexa-po-receipt-metric-card > .hexa-po-metric-label,
+html body:not(:has(.login-ambient)) main .hexa-po-receipt-metric-card > .hexa-po-metric-value,
+html body:not(:has(.login-ambient)) main .hexa-po-receipt-metric-card > p,
+html body:not(:has(.login-ambient)) main .hexa-po-receipt-metric-card > p * {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  opacity: 1 !important;
+  background: transparent !important;
+  background-color: transparent !important;
+}

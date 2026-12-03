@@ -427,7 +427,7 @@ export default function ProductSupplierManager({
             onClick={openCreateForm}
             className="hexa-supplier-primary-action hexa-supplier-header-action inline-flex items-center justify-center gap-2 rounded-lg border px-5 py-2.5 text-sm font-semibold transition duration-150 active:scale-[0.97]"
           >
-            <span className="text-lg leading-none">+</span>
+            <span className="hexa-supplier-action-icon text-lg leading-none text-white">+</span>
             Hubungkan Produk
           </button>
         )}

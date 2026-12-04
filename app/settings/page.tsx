@@ -163,7 +163,7 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
           </section>
 
 
-          {usersAccess.authorized && <SettingsDataTools />}
+          {profile && <SettingsDataTools />}
 
           {auditAccess.authorized && (
             <section className="rounded-xl border border-slate-200 bg-white p-5">

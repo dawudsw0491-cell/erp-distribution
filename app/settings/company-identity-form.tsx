@@ -59,7 +59,7 @@ export default function CompanyIdentityForm({ profile }: { profile: CompanyProfi
       </div>
       <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 pt-4">
         <p className="text-xs text-slate-500">Powered by HEXA CORE.</p>
-        <button type="submit" className="rounded-lg bg-[#071D36] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#102b4b]">Simpan Identitas Usaha</button>
+        <button type="submit" className="rounded-lg bg-[#071D36] px-5 py-2.5 text-sm font-semibold !text-white shadow-sm transition hover:bg-[#102b4b]">Simpan Identitas Usaha</button>
       </div>
     </form>
   );

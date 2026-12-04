@@ -4214,3 +4214,49 @@ html body [data-sales-status].hexa-sales-status-badge {
   -webkit-text-fill-color: #FFFFFF !important;
   opacity: 1 !important;
 }
+
+
+/* Sales list filters: compact left alignment with search below the filter. */
+html body:not(:has(.login-ambient)) main .sales-list-filter-layout {
+  width: 100%;
+  min-width: 0;
+}
+html body:not(:has(.login-ambient)) main .sales-list-filter-layout .hexa-list-search-toolbar {
+  display: flex !important;
+  width: 100% !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  justify-content: flex-start !important;
+  gap: 10px !important;
+  margin: 0 0 12px !important;
+}
+html body:not(:has(.login-ambient)) main .sales-list-filter-layout .hexa-list-search-filters {
+  width: auto !important;
+  margin: 0 !important;
+  justify-content: flex-start !important;
+  align-items: flex-start !important;
+}
+html body:not(:has(.login-ambient)) main .sales-list-filter-layout .hexa-list-filter-control {
+  width: 320px !important;
+  min-width: 260px !important;
+  max-width: min(320px, calc(100vw - 300px)) !important;
+}
+html body:not(:has(.login-ambient)) main .sales-list-filter-layout .hexa-search-control {
+  width: 320px !important;
+  min-width: 260px !important;
+  max-width: min(320px, calc(100vw - 300px)) !important;
+  margin: 0 !important;
+  align-items: flex-start !important;
+}
+html body:not(:has(.login-ambient)) main .sales-list-filter-layout .hexa-search-input-wrap,
+html body:not(:has(.login-ambient)) main .sales-list-filter-layout .hexa-search-input {
+  width: 100% !important;
+  max-width: 100% !important;
+}
+@media (max-width: 767px) {
+  html body:not(:has(.login-ambient)) main .sales-list-filter-layout .hexa-list-filter-control,
+  html body:not(:has(.login-ambient)) main .sales-list-filter-layout .hexa-search-control {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+}

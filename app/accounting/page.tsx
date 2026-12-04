@@ -345,7 +345,7 @@ export default async function ReportsPage({
           </form>
 
           <section id="accounting-summary-cards" className="grid grid-cols-1 gap-4 bg-transparent p-0 sm:grid-cols-2 xl:grid-cols-4">
-            <div className="purchase-summary-card rounded-xl border border-[#071D36] bg-[#071D36] p-5 shadow-sm">
+            <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
               <p className="text-sm font-medium text-white">Purchase Order ditampilkan</p>
               <p className="mt-2 text-2xl font-bold text-white">
                 {purchasingAccess.authorized ? formatNumber(purchaseOrders.length) : "—"}
@@ -390,7 +390,7 @@ export default async function ReportsPage({
             </p>
           )}
 
-          <section className="purchase-summary-card rounded-xl border border-[#071D36] bg-[#071D36] p-5 shadow-sm">
+          <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
             <SectionHeading
               title="Laporan Purchase Order"
               description="Dokumen pembelian berdasarkan tanggal order dan warehouse yang dapat diakses."
@@ -425,7 +425,7 @@ export default async function ReportsPage({
             )}
           </section>
 
-          <section className="purchase-summary-card rounded-xl border border-[#071D36] bg-[#071D36] p-5 shadow-sm">
+          <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
             <SectionHeading
               title="Laporan Goods Receipt"
               description="Penerimaan barang yang tercatat pada periode terpilih."
@@ -458,7 +458,7 @@ export default async function ReportsPage({
             )}
           </section>
 
-          <section className="purchase-summary-card rounded-xl border border-[#071D36] bg-[#071D36] p-5 shadow-sm">
+          <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
             <SectionHeading
               title="Laporan Inventory Movement"
               description="Hanya pergerakan berstatus posted yang dihitung sebagai transaksi inventory."
@@ -493,7 +493,7 @@ export default async function ReportsPage({
             )}
           </section>
 
-          <section className="purchase-summary-card rounded-xl border border-[#071D36] bg-[#071D36] p-5 shadow-sm">
+          <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
             <SectionHeading
               title="Stock Opname"
               description="Sesi stock opname yang dibuat pada periode terpilih."

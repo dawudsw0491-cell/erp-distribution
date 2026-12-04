@@ -134,18 +134,18 @@ function trackingLabel(value: string) {
 
 function statusClass(status: string) {
   if (status === "posted") {
-    return "bg-emerald-100 text-emerald-700";
+    return "rounded-md bg-emerald-600 text-white";
   }
 
   if (status === "draft") {
-    return "bg-amber-100 text-amber-700";
+    return "rounded-md bg-slate-500 text-white";
   }
 
   if (status === "cancelled") {
-    return "bg-red-100 text-red-700";
+    return "rounded-md bg-red-600 text-white";
   }
 
-  return "bg-slate-100 text-slate-700";
+  return "rounded-md bg-slate-500 text-white";
 }
 
 async function StockTransferContent({
@@ -487,35 +487,35 @@ async function StockTransferContent({
             </div>
           )}
 
-          <section className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-            <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-              <p className="text-sm text-slate-500">Total Transfer</p>
-              <p className="mt-2 text-2xl font-bold text-slate-900">
+          <section id="stock-transfer-metric-cards" className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+            <div className="hexa-stock-transfer-metric-card rounded-xl border p-5 shadow-sm">
+              <p className="hexa-stock-transfer-metric-label text-sm font-medium">Total Transfer</p>
+              <p className="hexa-stock-transfer-metric-value mt-2 text-2xl font-bold">
                 {numberFormat(transfers.length)}
               </p>
-              <p className="mt-1 text-xs text-slate-500">
+              <p className="hexa-stock-transfer-metric-description mt-1 text-xs">
                 Seluruh dokumen transfer
               </p>
             </div>
 
-            <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-              <p className="text-sm text-slate-500">Draft</p>
-              <p className="mt-2 text-2xl font-bold text-amber-700">
+            <div className="hexa-stock-transfer-metric-card rounded-xl border p-5 shadow-sm">
+              <p className="hexa-stock-transfer-metric-label text-sm font-medium">Draft</p>
+              <p className="hexa-stock-transfer-metric-value mt-2 text-2xl font-bold">
                 {numberFormat(draftCount)}
               </p>
-              <p className="mt-1 text-xs text-slate-500">
+              <p className="hexa-stock-transfer-metric-description mt-1 text-xs">
                 Menunggu proses
               </p>
             </div>
 
-            <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-              <p className="text-sm text-slate-500">
+            <div className="hexa-stock-transfer-metric-card rounded-xl border p-5 shadow-sm">
+              <p className="hexa-stock-transfer-metric-label text-sm font-medium">
                 Quantity Dipindahkan
               </p>
-              <p className="mt-2 text-2xl font-bold text-emerald-700">
+              <p className="hexa-stock-transfer-metric-value mt-2 text-2xl font-bold">
                 {numberFormat(totalQuantity)}
               </p>
-              <p className="mt-1 text-xs text-slate-500">
+              <p className="hexa-stock-transfer-metric-description mt-1 text-xs">
                 Dari {numberFormat(postedCount)} transfer selesai
               </p>
             </div>
@@ -737,7 +737,7 @@ async function StockTransferContent({
                 <div className="md:col-span-2 xl:col-span-3">
                   <button
                     type="submit"
-                    className="rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-700"
+                    className="hexa-stock-transfer-primary-action inline-flex min-h-10 items-center justify-center rounded-lg border px-5 py-2.5 text-sm font-semibold"
                   >
                     Buat Draft Transfer
                   </button>
@@ -756,7 +756,7 @@ async function StockTransferContent({
               </p>
             </div>
 
-            <div className="border-b border-slate-200 p-5">
+            <div className="stock-transfer-filter-panel border-b border-slate-200 p-5">
               <RealtimeFilterBar
                 key={[
                   keyword,
@@ -767,6 +767,8 @@ async function StockTransferContent({
                 ].join("|")}
                 initialKeyword={keyword}
                 searchLabel="Cari Riwayat Transfer"
+                hideSearchLabel
+                hideResetButton
                 searchPlaceholder="Referensi, SKU, produk, gudang, IMEI, serial..."
                 helperText="Pencarian dan seluruh filter diterapkan otomatis tanpa tombol."
                 filters={[
@@ -910,7 +912,7 @@ async function StockTransferContent({
 
                         <td className="px-4 py-4">
                           <span
-                            className={`inline-flex rounded-full px-3 py-1 text-xs font-semibold ${statusClass(
+                            className={`inline-flex rounded-md px-3 py-1 text-xs font-semibold ${statusClass(
                               transfer.status
                             )}`}
                           >
@@ -933,13 +935,13 @@ async function StockTransferContent({
                               />
                               <button
                                 type="submit"
-                                className="whitespace-nowrap rounded-lg bg-emerald-600 px-3 py-2 text-xs font-semibold text-white hover:bg-emerald-700"
+                                className="hexa-stock-transfer-process-action whitespace-nowrap rounded-lg bg-emerald-600 px-3 py-2 text-xs font-semibold text-white hover:bg-emerald-700"
                               >
                                 Proses Transfer
                               </button>
                             </form>
                           ) : transfer.status === "posted" ? (
-                            <span className="text-xs font-medium text-emerald-700">
+                            <span className="inline-flex rounded-md bg-emerald-600 px-3 py-1 text-xs font-semibold text-white">
                               Selesai
                             </span>
                           ) : (

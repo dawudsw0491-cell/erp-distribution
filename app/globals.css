@@ -3902,3 +3902,67 @@ html body:not(:has(.login-ambient)) main #stock-transfer-history-table .hexa-sto
     grid-template-columns: minmax(0, 1fr) !important;
   }
 }
+
+
+/* Stock Transfer history: all four filters stay on one horizontal row; search sits below. */
+html body:not(:has(.login-ambient)) main .stock-transfer-filter-panel .hexa-list-search-toolbar {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  justify-content: flex-start !important;
+  gap: 12px !important;
+}
+html body:not(:has(.login-ambient)) main .stock-transfer-filter-panel .hexa-list-search-filters {
+  display: flex !important;
+  flex-flow: row nowrap !important;
+  align-items: flex-end !important;
+  justify-content: flex-start !important;
+  gap: 10px !important;
+  width: 100% !important;
+  min-width: max-content !important;
+  overflow-x: auto !important;
+  margin: 0 !important;
+}
+html body:not(:has(.login-ambient)) main .stock-transfer-filter-panel .hexa-list-filter-control {
+  display: flex !important;
+  flex: 0 0 auto !important;
+  min-width: 150px !important;
+  flex-direction: column !important;
+}
+html body:not(:has(.login-ambient)) main .stock-transfer-filter-panel .hexa-list-filter-control select {
+  min-width: 150px !important;
+  width: auto !important;
+}
+html body:not(:has(.login-ambient)) main .stock-transfer-filter-panel .hexa-search-control {
+  display: flex !important;
+  flex: 0 0 auto !important;
+  align-self: flex-start !important;
+  justify-self: start !important;
+  width: min(360px, 100%) !important;
+  min-width: min(280px, 100%) !important;
+  margin: 0 !important;
+}
+html body:not(:has(.login-ambient)) main #stock-transfer-history-table th,
+html body:not(:has(.login-ambient)) main #stock-transfer-history-table td {
+  text-align: center !important;
+  vertical-align: middle !important;
+  white-space: nowrap !important;
+}
+html body:not(:has(.login-ambient)) main #stock-transfer-history-table .hexa-stock-transfer-status-badge,
+html body:not(:has(.login-ambient)) main #stock-transfer-history-table .hexa-stock-transfer-status-badge *,
+html body:not(:has(.login-ambient)) main #stock-transfer-history-table .hexa-stock-transfer-process-action,
+html body:not(:has(.login-ambient)) main #stock-transfer-history-table .hexa-stock-transfer-process-action *,
+html body:not(:has(.login-ambient)) main #stock-transfer-history-table button.hexa-stock-transfer-process-action:is(:hover,:focus,:focus-visible,:active,:disabled) {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  opacity: 1 !important;
+}
+html body:not(:has(.login-ambient)) main #stock-transfer-history-table button.hexa-stock-transfer-process-action {
+  background-color: #059669 !important;
+  background-image: none !important;
+  border-color: #059669 !important;
+}
+html body:not(:has(.login-ambient)) main #stock-transfer-history-table button.hexa-stock-transfer-process-action:hover {
+  background-color: #047857 !important;
+  border-color: #047857 !important;
+}

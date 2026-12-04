@@ -941,7 +941,7 @@ async function StockTransferContent({
                               </button>
                             </form>
                           ) : transfer.status === "posted" ? (
-                            <span className="inline-flex rounded-md bg-emerald-600 px-3 py-1 text-xs font-semibold text-white">
+                            <span className="hexa-stock-transfer-process-action inline-flex rounded-md bg-emerald-600 px-3 py-1 text-xs font-semibold text-white">
                               Selesai
                             </span>
                           ) : (

@@ -4151,3 +4151,28 @@ html body:not(:has(.login-ambient)) main .hexa-opname-status-badge:active {
   -webkit-text-fill-color: #FFFFFF !important;
   opacity: 1 !important;
 }
+
+
+/* Stock Opname list: force white text on status badges and the Buka Detail action. */
+html body:not(:has(.login-ambient)) main #stock-opname-session-table span.hexa-opname-status-badge,
+html body:not(:has(.login-ambient)) main #stock-opname-session-table span.hexa-opname-status-badge *,
+html body:not(:has(.login-ambient)) main #stock-opname-session-table [data-opname-status],
+html body:not(:has(.login-ambient)) main #stock-opname-session-table [data-opname-status] * {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  opacity: 1 !important;
+}
+html body:not(:has(.login-ambient)) main #stock-opname-session-table a.hexa-stock-opname-detail-action,
+html body:not(:has(.login-ambient)) main #stock-opname-session-table a.hexa-stock-opname-detail-action *,
+html body:not(:has(.login-ambient)) main #stock-opname-session-table a.hexa-stock-opname-detail-action:link,
+html body:not(:has(.login-ambient)) main #stock-opname-session-table a.hexa-stock-opname-detail-action:visited,
+html body:not(:has(.login-ambient)) main #stock-opname-session-table a.hexa-stock-opname-detail-action:hover,
+html body:not(:has(.login-ambient)) main #stock-opname-session-table a.hexa-stock-opname-detail-action:focus,
+html body:not(:has(.login-ambient)) main #stock-opname-session-table a.hexa-stock-opname-detail-action:active {
+  background: #071D36 !important;
+  background-color: #071D36 !important;
+  border-color: #071D36 !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  opacity: 1 !important;
+}

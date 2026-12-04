@@ -3121,3 +3121,31 @@ body:not(:has(.login-ambient)) main .hexa-server-search-form > .hexa-search-rese
 body:not(:has(.login-ambient)) main form.hexa-server-search-form[action="/sales"]::before {
   display: none !important;
 }
+
+
+/* Stock Transfer history: four filters on one row, compact search below-left. */
+body:not(:has(.login-ambient)) main .stock-transfer-history-toolbar .hexa-list-search-toolbar {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  justify-content: flex-start !important;
+  gap: 12px !important;
+  margin: 0 !important;
+}
+body:not(:has(.login-ambient)) main .stock-transfer-history-toolbar .hexa-list-search-filters {
+  display: flex !important;
+  width: 100% !important;
+  flex-wrap: wrap !important;
+  align-items: flex-end !important;
+  justify-content: flex-start !important;
+  gap: 10px !important;
+  margin: 0 !important;
+}
+body:not(:has(.login-ambient)) main .stock-transfer-history-toolbar .hexa-search-control {
+  width: min(360px, 100%) !important;
+  min-width: min(240px, 100%) !important;
+  margin: 0 !important;
+}
+body:not(:has(.login-ambient)) main .stock-transfer-history-toolbar .hexa-list-filter-control {
+  flex: 0 0 auto;
+}

@@ -4,7 +4,8 @@ import { connection } from "next/server";
 
 import ErpSidebar from "@/components/layout/erp-sidebar";
 import { getAuthorizationContext } from "@/lib/auth/authorization";
-import CompanyIdentityForm from "./company-identity-form";\nimport SettingsDataTools from "./settings-data-tools";
+import CompanyIdentityForm from "./company-identity-form";
+import SettingsDataTools from "./settings-data-tools";
 
 type SettingItem = {
   title: string;
@@ -163,7 +164,8 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
 
 
           {usersAccess.authorized && <SettingsDataTools />}
-\n          {auditAccess.authorized && (
+
+          {auditAccess.authorized && (
             <section className="rounded-xl border border-slate-200 bg-white p-5">
               <h2 className="font-semibold text-slate-900">Audit trail</h2>
               <p className="mt-2 text-sm leading-6 text-slate-600">

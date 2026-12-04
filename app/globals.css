@@ -4116,16 +4116,15 @@ html body:not(:has(.login-ambient)) main .stock-opname-session-table .stock-opna
   max-width: 180px;
 }
 
-
-/* Stock Opname metric cards: remove the white gutters on list and detail pages. */
+/* Stock Opname summary cards: mirror the separated Stock Transfer card treatment. */
 html body:not(:has(.login-ambient)) main #stock-opname-metric-cards,
 html body:not(:has(.login-ambient)) main #stock-opname-detail-metric-cards {
-  column-gap: 0 !important;
-  row-gap: 0 !important;
-  gap: 0 !important;
+  display: grid !important;
+  gap: 16px !important;
 }
 html body:not(:has(.login-ambient)) main #stock-opname-metric-cards > .hexa-stock-opname-metric-card,
 html body:not(:has(.login-ambient)) main #stock-opname-detail-metric-cards > .hexa-stock-opname-detail-metric-card {
-  border-radius: 0 !important;
+  border-radius: 12px !important;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08) !important;
   margin: 0 !important;
 }

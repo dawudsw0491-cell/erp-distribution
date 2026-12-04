@@ -344,36 +344,36 @@ export default async function ReportsPage({
             </button>
           </form>
 
-          <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-            <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-              <p className="text-sm text-slate-500">Purchase Order ditampilkan</p>
-              <p className="mt-2 text-2xl font-bold text-slate-900">
+          <section id="accounting-summary-cards" className="grid grid-cols-1 gap-4 bg-transparent p-0 sm:grid-cols-2 xl:grid-cols-4">
+            <div className="purchase-summary-card rounded-xl border border-[#071D36] bg-[#071D36] p-5 shadow-sm">
+              <p className="text-sm font-medium text-white">Purchase Order ditampilkan</p>
+              <p className="mt-2 text-2xl font-bold text-white">
                 {purchasingAccess.authorized ? formatNumber(purchaseOrders.length) : "—"}
               </p>
-              <p className="mt-1 text-xs text-slate-500">Maksimal 100 dokumen pada periode</p>
+              <p className="mt-1 text-xs text-white">Maksimal 100 dokumen pada periode</p>
             </div>
-            <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-              <p className="text-sm text-slate-500">Goods Receipt ditampilkan</p>
-              <p className="mt-2 text-2xl font-bold text-slate-900">
+            <div className="purchase-summary-card rounded-xl border border-[#071D36] bg-[#071D36] p-5 shadow-sm">
+              <p className="text-sm font-medium text-white">Goods Receipt ditampilkan</p>
+              <p className="mt-2 text-2xl font-bold text-white">
                 {purchasingAccess.authorized ? formatNumber(receipts.length) : "—"}
               </p>
-              <p className="mt-1 text-xs text-slate-500">Maksimal 100 dokumen pada periode</p>
+              <p className="mt-1 text-xs text-white">Maksimal 100 dokumen pada periode</p>
             </div>
-            <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-              <p className="text-sm text-slate-500">Mutasi posted ditampilkan</p>
-              <p className="mt-2 text-2xl font-bold text-slate-900">
+            <div className="purchase-summary-card rounded-xl border border-[#071D36] bg-[#071D36] p-5 shadow-sm">
+              <p className="text-sm font-medium text-white">Mutasi posted ditampilkan</p>
+              <p className="mt-2 text-2xl font-bold text-white">
                 {inventoryAccess.authorized ? formatNumber(movements.length) : "—"}
               </p>
-              <p className="mt-1 text-xs text-slate-500">
+              <p className="mt-1 text-xs text-white">
                 Net kuantitas: {inventoryAccess.authorized ? formatNumber(displayedMovementQuantity) : "—"}
               </p>
             </div>
-            <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-              <p className="text-sm text-slate-500">Nilai persediaan saat ini</p>
-              <p className="mt-2 break-words text-xl font-bold text-slate-900">
+            <div className="purchase-summary-card rounded-xl border border-[#071D36] bg-[#071D36] p-5 shadow-sm">
+              <p className="text-sm font-medium text-white">Nilai persediaan saat ini</p>
+              <p className="mt-2 break-words text-xl font-bold text-white">
                 {inventoryAccess.authorized ? formatCurrency(totalInventoryValue) : "—"}
               </p>
-              <p className="mt-1 text-xs text-slate-500">
+              <p className="mt-1 text-xs text-white">
                 On Hand: {inventoryAccess.authorized ? formatNumber(totalOnHand) : "—"}
               </p>
             </div>
@@ -390,7 +390,7 @@ export default async function ReportsPage({
             </p>
           )}
 
-          <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+          <section className="purchase-summary-card rounded-xl border border-[#071D36] bg-[#071D36] p-5 shadow-sm">
             <SectionHeading
               title="Laporan Purchase Order"
               description="Dokumen pembelian berdasarkan tanggal order dan warehouse yang dapat diakses."
@@ -425,7 +425,7 @@ export default async function ReportsPage({
             )}
           </section>
 
-          <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+          <section className="purchase-summary-card rounded-xl border border-[#071D36] bg-[#071D36] p-5 shadow-sm">
             <SectionHeading
               title="Laporan Goods Receipt"
               description="Penerimaan barang yang tercatat pada periode terpilih."
@@ -458,7 +458,7 @@ export default async function ReportsPage({
             )}
           </section>
 
-          <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+          <section className="purchase-summary-card rounded-xl border border-[#071D36] bg-[#071D36] p-5 shadow-sm">
             <SectionHeading
               title="Laporan Inventory Movement"
               description="Hanya pergerakan berstatus posted yang dihitung sebagai transaksi inventory."
@@ -493,7 +493,7 @@ export default async function ReportsPage({
             )}
           </section>
 
-          <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+          <section className="purchase-summary-card rounded-xl border border-[#071D36] bg-[#071D36] p-5 shadow-sm">
             <SectionHeading
               title="Stock Opname"
               description="Sesi stock opname yang dibuat pada periode terpilih."

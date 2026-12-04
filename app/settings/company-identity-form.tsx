@@ -13,7 +13,7 @@ type CompanyProfile = {
 
 export default function CompanyIdentityForm({ profile }: { profile: CompanyProfile | null }) {
   return (
-    <form action={saveCompanyProfileAction} encType="multipart/form-data" className="space-y-5">
+    <form action={saveCompanyProfileAction} className="space-y-5">
       <div className="grid gap-4 md:grid-cols-2">
         <label className="text-sm font-medium text-slate-700">
           Nama Usaha <span className="text-red-600">*</span>

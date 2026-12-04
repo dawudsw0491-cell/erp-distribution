@@ -345,7 +345,7 @@ export default async function ReportsPage({
           </form>
 
           <section id="accounting-summary-cards" className="grid grid-cols-1 gap-4 bg-transparent p-0 sm:grid-cols-2 xl:grid-cols-4">
-            <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+            <div className="purchase-summary-card rounded-xl border border-[#071D36] bg-[#071D36] p-5 shadow-sm">
               <p className="text-sm font-medium text-white">Purchase Order ditampilkan</p>
               <p className="mt-2 text-2xl font-bold text-white">
                 {purchasingAccess.authorized ? formatNumber(purchaseOrders.length) : "—"}

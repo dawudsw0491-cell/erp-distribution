@@ -4071,3 +4071,71 @@ html body:not(:has(.login-ambient)) main #stock-opname-detail-metric-cards .hexa
     grid-template-columns: minmax(0, 1fr) !important;
   }
 }
+
+
+/* FINAL STOCK OPNAME VISUAL CONTRACT — match Purchase, Customer and Supplier conventions. */
+html body:not(:has(.login-ambient)) main #stock-opname-metric-cards,
+html body:not(:has(.login-ambient)) main #stock-opname-detail-metric-cards {
+  display: grid !important;
+  gap: 16px !important;
+  padding: 0 !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  overflow: visible !important;
+}
+html body:not(:has(.login-ambient)) main #stock-opname-metric-cards {
+  grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+}
+html body:not(:has(.login-ambient)) main #stock-opname-detail-metric-cards {
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+}
+html body:not(:has(.login-ambient)) main #stock-opname-metric-cards > .hexa-stock-opname-metric-card,
+html body:not(:has(.login-ambient)) main #stock-opname-detail-metric-cards > .hexa-stock-opname-detail-metric-card {
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 20px !important;
+  background: #071D36 !important;
+  background-color: #071D36 !important;
+  background-image: none !important;
+  border: 1px solid #071D36 !important;
+  border-radius: 12px !important;
+  box-shadow: 0 1px 2px rgba(15,23,42,.08) !important;
+}
+html body:not(:has(.login-ambient)) main #stock-opname-metric-cards > .hexa-stock-opname-metric-card *,
+html body:not(:has(.login-ambient)) main #stock-opname-detail-metric-cards > .hexa-stock-opname-detail-metric-card * {
+  background: transparent !important;
+  background-color: transparent !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  opacity: 1 !important;
+}
+html body:not(:has(.login-ambient)) main .hexa-opname-status-badge {
+  display: inline-flex !important;
+  width: fit-content !important;
+  max-width: 100% !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border-radius: 4px !important;
+  padding: 4px 10px !important;
+  font-size: 12px !important;
+  line-height: 1.25 !important;
+  font-weight: 600 !important;
+  white-space: nowrap !important;
+}
+@media (max-width: 1279px) {
+  html body:not(:has(.login-ambient)) main #stock-opname-metric-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+  html body:not(:has(.login-ambient)) main #stock-opname-detail-metric-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+@media (max-width: 639px) {
+  html body:not(:has(.login-ambient)) main #stock-opname-metric-cards,
+  html body:not(:has(.login-ambient)) main #stock-opname-detail-metric-cards {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}

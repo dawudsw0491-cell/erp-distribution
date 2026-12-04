@@ -1,4 +1,5 @@
 import { saveCompanyProfileAction } from "./company-actions";
+import CompanyLogoFileInput from "./company-logo-file-input";
 
 type CompanyProfile = {
   company_name: string;
@@ -26,7 +27,7 @@ export default function CompanyIdentityForm({ profile }: { profile: CompanyProfi
         <div className="md:col-span-2">
           <label className="text-sm font-medium text-slate-700">
             Upload Logo Usaha
-            <input name="logo_file" type="file" accept="image/png,image/jpeg,image/webp" className="mt-1.5 block w-full cursor-pointer rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 file:mr-3 file:rounded-md file:border-0 file:bg-slate-100 file:px-3 file:py-1.5 file:text-sm file:font-semibold file:text-slate-700" />
+            <CompanyLogoFileInput />
           </label>
           <p className="mt-1 text-xs text-slate-500">Format PNG, JPG/JPEG, atau WebP. Maksimal 5 MB. Logo disimpan tanpa kompresi agresif dan akan menyesuaikan ukuran tampilan secara proporsional.</p>
           {profile?.logo_url && (

@@ -2,7 +2,7 @@
 
 export default function CompanyLogoFileInput() {
   return (
-    <span className="relative mt-1.5 inline-flex cursor-pointer items-center overflow-hidden rounded-lg bg-[#071D36] px-4 py-2.5 text-sm font-semibold !text-white shadow-sm transition hover:bg-[#102b4b]">
+    <span className="relative mt-1.5 inline-flex cursor-pointer items-center overflow-hidden rounded-md bg-[#071D36] px-3 py-1.5 text-xs font-semibold !text-white transition hover:bg-[#102b4b]">
       Choose File
       <input
         name="logo_file"

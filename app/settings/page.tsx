@@ -157,9 +157,6 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
           <section className="settings-admin-section space-y-4">
             <div>
               <h2 className="font-semibold text-slate-900">Administrasi Sistem</h2>
-              <p className="mt-1 text-sm text-slate-500">
-                Akses modul, master data, dan pengelolaan database.
-              </p>
             </div>
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
               {availableItems.map((item) => (

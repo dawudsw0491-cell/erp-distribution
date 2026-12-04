@@ -4139,3 +4139,15 @@ html body:not(:has(.login-ambient)) main .hexa-opname-status-badge {
     grid-template-columns: minmax(0, 1fr) !important;
   }
 }
+
+
+/* Stock Opname status badges: all status labels must render solid white. */
+html body:not(:has(.login-ambient)) main .hexa-opname-status-badge,
+html body:not(:has(.login-ambient)) main .hexa-opname-status-badge *,
+html body:not(:has(.login-ambient)) main .hexa-opname-status-badge:hover,
+html body:not(:has(.login-ambient)) main .hexa-opname-status-badge:focus,
+html body:not(:has(.login-ambient)) main .hexa-opname-status-badge:active {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  opacity: 1 !important;
+}

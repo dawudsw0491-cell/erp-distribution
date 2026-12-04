@@ -3847,3 +3847,58 @@ html body:not(:has(.login-ambient)) main .stock-transfer-filter-panel .hexa-sear
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+
+/* Stock Transfer follow-up: one-line filters, left-aligned search below, compact no-wrap table. */
+html body:not(:has(.login-ambient)) main .stock-transfer-filter-panel .hexa-list-search-toolbar {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  align-items: start !important;
+  gap: .8rem !important;
+}
+html body:not(:has(.login-ambient)) main .stock-transfer-filter-panel .hexa-list-search-filters {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: .85rem !important;
+  width: 100% !important;
+}
+html body:not(:has(.login-ambient)) main .stock-transfer-filter-panel .hexa-search-control {
+  justify-self: start !important;
+  width: min(360px, 100%) !important;
+  margin: 0 !important;
+}
+html body:not(:has(.login-ambient)) main .stock-transfer-filter-panel .hexa-search-input-wrap {
+  width: 100% !important;
+}
+html body:not(:has(.login-ambient)) main #stock-transfer-history-table {
+  width: 100% !important;
+  min-width: max-content !important;
+  table-layout: auto !important;
+}
+html body:not(:has(.login-ambient)) main #stock-transfer-history-table th,
+html body:not(:has(.login-ambient)) main #stock-transfer-history-table td {
+  text-align: center !important;
+  white-space: nowrap !important;
+  vertical-align: middle !important;
+}
+html body:not(:has(.login-ambient)) main #stock-transfer-history-table td > p {
+  white-space: nowrap !important;
+  overflow-wrap: normal !important;
+  word-break: normal !important;
+}
+html body:not(:has(.login-ambient)) main #stock-transfer-history-table .hexa-stock-transfer-status-badge,
+html body:not(:has(.login-ambient)) main #stock-transfer-history-table .hexa-stock-transfer-status-badge * {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  opacity: 1 !important;
+}
+@media (max-width: 900px) {
+  html body:not(:has(.login-ambient)) main .stock-transfer-filter-panel .hexa-list-search-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+@media (max-width: 560px) {
+  html body:not(:has(.login-ambient)) main .stock-transfer-filter-panel .hexa-list-search-filters {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}

@@ -20,20 +20,17 @@ function SettingCard({
   return (
     <Link
       href={item.href}
-      className="group flex min-h-[112px] items-start justify-between gap-3 rounded-lg border border-slate-200 bg-white p-4 shadow-sm transition hover:border-blue-300 hover:shadow-md"
+      className="group block min-h-[88px] rounded-lg border border-slate-200 bg-white p-3 shadow-sm transition hover:border-blue-300 hover:shadow-md"
     >
       <div className="min-w-0">
         <div>
           <h2 className="font-semibold text-slate-900 group-hover:text-blue-700">
             {item.title}
           </h2>
-          <p className="mt-1.5 text-sm leading-5 text-slate-600">
+          <p className="mt-1 text-sm leading-5 text-slate-600">
             {item.description}
           </p>
         </div>
-        <span aria-hidden="true" className="text-lg text-slate-400 group-hover:text-blue-600">
-          →
-        </span>
       </div>
     </Link>
   );

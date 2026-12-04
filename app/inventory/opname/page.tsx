@@ -290,7 +290,7 @@ async function StockOpnameContent({
             </div>
           </section>
 
-          <section className="hexa-stock-opname-metric-card rounded-xl border p-5 shadow-sm">
+          <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
             <h2 className="text-lg font-semibold text-slate-900">
               Buat Sesi Stock Opname
             </h2>

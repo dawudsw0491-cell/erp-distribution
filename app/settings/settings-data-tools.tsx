@@ -10,7 +10,7 @@ const tools = [
 
 export default function SettingsDataTools() {
   return (
-    <section className="space-y-4">
+    <section className="space-y-4 rounded-xl border border-slate-200 bg-white p-5 shadow-sm md:p-6">
       <div>
         <h2 className="font-semibold text-slate-900">Database & Keamanan</h2>
         <p className="mt-1 text-sm text-slate-500">Administrasi data terpisah dari modul operasional.</p>

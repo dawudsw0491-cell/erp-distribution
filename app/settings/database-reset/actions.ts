@@ -20,7 +20,7 @@ async function verifyOwnerPin(pin: string, storedHash: string, pepper: string) {
 }
 
 async function listStorageFiles(
-  storage: ReturnType<typeof import("@/lib/supabase/admin").getSupabaseAdmin>["storage"],
+  storage: Awaited<ReturnType<typeof requireSettingsOwner>>["admin"]["storage"],
   prefix = ""
 ): Promise<string[]> {
   const paths: string[] = [];

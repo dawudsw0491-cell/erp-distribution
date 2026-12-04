@@ -53,7 +53,7 @@ const STATUS_CLASSES: Record<string, string> = {
   draft: "border border-[#071D36] bg-[#071D36] text-white",
   counting: "border border-blue-600 bg-blue-600 text-white",
   review: "border border-amber-600 bg-amber-600 text-white",
-  approved: "border border-blue-200 bg-blue-100 text-[#071D36]",
+  approved: "border border-blue-600 bg-blue-600 text-white",
   posted: "border border-green-600 bg-green-600 text-white",
   cancelled: "border border-red-600 bg-red-600 text-white",
 };

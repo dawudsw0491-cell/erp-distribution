@@ -55,7 +55,7 @@ const STATUS_CLASSES: Record<string, string> = {
   review: "bg-amber-100 text-amber-700",
   approved: "bg-emerald-100 text-emerald-700",
   posted: "bg-green-100 text-green-700",
-  cancelled: "bg-red-100 text-red-700",
+  cancelled: "bg-red-600 text-white",
 };
 
 const ERROR_MESSAGES: Record<string, string> = {
@@ -387,7 +387,7 @@ async function StockOpnameContent({
               </div>
             ) : (
               <div className="overflow-x-auto">
-                <table className="w-full min-w-[1050px] text-sm stock-opname-session-table">
+                <table id="stock-opname-session-table" className="w-full min-w-[1050px] text-sm stock-opname-session-table">
                   <thead className="bg-slate-50 text-slate-700">
                     <tr>
                       {[
@@ -442,7 +442,7 @@ async function StockOpnameContent({
 
                           <td className="px-4 py-4 text-center align-middle">
                             <span
-                              className={`inline-flex whitespace-nowrap rounded-md px-3 py-1 text-xs font-semibold text-white ${
+                              className={`inline-flex whitespace-nowrap rounded-md px-3 py-1 text-xs font-semibold ${
                                 STATUS_CLASSES[session.status] ??
                                 "bg-slate-100 text-slate-700"
                               }`}

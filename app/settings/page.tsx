@@ -142,7 +142,7 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
                 <p className="mt-1 text-sm leading-6 text-slate-600">Kelola identitas penerbit invoice dan dokumen usaha. Perubahan nama dan informasi usaha digunakan pada tampilan invoice cetak.</p>
               </div>
               {notice.saved === "company_profile" && <p className="mb-4 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-sm text-emerald-800">Identitas usaha berhasil disimpan.</p>}
-              {notice.error && <p className="mb-4 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">Identitas usaha gagal disimpan ({notice.error}). Periksa data dan izin akses.</p>}
+              {notice.error && <p className="mb-4 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">Identitas usaha gagal diproses ({notice.error}). Periksa data dan izin akses.</p>}
               <CompanyIdentityForm profile={companyProfile} />
             </section>
           )}

@@ -61,7 +61,7 @@ export default function SalesOrdersTable({ rows }: { rows: SalesRow[] }) {
               <td className="border-b border-slate-200 px-5 py-4 text-right whitespace-nowrap font-medium tabular-nums text-slate-900">{money(row.total)}</td>
               <td className="border-b border-slate-200 px-5 py-4 text-slate-700">{row.payment}</td>
               <td className="border-b border-slate-200 px-5 py-4 text-center">
-                <span data-sales-status={row.status} className={`hexa-sales-status-badge inline-flex items-center justify-center whitespace-nowrap rounded-md border px-3 py-1 text-xs font-semibold ${statusStyles[row.status] ?? "border-slate-600 bg-slate-600 text-white"}`}>{statusLabels[row.status] ?? row.status}</span>
+                <span data-sales-status={row.status} style={{ color: "#FFFFFF", WebkitTextFillColor: "#FFFFFF" }} className={`hexa-sales-status-badge inline-flex items-center justify-center whitespace-nowrap rounded-md border px-3 py-1 text-xs font-semibold text-white ${statusStyles[row.status] ?? "border-slate-600 bg-slate-600 text-white"}`}>{statusLabels[row.status] ?? row.status}</span>
               </td>
             </tr>
           ))}

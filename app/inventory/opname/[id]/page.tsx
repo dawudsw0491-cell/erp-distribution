@@ -730,8 +730,8 @@ async function StockOpnameDetailContent({
           )}
 
           {/* SUMMARY */}
-          <section id="stock-opname-detail-metric-cards" className="grid grid-cols-1 gap-0 sm:grid-cols-2 xl:grid-cols-4">
-            <div className="hexa-stock-opname-detail-metric-card border p-5 shadow-sm">
+          <section id="stock-opname-detail-metric-cards" className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            <div className="hexa-stock-opname-detail-metric-card rounded-xl border p-5 shadow-sm">
               <p className="hexa-stock-opname-detail-metric-label text-sm">
                 Total Item Snapshot
               </p>
@@ -745,7 +745,7 @@ async function StockOpnameDetailContent({
               </p>
             </div>
 
-            <div className="hexa-stock-opname-detail-metric-card border p-5 shadow-sm">
+            <div className="hexa-stock-opname-detail-metric-card rounded-xl border p-5 shadow-sm">
               <p className="hexa-stock-opname-detail-metric-label text-sm">
                 Snapshot Quantity
               </p>
@@ -759,7 +759,7 @@ async function StockOpnameDetailContent({
               </p>
             </div>
 
-            <div className="hexa-stock-opname-detail-metric-card border p-5 shadow-sm">
+            <div className="hexa-stock-opname-detail-metric-card rounded-xl border p-5 shadow-sm">
               <p className="hexa-stock-opname-detail-metric-label text-sm">
                 Item Sudah Dihitung
               </p>
@@ -773,7 +773,7 @@ async function StockOpnameDetailContent({
               </p>
             </div>
 
-            <div className="hexa-stock-opname-detail-metric-card border p-5 shadow-sm">
+            <div className="hexa-stock-opname-detail-metric-card rounded-xl border p-5 shadow-sm">
               <p className="hexa-stock-opname-detail-metric-label text-sm">
                 Total Selisih
               </p>

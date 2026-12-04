@@ -435,7 +435,7 @@ async function StockOpnameContent({
                             <p className="font-medium text-slate-800">
                               {warehouse?.warehouse_name ?? "Gudang tidak ditemukan"}
                             </p>
-                            <p className="hexa-stock-opname-metric-description mt-1 text-xs">
+                            <p className="mt-1 text-xs text-slate-500">
                               {warehouse?.warehouse_code ?? "-"}
                             </p>
                           </td>

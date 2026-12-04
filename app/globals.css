@@ -8,8 +8,8 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-roboto);
+  --font-mono: var(--font-roboto);
 }
 
 body {
@@ -4261,4 +4261,29 @@ html body:not(:has(.login-ambient)) main .sales-list-filter-layout .hexa-search-
     width: 100% !important;
     max-width: 100% !important;
   }
+}
+
+
+/* Global typography baseline: Roboto only; presentation geometry remains unchanged. */
+html {
+  font-family: var(--font-roboto), Roboto, Arial, sans-serif;
+}
+
+body,
+body * {
+  font-family: inherit;
+}
+
+/* Typography hierarchy requested for the ERP shell and module content. */
+body:not(:has(.login-ambient)) .erp-sidebar nav a,
+body:not(:has(.login-ambient)) .erp-sidebar nav button {
+  font-weight: 700;
+}
+
+body:not(:has(.login-ambient)) main h2,
+body:not(:has(.login-ambient)) main h3,
+body:not(:has(.login-ambient)) main h4,
+body:not(:has(.login-ambient)) main h5,
+body:not(:has(.login-ambient)) main h6 {
+  font-weight: 700;
 }

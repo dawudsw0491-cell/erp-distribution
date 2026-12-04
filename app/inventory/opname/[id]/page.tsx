@@ -1455,20 +1455,6 @@ unitCode={unit.unit_code}
             </section>
           )}
 
-          {/* CANCELLED */}
-          {isCancelled && (
-            <section className="opname-cancelled-notice rounded-xl border border-red-200 bg-red-50/70 px-4 py-3">
-              <h2 className="font-semibold text-red-800">
-                Stock Opname Dibatalkan
-              </h2>
-
-              <p className="mt-1 text-sm text-slate-700">
-                Dokumen ini telah dibatalkan dan hanya dapat dilihat
-                sebagai riwayat.
-              </p>
-            </section>
-          )}
-
           {/* POLICY */}
           <section className="rounded-xl border border-blue-200 bg-blue-50 p-5">
             <h2 className="font-semibold text-blue-900">

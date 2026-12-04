@@ -4176,3 +4176,19 @@ html body:not(:has(.login-ambient)) main #stock-opname-session-table a.hexa-stoc
   -webkit-text-fill-color: #FFFFFF !important;
   opacity: 1 !important;
 }
+
+
+/* Sales module: reuse the established navy primary-action and solid status-badge conventions. */
+html body:not(:has(.login-ambient)) main .hexa-sales-status-badge,
+html body:not(:has(.login-ambient)) main .hexa-sales-status-badge * {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  opacity: 1 !important;
+}
+html body:not(:has(.login-ambient)) main .hexa-sales-status-badge {
+  border-radius: 4px !important;
+  padding: 4px 10px !important;
+  font-size: 12px !important;
+  line-height: 1.25 !important;
+  font-weight: 600 !important;
+}

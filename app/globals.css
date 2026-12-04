@@ -4204,3 +4204,13 @@ html body:not(:has(.login-ambient)) main .hexa-invoice-payment-submit:disabled *
   opacity: 1 !important;
   background-color: #071D36 !important;
 }
+
+
+/* Sales list status labels: force solid white independently of layout wrappers. */
+html body .hexa-sales-status-badge,
+html body .hexa-sales-status-badge *,
+html body [data-sales-status].hexa-sales-status-badge {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  opacity: 1 !important;
+}

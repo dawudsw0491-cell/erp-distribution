@@ -15,7 +15,7 @@ const errorMessages: Record<string, string> = {
   pin_locked: "Akun Owner sedang terkunci sementara karena percobaan PIN gagal.",
   invalid_owner_pin: "PIN Owner tidak valid. Reset dibatalkan.",
   storage_cleanup_failed: "Pembersihan file logo gagal. Reset database dibatalkan.",
-  reset_failed: "Reset database gagal dan transaksi database dibatalkan. Periksa log server.",
+  reset_failed: "Reset tabel database gagal dan transaksinya dibatalkan. Pembersihan logo mungkin sudah terjadi; referensi logo dibersihkan. Periksa log server.",
 };
 
 export default async function Page({ searchParams }: PageProps) {

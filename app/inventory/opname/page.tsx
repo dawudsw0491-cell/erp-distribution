@@ -440,9 +440,9 @@ async function StockOpnameContent({
                             </p>
                           </td>
 
-                          <td className="px-4 py-4">
+                          <td className="px-4 py-4 text-center align-middle">
                             <span
-                              className={`inline-flex whitespace-nowrap rounded-full px-3 py-1 text-xs font-semibold ${
+                              className={`inline-flex whitespace-nowrap rounded-md px-3 py-1 text-xs font-semibold text-white ${
                                 STATUS_CLASSES[session.status] ??
                                 "bg-slate-100 text-slate-700"
                               }`}
@@ -452,11 +452,11 @@ async function StockOpnameContent({
                             </span>
                           </td>
 
-                          <td className="px-4 py-4 text-center align-middle text-slate-600">
-                            {shortId(session.created_by)}
+                          <td className="stock-opname-created-by-cell px-4 py-4 text-center align-middle text-slate-600">
+                            {session.created_by || "-"}
                           </td>
 
-                          <td className="whitespace-nowrap px-4 py-4 text-slate-600">
+                          <td className="px-4 py-4 text-center align-middle text-slate-600">
                             {dateFormat(session.created_at)}
                           </td>
 

@@ -5,13 +5,11 @@ import { connection } from "next/server";
 import ErpSidebar from "@/components/layout/erp-sidebar";
 import { getAuthorizationContext } from "@/lib/auth/authorization";
 import CompanyIdentityForm from "./company-identity-form";
-import SettingsDataTools from "./settings-data-tools";
 
 type SettingItem = {
   title: string;
   description: string;
   href: string;
-  permissionLabel: string;
 };
 
 function SettingCard({
@@ -22,18 +20,15 @@ function SettingCard({
   return (
     <Link
       href={item.href}
-      className="group rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition hover:border-blue-300 hover:shadow-md"
+      className="group flex min-h-[112px] items-start justify-between gap-3 rounded-lg border border-slate-200 bg-white p-4 shadow-sm transition hover:border-blue-300 hover:shadow-md"
     >
       <div className="flex items-start justify-between gap-4">
         <div>
           <h2 className="font-semibold text-slate-900 group-hover:text-blue-700">
             {item.title}
           </h2>
-          <p className="mt-2 text-sm leading-6 text-slate-600">
+          <p className="mt-1.5 text-sm leading-5 text-slate-600">
             {item.description}
-          </p>
-          <p className="mt-4 text-xs text-slate-400">
-            Akses: {item.permissionLabel}
           </p>
         </div>
         <span aria-hidden="true" className="text-lg text-slate-400 group-hover:text-blue-600">
@@ -74,29 +69,44 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
   if (usersAccess.authorized) {
     availableItems.push({
       title: "Pengguna dan Akses",
-      description:
-        "Kelola akun pengguna, penetapan role, status akun, dan proses administrasi pengguna yang sudah tersedia.",
+      description: "Kelola akun, role, dan status pengguna.",
       href: "/users",
-      permissionLabel: "users.manage",
     });
   }
 
   if (masterAccess.authorized) {
     availableItems.push({
       title: "Master Data",
-      description:
-        "Buka pengelolaan produk, varian, pelanggan, supplier, dan data referensi perusahaan.",
+      description: "Kelola produk, pelanggan, supplier, dan referensi.",
       href: "/master-data",
-      permissionLabel: "master.view",
     });
 
     availableItems.push({
       title: "Gudang",
-      description:
-        "Kelola data gudang dan referensi lokasi operasional melalui modul Warehouse.",
+      description: "Kelola gudang dan lokasi operasional.",
       href: "/warehouses",
       permissionLabel: "master.view",
     });
+  }
+
+  if (profile) {
+    availableItems.push(
+      {
+        title: "Reset Database",
+        description: "Administrasi reset data operasional.",
+        href: "/settings/database-reset",
+      },
+      {
+        title: "Reset Role & Akses",
+        description: "Pemulihan konfigurasi role dan permission.",
+        href: "/settings/role-reset",
+      },
+      {
+        title: "Backup Database",
+        description: "Ekspor data dan laporan backup.",
+        href: "/settings/database-backup",
+      },
+    );
   }
 
   if (!profile || availableItems.length === 0) {
@@ -148,22 +158,19 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
             </section>
           )}
 
-          <section className="settings-admin-section">
-            <div className="mb-4">
-              <h2 className="font-semibold text-slate-900">Administrasi yang tersedia</h2>
+          <section className="settings-admin-section space-y-4">
+            <div>
+              <h2 className="font-semibold text-slate-900">Administrasi Sistem</h2>
               <p className="mt-1 text-sm text-slate-500">
-                Menu ditampilkan berdasarkan permission akun yang sedang login.
+                Akses modul, master data, dan pengelolaan database.
               </p>
             </div>
-            <div className="settings-admin-grid grid gap-4 md:grid-cols-2">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
               {availableItems.map((item) => (
                 <SettingCard key={item.href} item={item} />
               ))}
             </div>
           </section>
-
-
-          {profile && <SettingsDataTools />}
 
           {auditAccess.authorized && (
             <section className="rounded-xl border border-slate-200 bg-white p-5">

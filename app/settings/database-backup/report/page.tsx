@@ -1,7 +1,6 @@
 import { requireSettingsOwner } from "../../settings-admin-guard";
 import PrintReportButton from "./print-report-button";
 
-export const dynamic = "force-dynamic";
 
 const tables = ["products","product_models","product_variants","product_categories","brands","customers","suppliers","warehouses","inventory_balances","inventory_movements","product_units","product_unit_identifiers","goods_receipts","goods_receipt_items","purchase_orders","purchase_order_items","sales_orders","sales_order_items","delivery_orders","delivery_order_items","sales_invoices","sales_invoice_items","sales_invoice_payments","sales_returns","sales_return_items","roles","permissions","role_permissions","user_profiles","user_roles","user_warehouse_access","user_audit_logs","user_deletion_requests","company_profile"];
 

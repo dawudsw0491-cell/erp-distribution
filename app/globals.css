@@ -4115,3 +4115,17 @@ html body:not(:has(.login-ambient)) main .stock-opname-session-table .stock-opna
   word-break: break-word !important;
   max-width: 180px;
 }
+
+
+/* Stock Opname metric cards: remove the white gutters on list and detail pages. */
+html body:not(:has(.login-ambient)) main #stock-opname-metric-cards,
+html body:not(:has(.login-ambient)) main #stock-opname-detail-metric-cards {
+  column-gap: 0 !important;
+  row-gap: 0 !important;
+  gap: 0 !important;
+}
+html body:not(:has(.login-ambient)) main #stock-opname-metric-cards > .hexa-stock-opname-metric-card,
+html body:not(:has(.login-ambient)) main #stock-opname-detail-metric-cards > .hexa-stock-opname-detail-metric-card {
+  border-radius: 0 !important;
+  margin: 0 !important;
+}

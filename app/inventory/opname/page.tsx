@@ -50,12 +50,12 @@ const STATUS_LABELS: Record<string, string> = {
 };
 
 const STATUS_CLASSES: Record<string, string> = {
-  draft: "bg-slate-100 text-slate-700",
-  counting: "bg-blue-100 text-blue-700",
-  review: "bg-amber-100 text-amber-700",
-  approved: "bg-emerald-100 text-emerald-700",
-  posted: "bg-green-100 text-green-700",
-  cancelled: "bg-red-600 text-white",
+  draft: "border border-[#071D36] bg-[#071D36] text-white",
+  counting: "border border-blue-600 bg-blue-600 text-white",
+  review: "border border-amber-600 bg-amber-600 text-white",
+  approved: "border border-blue-200 bg-blue-100 text-[#071D36]",
+  posted: "border border-green-600 bg-green-600 text-white",
+  cancelled: "border border-red-600 bg-red-600 text-white",
 };
 
 const ERROR_MESSAGES: Record<string, string> = {
@@ -442,9 +442,10 @@ async function StockOpnameContent({
 
                           <td className="px-4 py-4 text-center align-middle">
                             <span
-                              className={`inline-flex whitespace-nowrap rounded-md px-3 py-1 text-xs font-semibold ${
+                              data-opname-status={session.status}
+                              className={`hexa-opname-status-badge inline-flex w-fit items-center justify-center whitespace-nowrap rounded-md px-3 py-1 text-xs font-semibold ${
                                 STATUS_CLASSES[session.status] ??
-                                "bg-slate-100 text-slate-700"
+                                "border border-slate-300 bg-slate-100 text-slate-800"
                               }`}
                             >
                               {STATUS_LABELS[session.status] ??

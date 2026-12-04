@@ -4155,3 +4155,42 @@ html body:not(:has(.login-ambient)) main #stock-opname-session-table a.hexa-stoc
   -webkit-text-fill-color: #FFFFFF !important;
   opacity: 1 !important;
 }
+
+
+/* Stock Opname summary cards: separated transparent cards, consistent with ERP metric-card layout. */
+html body:not(:has(.login-ambient)) main #stock-opname-metric-cards,
+html body:not(:has(.login-ambient)) main #stock-opname-detail-metric-cards {
+  display: grid !important;
+  gap: 16px !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  overflow: visible !important;
+}
+html body:not(:has(.login-ambient)) main #stock-opname-metric-cards > .hexa-stock-opname-metric-card,
+html body:not(:has(.login-ambient)) main #stock-opname-detail-metric-cards > .hexa-stock-opname-detail-metric-card {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: 1px solid #D9E2EC !important;
+  border-radius: 12px !important;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06) !important;
+  margin: 0 !important;
+  color: #0F172A !important;
+}
+html body:not(:has(.login-ambient)) main #stock-opname-metric-cards > .hexa-stock-opname-metric-card .hexa-stock-opname-metric-label,
+html body:not(:has(.login-ambient)) main #stock-opname-detail-metric-cards > .hexa-stock-opname-detail-metric-card .hexa-stock-opname-detail-metric-label {
+  color: #334155 !important;
+  -webkit-text-fill-color: #334155 !important;
+}
+html body:not(:has(.login-ambient)) main #stock-opname-metric-cards > .hexa-stock-opname-metric-card .hexa-stock-opname-metric-value,
+html body:not(:has(.login-ambient)) main #stock-opname-detail-metric-cards > .hexa-stock-opname-detail-metric-card .hexa-stock-opname-detail-metric-value {
+  color: #071D36 !important;
+  -webkit-text-fill-color: #071D36 !important;
+}
+html body:not(:has(.login-ambient)) main #stock-opname-metric-cards > .hexa-stock-opname-metric-card .hexa-stock-opname-metric-description,
+html body:not(:has(.login-ambient)) main #stock-opname-detail-metric-cards > .hexa-stock-opname-detail-metric-card .hexa-stock-opname-detail-metric-description {
+  color: #64748B !important;
+  -webkit-text-fill-color: #64748B !important;
+}

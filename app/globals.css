@@ -4012,3 +4012,66 @@ html body:not(:has(.login-ambient)) main #stock-transfer-history-table .hexa-sto
   line-height: inherit !important;
   font-weight: inherit !important;
 }
+
+
+/* STOCK OPNAME — shared solid navy metric-card treatment. */
+html body:not(:has(.login-ambient)) main #stock-opname-metric-cards > .hexa-stock-opname-metric-card,
+html body:not(:has(.login-ambient)) main #stock-opname-detail-metric-cards > .hexa-stock-opname-detail-metric-card {
+  background: #071D36 !important;
+  background-color: #071D36 !important;
+  background-image: none !important;
+  border: 1px solid #071D36 !important;
+  color: #FFFFFF !important;
+}
+html body:not(:has(.login-ambient)) main #stock-opname-metric-cards .hexa-stock-opname-metric-label,
+html body:not(:has(.login-ambient)) main #stock-opname-metric-cards .hexa-stock-opname-metric-value,
+html body:not(:has(.login-ambient)) main #stock-opname-metric-cards .hexa-stock-opname-metric-description,
+html body:not(:has(.login-ambient)) main #stock-opname-detail-metric-cards .hexa-stock-opname-detail-metric-label,
+html body:not(:has(.login-ambient)) main #stock-opname-detail-metric-cards .hexa-stock-opname-detail-metric-value,
+html body:not(:has(.login-ambient)) main #stock-opname-detail-metric-cards .hexa-stock-opname-detail-metric-description {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  opacity: 1 !important;
+  background: transparent !important;
+  background-color: transparent !important;
+}
+html body:not(:has(.login-ambient)) main .hexa-stock-opname-primary-action,
+html body:not(:has(.login-ambient)) main .hexa-stock-opname-detail-action {
+  background: #071D36 !important;
+  background-color: #071D36 !important;
+  border: 1px solid #071D36 !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}
+html body:not(:has(.login-ambient)) main .hexa-stock-opname-primary-action:hover,
+html body:not(:has(.login-ambient)) main .hexa-stock-opname-detail-action:hover {
+  background: #102B49 !important;
+  background-color: #102B49 !important;
+  border-color: #102B49 !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}
+html body:not(:has(.login-ambient)) main .stock-opname-session-table th,
+html body:not(:has(.login-ambient)) main .stock-opname-session-table td {
+  text-align: center !important;
+  vertical-align: middle !important;
+  white-space: normal !important;
+}
+html body:not(:has(.login-ambient)) main .stock-opname-session-table td {
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+html body:not(:has(.login-ambient)) main .stock-opname-session-table td p {
+  white-space: normal !important;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+html body:not(:has(.login-ambient)) main .stock-opname-session-table .hexa-stock-opname-detail-action {
+  white-space: nowrap !important;
+}
+html body:not(:has(.login-ambient)) main #stock-opname-detail-metric-cards .hexa-stock-opname-detail-metric-value {
+  font-variant-numeric: tabular-nums;
+}
+html body:not(:has(.login-ambient)) main .stock-opname-counting-details {
+  padding: 20px !important;
+}

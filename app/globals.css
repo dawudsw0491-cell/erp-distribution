@@ -3718,6 +3718,7 @@ html body:not(:has(.login-ambient)) main .hexa-po-receipt-metric-card > p * {
 
 /* PO metric cards: explicit component-scoped surfaces and text. */
 html body:not(:has(.login-ambient)) main #purchase-summary-cards > .purchase-summary-card,
+html body:not(:has(.login-ambient)) main #accounting-summary-cards > .purchase-summary-card,
 html body:not(:has(.login-ambient)) main #purchase-receipt-metric-cards > .hexa-po-receipt-metric-card {
   background: #071D36 !important;
   background-color: #071D36 !important;
@@ -3725,6 +3726,7 @@ html body:not(:has(.login-ambient)) main #purchase-receipt-metric-cards > .hexa-
   border: 1px solid #071D36 !important;
 }
 html body:not(:has(.login-ambient)) main #purchase-summary-cards > .purchase-summary-card > p,
+html body:not(:has(.login-ambient)) main #accounting-summary-cards > .purchase-summary-card > p,
 html body:not(:has(.login-ambient)) main #purchase-receipt-metric-cards > .hexa-po-receipt-metric-card > p {
   color: #FFFFFF !important;
   -webkit-text-fill-color: #FFFFFF !important;

@@ -4017,7 +4017,6 @@ html body:not(:has(.login-ambient)) main #stock-transfer-history-table .hexa-sto
 html body:not(:has(.login-ambient)) main #stock-opname-metric-cards,
 html body:not(:has(.login-ambient)) main #stock-opname-detail-metric-cards {
   display: grid !important;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 16px !important;
   padding: 0 !important;
   background: transparent !important;
@@ -4027,6 +4026,12 @@ html body:not(:has(.login-ambient)) main #stock-opname-detail-metric-cards {
   overflow: visible !important;
 }
 html body:not(:has(.login-ambient)) main #stock-opname-metric-cards > .hexa-stock-opname-metric-card,
+html body:not(:has(.login-ambient)) main #stock-opname-metric-cards {
+  grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+}
+html body:not(:has(.login-ambient)) main #stock-opname-detail-metric-cards {
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+}
 html body:not(:has(.login-ambient)) main #stock-opname-detail-metric-cards > .hexa-stock-opname-detail-metric-card {
   min-width: 0 !important;
   margin: 0 !important;

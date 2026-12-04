@@ -3989,3 +3989,26 @@ html body:not(:has(.login-ambient)) main #stock-transfer-history-table button.he
   height: 26px !important;
   padding: 4px 10px !important;
 }
+
+
+/* Stock Transfer status badges: exactly match the action badge dimensions and typography. */
+html body:not(:has(.login-ambient)) main #stock-transfer-history-table .hexa-stock-transfer-status-badge {
+  box-sizing: border-box !important;
+  display: inline-flex !important;
+  min-height: 26px !important;
+  height: 26px !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 4px 10px !important;
+  border-radius: 4px !important;
+  font-size: 12px !important;
+  line-height: 1.25 !important;
+  font-weight: 600 !important;
+  white-space: nowrap !important;
+  vertical-align: middle !important;
+}
+html body:not(:has(.login-ambient)) main #stock-transfer-history-table .hexa-stock-transfer-status-badge * {
+  font-size: inherit !important;
+  line-height: inherit !important;
+  font-weight: inherit !important;
+}

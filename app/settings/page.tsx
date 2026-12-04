@@ -4,6 +4,7 @@ import { connection } from "next/server";
 
 import ErpSidebar from "@/components/layout/erp-sidebar";
 import { getAuthorizationContext } from "@/lib/auth/authorization";
+import CompanyIdentityForm from "./company-identity-form";
 
 type SettingItem = {
   title: string;
@@ -42,8 +43,9 @@ function SettingCard({
   );
 }
 
-export default async function SettingsPage() {
+export default async function SettingsPage({ searchParams }: { searchParams: Promise<{ saved?: string; error?: string }> }) {
   await connection();
+  const notice = await searchParams;
 
   const [
     usersAccess,
@@ -61,6 +63,10 @@ export default async function SettingsPage() {
   if (!user) {
     redirect("/login");
   }
+
+  const { data: companyProfile } = usersAccess.authorized
+    ? await usersAccess.supabase.from("company_profile").select("company_name,legal_name,logo_url,address,phone,email,website,tax_number").eq("id", 1).maybeSingle()
+    : { data: null };
 
   const availableItems: SettingItem[] = [];
 
@@ -129,6 +135,18 @@ export default async function SettingsPage() {
             </p>
           </header>
 
+          {usersAccess.authorized && (
+            <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+              <div className="mb-5">
+                <h2 className="font-semibold text-slate-900">Identitas Usaha</h2>
+                <p className="mt-1 text-sm leading-6 text-slate-600">Kelola identitas penerbit invoice dan dokumen usaha. Perubahan nama dan informasi usaha digunakan pada tampilan invoice cetak.</p>
+              </div>
+              {notice.saved === "company_profile" && <p className="mb-4 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-sm text-emerald-800">Identitas usaha berhasil disimpan.</p>}
+              {notice.error && <p className="mb-4 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">Identitas usaha gagal diproses ({notice.error}). Periksa data dan izin akses.</p>}
+              <CompanyIdentityForm profile={companyProfile} />
+            </section>
+          )}
+
           <section className="settings-admin-section">
             <div className="mb-4">
               <h2 className="font-semibold text-slate-900">Administrasi yang tersedia</h2>
@@ -155,7 +173,7 @@ export default async function SettingsPage() {
           <section className="rounded-xl border border-amber-200 bg-amber-50 p-5">
             <h2 className="font-semibold text-amber-900">Konfigurasi sistem lanjutan belum tersedia</h2>
             <p className="mt-2 text-sm leading-6 text-amber-800">
-              Pengaturan profil perusahaan, penomoran dokumen, mata uang, pajak, periode akuntansi, dan preferensi operasional belum memiliki kontrak data serta halaman pengelolaan yang tervalidasi. Bagian ini tidak menyimpan konfigurasi sementara atau mengubah database.
+              Penomoran dokumen, mata uang, pajak, periode akuntansi, dan preferensi operasional masih memerlukan rancangan dan validasi terpisah. Identitas usaha untuk invoice dikelola pada bagian di atas.
             </p>
           </section>
         </div>

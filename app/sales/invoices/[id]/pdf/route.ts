@@ -34,7 +34,7 @@ type InvoiceItemPdfRecord = {
   line_total?: number | string | null;
 };
 
-function makePdf(invoice:InvoicePdfRecord,customer:CustomerPdfRecord | null,warehouse:WarehousePdfRecord | null,items:InvoiceItemPdfRecord[],balance:number){
+function makePdf(invoice:InvoicePdfRecord,customer:CustomerPdfRecord | null,warehouse:WarehousePdfRecord | null,items:InvoiceItemPdfRecord[],balance:number,company:{company_name?:string|null;legal_name?:string|null;address?:string|null;phone?:string|null;email?:string|null;tax_number?:string|null}|null){
  const pages:string[][]=[];let c:string[]=[];let y=0;
  const addPage=()=>{c=[];pages.push(c);y=0;};
  const text=(x:number,top:number,size:number,value:unknown,bold=false,color="0.12 0.17 0.25")=>{c.push(`BT ${color} rg /${bold?"F2":"F1"} ${size} Tf 1 0 0 1 ${x.toFixed(2)} ${(PAGE_H-top-size).toFixed(2)} Tm (${clean(value)}) Tj ET`);};
@@ -42,7 +42,7 @@ function makePdf(invoice:InvoicePdfRecord,customer:CustomerPdfRecord | null,ware
  const line=(x1:number,top1:number,x2:number,top2:number,color="0.84 0.87 0.91",width=0.7)=>c.push(`${color} RG ${width} w ${x1} ${PAGE_H-top1} m ${x2} ${PAGE_H-top2} l S`);
  const label=(x:number,top:number,value:string)=>text(x,top,7,value,true,"0.40 0.46 0.54");
  const value=(x:number,top:number,v:unknown,size=9,bold=false)=>text(x,top,size,v,bold);
- const header=(continued=false)=>{rect(0,0,PAGE_W,112,"0.07 0.13 0.23");rect(0,108,PAGE_W,4,"0.12 0.42 0.78");text(38,27,10,"HEXA CORE",true,"1 1 1");text(38,45,7,"DISTRIBUTION  /  SALES DOCUMENT",false,"0.72 0.80 0.90");text(38,70,21,continued?"INVOICE  /  LANJUTAN":"INVOICE",true,"1 1 1");text(405,31,7,"NOMOR INVOICE",true,"0.72 0.80 0.90");text(405,47,11,invoice.invoice_number,true,"1 1 1");text(405,68,8,"TANGGAL  "+invoice.invoice_date,false,"1 1 1");y=132;};
+ const header=(continued=false)=>{rect(0,0,PAGE_W,112,"0.07 0.13 0.23");rect(0,108,PAGE_W,4,"0.12 0.42 0.78");text(38,27,10,company?.company_name??"Nama Usaha Belum Diatur",true,"1 1 1");text(38,43,7,company?.legal_name??"Powered by HEXA CORE",false,"0.72 0.80 0.90");text(38,56,6,company?.address??"",false,"0.82 0.87 0.93");text(38,67,6,[company?.phone,company?.email].filter(Boolean).join("  |  "),false,"0.82 0.87 0.93");text(38,78,6,company?.tax_number?"NPWP: "+company.tax_number:"",false,"0.82 0.87 0.93");text(38,88,17,continued?"INVOICE  /  LANJUTAN":"INVOICE",true,"1 1 1");text(405,31,7,"NOMOR INVOICE",true,"0.72 0.80 0.90");text(405,47,11,invoice.invoice_number,true,"1 1 1");text(405,68,8,"TANGGAL  "+invoice.invoice_date,false,"1 1 1");y=132;};
  const tableHeader=()=>{rect(38,y,519,25,"0.13 0.20 0.31");text(48,y+8,7,"DESKRIPSI PRODUK",true,"1 1 1");text(326,y+8,7,"SKU",true,"1 1 1");text(414,y+8,7,"QTY",true,"1 1 1");text(452,y+8,7,"HARGA",true,"1 1 1");text(515,y+8,7,"JUMLAH",true,"1 1 1");y+=25;};
  addPage();header();
  // Invoice status and due date
@@ -92,7 +92,7 @@ function makePdf(invoice:InvoicePdfRecord,customer:CustomerPdfRecord | null,ware
  line(64,y+61,225,y+61);line(370,y+61,531,y+61);
  value(64,y+68,"HEXA CORE",8,true);value(370,y+68,"Pelanggan",8,true);
  // Footer on every page
- pages.forEach((page,index)=>{page.push("0.84 0.87 0.91 RG 0.7 w 38 37 m 557 37 l S");page.push(`BT 0.42 0.47 0.54 rg /F1 7 Tf 1 0 0 1 38 22 Tm (HEXA CORE  |  DOKUMEN PENJUALAN) Tj ET`);page.push(`BT 0.42 0.47 0.54 rg /F1 7 Tf 1 0 0 1 510 22 Tm (HALAMAN ${index+1} / ${pages.length}) Tj ET`);});
+ pages.forEach((page,index)=>{page.push("0.84 0.87 0.91 RG 0.7 w 38 37 m 557 37 l S");page.push(`BT 0.42 0.47 0.54 rg /F1 7 Tf 1 0 0 1 38 22 Tm (Powered by HEXA CORE  |  DOKUMEN PENJUALAN) Tj ET`);page.push(`BT 0.42 0.47 0.54 rg /F1 7 Tf 1 0 0 1 510 22 Tm (HALAMAN ${index+1} / ${pages.length}) Tj ET`);});
  const objects:string[]=["<< /Type /Catalog /Pages 2 0 R >>","","<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>","<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>"];
  const pageIds:number[]=[];
  for(let i=0;i<pages.length;i++){const pageId=objects.length+1,contentId=objects.length+2;pageIds.push(pageId);const stream=pages[i].join("\n");objects.push(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${PAGE_W} ${PAGE_H}] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ${contentId} 0 R >>`);objects.push(`<< /Length ${new TextEncoder().encode(stream).length} >>\nstream\n${stream}\nendstream`);}
@@ -111,11 +111,14 @@ export async function GET(_request:NextRequest,{params}:{params:Promise<{id:stri
  if(!profile||!authorized)return NextResponse.json({error:"Forbidden"},{status:403});
  const {data:invoice,error}=await supabase.from("sales_invoices").select("*,customers(customer_code,customer_name,phone,email,address,tax_number),warehouses(warehouse_name)").eq("id",id).maybeSingle();
  if(error||!invoice)return NextResponse.json({error:"Invoice not found"},{status:404});
- const {data:items,error:itemError}=await supabase.from("sales_invoice_items").select("*").eq("invoice_id",id).order("created_at");
+ const [{data:items,error:itemError},{data:companyProfile}]=await Promise.all([
+  supabase.from("sales_invoice_items").select("*").eq("invoice_id",id).order("created_at"),
+  supabase.from("company_profile").select("company_name,legal_name,address,phone,email,tax_number").eq("id",1).maybeSingle()
+ ]);
  if(itemError)return NextResponse.json({error:"Invoice details unavailable"},{status:500});
  const customer=Array.isArray(invoice.customers)?invoice.customers[0]:invoice.customers;
  const warehouse=Array.isArray(invoice.warehouses)?invoice.warehouses[0]:invoice.warehouses;
  const balance=Number(invoice.subtotal)-Number(invoice.paid_amount);
- const bytes=makePdf(invoice,customer,warehouse,items??[],balance);
+ const bytes=makePdf(invoice,customer,warehouse,items??[],balance,companyProfile);
  return new NextResponse(bytes,{headers:{"Content-Type":"application/pdf","Content-Disposition":`attachment; filename="${clean(invoice.invoice_number).replace(/ /g,"-")}.pdf"`,"Cache-Control":"private, no-store"}});
 }

@@ -1,22 +1,12 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import type { ReactNode } from "react";
-import { Geist, Geist_Mono, Roboto } from "next/font/google";
+import { Roboto } from "next/font/google";
 import "./globals.css";
 import MasterDataNavigationShell from "@/components/layout/master-data-navigation-shell";
 import MasterDataLoading from "@/components/layout/master-data-loading";
 import ActionFeedback from "@/components/feedback/action-feedback";
 import BackLinkStyler from "@/components/layout/back-link-styler";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
 
 const roboto = Roboto({
   variable: "--font-roboto",
@@ -38,7 +28,7 @@ export default function RootLayout({
   return (
     <html
       lang="id"
-      className={`${geistSans.variable} ${geistMono.variable} ${roboto.variable} min-h-full antialiased`}
+      className={`${roboto.variable} min-h-full antialiased`}
     >
       <body className="min-h-screen w-full">
         <Suspense fallback={<MasterDataLoading />}>

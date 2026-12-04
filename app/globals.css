@@ -4192,3 +4192,15 @@ html body:not(:has(.login-ambient)) main .hexa-sales-status-badge {
   line-height: 1.25 !important;
   font-weight: 600 !important;
 }
+
+
+/* Invoice payment submit button: retain solid white label in enabled and disabled states. */
+html body:not(:has(.login-ambient)) main .hexa-invoice-payment-submit,
+html body:not(:has(.login-ambient)) main .hexa-invoice-payment-submit *,
+html body:not(:has(.login-ambient)) main .hexa-invoice-payment-submit:disabled,
+html body:not(:has(.login-ambient)) main .hexa-invoice-payment-submit:disabled * {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  opacity: 1 !important;
+  background-color: #071D36 !important;
+}

@@ -1,10 +1,10 @@
 
-import Link from "next/link";
 import { redirect } from "next/navigation";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import { createClient } from "@/lib/supabase/server";
 import UserForm from "./user-form";
+import ProductBackButton from "@/app/products/product-back-button";
 
 export default function NewUserPage() {
   return (
@@ -46,16 +46,14 @@ async function NewUserContent() {
 
   return (
     <main className="w-full max-w-none space-y-6 p-6">
-      <div>
-        <Link href="/users" className="text-sm text-blue-600">
-          ← Kembali ke User Management
-        </Link>
-
-        <h1 className="mt-4 text-2xl font-bold">Tambah User</h1>
-
-        <p className="text-sm text-gray-500">
-          Buat akun pengguna baru dan tentukan role aksesnya.
-        </p>
+      <div className="space-y-3">
+        <ProductBackButton href="/users" label="Kembali ke User Management" />
+        <div>
+          <h1 className="text-2xl font-bold">Tambah User</h1>
+          <p className="text-sm text-gray-500">
+            Buat akun pengguna baru dan tentukan role aksesnya.
+          </p>
+        </div>
       </div>
 
       <UserForm roles={roles || []} />

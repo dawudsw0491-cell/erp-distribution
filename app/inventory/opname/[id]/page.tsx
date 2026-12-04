@@ -691,12 +691,11 @@ async function StockOpnameDetailContent({
 
           {/* HEADER */}
           <header>
-            <div className="flex flex-wrap items-center gap-3">
+            <div className="mb-3 flex flex-wrap items-center gap-3">
               <ProductBackButton href="/inventory/opname" label="Kembali ke Daftar Stock Opname" />
-              <span className="text-sm font-medium text-slate-600">Detail Stock Opname</span>
             </div>
 
-            <div className="mt-3 flex flex-wrap items-start justify-between gap-4">
+            <div className="flex flex-wrap items-start justify-between gap-4">
               <div>
                 <h1 className="hexa-page-title hexa-page-title-deep text-2xl font-bold text-slate-900">
                   {session.opname_number}
@@ -731,17 +730,17 @@ async function StockOpnameDetailContent({
           )}
 
           {/* SUMMARY */}
-          <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-            <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-              <p className="text-sm text-slate-500">
+          <section id="stock-opname-detail-metric-cards" className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            <div className="hexa-stock-opname-detail-metric-card rounded-xl border p-5 shadow-sm">
+              <p className="hexa-stock-opname-detail-metric-label text-sm">
                 Total Item Snapshot
               </p>
 
-              <p className="mt-2 text-2xl font-bold text-slate-900">
+              <p className="hexa-stock-opname-detail-metric-value mt-2 text-2xl font-bold">
                 {numberFormat(items.length)}
               </p>
 
-              <p className="mt-1 text-xs text-slate-500">
+              <p className="hexa-stock-opname-detail-metric-description mt-1 text-xs">
                 Kombinasi produk dan status stok
               </p>
             </div>
@@ -765,7 +764,7 @@ async function StockOpnameDetailContent({
                 Item Sudah Dihitung
               </p>
 
-              <p className="mt-2 text-2xl font-bold text-blue-700">
+              <p className="hexa-stock-opname-detail-metric-value mt-2 text-2xl font-bold">
                 {numberFormat(countedItemCount)}
               </p>
 
@@ -780,7 +779,7 @@ async function StockOpnameDetailContent({
               </p>
 
               <p
-                className={`mt-2 text-2xl font-bold ${varianceClass(
+                className={`hexa-stock-opname-detail-metric-value mt-2 text-2xl font-bold ${varianceClass(
                   totalVariance
                 )}`}
               >
@@ -951,7 +950,7 @@ async function StockOpnameDetailContent({
           )}
 
           {/* COUNTING DETAILS */}
-          <section className="space-y-5">
+          <section className="space-y-5 rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
             <div>
               <h2 className="text-lg font-semibold text-slate-900">
                 Detail Item Penghitungan

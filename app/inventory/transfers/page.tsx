@@ -850,7 +850,7 @@ async function StockTransferContent({
                         "Status Stok",
                         "Status Transfer",
                         "Tanggal",
-                        "Tindakan",
+                        "Proses",
                       ].map((heading) => (
                         <th
                           key={heading}

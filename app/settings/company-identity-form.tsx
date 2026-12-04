@@ -36,6 +36,7 @@ export default function CompanyIdentityForm({ profile }: { profile: CompanyProfi
                 <img src={profile.logo_url} alt="Logo usaha saat ini" className="h-12 max-w-32 object-contain" />
                 <button
                   type="submit"
+                  formNoValidate
                   name="remove_logo"
                   value="true"
                   aria-label="Hapus logo usaha"

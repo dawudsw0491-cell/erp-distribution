@@ -3777,3 +3777,73 @@ html body:not(:has(.login-ambient)) main .hexa-stock-pagination-next.is-active .
   color: #FFFFFF !important;
   -webkit-text-fill-color: #FFFFFF !important;
 }
+
+
+/* Stock Transfer page: align cards and actions with the solid navy ERP pattern. */
+html body:not(:has(.login-ambient)) main #stock-transfer-metric-cards > .hexa-stock-transfer-metric-card {
+  background: #071D36 !important;
+  background-color: #071D36 !important;
+  background-image: none !important;
+  border: 1px solid #071D36 !important;
+  color: #FFFFFF !important;
+}
+html body:not(:has(.login-ambient)) main #stock-transfer-metric-cards > .hexa-stock-transfer-metric-card > .hexa-stock-transfer-metric-label,
+html body:not(:has(.login-ambient)) main #stock-transfer-metric-cards > .hexa-stock-transfer-metric-card > .hexa-stock-transfer-metric-value,
+html body:not(:has(.login-ambient)) main #stock-transfer-metric-cards > .hexa-stock-transfer-metric-card > .hexa-stock-transfer-metric-description {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  opacity: 1 !important;
+  background: transparent !important;
+  background-color: transparent !important;
+}
+html body:not(:has(.login-ambient)) main .hexa-stock-transfer-primary-action {
+  background: #071D36 !important;
+  background-color: #071D36 !important;
+  border-color: #071D36 !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  box-shadow: 0 4px 10px rgba(7,29,54,.16) !important;
+}
+html body:not(:has(.login-ambient)) main .hexa-stock-transfer-primary-action:hover {
+  background: #102B49 !important;
+  background-color: #102B49 !important;
+}
+html body:not(:has(.login-ambient)) main .hexa-stock-transfer-process-action {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}
+html body:not(:has(.login-ambient)) main .stock-transfer-filter-panel .hexa-list-search-toolbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(260px, 1fr);
+  align-items: end;
+  gap: 1rem 1.5rem;
+}
+html body:not(:has(.login-ambient)) main .stock-transfer-filter-panel .hexa-list-search-filters {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(180px, 1fr));
+  gap: .85rem 1rem;
+  align-items: end;
+}
+html body:not(:has(.login-ambient)) main .stock-transfer-filter-panel .hexa-list-filter-control {
+  min-width: 0;
+}
+html body:not(:has(.login-ambient)) main .stock-transfer-filter-panel .hexa-search-control {
+  min-width: 0;
+  width: 100%;
+}
+html body:not(:has(.login-ambient)) main .stock-transfer-filter-panel .hexa-search-input-wrap {
+  width: 100%;
+}
+@media (max-width: 900px) {
+  html body:not(:has(.login-ambient)) main .stock-transfer-filter-panel .hexa-list-search-toolbar {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  html body:not(:has(.login-ambient)) main .stock-transfer-filter-panel .hexa-list-search-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 560px) {
+  html body:not(:has(.login-ambient)) main .stock-transfer-filter-panel .hexa-list-search-filters {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

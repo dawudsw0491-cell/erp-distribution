@@ -4,6 +4,7 @@ import { connection } from "next/server";
 
 import ErpSidebar from "@/components/layout/erp-sidebar";
 import { getAuthorizationContext } from "@/lib/auth/authorization";
+import CompanyIdentityForm from "./company-identity-form";
 
 type SettingItem = {
   title: string;
@@ -42,8 +43,9 @@ function SettingCard({
   );
 }
 
-export default async function SettingsPage() {
+export default async function SettingsPage({ searchParams }: { searchParams: Promise<{ saved?: string; error?: string }> }) {
   await connection();
+  const notice = await searchParams;
 
   const [
     usersAccess,
@@ -62,7 +64,9 @@ export default async function SettingsPage() {
     redirect("/login");
   }
 
-  const availableItems: SettingItem[] = [];
+  const { data: companyProfile } = usersAccess.authorized
+    ? await usersAccess.supabase.from("company_profile").select("company_name,legal_name,logo_url,address,phone,email,website,tax_number").eq("id", 1).maybeSingle()
+    : { data: null };\n\n  const availableItems: SettingItem[] = [];
 
   if (usersAccess.authorized) {
     availableItems.push({
@@ -129,7 +133,7 @@ export default async function SettingsPage() {
             </p>
           </header>
 
-          <section className="settings-admin-section">
+          {usersAccess.authorized && (\n            <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">\n              <div className="mb-5">\n                <h2 className="font-semibold text-slate-900">Identitas Usaha</h2>\n                <p className="mt-1 text-sm leading-6 text-slate-600">Kelola identitas penerbit invoice dan dokumen usaha. Perubahan nama dan informasi usaha digunakan pada tampilan invoice cetak.</p>\n              </div>\n              {notice.saved === "company_profile" && <p className="mb-4 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-sm text-emerald-800">Identitas usaha berhasil disimpan.</p>}\n              {notice.error && <p className="mb-4 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">Identitas usaha gagal disimpan ({notice.error}). Periksa data dan izin akses.</p>}\n              <CompanyIdentityForm profile={companyProfile} />\n            </section>\n          )}\n\n          <section className="settings-admin-section">
             <div className="mb-4">
               <h2 className="font-semibold text-slate-900">Administrasi yang tersedia</h2>
               <p className="mt-1 text-sm text-slate-500">

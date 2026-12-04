@@ -111,7 +111,10 @@ export async function GET(_request:NextRequest,{params}:{params:Promise<{id:stri
  if(!profile||!authorized)return NextResponse.json({error:"Forbidden"},{status:403});
  const {data:invoice,error}=await supabase.from("sales_invoices").select("*,customers(customer_code,customer_name,phone,email,address,tax_number),warehouses(warehouse_name)").eq("id",id).maybeSingle();
  if(error||!invoice)return NextResponse.json({error:"Invoice not found"},{status:404});
- const {data:items,error:itemError}=await supabase.from("sales_invoice_items").select("*").eq("invoice_id",id).order("created_at");
+ const [{data:items,error:itemError},{data:companyProfile}]=await Promise.all([
+  supabase.from("sales_invoice_items").select("*").eq("invoice_id",id).order("created_at"),
+  supabase.from("company_profile").select("company_name,legal_name,address,phone,email,tax_number").eq("id",1).maybeSingle()
+ ]);
  if(itemError)return NextResponse.json({error:"Invoice details unavailable"},{status:500});
  const customer=Array.isArray(invoice.customers)?invoice.customers[0]:invoice.customers;
  const warehouse=Array.isArray(invoice.warehouses)?invoice.warehouses[0]:invoice.warehouses;

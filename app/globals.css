@@ -4013,184 +4013,56 @@ html body:not(:has(.login-ambient)) main #stock-transfer-history-table .hexa-sto
   font-weight: inherit !important;
 }
 
-
-/* STOCK OPNAME — shared solid navy metric-card treatment. */
-html body:not(:has(.login-ambient)) main #stock-opname-metric-cards > .hexa-stock-opname-metric-card,
-html body:not(:has(.login-ambient)) main #stock-opname-detail-metric-cards > .hexa-stock-opname-detail-metric-card {
-  background: #071D36 !important;
-  background-color: #071D36 !important;
-  background-image: none !important;
-  border: 1px solid #071D36 !important;
-  color: #FFFFFF !important;
-}
-html body:not(:has(.login-ambient)) main #stock-opname-metric-cards .hexa-stock-opname-metric-label,
-html body:not(:has(.login-ambient)) main #stock-opname-metric-cards .hexa-stock-opname-metric-value,
-html body:not(:has(.login-ambient)) main #stock-opname-metric-cards .hexa-stock-opname-metric-description,
-html body:not(:has(.login-ambient)) main #stock-opname-detail-metric-cards .hexa-stock-opname-detail-metric-label,
-html body:not(:has(.login-ambient)) main #stock-opname-detail-metric-cards .hexa-stock-opname-detail-metric-value,
-html body:not(:has(.login-ambient)) main #stock-opname-detail-metric-cards .hexa-stock-opname-detail-metric-description {
-  color: #FFFFFF !important;
-  -webkit-text-fill-color: #FFFFFF !important;
-  opacity: 1 !important;
-  background: transparent !important;
-  background-color: transparent !important;
-}
-html body:not(:has(.login-ambient)) main .hexa-stock-opname-primary-action,
-html body:not(:has(.login-ambient)) main .hexa-stock-opname-detail-action {
-  background: #071D36 !important;
-  background-color: #071D36 !important;
-  border: 1px solid #071D36 !important;
-  color: #FFFFFF !important;
-  -webkit-text-fill-color: #FFFFFF !important;
-}
-html body:not(:has(.login-ambient)) main .hexa-stock-opname-primary-action:hover,
-html body:not(:has(.login-ambient)) main .hexa-stock-opname-detail-action:hover {
-  background: #102B49 !important;
-  background-color: #102B49 !important;
-  border-color: #102B49 !important;
-  color: #FFFFFF !important;
-  -webkit-text-fill-color: #FFFFFF !important;
-}
-html body:not(:has(.login-ambient)) main .stock-opname-session-table th,
-html body:not(:has(.login-ambient)) main .stock-opname-session-table td {
-  text-align: center !important;
-  vertical-align: middle !important;
-  white-space: normal !important;
-}
-html body:not(:has(.login-ambient)) main .stock-opname-session-table td {
-  overflow-wrap: anywhere;
-  word-break: normal;
-}
-html body:not(:has(.login-ambient)) main .stock-opname-session-table td p {
-  white-space: normal !important;
-  overflow-wrap: anywhere;
-  word-break: normal;
-}
-html body:not(:has(.login-ambient)) main .stock-opname-session-table .hexa-stock-opname-detail-action {
-  white-space: nowrap !important;
-}
-html body:not(:has(.login-ambient)) main #stock-opname-detail-metric-cards .hexa-stock-opname-detail-metric-value {
-  font-variant-numeric: tabular-nums;
-}
-html body:not(:has(.login-ambient)) main .stock-opname-counting-details {
-  padding: 20px !important;
-}
-
-/* Stock Opname final visual override: opaque navy cards and readable creator/action text. */
-html body:not(:has(.login-ambient)) main #stock-opname-metric-cards > .hexa-stock-opname-metric-card,
-html body:not(:has(.login-ambient)) main #stock-opname-detail-metric-cards > .hexa-stock-opname-detail-metric-card {
-  background: #071D36 !important;
-  background-color: #071D36 !important;
-  background-image: none !important;
-  border-color: #071D36 !important;
-  color: #FFFFFF !important;
-}
-html body:not(:has(.login-ambient)) main #stock-opname-metric-cards > .hexa-stock-opname-metric-card *,
-html body:not(:has(.login-ambient)) main #stock-opname-detail-metric-cards > .hexa-stock-opname-detail-metric-card * {
-  color: #FFFFFF !important;
-  -webkit-text-fill-color: #FFFFFF !important;
-  opacity: 1 !important;
-  background-color: transparent !important;
-}
-html body:not(:has(.login-ambient)) main #stock-opname-metric-cards > .hexa-stock-opname-metric-card,
-html body:not(:has(.login-ambient)) main #stock-opname-detail-metric-cards > .hexa-stock-opname-detail-metric-card {
-  box-shadow: none !important;
-}
-html body:not(:has(.login-ambient)) main .stock-opname-session-table .hexa-stock-opname-detail-action,
-html body:not(:has(.login-ambient)) main .stock-opname-session-table .hexa-stock-opname-detail-action * {
-  background: #071D36 !important;
-  background-color: #071D36 !important;
-  border-color: #071D36 !important;
-  color: #FFFFFF !important;
-  -webkit-text-fill-color: #FFFFFF !important;
-  opacity: 1 !important;
-}
-html body:not(:has(.login-ambient)) main .stock-opname-session-table .hexa-stock-opname-detail-action:hover {
-  background: #102B49 !important;
-  background-color: #102B49 !important;
-}
-html body:not(:has(.login-ambient)) main .stock-opname-session-table .stock-opname-created-by-cell {
-  white-space: normal !important;
-  overflow-wrap: anywhere !important;
-  word-break: break-word !important;
-  max-width: 180px;
-}
-
-/* Stock Opname summary cards: mirror the separated Stock Transfer card treatment. */
+/* Stock Opname summary cards — separated, transparent surfaces. */
 html body:not(:has(.login-ambient)) main #stock-opname-metric-cards,
 html body:not(:has(.login-ambient)) main #stock-opname-detail-metric-cards {
   display: grid !important;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 16px !important;
-}
-html body:not(:has(.login-ambient)) main #stock-opname-metric-cards > .hexa-stock-opname-metric-card,
-html body:not(:has(.login-ambient)) main #stock-opname-detail-metric-cards > .hexa-stock-opname-detail-metric-card {
-  border-radius: 12px !important;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08) !important;
-  margin: 0 !important;
-}
-
-
-/* Stock Opname metric gutters use the same navy surface as the cards. */
-html body:not(:has(.login-ambient)) main #stock-opname-metric-cards,
-html body:not(:has(.login-ambient)) main #stock-opname-detail-metric-cards {
-  background: #071D36 !important;
-  background-color: #071D36 !important;
-  border-radius: 12px !important;
-  overflow: hidden !important;
-}
-/* Cancelled status badge: solid red while retaining the existing label. */
-html body:not(:has(.login-ambient)) main #stock-opname-session-table .bg-red-600,
-html body:not(:has(.login-ambient)) main #stock-opname-session-table .bg-red-600 * {
-  background-color: #DC2626 !important;
-  color: #FFFFFF !important;
-  -webkit-text-fill-color: #FFFFFF !important;
-}
-/* Buka Detail: force white text independently of inherited link styles. */
-html body:not(:has(.login-ambient)) main #stock-opname-session-table a.hexa-stock-opname-detail-action,
-html body:not(:has(.login-ambient)) main #stock-opname-session-table a.hexa-stock-opname-detail-action:link,
-html body:not(:has(.login-ambient)) main #stock-opname-session-table a.hexa-stock-opname-detail-action:visited,
-html body:not(:has(.login-ambient)) main #stock-opname-session-table a.hexa-stock-opname-detail-action:hover,
-html body:not(:has(.login-ambient)) main #stock-opname-session-table a.hexa-stock-opname-detail-action:focus {
-  color: #FFFFFF !important;
-  -webkit-text-fill-color: #FFFFFF !important;
-  opacity: 1 !important;
-}
-
-
-/* Stock Opname summary cards: separated transparent cards, consistent with ERP metric-card layout. */
-html body:not(:has(.login-ambient)) main #stock-opname-metric-cards,
-html body:not(:has(.login-ambient)) main #stock-opname-detail-metric-cards {
-  display: grid !important;
-  gap: 16px !important;
+  padding: 0 !important;
   background: transparent !important;
   background-color: transparent !important;
   border: 0 !important;
-  border-radius: 0 !important;
+  box-shadow: none !important;
   overflow: visible !important;
 }
 html body:not(:has(.login-ambient)) main #stock-opname-metric-cards > .hexa-stock-opname-metric-card,
 html body:not(:has(.login-ambient)) main #stock-opname-detail-metric-cards > .hexa-stock-opname-detail-metric-card {
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 20px !important;
   background: transparent !important;
   background-color: transparent !important;
   background-image: none !important;
   border: 1px solid #D9E2EC !important;
   border-radius: 12px !important;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06) !important;
-  margin: 0 !important;
+  box-shadow: none !important;
   color: #0F172A !important;
 }
-html body:not(:has(.login-ambient)) main #stock-opname-metric-cards > .hexa-stock-opname-metric-card .hexa-stock-opname-metric-label,
-html body:not(:has(.login-ambient)) main #stock-opname-detail-metric-cards > .hexa-stock-opname-detail-metric-card .hexa-stock-opname-detail-metric-label {
+html body:not(:has(.login-ambient)) main #stock-opname-metric-cards .hexa-stock-opname-metric-label,
+html body:not(:has(.login-ambient)) main #stock-opname-detail-metric-cards .hexa-stock-opname-detail-metric-label {
   color: #334155 !important;
   -webkit-text-fill-color: #334155 !important;
 }
-html body:not(:has(.login-ambient)) main #stock-opname-metric-cards > .hexa-stock-opname-metric-card .hexa-stock-opname-metric-value,
-html body:not(:has(.login-ambient)) main #stock-opname-detail-metric-cards > .hexa-stock-opname-detail-metric-card .hexa-stock-opname-detail-metric-value {
-  color: #071D36 !important;
-  -webkit-text-fill-color: #071D36 !important;
+html body:not(:has(.login-ambient)) main #stock-opname-metric-cards .hexa-stock-opname-metric-value,
+html body:not(:has(.login-ambient)) main #stock-opname-detail-metric-cards .hexa-stock-opname-detail-metric-value {
+  color: #0F172A !important;
+  -webkit-text-fill-color: #0F172A !important;
 }
-html body:not(:has(.login-ambient)) main #stock-opname-metric-cards > .hexa-stock-opname-metric-card .hexa-stock-opname-metric-description,
-html body:not(:has(.login-ambient)) main #stock-opname-detail-metric-cards > .hexa-stock-opname-detail-metric-card .hexa-stock-opname-detail-metric-description {
+html body:not(:has(.login-ambient)) main #stock-opname-metric-cards .hexa-stock-opname-metric-description,
+html body:not(:has(.login-ambient)) main #stock-opname-detail-metric-cards .hexa-stock-opname-detail-metric-description {
   color: #64748B !important;
   -webkit-text-fill-color: #64748B !important;
+}
+@media (max-width: 1279px) {
+  html body:not(:has(.login-ambient)) main #stock-opname-metric-cards,
+  html body:not(:has(.login-ambient)) main #stock-opname-detail-metric-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+@media (max-width: 639px) {
+  html body:not(:has(.login-ambient)) main #stock-opname-metric-cards,
+  html body:not(:has(.login-ambient)) main #stock-opname-detail-metric-cards {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
 }

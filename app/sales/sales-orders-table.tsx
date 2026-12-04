@@ -21,13 +21,13 @@ const statusLabels: Record<string, string> = {
   returned: "Diretur",
 };
 const statusStyles: Record<string, string> = {
-  draft: "text-slate-600",
-  confirmed: "text-blue-700",
-  partially_delivered: "text-amber-700",
-  delivered: "text-emerald-700",
-  cancelled: "text-red-700",
-  partially_returned: "text-orange-700",
-  returned: "text-violet-700",
+  draft: "border-slate-600 bg-slate-600 text-white",
+  confirmed: "border-blue-600 bg-blue-600 text-white",
+  partially_delivered: "border-amber-600 bg-amber-600 text-white",
+  delivered: "border-emerald-600 bg-emerald-600 text-white",
+  cancelled: "border-red-600 bg-red-600 text-white",
+  partially_returned: "border-orange-600 bg-orange-600 text-white",
+  returned: "border-violet-600 bg-violet-600 text-white",
 };
 const money = (value: number | string | null) =>
   new Intl.NumberFormat("id-ID", { style: "currency", currency: "IDR", maximumFractionDigits: 0 }).format(Number(value ?? 0));
@@ -61,7 +61,7 @@ export default function SalesOrdersTable({ rows }: { rows: SalesRow[] }) {
               <td className="border-b border-slate-200 px-5 py-4 text-right whitespace-nowrap font-medium tabular-nums text-slate-900">{money(row.total)}</td>
               <td className="border-b border-slate-200 px-5 py-4 text-slate-700">{row.payment}</td>
               <td className="border-b border-slate-200 px-5 py-4 text-center">
-                <span className={`whitespace-nowrap font-semibold ${statusStyles[row.status] ?? "text-slate-700"}`}>{statusLabels[row.status] ?? row.status}</span>
+                <span data-sales-status={row.status} className={`hexa-sales-status-badge inline-flex items-center justify-center whitespace-nowrap rounded-md border px-3 py-1 text-xs font-semibold ${statusStyles[row.status] ?? "border-slate-600 bg-slate-600 text-white"}`}>{statusLabels[row.status] ?? row.status}</span>
               </td>
             </tr>
           ))}

@@ -12,12 +12,16 @@ const getCompanyLogoPath = (logoUrl: string | null): string | null => {
 
   try {
     const url = new URL(logoUrl);
+    const configuredUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+    if (!configuredUrl || url.origin !== new URL(configuredUrl).origin) return null;
+
     const marker = "/storage/v1/object/public/company-logos/";
     const markerIndex = url.pathname.indexOf(marker);
     if (markerIndex < 0) return null;
 
     const path = url.pathname.slice(markerIndex + marker.length);
-    return path ? decodeURIComponent(path) : null;
+    const decodedPath = path ? decodeURIComponent(path) : "";
+    return decodedPath.startsWith("company/") ? decodedPath : null;
   } catch {
     return null;
   }

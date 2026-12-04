@@ -103,7 +103,7 @@ export default async function MasterDataPage() {
             </p>
           </header>
 
-          <section className="space-y-4">
+          <section className="space-y-4 rounded-xl border border-slate-200 bg-white p-5 shadow-sm md:p-6">
             <div>
               <h2 className="text-lg font-semibold text-slate-900">
                 Area Kerja Master Data

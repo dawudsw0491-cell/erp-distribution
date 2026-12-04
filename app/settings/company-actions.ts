@@ -19,16 +19,53 @@ export async function saveCompanyProfileAction(form: FormData): Promise<never> {
   const validUrl = (input: string) => !input || /^https?:\/\//i.test(input);
   const validEmail = (input: string) => !input || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input);
 
+  const { supabase, user, profile, authorized } = await getAuthorizationContext("users.manage");
+  if (!user) redirect("/login");
+  if (!profile || !authorized) redirect("/settings?error=permission_denied");
+
+  if (form.get("remove_logo") === "true") {
+    const { data: currentLogo, error: readLogoError } = await supabase
+      .from("company_profile")
+      .select("logo_url")
+      .eq("id", 1)
+      .maybeSingle();
+
+    if (readLogoError) {
+      console.error("Read company logo failed", readLogoError);
+      redirect("/settings?error=company_logo_remove_failed");
+    }
+
+    const { error: updateLogoError } = await supabase
+      .from("company_profile")
+      .update({ logo_url: null, updated_by: user.id, updated_at: new Date().toISOString() })
+      .eq("id", 1);
+
+    if (updateLogoError) {
+      console.error("Remove company logo failed", updateLogoError);
+      redirect("/settings?error=company_logo_remove_failed");
+    }
+
+    if (currentLogo?.logo_url) {
+      const marker = "/storage/v1/object/public/company-logos/";
+      const oldPath = currentLogo.logo_url.split(marker)[1];
+      if (oldPath) {
+        const { error: cleanupError } = await supabase.storage.from("company-logos").remove([decodeURIComponent(oldPath)]);
+        if (cleanupError) console.error("Removed company logo storage cleanup failed", cleanupError);
+      }
+    }
+
+    revalidatePath("/settings");
+    revalidatePath("/sales/invoices");
+    revalidatePath("/sales");
+    redirect("/settings?saved=company_logo_removed");
+  }
+
   if (
     !companyName || companyName.length > 160 || legalName.length > 200 ||
     address.length > 2000 || phone.length > 40 || email.length > 160 ||
     website.length > 200 || taxNumber.length > 80 ||
     !validUrl(website) || !validEmail(email)
   ) redirect("/settings?error=invalid_company_profile");
-
-  const { supabase, user, profile, authorized } = await getAuthorizationContext("users.manage");
-  if (!user) redirect("/login");
-  if (!profile || !authorized) redirect("/settings?error=permission_denied");
 
   let logoUrl: string | null | undefined;
   if (logoFile instanceof File && logoFile.size > 0) {

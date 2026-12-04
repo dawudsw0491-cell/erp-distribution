@@ -4271,7 +4271,7 @@ html {
 
 body,
 body * {
-  font-family: inherit;
+  font-family: var(--font-roboto), Roboto, Arial, sans-serif !important;
 }
 
 /* Typography hierarchy requested for the ERP shell and module content. */

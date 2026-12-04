@@ -32,8 +32,8 @@ export default function CompanyIdentityForm({ profile }: { profile: CompanyProfi
           <p className="mt-1 text-xs text-slate-500">Format PNG, JPG/JPEG, atau WebP. Maksimal 5 MB. Logo ditampilkan secara proporsional.</p>
           {profile?.logo_url && (
             <div className="mt-3 flex items-center">
-              <div className="relative inline-flex rounded-md border border-slate-200 bg-slate-50 p-2">
-                <img src={profile.logo_url} alt="Logo usaha saat ini" className="h-16 max-w-40 object-contain" />
+              <div className="relative inline-flex rounded border border-slate-200 bg-slate-50 p-1">
+                <img src={profile.logo_url} alt="Logo usaha saat ini" className="h-12 max-w-32 object-contain" />
                 <button
                   type="submit"
                   name="remove_logo"

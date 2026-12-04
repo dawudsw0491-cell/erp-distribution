@@ -238,59 +238,59 @@ async function StockOpnameContent({
             </div>
           )}
 
-          <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-5">
-            <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-              <p className="text-sm text-slate-500">Total Sesi</p>
-              <p className="mt-2 text-2xl font-bold text-slate-900">
+          <section id="stock-opname-metric-cards" className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-5">
+            <div className="hexa-stock-opname-metric-card rounded-xl border p-5 shadow-sm">
+              <p className="hexa-stock-opname-metric-label text-sm">Total Sesi</p>
+              <p className="hexa-stock-opname-metric-value mt-2 text-2xl font-bold">
                 {sessions.length.toLocaleString("id-ID")}
               </p>
-              <p className="mt-1 text-xs text-slate-500">
+              <p className="hexa-stock-opname-metric-description mt-1 text-xs">
                 Maksimal 500 sesi terbaru
               </p>
             </div>
 
-            <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-              <p className="text-sm text-slate-500">Draft</p>
-              <p className="mt-2 text-2xl font-bold text-slate-700">
+            <div className="hexa-stock-opname-metric-card rounded-xl border p-5 shadow-sm">
+              <p className="hexa-stock-opname-metric-label text-sm">Draft</p>
+              <p className="hexa-stock-opname-metric-value mt-2 text-2xl font-bold">
                 {draftCount.toLocaleString("id-ID")}
               </p>
-              <p className="mt-1 text-xs text-slate-500">
+              <p className="hexa-stock-opname-metric-description mt-1 text-xs">
                 Belum dimulai
               </p>
             </div>
 
-            <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-              <p className="text-sm text-slate-500">Penghitungan</p>
-              <p className="mt-2 text-2xl font-bold text-blue-700">
+            <div className="hexa-stock-opname-metric-card rounded-xl border p-5 shadow-sm">
+              <p className="hexa-stock-opname-metric-label text-sm">Penghitungan</p>
+              <p className="hexa-stock-opname-metric-value mt-2 text-2xl font-bold">
                 {countingCount.toLocaleString("id-ID")}
               </p>
-              <p className="mt-1 text-xs text-slate-500">
+              <p className="hexa-stock-opname-metric-description mt-1 text-xs">
                 Proses pencatatan fisik
               </p>
             </div>
 
-            <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-              <p className="text-sm text-slate-500">Menunggu Review</p>
-              <p className="mt-2 text-2xl font-bold text-amber-700">
+            <div className="hexa-stock-opname-metric-card rounded-xl border p-5 shadow-sm">
+              <p className="hexa-stock-opname-metric-label text-sm">Menunggu Review</p>
+              <p className="hexa-stock-opname-metric-value mt-2 text-2xl font-bold">
                 {reviewCount.toLocaleString("id-ID")}
               </p>
-              <p className="mt-1 text-xs text-slate-500">
+              <p className="hexa-stock-opname-metric-description mt-1 text-xs">
                 Menunggu persetujuan
               </p>
             </div>
 
-            <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-              <p className="text-sm text-slate-500">Selesai Posting</p>
-              <p className="mt-2 text-2xl font-bold text-emerald-700">
+            <div className="hexa-stock-opname-metric-card rounded-xl border p-5 shadow-sm">
+              <p className="hexa-stock-opname-metric-label text-sm">Selesai Posting</p>
+              <p className="hexa-stock-opname-metric-value mt-2 text-2xl font-bold">
                 {postedCount.toLocaleString("id-ID")}
               </p>
-              <p className="mt-1 text-xs text-slate-500">
+              <p className="hexa-stock-opname-metric-description mt-1 text-xs">
                 {approvedCount.toLocaleString("id-ID")} sesi approved
               </p>
             </div>
           </section>
 
-          <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+          <section className="hexa-stock-opname-metric-card rounded-xl border p-5 shadow-sm">
             <h2 className="text-lg font-semibold text-slate-900">
               Buat Sesi Stock Opname
             </h2>
@@ -357,7 +357,7 @@ async function StockOpnameContent({
                 <div className="md:col-span-2">
                   <button
                     type="submit"
-                    className="rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-700"
+                    className="hexa-stock-opname-primary-action rounded-lg px-5 py-2.5 text-sm font-semibold"
                   >
                     Buat Sesi Stock Opname
                   </button>
@@ -387,21 +387,21 @@ async function StockOpnameContent({
               </div>
             ) : (
               <div className="overflow-x-auto">
-                <table className="w-full min-w-[1050px] text-sm">
+                <table className="w-full min-w-[1050px] text-sm stock-opname-session-table">
                   <thead className="bg-slate-50 text-slate-700">
                     <tr>
                       {[
                         "Nomor Opname",
                         "Gudang",
                         "Status",
-                        "Pembuat",
+                        "Dibuat Oleh",
                         "Tanggal Dibuat",
                         "Snapshot",
                         "Detail",
                       ].map((heading) => (
                         <th
                           key={heading}
-                          className="whitespace-nowrap px-4 py-4 text-left font-semibold"
+                          className="px-4 py-4 text-center font-semibold align-middle"
                         >
                           {heading}
                         </th>
@@ -420,22 +420,22 @@ async function StockOpnameContent({
                           key={session.id}
                           className="hover:bg-blue-50/40"
                         >
-                          <td className="whitespace-nowrap px-4 py-4">
+                          <td className="px-4 py-4 text-center align-middle">
                             <p className="font-semibold text-slate-900">
                               {session.opname_number}
                             </p>
                             {session.notes && (
-                              <p className="mt-1 max-w-xs truncate text-xs text-slate-500">
+                              <p className="mt-1 max-w-xs whitespace-normal break-words text-xs text-slate-500">
                                 {session.notes}
                               </p>
                             )}
                           </td>
 
-                          <td className="px-4 py-4">
+                          <td className="px-4 py-4 text-center align-middle">
                             <p className="font-medium text-slate-800">
                               {warehouse?.warehouse_name ?? "Gudang tidak ditemukan"}
                             </p>
-                            <p className="mt-1 text-xs text-slate-500">
+                            <p className="hexa-stock-opname-metric-description mt-1 text-xs">
                               {warehouse?.warehouse_code ?? "-"}
                             </p>
                           </td>
@@ -452,7 +452,7 @@ async function StockOpnameContent({
                             </span>
                           </td>
 
-                          <td className="whitespace-nowrap px-4 py-4 text-slate-600">
+                          <td className="px-4 py-4 text-center align-middle text-slate-600">
                             {shortId(session.created_by)}
                           </td>
 
@@ -467,7 +467,7 @@ async function StockOpnameContent({
                           <td className="px-4 py-4">
                             <Link
                               href={`/inventory/opname/${session.id}`}
-                              className="inline-flex whitespace-nowrap rounded-lg bg-blue-600 px-3 py-2 text-xs font-semibold text-white hover:bg-blue-700"
+                              className="hexa-stock-opname-detail-action inline-flex whitespace-nowrap rounded-md bg-blue-600 px-3 py-2 text-xs font-semibold text-white hover:bg-blue-700"
                             >
                               Buka Detail
                             </Link>

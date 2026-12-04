@@ -22,7 +22,7 @@ function SettingCard({
       href={item.href}
       className="group flex min-h-[112px] items-start justify-between gap-3 rounded-lg border border-slate-200 bg-white p-4 shadow-sm transition hover:border-blue-300 hover:shadow-md"
     >
-      <div className="flex items-start justify-between gap-4">
+      <div className="min-w-0">
         <div>
           <h2 className="font-semibold text-slate-900 group-hover:text-blue-700">
             {item.title}
@@ -85,7 +85,6 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
       title: "Gudang",
       description: "Kelola gudang dan lokasi operasional.",
       href: "/warehouses",
-      permissionLabel: "master.view",
     });
   }
 

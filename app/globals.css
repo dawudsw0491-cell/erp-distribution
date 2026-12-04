@@ -4128,3 +4128,30 @@ html body:not(:has(.login-ambient)) main #stock-opname-detail-metric-cards > .he
   box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08) !important;
   margin: 0 !important;
 }
+
+
+/* Stock Opname metric gutters use the same navy surface as the cards. */
+html body:not(:has(.login-ambient)) main #stock-opname-metric-cards,
+html body:not(:has(.login-ambient)) main #stock-opname-detail-metric-cards {
+  background: #071D36 !important;
+  background-color: #071D36 !important;
+  border-radius: 12px !important;
+  overflow: hidden !important;
+}
+/* Cancelled status badge: solid red while retaining the existing label. */
+html body:not(:has(.login-ambient)) main #stock-opname-session-table .bg-red-600,
+html body:not(:has(.login-ambient)) main #stock-opname-session-table .bg-red-600 * {
+  background-color: #DC2626 !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}
+/* Buka Detail: force white text independently of inherited link styles. */
+html body:not(:has(.login-ambient)) main #stock-opname-session-table a.hexa-stock-opname-detail-action,
+html body:not(:has(.login-ambient)) main #stock-opname-session-table a.hexa-stock-opname-detail-action:link,
+html body:not(:has(.login-ambient)) main #stock-opname-session-table a.hexa-stock-opname-detail-action:visited,
+html body:not(:has(.login-ambient)) main #stock-opname-session-table a.hexa-stock-opname-detail-action:hover,
+html body:not(:has(.login-ambient)) main #stock-opname-session-table a.hexa-stock-opname-detail-action:focus {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  opacity: 1 !important;
+}

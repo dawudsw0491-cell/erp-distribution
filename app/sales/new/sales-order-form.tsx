@@ -82,7 +82,7 @@ export default function SalesOrderForm({customers,warehouses,variants,mode="crea
         </div>
         <div className="max-h-40 overflow-y-auto divide-y divide-slate-100 border-y border-slate-200">
          {units.map(unit=><label key={unit.id} className="grid grid-cols-[28px_minmax(0,1fr)] items-center gap-2 py-2 pr-2 text-left transition hover:bg-blue-50">
-          <input aria-label={"Pilih IMEI "+unit.unit_code} className="ml-1 h-4 w-4 accent-blue-600" type="checkbox" checked={item.unit_ids.includes(unit.id)} disabled={!item.unit_ids.includes(unit.id)&&item.unit_ids.length>=Number(item.quantity||0)} onChange={event=>setItems(rows=>rows.map((row,rowIndex)=>rowIndex!==index?row:{...row,unit_ids:event.target.checked?[...row.unit_ids,unit.id]:row.unit_ids.filter(id=>id!==unit.id)}))}/>
+          <input aria-label={"Pilih IMEI "+unit.unit_code} className="ml-1 h-4 w-4 accent-blue-600" type="checkbox" checked={item.unit_ids.includes(unit.id)} onChange={event=>setItems(rows=>rows.map((row,rowIndex)=>{if(rowIndex!==index)return row;const maxUnits=Math.max(1,Math.floor(Number(row.quantity)||1));if(!event.target.checked)return {...row,unit_ids:row.unit_ids.filter(id=>id!==unit.id)};const next=row.unit_ids.filter(id=>id!==unit.id);return {...row,unit_ids:next.length>=maxUnits?[...next.slice(0,maxUnits-1),unit.id]:[...next,unit.id]};}))}/>
           <span className="text-left font-mono text-xs font-semibold tabular-nums text-slate-800">{unit.unit_code}</span>
          </label>)}
         </div>

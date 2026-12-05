@@ -88,7 +88,7 @@ export async function loginWithUserId(
         .select(
           "id, is_active, pin_hash, pin_failed_attempts, pin_locked_until, must_change_password"
         )
-        .ilike("username", normalizedIdentifier)
+        .ilike("username", normalizedIdentifier.replace(/_/g, "\\_"))
         .maybeSingle();
 
       profile = result.data;
@@ -104,9 +104,12 @@ export async function loginWithUserId(
     }
 
     if (!profile || !profile.is_active) {
+      console.warn("[AUTH_LOGIN_REJECTED]", {
+        reason: !profile ? "profile_not_found" : "profile_inactive",
+      });
       return {
         success: false,
-        message: "User ID atau PIN salah, atau akun tidak aktif.",
+        message: "User ID atau PIN salah, atau akun tidak dapat digunakan.",
       };
     }
 
@@ -114,29 +117,48 @@ export async function loginWithUserId(
       profile.pin_locked_until &&
       new Date(profile.pin_locked_until).getTime() > Date.now()
     ) {
+      console.warn("[AUTH_LOGIN_RATE_LIMITED]", {
+        reason: "account_locked",
+        lockedUntil: profile.pin_locked_until,
+      });
       return {
         success: false,
-        message: "Akun terkunci sementara. Silakan coba lagi setelah 15 menit.",
+        message: "User ID atau PIN salah, atau akun tidak dapat digunakan.",
       };
     }
 
     if (!profile.pin_hash) {
+      console.warn("[AUTH_LOGIN_REJECTED]", {
+        reason: "pin_not_initialized",
+      });
       return {
         success: false,
-        message: "PIN awal belum tersedia. Hubungi Owner untuk aktivasi akun.",
+        message: "User ID atau PIN salah, atau akun tidak dapat digunakan.",
       };
     }
 
     const isValidPin = await verifyPin(pin, profile.pin_hash, pepper);
 
     if (!isValidPin) {
-      const { error: failureError } = await admin.rpc(
+      const { data: failureData, error: failureError } = await admin.rpc(
         "register_pin_failure",
         { target_user_id: profile.id }
       );
 
       if (failureError) {
-        console.error("PIN failure registration failed:", failureError.message);
+        console.error("[AUTH_LOGIN_FAILURE_COUNTER_ERROR]", failureError.message);
+      } else {
+        const failureState = Array.isArray(failureData) ? failureData[0] : null;
+        console.warn("[AUTH_LOGIN_FAILED_PIN]", {
+          failedAttempts: failureState?.failed_attempts ?? null,
+          lockedUntil: failureState?.locked_until ?? null,
+        });
+        if (failureState?.locked_until) {
+          console.warn("[AUTH_LOGIN_RATE_LIMITED]", {
+            reason: "account_locked_after_failed_attempts",
+            lockedUntil: failureState.locked_until,
+          });
+        }
       }
 
       return {
@@ -223,6 +245,8 @@ export async function loginWithUserId(
     if (resetError) {
       console.error("PIN failure reset failed:", resetError.message);
     }
+
+    console.info("[AUTH_LOGIN_SUCCESS]", { userId: profile.id });
 
     return {
       success: true,

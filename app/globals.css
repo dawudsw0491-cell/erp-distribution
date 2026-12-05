@@ -4621,3 +4621,12 @@ html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-con
   padding-right: 4px !important;
   white-space: nowrap !important;
 }
+
+
+/* Force center alignment for every header and body cell in all three dashboard tables. */
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page #dashboard-ops-tables table.hexa-dashboard-bottom-table th,
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page #dashboard-ops-tables table.hexa-dashboard-bottom-table td,
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page #dashboard-ops-tables table.hexa-dashboard-bottom-table th *,
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page #dashboard-ops-tables table.hexa-dashboard-bottom-table td * {
+  text-align: center !important;
+}

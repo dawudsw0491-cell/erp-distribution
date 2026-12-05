@@ -4288,3 +4288,28 @@ body:not(:has(.login-ambient)) .hexa-dashboard-content .hexa-dashboard-kpi-card 
   stroke: #FFFFFF !important;
   opacity: 1 !important;
 }
+
+
+/* Global typography baseline: Roboto only; presentation geometry remains unchanged. */
+html {
+  font-family: var(--font-roboto), Roboto, Arial, sans-serif;
+}
+
+body,
+body * {
+  font-family: var(--font-roboto), Roboto, Arial, sans-serif !important;
+}
+
+/* Typography hierarchy requested for the ERP shell and module content. */
+body:not(:has(.login-ambient)) .erp-sidebar nav a,
+body:not(:has(.login-ambient)) .erp-sidebar nav button {
+  font-weight: 700;
+}
+
+body:not(:has(.login-ambient)) main h2,
+body:not(:has(.login-ambient)) main h3,
+body:not(:has(.login-ambient)) main h4,
+body:not(:has(.login-ambient)) main h5,
+body:not(:has(.login-ambient)) main h6 {
+  font-weight: 700;
+}

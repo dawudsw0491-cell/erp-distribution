@@ -4438,3 +4438,89 @@ html body:not(:has(.login-ambient)) .hexa-dashboard-content .hexa-dashboard-bott
   background: #FFFFFF !important;
   background-image: none !important;
 }
+
+
+/* Dashboard card contract — scoped to the operational dashboard only. */
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-content .hexa-dashboard-kpi-card {
+  background: #071D36 !important;
+  background-color: #071D36 !important;
+  background-image: none !important;
+  border: 1px solid #173F63 !important;
+  border-radius: 10px !important;
+  box-shadow: 0 2px 8px rgba(7,29,54,.14) !important;
+  color: #FFFFFF !important;
+  opacity: 1 !important;
+  filter: none !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-content .hexa-dashboard-kpi-card,
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-content .hexa-dashboard-kpi-card * {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  opacity: 1 !important;
+  text-shadow: none !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-content .hexa-dashboard-kpi-card > span:first-child {
+  background: #123B60 !important;
+  background-color: #123B60 !important;
+  border: 1px solid #2B5B80 !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-content .hexa-dashboard-kpi-card svg {
+  color: #FFFFFF !important;
+  stroke: #FFFFFF !important;
+  opacity: 1 !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-content .hexa-dashboard-panel {
+  min-width: 0 !important;
+  background: #FFFFFF !important;
+  background-color: #FFFFFF !important;
+  background-image: none !important;
+  border: 1px solid #DCE5F0 !important;
+  border-radius: 10px !important;
+  box-shadow: 0 2px 8px rgba(15,40,70,.06) !important;
+  color: #071D36 !important;
+  filter: none !important;
+  opacity: 1 !important;
+  backdrop-filter: none !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-content .hexa-dashboard-panel :is(h2,p,strong,b,span) {
+  opacity: 1 !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-content .hexa-dashboard-panel h2 {
+  color: #071D36 !important;
+  -webkit-text-fill-color: #071D36 !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-content .hexa-dashboard-panel p {
+  color: #64748B !important;
+  -webkit-text-fill-color: #64748B !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-content .hexa-dashboard-panel .relative > div {
+  background: #FFFFFF !important;
+  background-color: #FFFFFF !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-content .hexa-dashboard-bottom-card {
+  background: #FFFFFF !important;
+  background-color: #FFFFFF !important;
+  background-image: none !important;
+  border: 1px solid #DCE5F0 !important;
+  border-radius: 10px !important;
+  box-shadow: 0 2px 8px rgba(15,40,70,.06) !important;
+  filter: none !important;
+  opacity: 1 !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-content .hexa-dashboard-bottom-card > div:first-child {
+  background: #FFFFFF !important;
+  background-color: #FFFFFF !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-content table.hexa-dashboard-bottom-table thead,
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-content table.hexa-dashboard-bottom-table thead tr,
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-content table.hexa-dashboard-bottom-table thead th {
+  background: #071D36 !important;
+  background-color: #071D36 !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  border-color: #173F63 !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-content table.hexa-dashboard-bottom-table thead th * {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}

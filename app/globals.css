@@ -4524,3 +4524,88 @@ html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-con
   color: #FFFFFF !important;
   -webkit-text-fill-color: #FFFFFF !important;
 }
+
+
+/* Dashboard final correction v2: hard contract for every dashboard card. */
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-content .hexa-dashboard-solid-navy,
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-content .hexa-dashboard-solid-navy:hover {
+  background: #071D36 !important;
+  background-color: #071D36 !important;
+  background-image: none !important;
+  border-color: #173F63 !important;
+  color: #FFFFFF !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-content .hexa-dashboard-solid-navy > span,
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-content .hexa-dashboard-solid-navy > span * {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  opacity: 1 !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-content .hexa-dashboard-solid-navy > span:first-child {
+  background: #123B60 !important;
+  background-color: #123B60 !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-content .hexa-dashboard-uniform-table-card {
+  display: flex !important;
+  flex-direction: column !important;
+  align-self: stretch !important;
+  height: 100% !important;
+  min-height: 190px !important;
+  overflow: hidden !important;
+  background: #FFFFFF !important;
+  background-color: #FFFFFF !important;
+  background-image: none !important;
+  border: 1px solid #DCE5F0 !important;
+  border-radius: 10px !important;
+  box-shadow: 0 2px 8px rgba(15,40,70,.06) !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-content .hexa-dashboard-uniform-table-card > div:first-child {
+  flex: 0 0 62px !important;
+  min-height: 62px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  background: #FFFFFF !important;
+  background-color: #FFFFFF !important;
+  background-image: none !important;
+  border-bottom: 1px solid #E7EDF5 !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-content .hexa-dashboard-uniform-table-card .hexa-dashboard-bottom-table-wrap {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  background: #FFFFFF !important;
+  background-color: #FFFFFF !important;
+  background-image: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-content .hexa-dashboard-uniform-table-card table,
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-content .hexa-dashboard-uniform-table-card tbody,
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-content .hexa-dashboard-uniform-table-card tbody tr,
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-content .hexa-dashboard-uniform-table-card tbody td {
+  background: #FFFFFF !important;
+  background-color: #FFFFFF !important;
+  background-image: none !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-content .hexa-dashboard-uniform-table-card thead,
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-content .hexa-dashboard-uniform-table-card thead tr,
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-content .hexa-dashboard-uniform-table-card thead th {
+  height: 36px !important;
+  background: #071D36 !important;
+  background-color: #071D36 !important;
+  background-image: none !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  text-align: center !important;
+  vertical-align: middle !important;
+  border-color: #173F63 !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-content .hexa-dashboard-uniform-table-card td {
+  vertical-align: middle !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-content .hexa-dashboard-uniform-table-card::before,
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-content .hexa-dashboard-uniform-table-card::after {
+  content: none !important;
+  display: none !important;
+}

@@ -4262,3 +4262,29 @@ html body:not(:has(.login-ambient)) main .sales-list-filter-layout .hexa-search-
     max-width: 100% !important;
   }
 }
+
+
+/* Dashboard KPI cards: restore navy gradient and enforce readable white icon/text contrast. */
+body:not(:has(.login-ambient)) .hexa-dashboard-content .hexa-dashboard-kpi-card {
+  background: linear-gradient(135deg, #123F8C 0%, #0B2854 52%, #071D36 100%) !important;
+  background-color: #0B2854 !important;
+  background-image: linear-gradient(135deg, #123F8C 0%, #0B2854 52%, #071D36 100%) !important;
+  border: 1px solid #244D86 !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 4px 12px rgba(7, 29, 54, .16) !important;
+}
+body:not(:has(.login-ambient)) .hexa-dashboard-content .hexa-dashboard-kpi-card > span,
+body:not(:has(.login-ambient)) .hexa-dashboard-content .hexa-dashboard-kpi-card > span :is(span,svg) {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  opacity: 1 !important;
+}
+body:not(:has(.login-ambient)) .hexa-dashboard-content .hexa-dashboard-kpi-card > span:first-child {
+  background: rgba(255,255,255,.14) !important;
+  border: 1px solid rgba(255,255,255,.2) !important;
+}
+body:not(:has(.login-ambient)) .hexa-dashboard-content .hexa-dashboard-kpi-card svg {
+  color: #FFFFFF !important;
+  stroke: #FFFFFF !important;
+  opacity: 1 !important;
+}

@@ -4656,3 +4656,20 @@ html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-con
   background-color: #FFFFFF !important;
   background-image: none !important;
 }
+
+
+/* KPI cards must never change color on pointer or keyboard interaction. */
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-content .hexa-dashboard-kpi-card,
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-content .hexa-dashboard-kpi-card:hover,
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-content .hexa-dashboard-kpi-card:focus,
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-content .hexa-dashboard-kpi-card:focus-visible,
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-content .hexa-dashboard-kpi-card:active {
+  background: #071D36 !important;
+  background-color: #071D36 !important;
+  background-image: none !important;
+  border-color: #173F63 !important;
+  color: #FFFFFF !important;
+  transform: none !important;
+  filter: none !important;
+  transition: none !important;
+}

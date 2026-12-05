@@ -1,9 +1,6 @@
 import { NextResponse } from "next/server";
 import { requireSettingsOwner } from "../../settings-admin-guard";
 
-export const runtime = "nodejs";
-export const dynamic = "force-dynamic";
-
 const groups = [
   { name: "Master Data", tables: ["products","product_models","product_variants","product_categories","brands","customers","suppliers","warehouses"] },
   { name: "Inventory", tables: ["inventory_balances","inventory_movements","product_units","product_unit_identifiers","sku_registry","goods_receipts","goods_receipt_items","goods_receipt_units","goods_receipt_unit_identifiers"] },

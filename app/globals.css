@@ -4358,32 +4358,6 @@ html body:not(:has(.login-ambient)) .hexa-dashboard-content .hexa-dashboard-kpi-
 }
 
 
-/* Dashboard visual correction — enforce navy KPI cards and one unified surface per bottom table. */
-html body:not(:has(.login-ambient)) .hexa-dashboard-content .hexa-dashboard-kpi-card {
-  background: linear-gradient(135deg, #123F8C 0%, #0B2854 54%, #071D36 100%) !important;
-  background-color: #0B2854 !important;
-  background-image: linear-gradient(135deg, #123F8C 0%, #0B2854 54%, #071D36 100%) !important;
-  border: 1px solid #244D86 !important;
-  color: #FFFFFF !important;
-  opacity: 1 !important;
-  box-shadow: 0 4px 12px rgba(7, 29, 54, .16) !important;
-}
-html body:not(:has(.login-ambient)) .hexa-dashboard-content .hexa-dashboard-kpi-card,
-html body:not(:has(.login-ambient)) .hexa-dashboard-content .hexa-dashboard-kpi-card * {
-  color: #FFFFFF !important;
-  -webkit-text-fill-color: #FFFFFF !important;
-  opacity: 1 !important;
-  text-shadow: none !important;
-}
-html body:not(:has(.login-ambient)) .hexa-dashboard-content .hexa-dashboard-kpi-card svg {
-  stroke: #FFFFFF !important;
-  color: #FFFFFF !important;
-  opacity: 1 !important;
-}
-html body:not(:has(.login-ambient)) .hexa-dashboard-content .hexa-dashboard-kpi-card > span:first-child {
-  background: rgba(255,255,255,.14) !important;
-  border: 1px solid rgba(255,255,255,.22) !important;
-}
 html body:not(:has(.login-ambient)) .hexa-dashboard-content .hexa-dashboard-bottom-card {
   background: #FFFFFF !important;
   background-image: none !important;

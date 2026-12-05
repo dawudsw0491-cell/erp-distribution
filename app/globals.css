@@ -4313,3 +4313,72 @@ body:not(:has(.login-ambient)) main h5,
 body:not(:has(.login-ambient)) main h6 {
   font-weight: 700;
 }
+
+
+/* Dashboard bottom lists: one outer card only; the table is not a nested card. */
+html body:not(:has(.login-ambient)) .hexa-dashboard-content .hexa-dashboard-bottom-card {
+  min-width: 0 !important;
+  overflow: hidden !important;
+  background: #FFFFFF !important;
+  background-color: #FFFFFF !important;
+  border: 1px solid #DCE5F0 !important;
+  border-radius: 10px !important;
+  box-shadow: 0 2px 8px rgba(15, 40, 70, .06) !important;
+}
+html body:not(:has(.login-ambient)) .hexa-dashboard-content .hexa-dashboard-bottom-card > .hexa-dashboard-bottom-table-wrap {
+  display: block !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: auto !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+html body:not(:has(.login-ambient)) .hexa-dashboard-content table.hexa-dashboard-bottom-table {
+  width: 100% !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-collapse: collapse !important;
+  border-spacing: 0 !important;
+  border-radius: 0 !important;
+  background: #FFFFFF !important;
+  background-color: #FFFFFF !important;
+  box-shadow: none !important;
+}
+html body:not(:has(.login-ambient)) .hexa-dashboard-content table.hexa-dashboard-bottom-table thead,
+html body:not(:has(.login-ambient)) .hexa-dashboard-content table.hexa-dashboard-bottom-table thead tr,
+html body:not(:has(.login-ambient)) .hexa-dashboard-content table.hexa-dashboard-bottom-table thead th {
+  background: #EAF0F7 !important;
+  background-color: #EAF0F7 !important;
+  color: #071D36 !important;
+  -webkit-text-fill-color: #071D36 !important;
+  font-weight: 700 !important;
+  border-bottom: 1px solid #D7E1EC !important;
+}
+html body:not(:has(.login-ambient)) .hexa-dashboard-content table.hexa-dashboard-bottom-table tbody,
+html body:not(:has(.login-ambient)) .hexa-dashboard-content table.hexa-dashboard-bottom-table tbody tr,
+html body:not(:has(.login-ambient)) .hexa-dashboard-content table.hexa-dashboard-bottom-table tbody td {
+  background: #FFFFFF !important;
+  background-color: #FFFFFF !important;
+}
+html body:not(:has(.login-ambient)) .hexa-dashboard-content table.hexa-dashboard-bottom-table tbody tr + tr td {
+  border-top: 1px solid #EDF1F5 !important;
+}
+html body:not(:has(.login-ambient)) .hexa-dashboard-content table.hexa-dashboard-bottom-table th,
+html body:not(:has(.login-ambient)) .hexa-dashboard-content table.hexa-dashboard-bottom-table td {
+  padding: 9px 12px !important;
+  vertical-align: middle !important;
+}
+html body:not(:has(.login-ambient)) .hexa-dashboard-content .hexa-dashboard-kpi-card,
+html body:not(:has(.login-ambient)) .hexa-dashboard-content .hexa-dashboard-kpi-card :is(span,svg) {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  opacity: 1 !important;
+}
+html body:not(:has(.login-ambient)) .hexa-dashboard-content .hexa-dashboard-kpi-card svg {
+  stroke: #FFFFFF !important;
+}

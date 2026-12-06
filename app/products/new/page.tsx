@@ -21,7 +21,6 @@ const errorMessages: Record<string, string> = {
   invalid_model: "Product Model tidak ditemukan, tidak aktif, atau tidak sesuai dengan Brand.",
   invalid_condition: "Kondisi produk tidak valid.",
   condition_required: "Kondisi produk wajib dipilih untuk produk barang.",
-  invalid_subcategory: "Subkategori tidak valid atau tidak sesuai dengan kategori utama.",
   duplicate: "SKU atau barcode benar-benar sudah digunakan oleh entitas lain.",
   duplicate_variant: "Kombinasi varian sudah digunakan dalam produk ini. Periksa Network, RAM, ROM, dan warna.",
   duplicate_barcode: "Barcode sudah digunakan oleh produk atau varian lain.",

@@ -357,6 +357,17 @@ export async function createProduct(formData: FormData) {
     redirect("/products/new?error=invalid_barcode");
   }
 
+  if (barcode) {
+    const { data: variantBarcode, error: variantBarcodeError } = await auth.supabase
+      .from("product_variants")
+      .select("id")
+      .eq("barcode", barcode)
+      .limit(1)
+      .maybeSingle();
+    if (variantBarcodeError) redirect("/products/new?error=save_failed");
+    if (variantBarcode) redirect("/products/new?error=duplicate_barcode");
+  }
+
   if (!["goods", "service"].includes(productType)) {
     redirect("/products/new?error=invalid_type");
   }
@@ -587,6 +598,17 @@ export async function updateProduct(formData: FormData) {
 
   if (barcode !== null && barcode.length > 255) {
     redirect(`${editPath}?error=invalid_barcode`);
+  }
+
+  if (barcode) {
+    const { data: variantBarcode, error: variantBarcodeError } = await auth.supabase
+      .from("product_variants")
+      .select("id")
+      .eq("barcode", barcode)
+      .limit(1)
+      .maybeSingle();
+    if (variantBarcodeError) redirect(`${editPath}?error=save_failed`);
+    if (variantBarcode) redirect(`${editPath}?error=duplicate`);
   }
 
   if (productType !== "goods" && productType !== "service") {

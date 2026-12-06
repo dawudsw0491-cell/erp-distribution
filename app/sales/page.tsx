@@ -22,7 +22,7 @@ export default async function SalesPage({searchParams}:{searchParams:Promise<{q?
   const pageSize=50, requestedPage=Number.parseInt(params.page??"1",10);
   const page=Number.isSafeInteger(requestedPage)&&requestedPage>0?requestedPage:1;
   const allowed=["draft","confirmed","partially_delivered","delivered","cancelled"];
-  const status=allowed.includes(params.status??"")?params.status:"";
+  const status: string = allowed.includes(params.status ?? "") ? (params.status ?? "") : "";
   let query=supabase.from("sales_orders").select("id,sales_order_number,order_date,status,subtotal,payment_scheme,created_at,customers(customer_code,customer_name),warehouses(warehouse_code,warehouse_name)",{count:"exact"}).order("created_at",{ascending:false}).range((page-1)*pageSize,page*pageSize-1);
   if(q) query=query.ilike("sales_order_number",`%${q}%`);
   if(status) query=query.eq("status",status);

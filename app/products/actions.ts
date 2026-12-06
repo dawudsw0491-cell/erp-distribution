@@ -493,7 +493,7 @@ export async function createProduct(formData: FormData) {
     if (variant.barcode) variantBarcodes.add(variant.barcode);
     if ([variant.ram, variant.rom, variant.color, variant.warranty].some((value) => value.length > 100)) redirect("/products/new?error=invalid_variants");
   }
-  const productPayload = { barcode, product_name: productName, category_id: categoryId, product_subcategory_id: null, product_condition: productCondition, brand_id: brandId, model_id: productType === "goods" ? modelId : null, product_type: productType, tracking_type: trackingType, unit, description, minimum_stock: minimumStock };
+  const productPayload = { barcode, product_name: productName, category_id: categoryId, product_condition: productCondition, brand_id: brandId, model_id: productType === "goods" ? modelId : null, product_type: productType, tracking_type: trackingType, unit, description, minimum_stock: minimumStock };
   const { data, error } = await auth.supabase.rpc("create_product_with_variants", { p_product: productPayload, p_variants: variants });
   if (error || !data?.product_id) {
     console.error("Create product with variants failed:", error);
@@ -702,7 +702,6 @@ export async function updateProduct(formData: FormData) {
       barcode,
       product_name: productName,
       category_id: categoryId,
-      product_subcategory_id: null,
       product_condition: productCondition,
       brand_id: brandId,
       model_id: productType === "goods" ? modelId : null,

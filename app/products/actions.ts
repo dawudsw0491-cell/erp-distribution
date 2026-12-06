@@ -819,7 +819,7 @@ async function saveVariantSpecifications(
   const specifications = Object.fromEntries(
     VARIANT_SPECIFICATION_CODES.map((code) => [
       code,
-      String(formData.get(`spec_${code}`) ?? ""),
+      String(formData.get(code === "NETWORK" ? "network" : `spec_${code}`) ?? ""),
     ])
   );
 

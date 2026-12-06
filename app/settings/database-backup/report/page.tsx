@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import { requireSettingsOwner } from "../../settings-admin-guard";
 import PrintReportButton from "./print-report-button";
 

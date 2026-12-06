@@ -24,6 +24,7 @@ const errorMessages: Record<string, string> = {
   invalid_model: "Product Model tidak ditemukan, tidak aktif, atau tidak sesuai dengan Brand.",
   invalid_condition: "Kondisi produk tidak valid.",
   condition_required: "Kondisi produk wajib dipilih untuk produk barang baru.",
+  goods_has_variants: "Produk barang yang sudah memiliki SKU varian tidak dapat diubah menjadi jasa. Buat master jasa terpisah.",
   duplicate: "Barcode sudah digunakan produk lain.",
   save_failed: "Perubahan produk gagal disimpan.",
   load_failed: "Gagal memuat data produk.",

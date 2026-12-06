@@ -524,7 +524,7 @@ export async function updateProduct(formData: FormData) {
 
   const { data: existingProduct, error: lookupError } = await auth.supabase
     .from("products")
-    .select("id, model_id")
+    .select("id, model_id, product_type")
     .eq("id", productId)
     .maybeSingle();
 
@@ -533,6 +533,18 @@ export async function updateProduct(formData: FormData) {
   }
 
   const editPath = `/products/${productId}/edit`;
+
+  // Barang yang sudah memiliki SKU varian tidak boleh diubah menjadi jasa.
+  // Konversi akan memutus relasi SKU dengan persediaan dan histori transaksi.
+  if (existingProduct.product_type === "goods" && String(formData.get("product_type") ?? "").trim().toLowerCase() === "service") {
+    const { count, error: variantCountError } = await auth.supabase
+      .from("product_variants")
+      .select("id", { count: "exact", head: true })
+      .eq("product_id", productId);
+    if (variantCountError || (count ?? 0) > 0) {
+      redirect(`${editPath}?error=goods_has_variants`);
+    }
+  }
 
   const productName = normalizeProductName(
     formData.get("product_name")
@@ -796,7 +808,7 @@ export async function toggleProductStatus(formData: FormData) {
    PRODUCT VARIANT SPECIFICATIONS
 ========================================================= */
 
-const VARIANT_SPECIFICATION_CODES = ["RAM", "ROM", "COLOR", "WARRANTY"] as const;
+const VARIANT_SPECIFICATION_CODES = ["NETWORK", "RAM", "ROM", "COLOR", "WARRANTY"] as const;
 
 async function saveVariantSpecifications(
   supabase: Awaited<ReturnType<typeof getAuthorizationContext>>["supabase"],
@@ -836,6 +848,7 @@ export async function createProductVariant(formData: FormData) {
   const network = String(formData.get("network") ?? "").trim().toUpperCase();
   const barcode = String(formData.get("barcode") ?? "").trim() || null;
   const specifications = {
+    NETWORK: network,
     RAM: String(formData.get("spec_RAM") ?? "").trim(),
     ROM: String(formData.get("spec_ROM") ?? "").trim(),
     COLOR: String(formData.get("spec_COLOR") ?? "").trim(),

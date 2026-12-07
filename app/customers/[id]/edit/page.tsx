@@ -13,12 +13,31 @@ export const metadata = {
 
 type Props = {
   params: Promise<{ id: string }>;
+  searchParams: Promise<{ error?: string }>;
 };
 
-async function CustomerEditContent({ params }: Props) {
+const editErrorMessages: Record<string, string> = {
+  forbidden: "Anda tidak memiliki izin untuk mengubah pelanggan.",
+  unauthorized: "Anda tidak memiliki hak akses.",
+  invalid_customer_name: "Nama pelanggan wajib diisi.",
+  customer_name_too_long: "Nama pelanggan maksimal 200 karakter.",
+  invalid_customer_type: "Jenis pelanggan tidak valid.",
+  invalid_email: "Format email tidak valid.",
+  email_too_long: "Email maksimal 150 karakter.",
+  phone_too_long: "Nomor telepon maksimal 30 karakter.",
+  tax_number_too_long: "NPWP maksimal 50 karakter.",
+  city_too_long: "Kota/Kabupaten maksimal 100 karakter.",
+  province_too_long: "Provinsi maksimal 100 karakter.",
+  invalid_payment_term: "Termin pembayaran harus berupa bilangan bulat nol atau lebih.",
+  invalid_credit_limit: "Limit kredit harus berupa angka nol atau lebih.",
+  update_failed: "Gagal memperbarui data pelanggan. Periksa kembali data dan izin Anda.",
+};
+
+async function CustomerEditContent({ params, searchParams }: Props) {
   await connection();
 
   const { id } = await params;
+  const query = await searchParams;
 
   if (
     !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(
@@ -29,7 +48,7 @@ async function CustomerEditContent({ params }: Props) {
   }
 
   const { supabase, authorized } =
-    await getAuthorizationContext("master.view");
+    await getAuthorizationContext("master.update");
 
   if (!authorized) {
     redirect("/customers?error=unauthorized");
@@ -69,6 +88,11 @@ async function CustomerEditContent({ params }: Props) {
             </p>
           </div>
 
+          {query.error && editErrorMessages[query.error] && (
+            <div role="alert" className="mb-5 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+              {editErrorMessages[query.error]}
+            </div>
+          )}
           <CustomerEditForm customer={customer} />
 
         </div>
@@ -77,7 +101,7 @@ async function CustomerEditContent({ params }: Props) {
   );
 }
 
-export default function CustomerEditPage({ params }: Props) {
+export default function CustomerEditPage({ params, searchParams }: Props) {
   return (
     <Suspense
       fallback={
@@ -86,7 +110,7 @@ export default function CustomerEditPage({ params }: Props) {
         </div>
       }
     >
-      <CustomerEditContent params={params} />
+      <CustomerEditContent params={params} searchParams={searchParams} />
     </Suspense>
   );
 }

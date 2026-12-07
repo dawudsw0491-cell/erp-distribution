@@ -165,7 +165,6 @@ function BrandSelector({
             disabled={isSaving || !manualName.trim()}
             onClick={handleCreate}
             className="hexa-master-product-primary-action rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700 disabled:opacity-100"
-            style={{ color: "#FFFFFF", WebkitTextFillColor: "#FFFFFF", opacity: 1 }}
           >
             <span style={{ color: "#FFFFFF", WebkitTextFillColor: "#FFFFFF", opacity: 1 }}>
               {isSaving ? "Menyimpan..." : "Simpan Brand"}
@@ -295,16 +294,13 @@ function ProductModelSelector({
             }}
           />
           <button
-            id="master-product-model-save-button"
             type="button"
             disabled={isSaving}
             onClick={handleCreate}
             className="hexa-master-product-primary-action rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700 disabled:opacity-100"
             style={{ color: "#FFFFFF", WebkitTextFillColor: "#FFFFFF", opacity: 1 }}
           >
-            <span style={{ color: "#FFFFFF", WebkitTextFillColor: "#FFFFFF", WebkitTextStroke: "0px transparent", textShadow: "none", opacity: 1 }}>
-              {isSaving ? "Menyimpan..." : "Simpan Product Model"}
-            </span>
+            {isSaving ? "Menyimpan..." : "Simpan Product Model"}
           </button>
         </div>
       )}

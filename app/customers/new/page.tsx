@@ -58,6 +58,13 @@ async function NewCustomerContent({
 
   const errorMessages: Record<string, string> = {
     unauthorized: "Anda tidak memiliki hak akses.",
+    forbidden: "Anda tidak memiliki izin untuk menambahkan pelanggan.",
+    customer_name_too_long: "Nama pelanggan maksimal 200 karakter.",
+    phone_too_long: "Nomor telepon maksimal 30 karakter.",
+    email_too_long: "Email maksimal 150 karakter.",
+    tax_number_too_long: "NPWP maksimal 50 karakter.",
+    city_too_long: "Kota/Kabupaten maksimal 100 karakter.",
+    province_too_long: "Provinsi maksimal 100 karakter.",
     invalid_customer_name: "Nama pelanggan wajib diisi.",
     invalid_customer_type: "Jenis pelanggan tidak valid.",
     invalid_email: "Format email tidak valid.",

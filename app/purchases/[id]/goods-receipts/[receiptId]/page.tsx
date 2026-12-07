@@ -570,7 +570,7 @@ export default async function GoodsReceiptDetailPage({
                 />
                 <button
                   type="submit"
-                  className="w-full rounded-lg bg-blue-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700 sm:w-auto"
+                  className="hexa-master-product-primary-action w-full rounded-lg border border-[#071D36] bg-[#071D36] px-6 py-3 text-sm font-semibold sm:w-auto"
                 >
                   Konfirmasi Penerimaan
                 </button>

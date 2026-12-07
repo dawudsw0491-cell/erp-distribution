@@ -370,7 +370,7 @@ export default async function ProductDetailPage({
                 <h2 className="text-lg font-semibold text-slate-800">Varian, SKU, Spesifikasi & Garansi</h2>
                 <p className="mt-1 text-sm text-slate-500">Seluruh SKU dan spesifikasi yang melekat pada produk ini.</p>
               </div>
-              {product.is_active ? <Link href={`/products/${product.id}/variants`} className="hexa-master-product-primary-action rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium hover:bg-blue-700" style={{ color: "#FFFFFF", WebkitTextFillColor: "#FFFFFF" }}>Lihat & Kelola Varian</Link> : <span className="text-sm font-medium text-slate-500">Aktifkan Product dari daftar Master Product untuk mengakses SKU.</span>}
+
             </div>
             {productVariants && productVariants.length > 0 ? (
               <div className="mt-3 space-y-2">
@@ -380,7 +380,7 @@ export default async function ProductDetailPage({
                     <div key={variant.id} className="py-1">
                       <div className="mb-1 flex items-center justify-end gap-2">
                         <StatusSwitch isActive={variant.is_active} label={`SKU ${variant.variant_sku}`} />
-                        {product.is_active ? <Link href={`/products/${product.id}/variants/${variant.id}`} className="text-sm text-blue-600 hover:underline">Detail SKU</Link> : <span className="text-sm text-slate-400">SKU terkunci</span>}
+                        {product.is_active ? <Link href={`/products/${product.id}/variants/${variant.id}`} className="hexa-master-product-primary-action inline-flex items-center justify-center rounded-lg border border-[#071D36] bg-[#071D36] px-3 py-1.5 text-xs font-semibold">Detail SKU</Link> : <span className="text-sm text-slate-400">SKU terkunci</span>}
                       </div>
                       <div className="flex flex-wrap items-center gap-1.5">
                         {(["NETWORK", "RAM", "ROM", "COLOR"] as const).map((code) => (

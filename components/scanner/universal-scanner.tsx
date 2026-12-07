@@ -277,7 +277,7 @@ export default function UniversalScanner({
   }, []);
 
   return (
-    <section className="relative space-y-4 rounded-xl border border-gray-200 bg-white p-4">
+    <section className={`relative rounded-xl border border-gray-200 bg-white ${requireConfirmation ? "space-y-2 p-2.5" : "space-y-4 p-4"}`}>
       {toast && (
         <div role="status" aria-live="polite" className={`fixed right-5 top-5 z-[100] max-w-sm rounded-lg border px-4 py-3 text-sm font-semibold shadow-lg ${toast.type === "success" ? "border-emerald-200 bg-emerald-50 text-emerald-800" : "border-red-200 bg-red-50 text-red-800"}`}>
           {toast.message}
@@ -285,14 +285,14 @@ export default function UniversalScanner({
       )}
       <div className="flex items-center justify-between gap-3">
         <div className="flex items-center gap-2">
-          <ScanLine className="h-5 w-5 text-blue-600" />
-          <h3 className="font-semibold text-gray-900">
+          <ScanLine className={`${requireConfirmation ? "h-4 w-4" : "h-5 w-5"} text-blue-600`} />
+          <h3 className={`${requireConfirmation ? "text-sm" : ""} font-semibold text-gray-900`}>
             {label}
           </h3>
         </div>
 
         <span
-          className={`rounded-full px-2.5 py-1 text-xs font-medium ${
+          className={`rounded-full px-2 py-0.5 text-[11px] font-medium ${
             scanning
               ? "bg-green-100 text-green-700"
               : "bg-gray-100 text-gray-600"
@@ -313,7 +313,7 @@ export default function UniversalScanner({
             type="button"
             onClick={startCamera}
             disabled={disabled || starting}
-            className="hexa-supplier-primary-action inline-flex items-center gap-2 rounded-lg border border-[#071D36] bg-[#071D36] px-4 py-2 text-sm font-semibold hover:bg-[#0B315B] disabled:cursor-not-allowed"
+            className="hexa-supplier-primary-action inline-flex items-center gap-2 rounded-lg border border-[#071D36] bg-[#071D36] px-3 py-1.5 text-xs font-semibold hover:bg-[#0B315B] disabled:cursor-not-allowed"
           >
             <Camera className="h-4 w-4" />
             {starting
@@ -325,7 +325,7 @@ export default function UniversalScanner({
             type="button"
             onClick={stopCamera}
             disabled={disabled}
-            className="inline-flex items-center gap-2 rounded-lg bg-red-600 px-4 py-2 text-sm font-medium text-white hover:bg-red-700 disabled:opacity-50"
+            className="inline-flex items-center gap-2 rounded-lg bg-red-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-red-700 disabled:opacity-50"
           >
             <CameraOff className="h-4 w-4" />
             Hentikan Kamera
@@ -371,14 +371,14 @@ export default function UniversalScanner({
         </div>
       )}
 
-      <div className="border-t border-gray-100 pt-3">
-        <div className="mb-2 flex items-center gap-2 text-sm font-medium text-gray-700">
+      <div className={`${requireConfirmation ? "flex flex-wrap items-center gap-2" : "border-t border-gray-100 pt-3"}`}>
+        <div className={`${requireConfirmation ? "sr-only" : "mb-2 flex items-center gap-2 text-sm font-medium text-gray-700"}`}>
           <Keyboard className="h-4 w-4" />
           Input Manual / USB / Bluetooth Scanner
         </div>
 
         {/* Bukan form agar tidak terjadi nested form */}
-        <div className="flex gap-2">
+        <div className={`${requireConfirmation ? "flex min-w-0 flex-1 gap-2" : "flex gap-2"}`}>
           <input
             type="text"
             value={manualValue}
@@ -389,7 +389,7 @@ export default function UniversalScanner({
             placeholder={placeholder}
             disabled={disabled}
             autoComplete="off"
-            className="min-w-0 flex-1 rounded-lg border border-gray-300 px-3 py-2 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 disabled:bg-gray-100"
+            className={`min-w-0 flex-1 rounded-lg border border-gray-300 px-3 ${requireConfirmation ? "py-1.5 text-xs" : "py-2 text-sm"} outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 disabled:bg-gray-100`}
           />
 
           <button
@@ -398,17 +398,17 @@ export default function UniversalScanner({
             disabled={
               disabled || !manualValue.trim()
             }
-            className="hexa-supplier-primary-action rounded-lg border border-[#071D36] bg-[#071D36] px-4 py-2 text-sm font-semibold hover:bg-[#0B315B] disabled:cursor-not-allowed"
+            className={`hexa-supplier-primary-action rounded-lg border border-[#071D36] bg-[#071D36] px-3 ${requireConfirmation ? "py-1.5 text-xs" : "py-2 text-sm"} font-semibold hover:bg-[#0B315B] disabled:cursor-not-allowed`}
           >
             Kirim
           </button>
         </div>
 
-        <p className="mt-2 text-xs text-gray-500">
+        {!requireConfirmation && <p className="mt-2 text-xs text-gray-500">
           Scanner USB/Bluetooth dapat digunakan dengan
           mode keyboard wedge. Tekan Enter setelah kode
           terbaca.
-        </p>
+        </p>}
       </div>
     </section>
   );

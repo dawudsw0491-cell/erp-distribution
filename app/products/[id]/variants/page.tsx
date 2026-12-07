@@ -112,23 +112,23 @@ export default async function ProductVariantsPage({ params }: Props) {
           </div>
 
           <div className="grid gap-4 sm:grid-cols-3">
-            <div className="rounded-xl border border-slate-200 bg-white p-5">
-              <p className="text-sm text-slate-500">Total Varian</p>
-              <p className="mt-2 text-2xl font-bold text-slate-800">
+            <div className="rounded-xl border border-[#071D36] bg-[#071D36] p-5">
+              <p className="text-sm font-medium text-white">Total Varian</p>
+              <p className="mt-2 text-2xl font-bold text-white">
                 {totalVariants}
               </p>
             </div>
 
-            <div className="rounded-xl border border-slate-200 bg-white p-5">
-              <p className="text-sm text-slate-500">Varian Aktif</p>
-              <p className="mt-2 text-2xl font-bold text-green-700">
+            <div className="rounded-xl border border-[#071D36] bg-[#071D36] p-5">
+              <p className="text-sm font-medium text-white">Varian Aktif</p>
+              <p className="mt-2 text-2xl font-bold text-white">
                 {activeVariants}
               </p>
             </div>
 
-            <div className="rounded-xl border border-slate-200 bg-white p-5">
-              <p className="text-sm text-slate-500">Varian Nonaktif</p>
-              <p className="mt-2 text-2xl font-bold text-slate-600">
+            <div className="rounded-xl border border-[#071D36] bg-[#071D36] p-5">
+              <p className="text-sm font-medium text-white">Varian Nonaktif</p>
+              <p className="mt-2 text-2xl font-bold text-white">
                 {totalVariants - activeVariants}
               </p>
             </div>

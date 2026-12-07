@@ -22,7 +22,7 @@ import {
 } from "lucide-react";
 
 interface UniversalScannerProps {
-  onScan: (value: string) => void | boolean | Promise<void | boolean>;
+  onScan: (value: string) => void | boolean | string | Promise<void | boolean | string>;
   label?: string;
   placeholder?: string;
   disabled?: boolean;
@@ -90,9 +90,9 @@ export default function UniversalScanner({
     if (!value || disabled) return;
     try {
       const result = await onScan(value);
-      if (result === false) {
+      if (result === false || typeof result === "string") {
         if (requireConfirmation) {
-          showToast("error", "IMEI tidak berhasil diproses. Periksa kembali input dan slot varian.");
+          showToast("error", typeof result === "string" ? result : "IMEI tidak berhasil diproses. Periksa kembali input dan slot varian.");
         }
         return;
       }

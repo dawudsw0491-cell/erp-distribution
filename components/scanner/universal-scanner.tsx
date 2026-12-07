@@ -92,7 +92,7 @@ export default function UniversalScanner({
       const result = await onScan(value);
       if (result === false || typeof result === "string") {
         if (requireConfirmation) {
-          showToast("error", typeof result === "string" ? result : "IMEI tidak berhasil diproses. Periksa kembali input dan slot varian.");
+          showToast("error", typeof result === "string" ? result : "IMEI tidak dapat ditambahkan. Periksa validitas IMEI, kemungkinan duplikasi, dan ketersediaan slot varian.");
         }
         return;
       }

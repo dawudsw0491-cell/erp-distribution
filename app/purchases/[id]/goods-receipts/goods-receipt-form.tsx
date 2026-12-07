@@ -38,7 +38,6 @@ type Props = {
   purchaseOrderId: string;
   receiptItems: GoodsReceiptFormItem[];
   receiptDate: string;
-  errorMessage?: string;
 };
 
 function emptyUnit(): ReceiptUnit {
@@ -97,7 +96,6 @@ export default function GoodsReceiptForm({
   purchaseOrderId,
   receiptItems,
   receiptDate,
-  errorMessage,
 }: Props) {
   const [date, setDate] = useState(receiptDate);
   const [notes, setNotes] = useState("");
@@ -415,12 +413,6 @@ export default function GoodsReceiptForm({
           </div>
         </div>
       </section>
-
-      {errorMessage && (
-        <div className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700">
-          {errorMessage}
-        </div>
-      )}
 
       {clientError && (
         <div

@@ -665,7 +665,7 @@ body:not(:has(.login-ambient)) main h1.hexa-page-title + p,
 body:not(:has(.login-ambient)) main h1.hexa-page-title + div > p:first-child,
 body:not(:has(.login-ambient)) main h1.hexa-page-title ~ p:first-of-type {
   color: #475569 !important;
-  font-weight: 500 !important;
+  font-weight: 600 !important;
   font-size: .875rem;
   line-height: 1.55;
 }
@@ -1243,7 +1243,7 @@ body:not(:has(.login-ambient)) .erp-sidebar nav > p {
 .hexa-dashboard-header p {
   color: #D6EAF5 !important;
   opacity: 1 !important;
-  font-weight: 500 !important;
+  font-weight: 600 !important;
 }
 .hexa-dashboard-header .hexa-dashboard-title {
   color: #FFFFFF !important;

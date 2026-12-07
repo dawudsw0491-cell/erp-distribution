@@ -204,7 +204,7 @@ function ProductModelSelector({
 
   async function handleCreate() {
     if (!brandId || !modelCode.trim() || !modelName.trim() || isSaving) {
-      setError("Pilih Brand, lalu isi kode dan nama Product Model.");
+      setError("Pilih Brand, isi Kode Model, dan isi Nama Product Model sebelum menyimpan.");
       return;
     }
 
@@ -273,7 +273,7 @@ function ProductModelSelector({
       </select>
 
       {isManual && (
-        <div className="mt-3 space-y-2 rounded-lg border border-slate-200 bg-slate-50 p-3">
+        <div className="mt-3 space-y-2">
           <input
             value={modelCode}
             maxLength={50}
@@ -297,7 +297,7 @@ function ProductModelSelector({
           <button
             id="master-product-model-save-button"
             type="button"
-            disabled={isSaving || !brandId || !modelCode.trim() || !modelName.trim()}
+            disabled={isSaving}
             onClick={handleCreate}
             className="hexa-master-product-primary-action rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700 disabled:opacity-100"
             style={{ color: "#FFFFFF", WebkitTextFillColor: "#FFFFFF", opacity: 1 }}

@@ -973,6 +973,9 @@ export async function updateProductVariant(formData: FormData) {
     .eq("id", variantId).eq("product_id", productId);
   if (updateError) {
     console.error("Update product variant failed:", updateError);
+    if (updateError.code === "23505") {
+      redirect(`${editPath}?error=duplicate_barcode`);
+    }
     redirect(`${editPath}?error=save_failed`);
   }
 

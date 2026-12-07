@@ -559,21 +559,17 @@ export default function GoodsReceiptForm({
                       <UniversalScanner
                         label="Scanner IMEI untuk varian ini"
                         placeholder="Scan IMEI atau masukkan manual"
-                        commitOnBlur
+                        requireConfirmation
                         onScan={(rawValue) => {
                           const value = rawValue.replace(/\D/g, "");
-                          if (!isValidImei(value)) {
-                            setClientError("IMEI harus tepat 15 digit dan lolos checksum. Periksa kembali input.");
-                            return;
-                          }
+                          if (!isValidImei(value)) return false;
                           const targetIndex = state.units.findIndex(
                             (unit) => !unit.imei1.trim()
                           );
-                          if (targetIndex < 0) {
-                            setClientError("Semua slot IMEI pada baris varian PO ini sudah terisi.");
-                            return;
-                          }
+                          if (targetIndex < 0) return false;
                           updateUnit(index, targetIndex, { imei1: value });
+                          setClientError("");
+                          return true;
                         }}
                       />
                       <p className="text-xs text-slate-500">

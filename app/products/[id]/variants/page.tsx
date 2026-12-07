@@ -111,28 +111,28 @@ export default async function ProductVariantsPage({ params }: Props) {
             )}
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-3">
-            <div className="rounded-xl border border-[#071D36] bg-[#071D36] p-5">
-              <p className="text-sm font-medium text-white">Total Varian</p>
-              <p className="mt-2 text-2xl font-bold text-white">
+          <section id="product-stat-cards" className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+            <div className="hexa-master-product-stat-card rounded-xl border p-5 shadow-sm">
+              <p className="text-sm font-medium">Total Varian</p>
+              <p className="mt-2 text-2xl font-bold">
                 {totalVariants}
               </p>
             </div>
 
-            <div className="rounded-xl border border-[#071D36] bg-[#071D36] p-5">
-              <p className="text-sm font-medium text-white">Varian Aktif</p>
-              <p className="mt-2 text-2xl font-bold text-white">
+            <div className="hexa-master-product-stat-card rounded-xl border p-5 shadow-sm">
+              <p className="text-sm font-medium">Varian Aktif</p>
+              <p className="mt-2 text-2xl font-bold">
                 {activeVariants}
               </p>
             </div>
 
-            <div className="rounded-xl border border-[#071D36] bg-[#071D36] p-5">
-              <p className="text-sm font-medium text-white">Varian Nonaktif</p>
-              <p className="mt-2 text-2xl font-bold text-white">
+            <div className="hexa-master-product-stat-card rounded-xl border p-5 shadow-sm">
+              <p className="text-sm font-medium">Varian Nonaktif</p>
+              <p className="mt-2 text-2xl font-bold">
                 {totalVariants - activeVariants}
               </p>
             </div>
-          </div>
+          </section>
 
           <section className="overflow-hidden rounded-xl border border-slate-200 bg-white">
             <div className="border-b border-slate-200 p-5">

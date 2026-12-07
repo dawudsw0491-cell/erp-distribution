@@ -285,7 +285,7 @@ export default function UniversalScanner({
             type="button"
             onClick={startCamera}
             disabled={disabled || starting}
-            className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
+            className="inline-flex items-center gap-2 rounded-lg border border-[#071D36] bg-[#071D36] px-4 py-2 text-sm font-semibold text-white hover:bg-[#0B315B] disabled:cursor-not-allowed disabled:opacity-50" style={{ color: "#FFFFFF", WebkitTextFillColor: "#FFFFFF" }}
           >
             <Camera className="h-4 w-4" />
             {starting
@@ -373,7 +373,7 @@ export default function UniversalScanner({
             disabled={
               disabled || !manualValue.trim()
             }
-            className="rounded-lg bg-gray-800 px-4 py-2 text-sm font-medium text-white hover:bg-gray-900 disabled:cursor-not-allowed disabled:opacity-50"
+            className="rounded-lg bg-gray-800 px-4 py-2 text-sm font-semibold text-white hover:bg-gray-900 disabled:cursor-not-allowed disabled:opacity-50" style={{ color: "#FFFFFF", WebkitTextFillColor: "#FFFFFF" }}
           >
             Kirim
           </button>

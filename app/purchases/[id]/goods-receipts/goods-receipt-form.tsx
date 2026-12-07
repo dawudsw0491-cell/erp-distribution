@@ -548,11 +548,24 @@ export default function GoodsReceiptForm({
                         requireConfirmation
                         onScan={(rawValue) => {
                           const value = rawValue.replace(/\D/g, "");
-                          if (!isValidImei(value)) return false;
+                          if (!isValidImei(value)) {
+                            return "IMEI tidak valid. Pastikan 15 digit dan checksum benar.";
+                          }
+
+                          const alreadyRecorded = state.units.some(
+                            (unit) => unit.imei1.trim() === value
+                          );
+                          if (alreadyRecorded) {
+                            return "IMEI sudah tercatat pada unit ini.";
+                          }
+
                           const targetIndex = state.units.findIndex(
                             (unit) => !unit.imei1.trim()
                           );
-                          if (targetIndex < 0) return false;
+                          if (targetIndex < 0) {
+                            return "Semua slot IMEI untuk varian ini sudah terisi.";
+                          }
+
                           updateUnit(index, targetIndex, { imei1: value });
                           setClientError("");
                           return true;

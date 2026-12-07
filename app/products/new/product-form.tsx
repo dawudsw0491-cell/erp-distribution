@@ -295,6 +295,7 @@ function ProductModelSelector({
             }}
           />
           <button
+            id="master-product-model-save-button"
             type="button"
             disabled={isSaving || !brandId || !modelCode.trim() || !modelName.trim()}
             onClick={handleCreate}

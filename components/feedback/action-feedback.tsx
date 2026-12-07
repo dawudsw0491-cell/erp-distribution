@@ -8,6 +8,7 @@ type PendingNotice = { message: string; routeKey: string };
 type RoutedNotice = Notice & { routeKey: string };
 
 const ERROR_MESSAGES: Record<string, string> = {
+  duplicate_barcode: "Barcode sudah digunakan. Barcode yang dimasukkan sudah terdaftar pada produk atau varian lain. Gunakan barcode yang berbeda.",
   permission_denied: "Aksi gagal: akun ini tidak memiliki hak akses yang diperlukan.",
   approve_failed: "Persetujuan gagal. Periksa status dokumen dan hak akses.",
   approval_failed: "Persetujuan gagal. Periksa status dokumen dan hak akses.",
@@ -158,6 +159,7 @@ export default function ActionFeedback() {
       pendingRef.current = true;
       pendingFormRef.current = form;
       setNotice(null);
+      setDismissedRouteKey(null);
 
       // React onSubmit/client validation runs after this capture listener.
       // Wait until event dispatch completes before showing a network-pending

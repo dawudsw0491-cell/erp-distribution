@@ -104,7 +104,7 @@ export default async function ProductVariantsPage({ params }: Props) {
             {canCreate.data === true && (
               <Link
                 href={`/products/${id}/variants/new`}
-                className="group inline-flex items-center gap-1 text-sm font-bold text-[#17365D] transition-colors duration-150 hover:text-blue-700 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-4"
+                className="inline-flex items-center justify-center rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-800 shadow-sm transition hover:border-slate-300 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
               >
                 + Buat Varian
               </Link>

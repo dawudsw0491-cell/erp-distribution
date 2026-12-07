@@ -399,7 +399,7 @@ const fullAddress = [
               id="customer_name"
               name="customer_name"
               required
-              maxLength={255}
+              maxLength={200}
               placeholder="Masukkan nama pelanggan"
               className={inputClass}
             />
@@ -443,7 +443,7 @@ const fullAddress = [
               id="email"
               name="email"
               type="email"
-              maxLength={255}
+              maxLength={150}
               placeholder="email@perusahaan.com"
               className={inputClass}
             />

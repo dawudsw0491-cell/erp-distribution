@@ -3258,14 +3258,31 @@ body:not(:has(.login-ambient)) main :is(button,a).hexa-solid-action svg {
 }
 
 
-/* MASTER DATA > MASTER PRODUCT — explicit component-level visual contract */
+/* MASTER DATA > MASTER PRODUCT — primary action: navy card, plain solid-white label. */
 body:not(:has(.login-ambient)) .hexa-master-product-primary-action,
 body:not(:has(.login-ambient)) .hexa-master-product-primary-action *,
 body:not(:has(.login-ambient)) .hexa-master-product-primary-action:visited,
 body:not(:has(.login-ambient)) .hexa-master-product-primary-action:hover,
-body:not(:has(.login-ambient)) .hexa-master-product-primary-action:focus {
+body:not(:has(.login-ambient)) .hexa-master-product-primary-action:focus,
+body:not(:has(.login-ambient)) .hexa-master-product-primary-action:active,
+body:not(:has(.login-ambient)) .hexa-master-product-primary-action:disabled,
+body:not(:has(.login-ambient)) .hexa-master-product-primary-action:disabled * {
   color: #FFFFFF !important;
   -webkit-text-fill-color: #FFFFFF !important;
+  -webkit-text-stroke: 0 !important;
+  text-shadow: none !important;
+  filter: none !important;
+  paint-order: normal !important;
+  opacity: 1 !important;
+}
+body:not(:has(.login-ambient)) .hexa-master-product-primary-action {
+  background-color: #071D36;
+  background-image: none;
+  border-color: #071D36;
+}
+body:not(:has(.login-ambient)) .hexa-master-product-primary-action:hover {
+  background-color: #0B315B;
+  border-color: #0B315B;
 }
 body:not(:has(.login-ambient)) .hexa-master-product-primary-action svg {
   color: #FFFFFF !important;
@@ -4635,24 +4652,3 @@ html body:not(:has(.login-ambient)) main.hexa-dashboard-page #dashboard-ops-tabl
   text-align: center !important;
 }
 
-
-/* Master Product — Product Model save button: same solid navy card and white label as Brand save. */
-html body:not(:has(.login-ambient)) main #master-product-model-save-button,
-html body:not(:has(.login-ambient)) main #master-product-model-save-button:is(:hover,:focus,:focus-visible,:active,:disabled),
-html body:not(:has(.login-ambient)) main #master-product-model-save-button *,
-html body:not(:has(.login-ambient)) main #master-product-model-save-button:disabled * {
-  background-color: #071D36 !important;
-  background-image: none !important;
-  border-color: #071D36 !important;
-  color: #FFFFFF !important;
-  -webkit-text-fill-color: #FFFFFF !important;
-  opacity: 1 !important;
-  text-shadow: none !important;
-  -webkit-text-stroke: 0 !important;
-  paint-order: normal !important;
-  filter: none !important;
-}
-html body:not(:has(.login-ambient)) main #master-product-model-save-button:hover {
-  background-color: #0B315B !important;
-  border-color: #0B315B !important;
-}

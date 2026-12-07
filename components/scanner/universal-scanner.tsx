@@ -285,7 +285,7 @@ export default function UniversalScanner({
             type="button"
             onClick={startCamera}
             disabled={disabled || starting}
-            className="hexa-supplier-primary-action inline-flex items-center gap-2 rounded-lg border border-[#071D36] bg-[#071D36] px-4 py-2 text-sm font-semibold text-white hover:bg-[#0B315B] disabled:cursor-not-allowed"
+            className="hexa-supplier-primary-action inline-flex items-center gap-2 rounded-lg border border-[#071D36] bg-[#071D36] px-4 py-2 text-sm font-semibold hover:bg-[#0B315B] disabled:cursor-not-allowed"
           >
             <Camera className="h-4 w-4" />
             {starting
@@ -373,7 +373,7 @@ export default function UniversalScanner({
             disabled={
               disabled || !manualValue.trim()
             }
-            className="hexa-supplier-primary-action rounded-lg border border-[#071D36] bg-[#071D36] px-4 py-2 text-sm font-semibold text-white hover:bg-[#0B315B] disabled:cursor-not-allowed"
+            className="hexa-supplier-primary-action rounded-lg border border-[#071D36] bg-[#071D36] px-4 py-2 text-sm font-semibold hover:bg-[#0B315B] disabled:cursor-not-allowed"
           >
             Kirim
           </button>

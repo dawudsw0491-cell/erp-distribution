@@ -184,6 +184,12 @@ export default async function EditProductVariantPage({
             </div>
           </div>
 
+          {errorCode === "duplicate_barcode" && (
+            <div role="alert" aria-live="assertive" className="mb-4 rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-800">
+              <p className="font-semibold">Barcode sudah digunakan</p>
+              <p className="mt-1">Barcode yang dimasukkan sudah terdaftar pada produk atau varian lain. Gunakan barcode yang berbeda.</p>
+            </div>
+          )}
           {errorCode === "specifications_save_failed" && (
             <div role="alert" className="mb-4 rounded-lg border border-amber-200 bg-amber-50 p-4 text-sm text-amber-800">
               Data dasar varian sudah tersimpan, tetapi sebagian spesifikasi gagal disimpan. Periksa izin master.create dan simpan kembali spesifikasi.

@@ -4648,6 +4648,9 @@ html body:not(:has(.login-ambient)) main #master-product-model-save-button:disab
   -webkit-text-fill-color: #FFFFFF !important;
   opacity: 1 !important;
   text-shadow: none !important;
+  -webkit-text-stroke: 0 !important;
+  paint-order: normal !important;
+  filter: none !important;
 }
 html body:not(:has(.login-ambient)) main #master-product-model-save-button:hover {
   background-color: #0B315B !important;

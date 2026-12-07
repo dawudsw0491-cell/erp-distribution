@@ -22,11 +22,11 @@ import {
 } from "lucide-react";
 
 interface UniversalScannerProps {
-  onScan: (value: string) => void;
+  onScan: (value: string) => void | boolean | Promise<void | boolean>;
   label?: string;
   placeholder?: string;
   disabled?: boolean;
-  commitOnBlur?: boolean;
+  requireConfirmation?: boolean;
 }
 
 const FORMATS = [
@@ -49,7 +49,7 @@ export default function UniversalScanner({
   label = "Universal Scanner",
   placeholder = "Scan atau masukkan IMEI / barcode",
   disabled = false,
-  commitOnBlur = false,
+  requireConfirmation = false,
 }: UniversalScannerProps) {
   const generatedId = useId();
   const scannerId = `hexa-scanner-${generatedId.replace(/:/g, "")}`;
@@ -57,6 +57,7 @@ export default function UniversalScanner({
   const scannerRef = useRef<Html5Qrcode | null>(null);
   const lastValueRef = useRef("");
   const lastTimeRef = useRef(0);
+  const toastTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const [scanning, setScanning] = useState(false);
   const [starting, setStarting] = useState(false);
@@ -66,31 +67,45 @@ export default function UniversalScanner({
   >([]);
   const [cameraId, setCameraId] = useState("");
   const [error, setError] = useState("");
+  const [toast, setToast] = useState<{ type: "success" | "error"; message: string } | null>(null);
 
-  const emitScan = useCallback(
-    (rawValue: string) => {
-      const value = rawValue.trim();
+  const showToast = useCallback((type: "success" | "error", message: string) => {
+    if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+    setToast({ type, message });
+    toastTimerRef.current = setTimeout(() => setToast(null), 3000);
+  }, []);
 
-      if (!value) return;
+  const stageScan = useCallback((rawValue: string) => {
+    const value = rawValue.trim();
+    if (!value) return;
+    const now = Date.now();
+    if (value === lastValueRef.current && now - lastTimeRef.current < 1500) return;
+    lastValueRef.current = value;
+    lastTimeRef.current = now;
+    setManualValue(value);
+  }, []);
 
-      // Mencegah pembacaan berulang dari frame kamera yang sama.
-      const now = Date.now();
-
-      if (
-        value === lastValueRef.current &&
-        now - lastTimeRef.current < 1500
-      ) {
+  const emitScan = useCallback(async (rawValue: string) => {
+    const value = rawValue.trim();
+    if (!value || disabled) return;
+    try {
+      const result = await onScan(value);
+      if (result === false) {
+        showToast("error", "IMEI tidak berhasil diproses. Periksa kembali input dan slot varian.");
         return;
       }
-
-      lastValueRef.current = value;
-      lastTimeRef.current = now;
-
-      onScan(value);
       setManualValue("");
-    },
-    [onScan]
-  );
+      showToast("success", "IMEI berhasil ditambahkan ke slot varian.");
+      const scrollContainer = document.querySelector("main");
+      if (scrollContainer instanceof HTMLElement) {
+        scrollContainer.scrollTo({ top: 0, behavior: "smooth" });
+      } else {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    } catch {
+      showToast("error", "Gagal memproses IMEI. Silakan coba kembali.");
+    }
+  }, [disabled, onScan, showToast]);
 
   const stopCamera = useCallback(async () => {
     const scanner = scannerRef.current;
@@ -163,7 +178,8 @@ export default function UniversalScanner({
           aspectRatio: 1.777778,
         },
         (decodedText) => {
-          emitScan(decodedText);
+          if (requireConfirmation) stageScan(decodedText);
+          else void emitScan(decodedText);
         },
         () => {
           // Frame tanpa barcode bukan error aplikasi.
@@ -205,6 +221,8 @@ export default function UniversalScanner({
     cameraId,
     disabled,
     emitScan,
+    requireConfirmation,
+    stageScan,
     scannerId,
     scanning,
     starting,
@@ -220,18 +238,19 @@ export default function UniversalScanner({
       event.stopPropagation();
 
       if (!disabled) {
-        emitScan(manualValue);
+        void emitScan(manualValue);
       }
     }
   };
 
   const handleManualClick = () => {
     if (disabled) return;
-    emitScan(manualValue);
+    void emitScan(manualValue);
   };
 
   useEffect(() => {
     return () => {
+      if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
       const scanner = scannerRef.current;
 
       if (scanner) {
@@ -254,7 +273,12 @@ export default function UniversalScanner({
   }, []);
 
   return (
-    <section className="space-y-4 rounded-xl border border-gray-200 bg-white p-4">
+    <section className="relative space-y-4 rounded-xl border border-gray-200 bg-white p-4">
+      {toast && (
+        <div role="status" aria-live="polite" className={`fixed right-5 top-5 z-[100] max-w-sm rounded-lg border px-4 py-3 text-sm font-semibold shadow-lg ${toast.type === "success" ? "border-emerald-200 bg-emerald-50 text-emerald-800" : "border-red-200 bg-red-50 text-red-800"}`}>
+          {toast.message}
+        </div>
+      )}
       <div className="flex items-center justify-between gap-3">
         <div className="flex items-center gap-2">
           <ScanLine className="h-5 w-5 text-blue-600" />
@@ -358,9 +382,6 @@ export default function UniversalScanner({
               setManualValue(event.target.value)
             }
             onKeyDown={handleManualKeyDown}
-            onBlur={() => {
-              if (commitOnBlur && manualValue.trim()) emitScan(manualValue);
-            }}
             placeholder={placeholder}
             disabled={disabled}
             autoComplete="off"

@@ -89,8 +89,10 @@ async function CustomerContent({
 
   const requestedPage = Math.max(1, Number(params.page) || 1);
 
-  const { supabase, authorized } =
-    await getAuthorizationContext("master.view");
+  const [{ supabase, authorized }, createAuthorization] = await Promise.all([
+    getAuthorizationContext("master.view"),
+    getAuthorizationContext("master.create"),
+  ]);
 
   if (!authorized) {
     return (
@@ -194,12 +196,14 @@ async function CustomerContent({
           </p>
         </div>
 
-        <Link
-          href="/customers/new"
-          className="hexa-customer-primary-action inline-flex items-center justify-center rounded-lg border px-5 py-2.5 text-sm font-semibold transition active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
-        >
-          + Buat Pelanggan
-        </Link>
+        {createAuthorization.authorized && (
+          <Link
+            href="/customers/new"
+            className="hexa-customer-primary-action inline-flex items-center justify-center rounded-lg border px-5 py-2.5 text-sm font-semibold transition active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
+          >
+            + Buat Pelanggan
+          </Link>
+        )}
       </div>
 
       <div id="customer-stat-cards" className="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
@@ -261,7 +265,7 @@ async function CustomerContent({
               ) : !customers?.length ? (
                 <tr>
                   <td
-                    colSpan={8}
+                    colSpan={7}
                     className="px-5 py-10 text-center text-gray-500"
                   >
                     Belum ada data pelanggan.

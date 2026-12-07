@@ -573,7 +573,7 @@ export default async function PurchaseOrderDetailPage({
 
                 <button
                   type="submit"
-                  className="rounded-lg bg-red-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-red-700 active:scale-[.97]" style={{ color: "#FFFFFF", WebkitTextFillColor: "#FFFFFF" }}
+                  className="hexa-po-cancel-action rounded-lg bg-red-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-red-700 active:scale-[.97]"
                 >
                   Batalkan Purchase Order
                 </button>

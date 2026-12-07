@@ -529,10 +529,10 @@ export default function GoodsReceiptForm({
 
             {product.tracking_type !== "quantity" &&
               quantity > 0 && (
-                <div className="space-y-4 border-t border-slate-200 pt-4">
+                <div className="space-y-2 border-t border-slate-200 pt-2">
                   <div className="flex items-center justify-between">
-                    <h4 className="font-medium text-slate-900">
-                      Identitas Unit
+                    <h4 className="text-sm font-semibold text-slate-900">
+                      IMEI Unit
                     </h4>
 
                     <span className="text-xs text-slate-500">
@@ -542,20 +542,6 @@ export default function GoodsReceiptForm({
 
                   {product.tracking_type === "imei" && (
                     <>
-                      <div className="rounded-lg border border-blue-100 bg-blue-50 p-3">
-                        <p className="text-sm font-semibold text-blue-900">
-                          IMEI untuk varian PO ini
-                        </p>
-                        <p className="mt-1 text-xs text-blue-800">
-                          {product.variant_name || product.product_name}
-                          {product.variant_attributes?.length
-                            ? ` · ${product.variant_attributes.map((attribute) => `${attribute.name}: ${attribute.value}`).join(" · ")}`
-                            : ""}
-                        </p>
-                        <p className="mt-1 text-xs text-blue-700">
-                          Scanner akan mengisi slot kosong pada baris varian ini saja.
-                        </p>
-                      </div>
                       <UniversalScanner
                         label="Scanner IMEI untuk varian ini"
                         placeholder="Scan IMEI atau masukkan manual"
@@ -572,9 +558,6 @@ export default function GoodsReceiptForm({
                           return true;
                         }}
                       />
-                      <p className="text-xs text-slate-500">
-                        Gunakan satu kolom scanner di atas untuk kamera, input manual, USB, atau Bluetooth. Data yang lolos validasi otomatis mengisi slot unit berikutnya pada varian ini.
-                      </p>
                     </>
                   )}
 

@@ -91,21 +91,25 @@ export default function UniversalScanner({
     try {
       const result = await onScan(value);
       if (result === false) {
-        showToast("error", "IMEI tidak berhasil diproses. Periksa kembali input dan slot varian.");
+        if (requireConfirmation) {
+          showToast("error", "IMEI tidak berhasil diproses. Periksa kembali input dan slot varian.");
+        }
         return;
       }
       setManualValue("");
-      showToast("success", "IMEI berhasil ditambahkan ke slot varian.");
-      const scrollContainer = document.querySelector("main");
-      if (scrollContainer instanceof HTMLElement) {
-        scrollContainer.scrollTo({ top: 0, behavior: "smooth" });
-      } else {
-        window.scrollTo({ top: 0, behavior: "smooth" });
+      if (requireConfirmation) {
+        showToast("success", "IMEI berhasil ditambahkan ke slot varian.");
+        const scrollContainer = document.querySelector("main");
+        if (scrollContainer instanceof HTMLElement) {
+          scrollContainer.scrollTo({ top: 0, behavior: "smooth" });
+        } else {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
       }
     } catch {
       showToast("error", "Gagal memproses IMEI. Silakan coba kembali.");
     }
-  }, [disabled, onScan, showToast]);
+  }, [disabled, onScan, requireConfirmation, showToast]);
 
   const stopCamera = useCallback(async () => {
     const scanner = scannerRef.current;

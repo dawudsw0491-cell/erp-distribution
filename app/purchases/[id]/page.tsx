@@ -387,7 +387,7 @@ export default async function PurchaseOrderDetailPage({
               {canCreateGoodsReceipt && (
                 <a
                   href={`/purchases/${order.id}/goods-receipts/new`}
-                  className="group inline-flex items-center gap-1 text-sm font-bold text-[#17365D] transition-colors duration-150 hover:text-blue-700 active:scale-[0.96] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-4"
+                  className="hexa-master-product-primary-action inline-flex items-center justify-center rounded-lg border border-[#071D36] bg-[#071D36] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#0B315B] active:scale-[0.96] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
                 >
                   + Buat Goods Receipt
                 </a>
@@ -520,7 +520,7 @@ export default async function PurchaseOrderDetailPage({
 
                   <button
                     type="submit"
-                    className="hexa-po-cancel-action w-auto min-w-[140px] shrink-0 rounded-md bg-red-600 px-3 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-red-700 active:scale-[.97]"
+                    className="hexa-po-cancel-action w-auto min-w-[140px] shrink-0 rounded-md bg-red-600 px-3 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-red-700 active:scale-[.97]" style={{ color: "#FFFFFF", WebkitTextFillColor: "#FFFFFF" }}
                   >
                     Batalkan Purchase Order
                   </button>
@@ -573,7 +573,7 @@ export default async function PurchaseOrderDetailPage({
 
                 <button
                   type="submit"
-                  className="rounded-lg bg-red-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-red-700 active:scale-[.97]"
+                  className="rounded-lg bg-red-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-red-700 active:scale-[.97]" style={{ color: "#FFFFFF", WebkitTextFillColor: "#FFFFFF" }}
                 >
                   Batalkan Purchase Order
                 </button>

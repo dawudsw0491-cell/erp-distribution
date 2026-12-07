@@ -3307,7 +3307,11 @@ body:not(:has(.login-ambient)) main :is(button,a).hexa-master-product-primary-ac
 body:not(:has(.login-ambient)) main :is(button,a).hexa-master-product-primary-action:visited,
 body:not(:has(.login-ambient)) main :is(button,a).hexa-master-product-primary-action:hover,
 body:not(:has(.login-ambient)) main :is(button,a).hexa-master-product-primary-action:focus,
-body:not(:has(.login-ambient)) main :is(button,a).hexa-master-product-primary-action:active {
+body:not(:has(.login-ambient)) main :is(button,a).hexa-master-product-primary-action:active,
+body:not(:has(.login-ambient)) main :is(button,a).hexa-master-product-primary-action:disabled,
+body:not(:has(.login-ambient)) main :is(button,a).hexa-master-product-primary-action[disabled],
+body:not(:has(.login-ambient)) main :is(button,a).hexa-master-product-primary-action:disabled *,
+body:not(:has(.login-ambient)) main :is(button,a).hexa-master-product-primary-action[disabled] * {
   color: #FFFFFF !important;
   -webkit-text-fill-color: #FFFFFF !important;
   text-shadow: none !important;
@@ -4629,20 +4633,4 @@ html body:not(:has(.login-ambient)) main.hexa-dashboard-page #dashboard-ops-tabl
 html body:not(:has(.login-ambient)) main.hexa-dashboard-page #dashboard-ops-tables table.hexa-dashboard-bottom-table th *,
 html body:not(:has(.login-ambient)) main.hexa-dashboard-page #dashboard-ops-tables table.hexa-dashboard-bottom-table td * {
   text-align: center !important;
-}
-
-
-/* Master Product — keep Brand save label white, including disabled state. */
-html body:not(:has(.login-ambient)) main .hexa-master-product-brand-save,
-html body:not(:has(.login-ambient)) main .hexa-master-product-brand-save *,
-html body:not(:has(.login-ambient)) main .hexa-master-product-brand-save:disabled,
-html body:not(:has(.login-ambient)) main .hexa-master-product-brand-save:disabled * {
-  color: #FFFFFF !important;
-  -webkit-text-fill-color: #FFFFFF !important;
-  opacity: 1 !important;
-  text-shadow: none !important;
-}
-html body:not(:has(.login-ambient)) main .hexa-master-product-brand-save:disabled {
-  background-color: #2563EB !important;
-  border-color: #2563EB !important;
 }

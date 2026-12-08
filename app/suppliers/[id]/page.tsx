@@ -219,12 +219,12 @@ export default async function SupplierDetailPage({
     <div className="flex min-h-screen flex-col md:flex-row">
       <ErpSidebar activePath="/suppliers" />
 
-      <main className="supplier-detail-page min-w-0 flex-1 bg-slate-100 p-5 md:p-8">
+      <main className="supplier-detail-page min-w-0 flex-1 p-5 md:p-8">
         <div className="mx-auto max-w-7xl space-y-6">
           <header className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
             <div>
               <div className="flex items-center gap-2">
-                <ProductBackButton href="/suppliers" label="Kembali ke daftar supplier" />
+                <ProductBackButton href="/suppliers" label="Kembali ke daftar supplier" variant="purchase" />
                 <h1 className="hexa-page-title-person flex items-center gap-2 text-xl font-bold text-slate-900">
                   <UserRound aria-hidden="true" className="h-5 w-5 shrink-0 text-slate-600" strokeWidth={2.2} />
                   <span>Detail Supplier</span>
@@ -315,7 +315,7 @@ export default async function SupplierDetailPage({
                       </h3>
 
                       {item.is_primary && (
-                        <span className="rounded-full bg-blue-100 px-2 py-1 text-xs text-blue-700">
+                        <span className="supplier-primary-address-badge px-2 py-1 text-xs font-bold">
                           Alamat Utama
                         </span>
                       )}

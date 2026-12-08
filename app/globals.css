@@ -5000,3 +5000,26 @@ html body:not(:has(.login-ambient)) main.hexa-purchases-theme #purchase-summary-
   color: #FFFFFF !important;
   -webkit-text-fill-color: #FFFFFF !important;
 }
+
+
+/* MASTER DATA SUMMARY CARDS — consistent with the approved Supplier and Purchase Order cards. */
+html body:not(:has(.login-ambient)) main #product-stat-cards > div.hexa-master-product-stat-card,
+html body:not(:has(.login-ambient)) main #product-stat-cards > div.hexa-master-product-stat-card:hover,
+html body:not(:has(.login-ambient)) main #customer-stat-cards > div.hexa-customer-stat-card,
+html body:not(:has(.login-ambient)) main #customer-stat-cards > div.hexa-customer-stat-card:hover,
+html body:not(:has(.login-ambient)) main #warehouse-stat-cards > div.hexa-warehouse-stat-card,
+html body:not(:has(.login-ambient)) main #warehouse-stat-cards > div.hexa-warehouse-stat-card:hover {
+  background: linear-gradient(135deg, #174B79 0%, #286B9F 100%) !important;
+  background-color: #174B79 !important;
+  background-image: linear-gradient(135deg, #174B79 0%, #286B9F 100%) !important;
+  border: 1px solid rgba(133, 190, 235, 0.5) !important;
+  border-radius: 10px !important;
+  box-shadow: 0 5px 14px rgba(15, 55, 95, 0.17), inset 0 1px 0 rgba(255,255,255,0.20) !important;
+  color: #FFFFFF !important;
+}
+html body:not(:has(.login-ambient)) main #product-stat-cards > div.hexa-master-product-stat-card *,
+html body:not(:has(.login-ambient)) main #customer-stat-cards > div.hexa-customer-stat-card *,
+html body:not(:has(.login-ambient)) main #warehouse-stat-cards > div.hexa-warehouse-stat-card * {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}

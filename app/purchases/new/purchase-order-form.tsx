@@ -166,7 +166,7 @@ export default function PurchaseOrderForm({
   function addItem() {
     setItems((current) => [
       ...current,
-      createEmptyItem(variants[0]?.id ?? ""),
+      createEmptyItem(availableVariants[0]?.id ?? ""),
     ]);
   }
 
@@ -358,7 +358,7 @@ export default function PurchaseOrderForm({
 
         <div className="mt-5 space-y-5">
           {items.map((item, index) => {
-            const selectedProduct = variants.find(
+            const selectedProduct = availableVariants.find(
               (product) => product.id === item.product_variant_id
             );
 

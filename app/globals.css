@@ -5740,3 +5740,52 @@ html body:not(:has(.login-ambient)):has(main.hexa-dashboard-page) .erp-sidebar {
   border-right: 0 !important;
   box-shadow: none !important;
 }
+
+
+/* SIDEBAR FINAL — uninterrupted navy gradient, no menu cover blocks; footer card remains. */
+html body:not(:has(.login-ambient)) .erp-sidebar {
+  background-color: #071D36 !important;
+  background-image:
+    radial-gradient(ellipse 120% 42% at 100% 0%, rgba(30,106,168,.30) 0%, rgba(18,62,112,.16) 48%, transparent 84%),
+    linear-gradient(180deg, #0E2F5A 0%, #0A274B 48%, #071D36 100%) !important;
+  border: 0 !important;
+}
+html body:not(:has(.login-ambient)) .erp-sidebar > div:first-child {
+  border: 0 !important;
+  background: transparent !important;
+}
+html body:not(:has(.login-ambient)) .erp-sidebar nav a,
+html body:not(:has(.login-ambient)) .erp-sidebar nav button,
+html body:not(:has(.login-ambient)) .erp-sidebar nav a[aria-current="page"],
+html body:not(:has(.login-ambient)) .erp-sidebar nav button[aria-expanded="true"],
+html body:not(:has(.login-ambient)) .erp-sidebar nav a:hover,
+html body:not(:has(.login-ambient)) .erp-sidebar nav button:hover {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+html body:not(:has(.login-ambient)) .erp-sidebar nav a,
+html body:not(:has(.login-ambient)) .erp-sidebar nav button {
+  color: #EAF3FF !important;
+}
+html body:not(:has(.login-ambient)) .erp-sidebar nav a:hover,
+html body:not(:has(.login-ambient)) .erp-sidebar nav button:hover,
+html body:not(:has(.login-ambient)) .erp-sidebar nav a:focus-visible,
+html body:not(:has(.login-ambient)) .erp-sidebar nav button:focus-visible {
+  color: #67D8F4 !important;
+}
+html body:not(:has(.login-ambient)) .erp-sidebar nav .erp-nav-icon,
+html body:not(:has(.login-ambient)) .erp-sidebar nav .erp-nav-icon svg {
+  color: #8CCBFF !important;
+  stroke: #8CCBFF !important;
+}
+html body:not(:has(.login-ambient)) .erp-sidebar nav .border-l {
+  border-color: rgba(140,203,255,.28) !important;
+}
+html body:not(:has(.login-ambient)) .erp-sidebar > div:last-child {
+  border: 0 !important;
+  background: transparent !important;
+}
+html body:not(:has(.login-ambient)) .erp-sidebar > div:last-child > div {
+  border-color: rgba(140,203,255,.34) !important;
+  background: linear-gradient(135deg, rgba(14,68,116,.62), rgba(7,29,54,.68)) !important;
+}

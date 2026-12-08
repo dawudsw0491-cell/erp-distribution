@@ -5708,3 +5708,35 @@ html body:not(:has(.login-ambient)):has(main.hexa-dashboard-page) .erp-sidebar {
     linear-gradient(180deg, #0E2F5A 0%, #0A274B 58%, #071D36 100%) !important;
   border-right-color: rgba(61,151,211,.20) !important;
 }
+
+
+/* FINAL NAVY AURORA THEME — remove all decorative motifs; use navy tonal gradients only. */
+html body:not(:has(.login-ambient)):has(main.hexa-dashboard-page) .hexa-dashboard-header {
+  position: relative !important;
+  isolation: isolate !important;
+  overflow: visible !important;
+  background-color: #071D36 !important;
+  background-image:
+    radial-gradient(ellipse 48% 150% at 56% 115%, rgba(30,106,168,.58) 0%, rgba(20,73,126,.34) 40%, transparent 78%),
+    radial-gradient(ellipse 42% 160% at 55% -70%, rgba(28,75,145,.64) 0%, rgba(18,54,105,.34) 46%, transparent 80%),
+    linear-gradient(108deg, #0E2F5A 0%, #0A274B 42%, #071D36 100%) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+html body:not(:has(.login-ambient)):has(main.hexa-dashboard-page) .hexa-dashboard-header::after {
+  content: none !important;
+  display: none !important;
+  background: none !important;
+  background-image: none !important;
+}
+html body:not(:has(.login-ambient)):has(main.hexa-dashboard-page) .erp-sidebar {
+  position: relative !important;
+  isolation: isolate !important;
+  background-color: #0E2F5A !important;
+  background-image:
+    radial-gradient(ellipse 125% 38% at 100% 0%, rgba(28,75,145,.44) 0%, rgba(18,54,105,.22) 48%, transparent 84%),
+    radial-gradient(ellipse 115% 44% at 18% 0%, rgba(30,106,168,.34) 0%, rgba(14,63,112,.18) 48%, transparent 84%),
+    linear-gradient(180deg, #0E2F5A 0%, #0A274B 54%, #071D36 100%) !important;
+  border-right: 0 !important;
+  box-shadow: none !important;
+}

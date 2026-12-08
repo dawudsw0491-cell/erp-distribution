@@ -4952,3 +4952,35 @@ body:not(:has(.login-ambient)) main.supplier-detail-page .supplier-status-neutra
   color: #33495B !important;
   -webkit-text-fill-color: #33495B !important;
 }
+
+
+/* FINAL SUPPLIER LIST OVERRIDE — align metric cards and create action with approved PO gradient. */
+html body:not(:has(.login-ambient)) main.supplier-list-page #supplier-stat-cards > div.hexa-supplier-stat-card,
+html body:not(:has(.login-ambient)) main.supplier-list-page #supplier-stat-cards > div.hexa-supplier-stat-card:hover {
+  background: linear-gradient(135deg, #174B79 0%, #286B9F 100%) !important;
+  background-color: #174B79 !important;
+  background-image: linear-gradient(135deg, #174B79 0%, #286B9F 100%) !important;
+  border: 1px solid rgba(133, 190, 235, 0.5) !important;
+  border-radius: 10px !important;
+  box-shadow: 0 5px 14px rgba(15, 55, 95, 0.17), inset 0 1px 0 rgba(255,255,255,0.20) !important;
+  color: #FFFFFF !important;
+}
+html body:not(:has(.login-ambient)) main.supplier-list-page #supplier-stat-cards > div.hexa-supplier-stat-card *,
+html body:not(:has(.login-ambient)) main.supplier-list-page #supplier-stat-cards > div.hexa-supplier-stat-card *::before,
+html body:not(:has(.login-ambient)) main.supplier-list-page #supplier-stat-cards > div.hexa-supplier-stat-card *::after {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}
+html body:not(:has(.login-ambient)) main.supplier-list-page a.hexa-supplier-primary-action,
+html body:not(:has(.login-ambient)) main.supplier-list-page a.hexa-supplier-primary-action:hover,
+html body:not(:has(.login-ambient)) main.supplier-list-page a.hexa-supplier-primary-action:focus-visible,
+html body:not(:has(.login-ambient)) main.supplier-list-page a.hexa-supplier-primary-action:active {
+  background: linear-gradient(135deg, #174B79 0%, #286B9F 100%) !important;
+  background-color: #174B79 !important;
+  background-image: linear-gradient(135deg, #174B79 0%, #286B9F 100%) !important;
+  border: 1px solid rgba(133, 190, 235, 0.5) !important;
+  border-radius: 9px !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  box-shadow: 0 5px 14px rgba(15, 55, 95, 0.17), inset 0 1px 0 rgba(255,255,255,0.20) !important;
+}

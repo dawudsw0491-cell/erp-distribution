@@ -349,7 +349,7 @@ export default async function NewGoodsReceiptPage({
     <div className="flex min-h-screen bg-slate-50">
       <ErpSidebar />
 
-      <main className="min-w-0 flex-1 space-y-6 p-6">
+      <main className="hexa-purchases-theme min-w-0 flex-1 space-y-6 p-6">
         <div>
           <div className="hexa-submodule-title-row">
             <ProductBackButton href={`/purchases/${id}`} label="Kembali ke Purchase Order" />

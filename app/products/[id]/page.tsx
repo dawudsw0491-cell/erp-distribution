@@ -71,7 +71,7 @@ export default async function ProductDetailPage({
       <div className="min-h-screen bg-slate-50 md:flex md:h-screen md:overflow-hidden">
         <ErpSidebar activePath="/products" />
 
-        <main className="min-w-0 flex-1 p-4 md:p-6">
+        <main className="min-w-0 flex-1 p-4 md:p-6 hexa-master-data-theme hexa-master-data-theme">
           <div className="rounded-xl border border-red-200 bg-white p-6">
             <h1 className="text-lg font-semibold text-red-700">
               Akses Ditolak
@@ -81,7 +81,7 @@ export default async function ProductDetailPage({
               Anda tidak memiliki izin untuk melihat detail produk.
             </p>
 
-            <ProductBackButton href="/products" label="Kembali ke Produk" />
+            <ProductBackButton href="/products" label="Kembali ke Produk" variant="purchase" />
           </div>
         </main>
       </div>
@@ -117,7 +117,7 @@ export default async function ProductDetailPage({
       <div className="min-h-screen bg-slate-50 md:flex md:h-screen md:overflow-hidden">
         <ErpSidebar activePath="/products" />
 
-        <main className="min-w-0 flex-1 p-4 md:p-6">
+        <main className="min-w-0 flex-1 p-4 md:p-6 hexa-master-data-theme hexa-master-data-theme">
           <div className="rounded-xl border border-red-200 bg-white p-6">
             <h1 className="text-lg font-semibold text-red-700">
               Gagal Memuat Produk
@@ -127,7 +127,7 @@ export default async function ProductDetailPage({
               Terjadi kesalahan saat mengambil data produk.
             </p>
 
-            <ProductBackButton href="/products" label="Kembali ke Produk" />
+            <ProductBackButton href="/products" label="Kembali ke Produk" variant="purchase" />
           </div>
         </main>
       </div>
@@ -248,12 +248,12 @@ export default async function ProductDetailPage({
     <div className="min-h-screen bg-slate-50 md:flex md:h-screen md:min-h-0 md:overflow-hidden">
       <ErpSidebar activePath="/products" />
 
-      <main className="min-w-0 flex-1 overflow-y-auto p-4 md:p-6">
+      <main className="min-w-0 flex-1 overflow-y-auto p-4 md:p-6 hexa-master-data-theme hexa-master-data-theme">
         <div className="mx-auto max-w-5xl space-y-6">
           <header className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
             <div>
               <div className="flex items-center gap-2">
-                <ProductBackButton href="/products" label="Kembali ke Master Product" />
+                <ProductBackButton href="/products" label="Kembali ke Master Product" variant="purchase" />
                 <h1 className="text-2xl font-bold text-slate-800">
                 Detail Produk
                 </h1>

@@ -5371,3 +5371,31 @@ html body:not(:has(.login-ambient)):has(main.hexa-dashboard-page) .erp-sidebar .
   color: #8CCBFF !important;
   stroke: #8CCBFF !important;
 }
+
+
+/* DASHBOARD THEME A finishing pass: keep toolbar controls inside the same navy-blue palette. */
+html body:not(:has(.login-ambient)):has(main.hexa-dashboard-page) .hexa-dashboard-header .hexa-toolbar-account,
+html body:not(:has(.login-ambient)):has(main.hexa-dashboard-page) .hexa-dashboard-header .hexa-toolbar-notification {
+  background: linear-gradient(135deg, #0E4778 0%, #1E6AA8 100%) !important;
+  background-color: #0E4778 !important;
+  border: 1px solid rgba(125,190,235,.42) !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 3px 10px rgba(5,25,49,.18), inset 0 1px 0 rgba(255,255,255,.12) !important;
+}
+html body:not(:has(.login-ambient)):has(main.hexa-dashboard-page) .hexa-dashboard-header .hexa-toolbar-account:hover,
+html body:not(:has(.login-ambient)):has(main.hexa-dashboard-page) .hexa-dashboard-header .hexa-toolbar-notification:hover {
+  background: linear-gradient(135deg, #15598F 0%, #287DB9 100%) !important;
+  color: #FFFFFF !important;
+}
+html body:not(:has(.login-ambient)):has(main.hexa-dashboard-page) .hexa-dashboard-header .hexa-toolbar-datetime,
+html body:not(:has(.login-ambient)):has(main.hexa-dashboard-page) .hexa-dashboard-header .hexa-toolbar-datetime * {
+  color: #EAF3FF !important;
+  -webkit-text-fill-color: #EAF3FF !important;
+}
+html body:not(:has(.login-ambient)):has(main.hexa-dashboard-page) .hexa-dashboard-header .hexa-toolbar-account > span:first-child {
+  background: #1685D0 !important;
+  color: #FFFFFF !important;
+}
+html body:not(:has(.login-ambient)):has(main.hexa-dashboard-page) .erp-sidebar nav .border-l {
+  border-color: rgba(210,230,250,.24) !important;
+}

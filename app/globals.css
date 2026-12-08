@@ -5609,3 +5609,36 @@ html body:not(:has(.login-ambient)) main.hexa-dashboard-page > .hexa-dashboard-h
   content: none !important;
   display: none !important;
 }
+
+
+/* HEXAGON GRID EDGE BLEND — soften the transition from plain navy into the pattern. */
+html body:not(:has(.login-ambient)):has(main.hexa-dashboard-page) .hexa-dashboard-header {
+  position: relative !important;
+  isolation: isolate !important;
+  overflow: visible !important;
+  background-color: #0A274B !important;
+  background-image:
+    linear-gradient(90deg, rgba(10,39,75,.10) 0%, rgba(10,39,75,0) 48%, rgba(10,39,75,.10) 100%) !important;
+}
+html body:not(:has(.login-ambient)):has(main.hexa-dashboard-page) .hexa-dashboard-header::after {
+  content: "" !important;
+  display: block !important;
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 0 !important;
+  pointer-events: none !important;
+  border-radius: inherit !important;
+  opacity: .68 !important;
+  background-image:
+    radial-gradient(ellipse at 58% 50%, rgba(34,211,238,.15), transparent 42%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='126' height='110' viewBox='0 0 126 110'%3E%3Cg fill='none' stroke='%2322D3EE' stroke-width='1.25' stroke-opacity='.34'%3E%3Cpath d='M31.5 1 L59 17 L59 49 L31.5 65 L4 49 L4 17 Z'/%3E%3Cpath d='M94.5 1 L122 17 L122 49 L94.5 65 L67 49 L67 17 Z'/%3E%3Cpath d='M63 55 L90.5 71 L90.5 103 L63 119 L35.5 103 L35.5 71 Z'/%3E%3C/g%3E%3C/svg%3E") !important;
+  background-size: 100% 100%, 126px 110px !important;
+  background-position: center, 52% 50% !important;
+  background-repeat: no-repeat, repeat !important;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,.08) 18%, rgba(0,0,0,.48) 28%, #000 40%, #000 100%) !important;
+  mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,.08) 18%, rgba(0,0,0,.48) 28%, #000 40%, #000 100%) !important;
+}
+html body:not(:has(.login-ambient)):has(main.hexa-dashboard-page) .hexa-dashboard-header > * {
+  position: relative !important;
+  z-index: 1 !important;
+}

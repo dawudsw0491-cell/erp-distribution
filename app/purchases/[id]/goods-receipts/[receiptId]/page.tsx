@@ -265,13 +265,13 @@ export default async function GoodsReceiptDetailPage({
               </p>
             </div>
 
-            <span className={`w-fit rounded-full px-4 py-2 text-sm font-semibold ${
-              receipt.status === "posted"
-                ? "bg-emerald-100 text-emerald-700"
-                : receipt.status === "cancelled"
-                  ? "bg-red-100 text-red-700"
-                  : "bg-amber-100 text-amber-700"
-            }`}>
+            <span
+              className={`inline-flex w-fit items-center justify-center whitespace-nowrap rounded-md border px-3 py-1 text-xs font-bold ${
+                receipt.status === "posted"
+                  ? "border-[#A8DCC5] bg-[#E8F7F0] text-[#17643A]"
+                  : "border-[#B8C7D2] bg-[#EAF0F4] text-[#33495B]"
+              }`}
+            >
               {statusLabels[receipt.status] || "Status tidak dikenali"}
             </span>
           </div>

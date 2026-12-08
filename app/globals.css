@@ -5449,16 +5449,16 @@ html body:not(:has(.login-ambient)) main:not(.hexa-dashboard-page) table thead t
   letter-spacing: .035em !important;
 }
 
-/* Product SKU link: subtle dark glass highlight only while the pointer is over the SKU. */
-html body:not(:has(.login-ambient)) main.hexa-master-data-theme table tbody td:first-child a[title="Lihat detail produk"] {
-  display: inline-block;
-  border-radius: 5px;
-  padding: 3px 7px;
-  transition: color .15s ease, background-color .15s ease, box-shadow .15s ease;
+/* SKU links retain their normal appearance; hover emphasis belongs to the complete data row. */
+
+
+/* Steel Blue row hover: apply the subtle darkened glass effect across the entire data row. */
+html body:not(:has(.login-ambient)) main:not(.hexa-dashboard-page) table:not(.hexa-dashboard-bottom-table) tbody tr {
+  transition: background-color .16s ease, box-shadow .16s ease;
 }
-html body:not(:has(.login-ambient)) main.hexa-master-data-theme table tbody td:first-child a[title="Lihat detail produk"]:hover {
-  color: #0E2F5A !important;
-  background: rgba(14,47,90,.14) !important;
-  box-shadow: inset 0 0 0 1px rgba(14,47,90,.12), 0 1px 3px rgba(14,47,90,.10);
-  text-decoration: none !important;
+html body:not(:has(.login-ambient)) main:not(.hexa-dashboard-page) table:not(.hexa-dashboard-bottom-table) tbody tr:hover,
+html body:not(:has(.login-ambient)) main:not(.hexa-dashboard-page) table:not(.hexa-dashboard-bottom-table) tbody tr:hover > td {
+  background: #9BBAD8 !important;
+  background-color: #9BBAD8 !important;
+  box-shadow: inset 0 1px 0 rgba(14,47,90,.08), inset 0 -1px 0 rgba(14,47,90,.08);
 }

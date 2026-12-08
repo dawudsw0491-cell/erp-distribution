@@ -101,11 +101,11 @@ export default async function NewProductPage({
     <div className="flex min-h-screen flex-col md:flex-row">
       <ErpSidebar activePath="/products" />
 
-      <main className="min-w-0 flex-1 bg-slate-100 p-5 md:p-8">
+      <main className="min-w-0 flex-1 bg-slate-100 p-5 md:p-8 hexa-master-data-theme hexa-master-data-theme">
         <div className="mx-auto max-w-5xl space-y-6">
           <div>
             <div className="flex items-center gap-2">
-              <ProductBackButton href="/products" label="Kembali ke Master Product" />
+              <ProductBackButton href="/products" label="Kembali ke Master Product" variant="purchase" />
               <h1 className="hexa-primary-title hexa-page-title hexa-page-title-deep text-2xl font-bold text-slate-900">
               Tambah Produk
               </h1>

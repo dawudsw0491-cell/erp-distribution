@@ -365,7 +365,7 @@ export default async function PurchaseOrderDetailPage({
     <div className="min-h-screen bg-slate-100 md:flex md:h-screen md:min-h-0 md:overflow-hidden">
       <ErpSidebar activePath="/purchases" />
 
-      <main className="min-h-0 min-w-0 flex-1 overflow-y-auto p-4 md:h-screen md:p-8">
+      <main className="hexa-purchases-theme min-h-0 min-w-0 flex-1 overflow-y-auto p-4 md:h-screen md:p-8">
         <div className="mx-auto w-full max-w-7xl min-w-0 space-y-6">
 
           {/* Header */}

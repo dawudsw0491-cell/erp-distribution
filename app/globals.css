@@ -5167,3 +5167,49 @@ html body:not(:has(.login-ambient)) main.supplier-detail-page .hexa-supplier-hea
 html body:not(:has(.login-ambient)) main.supplier-detail-page .hexa-supplier-primary-action:hover {
   filter: brightness(1.08) !important;
 }
+
+
+/* MASTER PRODUCT / CUSTOMER / WAREHOUSE — final palette matched to Supplier reference screenshot. */
+html body:not(:has(.login-ambient)) main.hexa-master-data-theme #product-stat-cards > .hexa-master-product-stat-card,
+html body:not(:has(.login-ambient)) main.hexa-master-data-theme #customer-stat-cards > .hexa-customer-stat-card,
+html body:not(:has(.login-ambient)) main.hexa-master-data-theme #warehouse-stat-cards > .hexa-warehouse-stat-card,
+html body:not(:has(.login-ambient)) main.hexa-master-data-theme #product-stat-cards > .hexa-master-product-stat-card:hover,
+html body:not(:has(.login-ambient)) main.hexa-master-data-theme #customer-stat-cards > .hexa-customer-stat-card:hover,
+html body:not(:has(.login-ambient)) main.hexa-master-data-theme #warehouse-stat-cards > .hexa-warehouse-stat-card:hover {
+  background: linear-gradient(135deg, #236B9A 0%, #2B73A5 100%) !important;
+  background-color: #236B9A !important;
+  background-image: linear-gradient(135deg, #236B9A 0%, #2B73A5 100%) !important;
+  border: 1px solid rgba(126, 190, 232, 0.78) !important;
+  border-radius: 9px !important;
+  box-shadow: 0 6px 14px rgba(24, 75, 112, 0.20), inset 0 1px 0 rgba(255,255,255,0.24) !important;
+  color: #FFFFFF !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-master-data-theme #product-stat-cards > .hexa-master-product-stat-card *,
+html body:not(:has(.login-ambient)) main.hexa-master-data-theme #customer-stat-cards > .hexa-customer-stat-card *,
+html body:not(:has(.login-ambient)) main.hexa-master-data-theme #warehouse-stat-cards > .hexa-warehouse-stat-card * {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-master-data-theme :is(a,button)[class*="primary-action"],
+html body:not(:has(.login-ambient)) main.hexa-master-data-theme :is(a,button)[class*="primary-action"]:is(:hover,:focus,:focus-visible,:active,:disabled) {
+  background: linear-gradient(135deg, #236B9A 0%, #2B73A5 100%) !important;
+  background-color: #236B9A !important;
+  background-image: linear-gradient(135deg, #236B9A 0%, #2B73A5 100%) !important;
+  border: 1px solid rgba(126,190,232,.78) !important;
+  border-radius: 9px !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  box-shadow: 0 5px 13px rgba(24,75,112,.18), inset 0 1px 0 rgba(255,255,255,.22) !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-master-data-theme :is(a,button)[class*="primary-action"] *,
+html body:not(:has(.login-ambient)) main.hexa-master-data-theme :is(a,button)[class*="primary-action"] svg {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  fill: currentColor !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-master-data-theme :is(a,button)[class*="primary-action"]:hover {
+  filter: brightness(1.06) !important;
+}

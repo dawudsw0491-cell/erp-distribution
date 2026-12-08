@@ -43,7 +43,7 @@ export default async function WarehouseDetailPage({ params }: PageProps) {
             <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Kode Warehouse</p>
             <p className="mt-1 text-xl font-bold text-[#17365D]">{warehouse.warehouse_code}</p>
             <p className="mt-2 text-base font-semibold text-slate-900">{warehouse.warehouse_name}</p>
-            <p className={warehouse.is_active ? "mt-2 text-sm font-bold text-emerald-700" : "mt-2 text-sm font-bold text-red-700"}>{warehouse.is_active ? "Aktif" : "Nonaktif"}</p>
+            <p data-status={warehouse.is_active ? "active" : "inactive"} className="mt-2 hexa-po-status-badge">{warehouse.is_active ? "Aktif" : "Nonaktif"}</p>
           </section>
 
           <div className="grid gap-5 md:grid-cols-2">

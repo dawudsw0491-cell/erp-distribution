@@ -196,14 +196,16 @@ export default function UniversalScanner({
         }))
       );
 
-      const selectedCamera =
-        availableCameras.find(
-          (camera) => camera.id === cameraId
-        ) ||
-        availableCameras.find((camera) =>
-          /back|rear|environment/i.test(camera.label)
-        ) ||
-        availableCameras[0];
+      const isMobileDevice =
+        typeof navigator !== "undefined" &&
+        /android|iphone|ipad|ipod|mobile/i.test(navigator.userAgent);
+
+      const rearCamera = availableCameras.find((camera) =>
+        /back|rear|environment|trás|belakang/i.test(camera.label)
+      );
+      const selectedCamera = cameraId
+        ? availableCameras.find((camera) => camera.id === cameraId)
+        : rearCamera || availableCameras[0];
 
       const scanner = new Html5Qrcode(scannerId, {
         formatsToSupport: scanProfile === "imei" ? IMEI_FORMATS : FORMATS,
@@ -213,7 +215,9 @@ export default function UniversalScanner({
       scannerRef.current = scanner;
 
       await scanner.start(
-        selectedCamera.id,
+        isMobileDevice && !cameraId && !rearCamera
+          ? { facingMode: "environment" }
+          : selectedCamera?.id || availableCameras[0].id,
         {
           fps: scanProfile === "imei" ? 15 : 10,
           ...(scanProfile === "imei"
@@ -250,7 +254,7 @@ export default function UniversalScanner({
         }
       );
 
-      setCameraId(selectedCamera.id);
+      if (selectedCamera?.id) setCameraId(selectedCamera.id);
       setScanning(true);
     } catch (err) {
       const message =
@@ -394,17 +398,19 @@ export default function UniversalScanner({
           </button>
         )}
 
-        {cameras.length > 1 && !scanning && (
+        {cameras.length > 1 && (
           <select
             value={cameraId}
-            onChange={(event) =>
-              setCameraId(event.target.value)
-            }
+            onChange={async (event) => {
+              const nextCameraId = event.target.value;
+              if (scanning) await stopCamera();
+              setCameraId(nextCameraId);
+            }}
             disabled={disabled || starting}
             className="min-w-0 flex-1 rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-700"
           >
             <option value="">
-              Pilih kamera otomatis
+              {scanning ? "Pilih kamera (hentikan scanner untuk mengganti)" : "Otomatis / pilih kamera"}
             </option>
 
             {cameras.map((camera) => (

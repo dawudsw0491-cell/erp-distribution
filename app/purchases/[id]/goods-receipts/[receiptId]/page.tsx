@@ -254,7 +254,7 @@ export default async function GoodsReceiptDetailPage({
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <div className="hexa-submodule-title-row">
-                <ProductBackButton href={`/purchases/${id}`} label="Kembali ke Purchase Order" />
+                <ProductBackButton href={`/purchases/${id}`} label="Kembali ke Purchase Order" variant="purchase" />
                 <h1 className="hexa-primary-title hexa-page-title text-2xl font-bold text-slate-900">
                   Detail Goods Receipt
                 </h1>

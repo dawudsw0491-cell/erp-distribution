@@ -103,7 +103,7 @@ async function PurchaseOrderPageContent() {
     <div className="mx-auto max-w-6xl space-y-6">
       <div>
         <div className="hexa-submodule-title-row">
-          <ProductBackButton href="/purchases" label="Kembali ke Purchase Order" />
+          <ProductBackButton href="/purchases" label="Kembali ke Purchase Order" variant="purchase" />
           <h1 className="hexa-primary-title hexa-page-title text-2xl font-bold text-slate-900">
             Buat Purchase Order
           </h1>
@@ -152,7 +152,7 @@ function PurchaseOrderLoading() {
     <div className="mx-auto max-w-6xl space-y-6" role="status" aria-live="polite">
       <header className="space-y-2">
         <div className="hexa-submodule-title-row">
-          <ProductBackButton href="/purchases" label="Kembali ke Purchase Order" />
+          <ProductBackButton href="/purchases" label="Kembali ke Purchase Order" variant="purchase" />
           <h1 className="hexa-primary-title hexa-page-title text-2xl font-bold text-slate-900">Buat Purchase Order</h1>
         </div>
         <p className="text-sm text-slate-600">Masukkan informasi supplier dan daftar produk yang akan dibeli.</p>

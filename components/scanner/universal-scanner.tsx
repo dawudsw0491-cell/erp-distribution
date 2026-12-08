@@ -31,7 +31,16 @@ interface UniversalScannerProps {
 }
 
 const IMEI_FORMATS = [
+  // IMEI labels on device boxes commonly use one-dimensional barcodes.
   Html5QrcodeSupportedFormats.CODE_128,
+  Html5QrcodeSupportedFormats.CODE_39,
+  Html5QrcodeSupportedFormats.CODE_93,
+  Html5QrcodeSupportedFormats.EAN_13,
+  Html5QrcodeSupportedFormats.EAN_8,
+  Html5QrcodeSupportedFormats.UPC_A,
+  Html5QrcodeSupportedFormats.UPC_E,
+  Html5QrcodeSupportedFormats.ITF,
+  // Keep common 2D formats supported as well.
   Html5QrcodeSupportedFormats.QR_CODE,
   Html5QrcodeSupportedFormats.DATA_MATRIX,
   Html5QrcodeSupportedFormats.PDF_417,
@@ -174,7 +183,7 @@ export default function UniversalScanner({
         availableCameras.find((camera) =>
           /back|rear|environment/i.test(camera.label)
         ) ||
-        availableCameras[availableCameras.length - 1];
+        availableCameras[0];
 
       const scanner = new Html5Qrcode(scannerId, {
         formatsToSupport: scanProfile === "imei" ? IMEI_FORMATS : FORMATS,
@@ -187,9 +196,9 @@ export default function UniversalScanner({
         selectedCamera.id,
         {
           fps: scanProfile === "imei" ? 15 : 10,
-          qrbox: scanProfile === "imei"
-            ? { width: 300, height: 120 }
-            : { width: 260, height: 150 },
+          ...(scanProfile === "imei"
+            ? {}
+            : { qrbox: { width: 260, height: 150 } }),
           aspectRatio: 1.777778,
         },
         (decodedText) => {

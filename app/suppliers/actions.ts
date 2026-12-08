@@ -72,7 +72,7 @@ export async function searchSupplierRegionsAction(
     p_level: level,
     p_keyword: searchKeyword,
     p_parent_id: parentId,
-    p_required_permission: "suppliers.create",
+    p_required_permission: "suppliers.view",
   });
 
   if (error) {
@@ -366,7 +366,7 @@ export async function updateSupplierAction(
  * Mengambil kode pos dari master wilayah lokal berdasarkan ID desa/kelurahan.
  */
 export async function searchSupplierPostalCodeAction(villageId: string): Promise<{ postalCode: string; error: string }> {
-  const auth = await getAuthorizationContext("suppliers.create");
+  const auth = await getAuthorizationContext("suppliers.view");
   if (!auth.user || !auth.authorized) {
     return { postalCode: "", error: "Anda tidak memiliki izin mengakses rekomendasi kode pos." };
   }
@@ -408,7 +408,7 @@ export async function updateSupplierStatusAction(
     return { success: false, message: "Data perubahan status supplier tidak valid." };
   }
 
-  const auth = await getAuthorizationContext("suppliers.update");
+  const auth = await getAuthorizationContext("suppliers.manage_status");
   if (!auth.user) return { success: false, message: "Sesi login tidak valid." };
   if (!auth.authorized) {
     return { success: false, message: "Anda tidak memiliki izin mengubah status supplier." };

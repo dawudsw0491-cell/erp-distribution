@@ -5232,3 +5232,110 @@ html body:not(:has(.login-ambient)) main.hexa-master-data-theme :is(#product-sta
   background: transparent !important;
   box-shadow: none !important;
 }
+
+
+/* DASHBOARD THEME A — Navy Blue Professional.
+   Scope: dashboard shell, KPI cards, sales chart panel and operational tables.
+   The Stock Composition panel, donut colors, legend, labels and percentages are intentionally untouched. */
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page {
+  background: #F3F8FF !important;
+  background-color: #F3F8FF !important;
+  background-image: none !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page > .hexa-dashboard-header,
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-header {
+  background: #0E2F5A !important;
+  background-color: #0E2F5A !important;
+  background-image: none !important;
+  border-bottom: 1px solid #1E4C78 !important;
+  box-shadow: 0 4px 14px rgba(14,47,90,.12) !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-title-mark {
+  background: #3B82F6 !important;
+  box-shadow: 0 0 0 3px rgba(59,130,246,.16) !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-content {
+  background: #F3F8FF !important;
+  background-color: #F3F8FF !important;
+  background-image: none !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-content > div:first-of-type h1 {
+  color: #0E2F5A !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page #dashboard-kpi-cards > .hexa-dashboard-kpi-card,
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page #dashboard-kpi-cards > .hexa-dashboard-kpi-card:hover,
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page #dashboard-kpi-cards > .hexa-dashboard-kpi-card:focus,
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page #dashboard-kpi-cards > .hexa-dashboard-kpi-card:focus-visible,
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page #dashboard-kpi-cards > .hexa-dashboard-kpi-card:active {
+  background: linear-gradient(135deg, #1E6AA8 0%, #2B84C6 100%) !important;
+  background-color: #1E6AA8 !important;
+  background-image: linear-gradient(135deg, #1E6AA8 0%, #2B84C6 100%) !important;
+  border: 1px solid #6CA8D8 !important;
+  border-radius: 10px !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  box-shadow: 0 5px 14px rgba(14,47,90,.17), inset 0 1px 0 rgba(255,255,255,.22) !important;
+  filter: none !important;
+  transform: none !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page #dashboard-kpi-cards > .hexa-dashboard-kpi-card *,
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page #dashboard-kpi-cards > .hexa-dashboard-kpi-card *:hover {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page #dashboard-kpi-cards > .hexa-dashboard-kpi-card > span:first-child {
+  background: rgba(14,47,90,.38) !important;
+  background-color: rgba(14,47,90,.38) !important;
+  background-image: none !important;
+  border: 1px solid rgba(255,255,255,.24) !important;
+  border-radius: 9px !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page #dashboard-kpi-cards > .hexa-dashboard-kpi-card svg {
+  color: #FFFFFF !important;
+  stroke: #FFFFFF !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-content > section.grid.xl\:grid-cols-5 > .hexa-dashboard-panel:first-child {
+  background: #FFFFFF !important;
+  background-color: #FFFFFF !important;
+  background-image: none !important;
+  border: 1px solid #D7E5F4 !important;
+  color: #17365D !important;
+  box-shadow: 0 3px 12px rgba(14,47,90,.06) !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-content > section.grid.xl\:grid-cols-5 > .hexa-dashboard-panel:first-child h2 {
+  color: #0E2F5A !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-content > section.grid.xl\:grid-cols-5 > .hexa-dashboard-panel:first-child > div > span {
+  color: #1E6AA8 !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-content > section.grid.xl\:grid-cols-5 > .hexa-dashboard-panel:first-child svg polyline,
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-content > section.grid.xl\:grid-cols-5 > .hexa-dashboard-panel:first-child svg circle {
+  stroke: #3B82F6 !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page #dashboard-ops-tables .hexa-dashboard-bottom-card {
+  background: #FFFFFF !important;
+  background-color: #FFFFFF !important;
+  background-image: none !important;
+  border: 1px solid #D7E5F4 !important;
+  box-shadow: 0 3px 12px rgba(14,47,90,.06) !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page #dashboard-ops-tables .hexa-dashboard-bottom-card > div:first-child {
+  background: #FFFFFF !important;
+  background-color: #FFFFFF !important;
+  border-bottom: 1px solid #E2EBF5 !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page #dashboard-ops-tables .hexa-dashboard-bottom-card h2 {
+  color: #0E2F5A !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page #dashboard-ops-tables .hexa-dashboard-bottom-table thead,
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page #dashboard-ops-tables .hexa-dashboard-bottom-table thead tr,
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page #dashboard-ops-tables .hexa-dashboard-bottom-table thead th {
+  background: #0E2F5A !important;
+  background-color: #0E2F5A !important;
+  background-image: none !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page #dashboard-ops-tables .hexa-dashboard-bottom-table tbody tr {
+  background: #FFFFFF !important;
+}

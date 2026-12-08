@@ -162,9 +162,7 @@ async function CustomerDetailContent({
               </div>
 
               <div>
-                <span
-                  className={customer.is_active ? "font-bold text-green-700" : "font-bold text-red-700"}
-                >
+                <span data-status={customer.is_active ? "active" : "inactive"} className="hexa-po-status-badge">
                   {customer.is_active ? "Aktif" : "Nonaktif"}
                 </span>
               </div>

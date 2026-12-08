@@ -286,6 +286,7 @@ export default function SupplierEditForm({
             <input
               name="legal_name"
               type="text"
+              maxLength={255}
               defaultValue={initialData.legal_name ?? ""}
               className={inputClass}
             />
@@ -296,6 +297,7 @@ export default function SupplierEditForm({
             <input
               name="contact_person"
               type="text"
+              maxLength={100}
               defaultValue={initialData.contact_person ?? ""}
               className={inputClass}
             />
@@ -306,6 +308,7 @@ export default function SupplierEditForm({
             <input
               name="phone"
               type="tel"
+              maxLength={30}
               defaultValue={initialData.phone ?? ""}
               className={inputClass}
             />
@@ -316,6 +319,7 @@ export default function SupplierEditForm({
             <input
               name="email"
               type="email"
+              maxLength={150}
               defaultValue={initialData.email ?? ""}
               className={inputClass}
             />
@@ -326,6 +330,7 @@ export default function SupplierEditForm({
             <input
               name="tax_number"
               type="text"
+              maxLength={50}
               defaultValue={initialData.tax_number ?? ""}
               className={inputClass}
             />
@@ -338,6 +343,7 @@ export default function SupplierEditForm({
             <input
               name="business_license_number"
               type="text"
+              maxLength={100}
               defaultValue={
                 initialData.business_license_number ?? ""
               }
@@ -350,6 +356,7 @@ export default function SupplierEditForm({
             <input
               name="website"
               type="url"
+              maxLength={255}
               defaultValue={initialData.website ?? ""}
               className={inputClass}
             />

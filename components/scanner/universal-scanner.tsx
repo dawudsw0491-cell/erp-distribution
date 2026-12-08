@@ -226,17 +226,15 @@ export default function UniversalScanner({
       // Use explicit MediaTrackConstraints instead of the library's camera-id
       // shorthand. Some mobile browsers resolve the shorthand to the default
       // (front) camera even when a rear-camera ID was selected.
-      const cameraConstraints: MediaTrackConstraints = selectedCamera
-        ? {
-            deviceId: { exact: selectedCamera.id },
-            ...(isMobileDevice
-              ? { facingMode: selectedCameraIsRear ? "environment" : "user" }
-              : {}),
-          }
+      // html5-qrcode accepts a camera ID string and internally applies
+      // deviceId: { exact: id }. Do not combine an exact deviceId with
+      // facingMode: mobile browsers can reject the combined constraints.
+      const cameraRequest: string | MediaTrackConstraints = selectedCamera
+        ? selectedCamera.id
         : { facingMode: isMobileDevice ? "environment" : "user" };
 
       await scanner.start(
-        cameraConstraints,
+        cameraRequest,
         {
           fps: scanProfile === "imei" ? 15 : 10,
           ...(scanProfile === "imei"
@@ -279,7 +277,11 @@ export default function UniversalScanner({
       const message =
         err instanceof Error
           ? err.message
-          : "Tidak dapat mengaktifkan kamera.";
+          : typeof err === "string"
+            ? err
+            : err && typeof err === "object" && "message" in err
+              ? String(err.message)
+              : "Tidak dapat mengaktifkan kamera. Periksa izin kamera dan pastikan kamera tidak sedang digunakan aplikasi lain.";
 
       setError(message);
 

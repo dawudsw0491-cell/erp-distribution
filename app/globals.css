@@ -4821,3 +4821,102 @@ main.hexa-purchases-theme a.hexa-back-glass:focus-visible {
   outline: 2px solid rgba(54, 119, 171, .55) !important;
   outline-offset: 2px;
 }
+
+
+/* SUPPLIER — reuse the approved Purchase Order glass visual language.
+   Scope is limited to Supplier list, detail, create, and edit workspaces. */
+body:not(:has(.login-ambient)) main.supplier-list-page,
+body:not(:has(.login-ambient)) main.supplier-detail-page,
+body:not(:has(.login-ambient)) main.supplier-workspace {
+  background-color: #EAF2FA !important;
+  background-image:
+    radial-gradient(ellipse at 12% 0%, rgba(93, 160, 211, 0.13), transparent 42%),
+    linear-gradient(135deg, #EAF2FA 0%, #E6EFF8 55%, #EDF4FA 100%) !important;
+}
+
+body:not(:has(.login-ambient)) main.supplier-list-page #supplier-stat-cards > .hexa-supplier-stat-card,
+body:not(:has(.login-ambient)) main.supplier-list-page #supplier-stat-cards > .hexa-supplier-stat-card:hover {
+  background: linear-gradient(135deg, #174B79 0%, #286B9F 100%) !important;
+  background-color: #174B79 !important;
+  background-image: linear-gradient(135deg, #174B79 0%, #286B9F 100%) !important;
+  border: 1px solid rgba(133, 190, 235, 0.5) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 8px 22px rgba(15, 55, 95, 0.12), inset 0 1px 0 rgba(255,255,255,0.18) !important;
+  backdrop-filter: blur(12px);
+}
+
+body:not(:has(.login-ambient)) main.supplier-list-page #supplier-stat-cards > .hexa-supplier-stat-card * {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}
+
+body:not(:has(.login-ambient)) main.supplier-list-page .hexa-supplier-primary-action,
+body:not(:has(.login-ambient)) main.supplier-list-page .hexa-supplier-primary-action:hover,
+body:not(:has(.login-ambient)) main.supplier-workspace .hexa-supplier-primary-action,
+body:not(:has(.login-ambient)) main.supplier-workspace .hexa-supplier-primary-action:hover,
+body:not(:has(.login-ambient)) main.supplier-detail-page .hexa-supplier-primary-action,
+body:not(:has(.login-ambient)) main.supplier-detail-page .hexa-supplier-primary-action:hover {
+  background: linear-gradient(135deg, #174B79 0%, #286B9F 100%) !important;
+  background-color: #174B79 !important;
+  background-image: linear-gradient(135deg, #174B79 0%, #286B9F 100%) !important;
+  border: 1px solid rgba(133, 190, 235, 0.5) !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  box-shadow: 0 3px 9px rgba(15, 55, 95, 0.14), inset 0 1px 0 rgba(255,255,255,0.18) !important;
+}
+
+body:not(:has(.login-ambient)) main.supplier-list-page > div > section:not(#supplier-stat-cards),
+body:not(:has(.login-ambient)) main.supplier-workspace .supplier-form-shell,
+body:not(:has(.login-ambient)) main.supplier-detail-page > div > section {
+  background: rgba(255, 255, 255, 0.76) !important;
+  background-color: rgba(255, 255, 255, 0.76) !important;
+  border: 1px solid rgba(184, 199, 210, 0.72) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 8px 22px rgba(24, 55, 84, 0.07), inset 0 1px 0 rgba(255,255,255,0.82) !important;
+  backdrop-filter: blur(14px);
+}
+
+body:not(:has(.login-ambient)) main.supplier-detail-page > div > section {
+  padding: 20px !important;
+}
+
+body:not(:has(.login-ambient)) main.supplier-list-page > div > section:not(#supplier-stat-cards) {
+  overflow: hidden;
+}
+
+body:not(:has(.login-ambient)) main.supplier-list-page table thead {
+  background: #EAF2FA !important;
+  color: #173B5E !important;
+}
+
+body:not(:has(.login-ambient)) main.supplier-list-page table thead th {
+  color: #173B5E !important;
+  font-weight: 700 !important;
+}
+
+body:not(:has(.login-ambient)) main.supplier-list-page table tbody tr:hover {
+  background: rgba(234, 242, 250, 0.7) !important;
+}
+
+body:not(:has(.login-ambient)) main.supplier-workspace .supplier-form-shell input,
+body:not(:has(.login-ambient)) main.supplier-workspace .supplier-form-shell select,
+body:not(:has(.login-ambient)) main.supplier-workspace .supplier-form-shell textarea {
+  background-color: rgba(255,255,255,0.92) !important;
+  border-color: #B8C7D2 !important;
+}
+
+body:not(:has(.login-ambient)) main.supplier-workspace .supplier-form-shell :is(h2, h3) {
+  color: #173B5E !important;
+  font-weight: 700 !important;
+}
+
+body:not(:has(.login-ambient)) main.supplier-detail-page .supplier-primary-address-badge {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid #A8DCC5 !important;
+  border-radius: 5px !important;
+  background: #E8F7F0 !important;
+  color: #17643A !important;
+  -webkit-text-fill-color: #17643A !important;
+}
+

@@ -172,8 +172,8 @@ export default function UniversalScanner({
     }
   }, []);
 
-  const startCamera = useCallback(async () => {
-    if (disabled || starting || scanning) return;
+  const startCamera = useCallback(async (requestedCameraId?: string, forceRestart = false) => {
+    if (disabled || (!forceRestart && (starting || scanning))) return;
 
     setError("");
     setStarting(true);
@@ -203,9 +203,14 @@ export default function UniversalScanner({
       const rearCamera = availableCameras.find((camera) =>
         /back|rear|environment|trás|belakang/i.test(camera.label)
       );
-      const selectedCamera = cameraId
-        ? availableCameras.find((camera) => camera.id === cameraId)
+      const preferredCameraId = requestedCameraId ?? cameraId;
+      const selectedCamera = preferredCameraId
+        ? availableCameras.find((camera) => camera.id === preferredCameraId)
         : rearCamera || availableCameras[0];
+
+      if (preferredCameraId && !selectedCamera) {
+        throw new Error("Kamera yang dipilih tidak tersedia. Muat ulang daftar kamera dan coba kembali.");
+      }
 
       const scanner = new Html5Qrcode(scannerId, {
         formatsToSupport: scanProfile === "imei" ? IMEI_FORMATS : FORMATS,
@@ -215,9 +220,11 @@ export default function UniversalScanner({
       scannerRef.current = scanner;
 
       await scanner.start(
-        isMobileDevice && !cameraId && !rearCamera
-          ? { facingMode: "environment" }
-          : selectedCamera?.id || availableCameras[0].id,
+        preferredCameraId
+          ? selectedCamera!.id
+          : isMobileDevice && !rearCamera
+            ? { facingMode: "environment" }
+            : selectedCamera?.id || availableCameras[0].id,
         {
           fps: scanProfile === "imei" ? 15 : 10,
           ...(scanProfile === "imei"
@@ -403,14 +410,23 @@ export default function UniversalScanner({
             value={cameraId}
             onChange={async (event) => {
               const nextCameraId = event.target.value;
-              if (scanning) await stopCamera();
-              setCameraId(nextCameraId);
+              if (!nextCameraId || disabled || starting) return;
+
+              // Explicitly stop the current media stream, then start the exact
+              // selected device. Updating state alone does not switch cameras.
+              if (scannerRef.current?.isScanning) {
+                await stopCamera();
+                setCameraId(nextCameraId);
+                await startCamera(nextCameraId, true);
+              } else {
+                setCameraId(nextCameraId);
+              }
             }}
             disabled={disabled || starting}
             className="min-w-0 flex-1 rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-700"
           >
             <option value="">
-              {scanning ? "Pilih kamera (hentikan scanner untuk mengganti)" : "Otomatis / pilih kamera"}
+              "Pilih kamera"
             </option>
 
             {cameras.map((camera) => (

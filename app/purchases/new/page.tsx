@@ -62,8 +62,7 @@ async function PurchaseOrderPageContent() {
 
       supabase
         .from("product_suppliers")
-        .select("supplier_id, product_id")
-        .eq("is_active", true),
+        .select("supplier_id, product_id, is_active"),
     ]);
 
   const loadError =
@@ -82,8 +81,9 @@ async function PurchaseOrderPageContent() {
   const productMap = new Map(
     (productResult.data ?? []).map((product) => [product.id, product])
   );
-  const supplierProductIds = (supplierProductResult.data ?? []).reduce<Record<string, string[]>>((acc, relation) => {
-    (acc[relation.supplier_id] ??= []).push(relation.product_id);
+  const supplierProductIds = (supplierProductResult.data ?? []).reduce<Record<string, { hasMappings: boolean; productIds: string[] }>>((acc, relation) => {
+    const entry = acc[relation.supplier_id] ??= { hasMappings: true, productIds: [] };
+    if (relation.is_active) entry.productIds.push(relation.product_id);
     return acc;
   }, {});
   const variants = (variantResult.data ?? []).flatMap((variant) => {

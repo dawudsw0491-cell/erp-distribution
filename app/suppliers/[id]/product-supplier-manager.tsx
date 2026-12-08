@@ -446,7 +446,7 @@ export default function ProductSupplierManager({
       ) : (
         <div className="overflow-x-auto rounded-lg border border-slate-200">
           <table className="w-full min-w-[850px] text-left text-sm">
-            <thead className="bg-slate-50 text-slate-600">
+            <thead className="bg-[#EAF2FA] text-[#173B5E]">
               <tr>
                 <th className="p-3">SKU</th>
                 <th className="p-3">Nama Produk</th>
@@ -497,17 +497,13 @@ export default function ProductSupplierManager({
                   <td className="p-3">
                     <div className="flex flex-col items-start gap-1">
                       <span
-                        className={`rounded-full px-2.5 py-1 text-xs font-medium ${
-                          item.is_active
-                            ? "bg-emerald-100 text-emerald-700"
-                            : "bg-slate-100 text-slate-600"
-                        }`}
+                        className={item.is_active ? "supplier-status-complete px-2 py-1 text-xs font-bold" : "supplier-status-neutral px-2 py-1 text-xs font-bold"}
                       >
                         {item.is_active ? "Aktif" : "Nonaktif"}
                       </span>
 
                       {item.is_preferred && (
-                        <span className="rounded-full bg-blue-100 px-2.5 py-1 text-xs font-semibold text-blue-700">
+                        <span className="supplier-status-neutral px-2 py-1 text-xs font-bold">
                           Preferred
                         </span>
                       )}

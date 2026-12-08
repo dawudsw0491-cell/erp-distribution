@@ -5339,3 +5339,35 @@ html body:not(:has(.login-ambient)) main.hexa-dashboard-page #dashboard-ops-tabl
 html body:not(:has(.login-ambient)) main.hexa-dashboard-page #dashboard-ops-tables .hexa-dashboard-bottom-table tbody tr {
   background: #FFFFFF !important;
 }
+
+
+/* Dashboard-only sidebar treatment for Theme A; other modules retain their current shell. */
+html body:not(:has(.login-ambient)):has(main.hexa-dashboard-page) .erp-sidebar {
+  background: #0E2F5A !important;
+  border-right: 1px solid #1E4C78 !important;
+  color: #FFFFFF !important;
+}
+html body:not(:has(.login-ambient)):has(main.hexa-dashboard-page) .erp-sidebar > div:first-child,
+html body:not(:has(.login-ambient)):has(main.hexa-dashboard-page) .erp-sidebar > div:last-child {
+  background: #0E2F5A !important;
+  border-color: rgba(210,230,250,.16) !important;
+}
+html body:not(:has(.login-ambient)):has(main.hexa-dashboard-page) .erp-sidebar nav a,
+html body:not(:has(.login-ambient)):has(main.hexa-dashboard-page) .erp-sidebar nav button {
+  color: #EAF3FF !important;
+}
+html body:not(:has(.login-ambient)):has(main.hexa-dashboard-page) .erp-sidebar nav a[aria-current="page"],
+html body:not(:has(.login-ambient)):has(main.hexa-dashboard-page) .erp-sidebar nav button[aria-expanded="true"] {
+  background: #1E6AA8 !important;
+  color: #FFFFFF !important;
+}
+html body:not(:has(.login-ambient)):has(main.hexa-dashboard-page) .erp-sidebar nav a:hover,
+html body:not(:has(.login-ambient)):has(main.hexa-dashboard-page) .erp-sidebar nav button:hover {
+  background: rgba(59,130,246,.20) !important;
+  color: #FFFFFF !important;
+}
+html body:not(:has(.login-ambient)):has(main.hexa-dashboard-page) .erp-sidebar .erp-nav-icon,
+html body:not(:has(.login-ambient)):has(main.hexa-dashboard-page) .erp-sidebar .erp-nav-icon svg {
+  color: #8CCBFF !important;
+  stroke: #8CCBFF !important;
+}

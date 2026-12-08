@@ -5023,3 +5023,99 @@ html body:not(:has(.login-ambient)) main #warehouse-stat-cards > div.hexa-wareho
   color: #FFFFFF !important;
   -webkit-text-fill-color: #FFFFFF !important;
 }
+
+
+/* MASTER DATA modules — shared Purchase Order visual contract (scoped to products, customers, warehouses). */
+html body:not(:has(.login-ambient)) main.hexa-master-data-theme {
+  color: #17324D;
+  background-color: #EAF2FA !important;
+  background-image:
+    radial-gradient(ellipse at 12% 0%, rgba(93,160,211,.13), transparent 42%),
+    linear-gradient(135deg, #EAF2FA 0%, #E6EFF8 55%, #EDF4FA 100%) !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-master-data-theme #product-stat-cards > .hexa-master-product-stat-card,
+html body:not(:has(.login-ambient)) main.hexa-master-data-theme #customer-stat-cards > .hexa-customer-stat-card,
+html body:not(:has(.login-ambient)) main.hexa-master-data-theme #warehouse-stat-cards > .hexa-warehouse-stat-card,
+html body:not(:has(.login-ambient)) main.hexa-master-data-theme #product-stat-cards > .hexa-master-product-stat-card:hover,
+html body:not(:has(.login-ambient)) main.hexa-master-data-theme #customer-stat-cards > .hexa-customer-stat-card:hover,
+html body:not(:has(.login-ambient)) main.hexa-master-data-theme #warehouse-stat-cards > .hexa-warehouse-stat-card:hover {
+  background: linear-gradient(135deg, #174B79 0%, #286B9F 100%) !important;
+  background-color: #174B79 !important;
+  background-image: linear-gradient(135deg, #174B79 0%, #286B9F 100%) !important;
+  border: 1px solid rgba(133,190,235,.5) !important;
+  border-radius: 10px !important;
+  box-shadow: 0 5px 14px rgba(15,55,95,.17), inset 0 1px 0 rgba(255,255,255,.20) !important;
+  color: #FFFFFF !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-master-data-theme #product-stat-cards > .hexa-master-product-stat-card *,
+html body:not(:has(.login-ambient)) main.hexa-master-data-theme #customer-stat-cards > .hexa-customer-stat-card *,
+html body:not(:has(.login-ambient)) main.hexa-master-data-theme #warehouse-stat-cards > .hexa-warehouse-stat-card * {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-master-data-theme a.hexa-customer-primary-action,
+html body:not(:has(.login-ambient)) main.hexa-master-data-theme a.hexa-master-product-primary-action,
+html body:not(:has(.login-ambient)) main.hexa-master-data-theme a.hexa-supplier-primary-action,
+html body:not(:has(.login-ambient)) main.hexa-master-data-theme a[class*="primary-action"] {
+  background: linear-gradient(135deg, #174B79 0%, #286B9F 100%) !important;
+  background-color: #174B79 !important;
+  background-image: linear-gradient(135deg, #174B79 0%, #286B9F 100%) !important;
+  border: 1px solid rgba(133,190,235,.5) !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  box-shadow: 0 5px 14px rgba(15,55,95,.17), inset 0 1px 0 rgba(255,255,255,.20) !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-master-data-theme a.hexa-back-solid {
+  display: inline-flex !important;
+  width: 34px !important;
+  min-width: 34px !important;
+  height: 34px !important;
+  padding: 0 !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border: 1px solid rgba(133,190,235,.46) !important;
+  border-radius: 9px !important;
+  background: linear-gradient(145deg, rgba(23,75,121,.96), rgba(40,107,159,.90)) !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  box-shadow: 0 3px 9px rgba(15,55,95,.12), inset 0 1px 0 rgba(255,255,255,.22) !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-master-data-theme a.hexa-back-solid:hover {
+  background: linear-gradient(135deg, #1B5688, #347BAD) !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-master-data-theme .hexa-po-status-badge,
+html body:not(:has(.login-ambient)) main.hexa-master-data-theme [role="status"][data-status] {
+  display: inline-flex !important;
+  width: fit-content !important;
+  max-width: 100% !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 4px 10px !important;
+  border: 1px solid #B8C7D2 !important;
+  border-radius: 4px !important;
+  background: #EAF0F4 !important;
+  background-image: none !important;
+  color: #33495B !important;
+  -webkit-text-fill-color: #33495B !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  line-height: 1.25 !important;
+  white-space: nowrap !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.58), 0 1px 2px rgba(7,29,54,.05) !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-master-data-theme .hexa-po-status-badge[data-status="active"],
+html body:not(:has(.login-ambient)) main.hexa-master-data-theme [role="status"][data-status="active"] {
+  border-color: #A8DCC5 !important;
+  background: #E8F7F0 !important;
+  color: #17643A !important;
+  -webkit-text-fill-color: #17643A !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-master-data-theme .hexa-po-status-badge[data-status="inactive"],
+html body:not(:has(.login-ambient)) main.hexa-master-data-theme [role="status"][data-status="inactive"] {
+  border-color: #B8C7D2 !important;
+  background: #EAF0F4 !important;
+  color: #33495B !important;
+  -webkit-text-fill-color: #33495B !important;
+}

@@ -67,12 +67,12 @@ async function SuppliersContent({
 }: SuppliersPageProps) {
   await connection();
 
-  const {
-    supabase,
-    user,
-    profile,
-    authorized,
-  } = await getAuthorizationContext("suppliers.view");
+  const [viewAuth, createAuth, statusAuth] = await Promise.all([
+    getAuthorizationContext("suppliers.view"),
+    getAuthorizationContext("suppliers.create"),
+    getAuthorizationContext("suppliers.manage_status"),
+  ]);
+  const { supabase, user, profile, authorized } = viewAuth;
 
   if (!user) {
     redirect("/login");
@@ -292,12 +292,14 @@ async function SuppliersContent({
               </p>
             </div>
 
-            <Link
-              href="/suppliers/new"
-              className="hexa-customer-primary-action inline-flex items-center justify-center rounded-lg border px-5 py-2.5 text-sm font-semibold transition active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
-            >
-              + Buat Supplier
-            </Link>
+            {createAuth.authorized && (
+              <Link
+                href="/suppliers/new"
+                className="hexa-customer-primary-action inline-flex items-center justify-center rounded-lg border px-5 py-2.5 text-sm font-semibold transition active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
+              >
+                + Buat Supplier
+              </Link>
+            )}
           </header>
 
           <section id="supplier-stat-cards" className="supplier-stat-grid grid grid-cols-1 gap-4 sm:grid-cols-3">
@@ -450,15 +452,19 @@ async function SuppliersContent({
                           </td>
 
                           <td className="whitespace-nowrap px-5 py-4 text-center">
-                            <StatusSwitch
-                              isActive={supplier.is_active}
-                              label={`Status supplier ${supplier.supplier_code}`}
-                              action={updateSupplierStatusAction}
-                              fields={{
-                                supplier_id: supplier.id,
-                                is_active: supplier.is_active ? "false" : "true",
-                              }}
-                            />
+                            {statusAuth.authorized ? (
+                              <StatusSwitch
+                                isActive={supplier.is_active}
+                                label={`Status supplier ${supplier.supplier_code}`}
+                                action={updateSupplierStatusAction}
+                                fields={{
+                                  supplier_id: supplier.id,
+                                  is_active: supplier.is_active ? "false" : "true",
+                                }}
+                              />
+                            ) : (
+                              <span className="text-sm font-semibold text-slate-700">{supplier.is_active ? "Aktif" : "Nonaktif"}</span>
+                            )}
                           </td>
                         </tr>
                       ))}

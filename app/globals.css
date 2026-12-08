@@ -5399,3 +5399,27 @@ html body:not(:has(.login-ambient)):has(main.hexa-dashboard-page) .hexa-dashboar
 html body:not(:has(.login-ambient)):has(main.hexa-dashboard-page) .erp-sidebar nav .border-l {
   border-color: rgba(210,230,250,.24) !important;
 }
+
+
+/* ERP DATA TABLE — Steel Blue zebra rows.
+   Applies to operational module tables only; dashboard tables and Stock Composition stay unchanged. */
+@media screen {
+  html body:not(:has(.login-ambient)) main:not(.hexa-dashboard-page) table:not(.hexa-dashboard-bottom-table) tbody tr:nth-child(odd),
+  html body:not(:has(.login-ambient)) main:not(.hexa-dashboard-page) table:not(.hexa-dashboard-bottom-table) tbody tr:nth-child(odd) > td {
+    background: #E8F0F8 !important;
+    background-color: #E8F0F8 !important;
+  }
+  html body:not(:has(.login-ambient)) main:not(.hexa-dashboard-page) table:not(.hexa-dashboard-bottom-table) tbody tr:nth-child(even),
+  html body:not(:has(.login-ambient)) main:not(.hexa-dashboard-page) table:not(.hexa-dashboard-bottom-table) tbody tr:nth-child(even) > td {
+    background: #B8D0E7 !important;
+    background-color: #B8D0E7 !important;
+  }
+  html body:not(:has(.login-ambient)) main:not(.hexa-dashboard-page) table:not(.hexa-dashboard-bottom-table) tbody tr:hover,
+  html body:not(:has(.login-ambient)) main:not(.hexa-dashboard-page) table:not(.hexa-dashboard-bottom-table) tbody tr:hover > td {
+    background: #9BBAD8 !important;
+    background-color: #9BBAD8 !important;
+  }
+  html body:not(:has(.login-ambient)) main:not(.hexa-dashboard-page) table:not(.hexa-dashboard-bottom-table) tbody td {
+    border-bottom-color: #A9C1D8 !important;
+  }
+}

@@ -32,7 +32,7 @@ async function PurchaseOrderPageContent() {
     redirect("/purchases?error=permission_denied");
   }
 
-  const [supplierResult, warehouseResult, productResult, variantResult] =
+  const [supplierResult, warehouseResult, productResult, variantResult, supplierProductResult] =
     await Promise.all([
       supabase
         .from("suppliers")
@@ -59,13 +59,19 @@ async function PurchaseOrderPageContent() {
         .select("id, product_id, variant_sku, variant_name")
         .eq("is_active", true)
         .order("variant_sku"),
+
+      supabase
+        .from("product_suppliers")
+        .select("supplier_id, product_id")
+        .eq("is_active", true),
     ]);
 
   const loadError =
     supplierResult.error ||
     warehouseResult.error ||
     productResult.error ||
-    variantResult.error;
+    variantResult.error ||
+    supplierProductResult.error;
 
   if (loadError) {
     console.error("Purchase Order master data error:", loadError);
@@ -76,6 +82,10 @@ async function PurchaseOrderPageContent() {
   const productMap = new Map(
     (productResult.data ?? []).map((product) => [product.id, product])
   );
+  const supplierProductIds = (supplierProductResult.data ?? []).reduce<Record<string, string[]>>((acc, relation) => {
+    (acc[relation.supplier_id] ??= []).push(relation.product_id);
+    return acc;
+  }, {});
   const variants = (variantResult.data ?? []).flatMap((variant) => {
     const product = productMap.get(variant.product_id);
     if (!product) return [];
@@ -130,6 +140,7 @@ async function PurchaseOrderPageContent() {
           suppliers={suppliers}
           warehouses={warehouses}
           variants={variants}
+          supplierProductIds={supplierProductIds}
         />
       )}
     </div>

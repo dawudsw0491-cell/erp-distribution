@@ -261,6 +261,9 @@ export async function updateSupplierAction(
     };
   }
 
+  const optionalFieldError = validateSupplierOptionalFields(formData);
+  if (optionalFieldError) return { error: optionalFieldError };
+
   const supplierId = getString(formData, "supplier_id");
 
   const uuidPattern =

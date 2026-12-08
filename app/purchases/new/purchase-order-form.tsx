@@ -58,7 +58,7 @@ type Props = {
   suppliers: Supplier[];
   warehouses: Warehouse[];
   variants: ProductVariant[];
-  supplierProductIds: Record<string, string[]>;
+  supplierProductIds: Record<string, { hasMappings: boolean; productIds: string[] }>;
 };
 
 function createEmptyItem(productVariantId: string): PurchaseItem {
@@ -90,9 +90,12 @@ export default function PurchaseOrderForm({
   variants,
   supplierProductIds,
 }: Props) {
-  const [supplierId, setSupplierId] = useState(
-    suppliers[0]?.id ?? ""
-  );
+  const initialSupplierId = suppliers[0]?.id ?? "";
+  const initialMapping = supplierProductIds[initialSupplierId];
+  const initialVariants = initialMapping?.hasMappings
+    ? variants.filter((variant) => initialMapping.productIds.includes(variant.product_id))
+    : variants;
+  const [supplierId, setSupplierId] = useState(initialSupplierId);
 
   const [orderDate, setOrderDate] = useState(() => {
     const today = new Date();
@@ -104,7 +107,7 @@ export default function PurchaseOrderForm({
   });
 
   const [items, setItems] = useState<PurchaseItem[]>([
-    createEmptyItem(variants[0]?.id ?? ""),
+    createEmptyItem(initialVariants[0]?.id ?? ""),
   ]);
 
   const selectedSupplier = suppliers.find(
@@ -112,9 +115,9 @@ export default function PurchaseOrderForm({
   );
 
   const currency = selectedSupplier?.currency_code || "IDR";
-  const mappedProductIds = supplierProductIds[supplierId] ?? [];
-  const availableVariants = mappedProductIds.length > 0
-    ? variants.filter((variant) => mappedProductIds.includes(variant.product_id))
+  const supplierMapping = supplierProductIds[supplierId];
+  const availableVariants = supplierMapping?.hasMappings
+    ? variants.filter((variant) => supplierMapping.productIds.includes(variant.product_id))
     : variants;
 
   const totals = useMemo(() => {
@@ -220,9 +223,9 @@ export default function PurchaseOrderForm({
               onChange={(event) => {
                 const nextSupplierId = event.target.value;
                 setSupplierId(nextSupplierId);
-                const nextMappedIds = supplierProductIds[nextSupplierId] ?? [];
-                const nextAvailable = nextMappedIds.length > 0
-                  ? variants.filter((variant) => nextMappedIds.includes(variant.product_id))
+                const nextMapping = supplierProductIds[nextSupplierId];
+                const nextAvailable = nextMapping?.hasMappings
+                  ? variants.filter((variant) => nextMapping.productIds.includes(variant.product_id))
                   : variants;
                 setItems((current) => current.map((item) => ({
                   ...item,

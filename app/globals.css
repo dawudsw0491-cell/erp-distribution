@@ -3674,8 +3674,8 @@ html body:not(:has(.login-ambient)) main .hexa-po-status-badge {
 }
 html body:not(:has(.login-ambient)) main .hexa-po-status-badge:not([data-po-status="received"]),
 html body:not(:has(.login-ambient)) main .hexa-po-status-badge:not([data-po-status="received"]) .hexa-po-status-label {
-  color: #123452 !important;
-  -webkit-text-fill-color: #123452 !important;
+  color: #33495B !important;
+  -webkit-text-fill-color: #33495B !important;
 }
 html body:not(:has(.login-ambient)) main .hexa-po-status-badge[data-po-status="received"],
 html body:not(:has(.login-ambient)) main .hexa-po-status-badge[data-po-status="received"] .hexa-po-status-label {

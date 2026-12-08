@@ -45,11 +45,11 @@ function validateContactInput(
   }
 
   if (input.contactName.trim().length > 255) {
-    return "Nama kontak maksimal 150 karakter.";
+    return "Nama kontak maksimal 255 karakter.";
   }
 
   if (input.position && input.position.trim().length > 100) {
-    return "Jabatan maksimal 150 karakter.";
+    return "Jabatan maksimal 100 karakter.";
   }
 
   if (input.phone && input.phone.trim().length > 50) {
@@ -57,7 +57,7 @@ function validateContactInput(
   }
 
   if (input.email && input.email.trim().length > 255) {
-    return "Email maksimal 254 karakter.";
+    return "Email maksimal 255 karakter.";
   }
 
   if (

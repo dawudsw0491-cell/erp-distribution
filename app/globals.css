@@ -4787,3 +4787,35 @@ main.hexa-purchases-theme .border-slate-100 {
     -webkit-backdrop-filter: none !important;
   }
 }
+
+
+/* Purchase module back controls: compact light-navy glass badges. */
+main.hexa-purchases-theme a.hexa-back-solid,
+main.hexa-purchases-theme a.hexa-back-glass {
+  width: auto !important;
+  min-width: 36px;
+  height: 34px !important;
+  padding: 0 11px !important;
+  gap: 7px;
+  border: 1px solid rgba(112, 157, 195, .48) !important;
+  border-radius: 9999px !important;
+  background: linear-gradient(135deg, rgba(255,255,255,.88), rgba(222,237,250,.68)) !important;
+  color: #174b79 !important;
+  box-shadow:
+    0 3px 10px rgba(15,55,95,.09),
+    inset 0 1px 0 rgba(255,255,255,.96) !important;
+  backdrop-filter: blur(14px) saturate(145%) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(145%) !important;
+}
+main.hexa-purchases-theme a.hexa-back-solid:hover,
+main.hexa-purchases-theme a.hexa-back-glass:hover {
+  border-color: rgba(71, 130, 179, .62) !important;
+  background: linear-gradient(135deg, rgba(255,255,255,.98), rgba(205,226,245,.82)) !important;
+  color: #103b62 !important;
+  box-shadow: 0 5px 13px rgba(15,55,95,.13), inset 0 1px 0 #fff !important;
+}
+main.hexa-purchases-theme a.hexa-back-solid:focus-visible,
+main.hexa-purchases-theme a.hexa-back-glass:focus-visible {
+  outline: 2px solid rgba(54, 119, 171, .55) !important;
+  outline-offset: 2px;
+}

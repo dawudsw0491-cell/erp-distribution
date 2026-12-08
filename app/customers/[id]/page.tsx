@@ -107,7 +107,7 @@ async function CustomerDetailContent({
     <div className="flex min-h-screen bg-gray-50 md:h-screen md:min-h-0 md:overflow-hidden">
       <ErpSidebar activePath="/customers" />
 
-      <main className="min-w-0 flex-1 md:h-screen md:overflow-y-auto">
+      <main className="min-w-0 flex-1 md:h-screen md:overflow-y-auto hexa-master-data-theme">
         <div className="mx-auto w-full max-w-6xl p-4 sm:p-6 lg:p-8">
           {successMessage && (
             <div className="mb-5 rounded-lg border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-700">
@@ -124,7 +124,7 @@ async function CustomerDetailContent({
           <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
             <div>
               <div className="flex items-center gap-2">
-                <ProductBackButton href="/customers" label="Kembali ke daftar pelanggan" />
+                <ProductBackButton href="/customers" label="Kembali ke daftar pelanggan" variant="purchase" />
                 <h1 className="hexa-page-title text-2xl font-bold text-gray-900">
                   Detail Pelanggan
                 </h1>

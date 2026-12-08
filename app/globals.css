@@ -5680,3 +5680,31 @@ html body:not(:has(.login-ambient)):has(main.hexa-dashboard-page) .hexa-dashboar
   position: relative !important;
   z-index: 1 !important;
 }
+
+
+/* AURORA EXTENSION — stronger header glow, blended naturally into the sidebar top. */
+html body:not(:has(.login-ambient)):has(main.hexa-dashboard-page) .hexa-dashboard-header::after {
+  opacity: 1 !important;
+  background-image:
+    radial-gradient(ellipse 42% 150% at 58% 118%, rgba(0,205,255,.88) 0%, rgba(0,153,232,.48) 36%, transparent 76%),
+    radial-gradient(ellipse 38% 155% at 58% -52%, rgba(112,76,255,.92) 0%, rgba(91,70,225,.48) 42%, transparent 78%),
+    radial-gradient(ellipse 34% 120% at 30% 115%, rgba(25,116,206,.58) 0%, transparent 76%),
+    linear-gradient(164deg, transparent 30%, rgba(28,113,214,.16) 43%, rgba(68,173,255,.48) 49%, rgba(116,80,244,.30) 54%, transparent 69%),
+    linear-gradient(180deg, rgba(7,29,54,.01), rgba(7,29,54,.04)) !important;
+  background-size: 100% 100%, 100% 100%, 100% 100%, 100% 155%, 100% 100% !important;
+  background-position: center, center, center, center 48%, center !important;
+  background-repeat: no-repeat !important;
+}
+
+/* Carry the same aurora palette into the upper sidebar, fading smoothly back to navy. */
+html body:not(:has(.login-ambient)):has(main.hexa-dashboard-page) .erp-sidebar {
+  position: relative !important;
+  isolation: isolate !important;
+  background-color: #0E2F5A !important;
+  background-image:
+    radial-gradient(ellipse 120% 34% at 100% 0%, rgba(106,90,224,.42) 0%, rgba(72,92,210,.20) 42%, transparent 82%),
+    radial-gradient(ellipse 110% 42% at 24% 0%, rgba(0,190,245,.36) 0%, rgba(20,120,205,.18) 45%, transparent 82%),
+    linear-gradient(180deg, rgba(14,68,116,.48) 0%, rgba(10,48,88,.22) 34%, rgba(7,29,54,0) 76%),
+    linear-gradient(180deg, #0E2F5A 0%, #0A274B 58%, #071D36 100%) !important;
+  border-right-color: rgba(61,151,211,.20) !important;
+}

@@ -27,7 +27,15 @@ interface UniversalScannerProps {
   placeholder?: string;
   disabled?: boolean;
   requireConfirmation?: boolean;
+  scanProfile?: "general" | "imei";
 }
+
+const IMEI_FORMATS = [
+  Html5QrcodeSupportedFormats.CODE_128,
+  Html5QrcodeSupportedFormats.QR_CODE,
+  Html5QrcodeSupportedFormats.DATA_MATRIX,
+  Html5QrcodeSupportedFormats.PDF_417,
+];
 
 const FORMATS = [
   Html5QrcodeSupportedFormats.QR_CODE,
@@ -50,6 +58,7 @@ export default function UniversalScanner({
   placeholder = "Scan atau masukkan IMEI / barcode",
   disabled = false,
   requireConfirmation = false,
+  scanProfile = "general",
 }: UniversalScannerProps) {
   const generatedId = useId();
   const scannerId = `hexa-scanner-${generatedId.replace(/:/g, "")}`;
@@ -168,7 +177,7 @@ export default function UniversalScanner({
         availableCameras[availableCameras.length - 1];
 
       const scanner = new Html5Qrcode(scannerId, {
-        formatsToSupport: FORMATS,
+        formatsToSupport: scanProfile === "imei" ? IMEI_FORMATS : FORMATS,
         verbose: false,
       });
 
@@ -177,8 +186,10 @@ export default function UniversalScanner({
       await scanner.start(
         selectedCamera.id,
         {
-          fps: 10,
-          qrbox: { width: 260, height: 150 },
+          fps: scanProfile === "imei" ? 15 : 10,
+          qrbox: scanProfile === "imei"
+            ? { width: 300, height: 120 }
+            : { width: 260, height: 150 },
           aspectRatio: 1.777778,
         },
         (decodedText) => {
@@ -226,6 +237,7 @@ export default function UniversalScanner({
     disabled,
     emitScan,
     requireConfirmation,
+    scanProfile,
     stageScan,
     scannerId,
     scanning,

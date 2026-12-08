@@ -44,11 +44,11 @@ function validateContactInput(
     return "Nama kontak wajib diisi.";
   }
 
-  if (input.contactName.trim().length > 150) {
+  if (input.contactName.trim().length > 255) {
     return "Nama kontak maksimal 150 karakter.";
   }
 
-  if (input.position && input.position.trim().length > 150) {
+  if (input.position && input.position.trim().length > 100) {
     return "Jabatan maksimal 150 karakter.";
   }
 
@@ -56,7 +56,7 @@ function validateContactInput(
     return "Nomor telepon maksimal 50 karakter.";
   }
 
-  if (input.email && input.email.trim().length > 254) {
+  if (input.email && input.email.trim().length > 255) {
     return "Email maksimal 254 karakter.";
   }
 

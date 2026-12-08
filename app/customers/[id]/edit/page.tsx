@@ -73,7 +73,7 @@ async function CustomerEditContent({ params, searchParams }: Props) {
     <div className="min-h-screen bg-gray-50 md:flex">
       <ErpSidebar activePath="/customers" />
 
-      <main className="min-w-0 flex-1 hexa-master-data-theme">
+      <main className="min-w-0 flex-1 hexa-master-data-theme hexa-master-data-theme">
         <div className="mx-auto w-full max-w-6xl p-4 sm:p-6 lg:p-8">
 
           <div className="mb-6">

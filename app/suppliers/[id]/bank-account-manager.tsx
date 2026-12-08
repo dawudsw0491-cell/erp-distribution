@@ -5,6 +5,7 @@ import {
   createSupplierBankAccountAction,
   getSupplierBankAccountsAction,
   updateSupplierBankAccountAction,
+  setPrimarySupplierBankAccountAction,
 } from "../bank-actions";
 
 type BankAccount = {
@@ -183,6 +184,26 @@ export default function BankAccountManager({ supplierId }: Props) {
       await loadAccounts();
     } catch {
       setError("Terjadi kesalahan saat menyimpan rekening bank.");
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  async function handleSetPrimary(accountId: string) {
+    if (saving) return;
+    setSaving(true);
+    setError("");
+    setMessage("");
+    try {
+      const result = await setPrimarySupplierBankAccountAction(supplierId, accountId);
+      if (!result.success) {
+        setError(result.message);
+        return;
+      }
+      setMessage(result.message);
+      await loadAccounts();
+    } catch {
+      setError("Gagal mengubah rekening utama supplier.");
     } finally {
       setSaving(false);
     }
@@ -395,7 +416,8 @@ export default function BankAccountManager({ supplierId }: Props) {
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2">
                   <h4 className="font-semibold text-slate-900">{account.bank_name}</h4>
-                  <span className={account.is_active ? "rounded-md bg-green-600 px-2 py-1 text-xs font-bold text-white" : "rounded-md bg-slate-200 px-2 py-1 text-xs font-bold text-slate-700"}>
+                  {account.is_primary && <span className="supplier-primary-address-badge px-2 py-1 text-xs font-bold">Rekening Utama</span>}
+                  <span className={account.is_active ? "supplier-status-complete px-2 py-1 text-xs font-bold" : "supplier-status-neutral px-2 py-1 text-xs font-bold"}>
                     {account.is_active ? "Aktif" : "Nonaktif"}
                   </span>
                 </div>
@@ -405,6 +427,9 @@ export default function BankAccountManager({ supplierId }: Props) {
                 {account.notes && <p className="mt-2 text-xs text-slate-500">{account.notes}</p>}
               </div>
               <div className="flex shrink-0 flex-wrap gap-2">
+                {!account.is_primary && account.is_active && (
+                  <button type="button" disabled={saving} onClick={() => handleSetPrimary(account.id)} className="rounded-lg border border-[#A8DCC5] bg-[#E8F7F0] px-3 py-2 text-xs font-bold text-[#17643A] hover:bg-[#DDF2E8] disabled:opacity-50">Jadikan Utama</button>
+                )}
                 <button type="button" disabled={saving} onClick={() => openEditForm(account)} className="rounded-lg border border-slate-300 px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-50">Edit</button>
               </div>
             </article>

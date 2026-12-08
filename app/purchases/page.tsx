@@ -96,13 +96,13 @@ function statusLabel(status: string) {
 }
 
 function statusClass(status: string) {
-  // Two restrained glass tones only: navy for all non-completed states,
-  // emerald for successfully received orders.
+  // Match the approved compact status badge reference:
+  // pale mint for completed receipt, soft neutral grey for every other state.
   if (status === "received") {
-    return "border border-emerald-700/25 bg-emerald-500/10 text-emerald-800 backdrop-blur-sm";
+    return "border border-[#A8DCC5] bg-[#E8F7F0] text-[#17643A]";
   }
 
-  return "border border-[#071D36]/20 bg-[#071D36]/[0.06] text-[#071D36] backdrop-blur-sm";
+  return "border border-[#B8C7D2] bg-[#EAF0F4] text-[#33495B]";
 }
 
 function buildPageUrl(

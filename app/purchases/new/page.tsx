@@ -179,7 +179,7 @@ export default function NewPurchasePage() {
     <div className="flex min-h-screen flex-col md:flex-row">
       <ErpSidebar activePath="/purchases" />
 
-      <main className="min-w-0 flex-1 bg-slate-100 p-5 md:p-8">
+      <main className="hexa-purchases-theme min-w-0 flex-1 bg-slate-100 p-5 md:p-8">
         <Suspense fallback={<PurchaseOrderLoading />}>
           <PurchaseOrderPageContent />
         </Suspense>

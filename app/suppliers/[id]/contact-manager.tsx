@@ -257,7 +257,7 @@ export default function ContactManager({ supplierId }: Props) {
       {showForm && (
         <form
           onSubmit={handleSubmit}
-          className="space-y-6 rounded-xl border border-slate-200 bg-white p-5 md:p-6"
+          className="supplier-inner-glass space-y-6 rounded-xl border p-5 md:p-6"
         >
           <section className="space-y-4">
             <h4 className="border-b border-slate-200 pb-2 text-base font-semibold text-slate-800">
@@ -272,7 +272,7 @@ export default function ContactManager({ supplierId }: Props) {
 
                 <input
                   required
-                  maxLength={150}
+                  maxLength={255}
                   value={form.contactName}
                   onChange={(e) =>
                     updateField("contactName", e.target.value)
@@ -286,7 +286,7 @@ export default function ContactManager({ supplierId }: Props) {
                 <label className={labelClass}>Jabatan</label>
 
                 <input
-                  maxLength={150}
+                  maxLength={100}
                   value={form.position}
                   onChange={(e) =>
                     updateField("position", e.target.value)
@@ -316,7 +316,7 @@ export default function ContactManager({ supplierId }: Props) {
 
                 <input
                   type="email"
-                  maxLength={254}
+                  maxLength={255}
                   value={form.email}
                   onChange={(e) =>
                     updateField("email", e.target.value)
@@ -352,7 +352,7 @@ export default function ContactManager({ supplierId }: Props) {
             <button
               type="submit"
               disabled={saving}
-              className="rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
+              className="hexa-supplier-primary-action rounded-lg border px-5 py-2.5 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50"
             >
               {saving
                 ? "Menyimpan..."
@@ -365,7 +365,7 @@ export default function ContactManager({ supplierId }: Props) {
       )}
 
       {/* Daftar kontak dalam satu card */}
-<div className="overflow-hidden rounded-xl border border-slate-200 bg-white">
+<div className="supplier-inner-glass overflow-hidden rounded-xl border">
   {loading ? (
     <div className="px-5 py-10 text-center">
       <p className="text-sm text-slate-600">
@@ -384,7 +384,7 @@ export default function ContactManager({ supplierId }: Props) {
       {/* Tampilan desktop */}
       <div className="hidden overflow-x-auto lg:block">
         <table className="w-full text-left text-sm">
-          <thead className="bg-slate-50 text-xs font-semibold uppercase tracking-wide text-slate-700">
+          <thead className="bg-[#EAF2FA] text-xs font-semibold uppercase tracking-wide text-[#173B5E]">
             <tr>
               <th className="px-5 py-4">Nama Kontak</th>
               <th className="px-5 py-4">Jabatan</th>

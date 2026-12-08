@@ -100,13 +100,13 @@ const statusLabels: Record<string, string> = {
 };
 
 const statusStyles: Record<string, string> = {
-  draft: "border border-[#071D36] bg-[#071D36] text-white",
-  submitted: "border border-[#071D36] bg-[#071D36] text-white",
-  approved: "border border-blue-200 bg-blue-100 text-[#071D36]",
-  rejected: "border border-red-600 bg-red-600 text-white",
-  partially_received: "border border-blue-200 bg-blue-100 text-[#071D36]",
-  received: "border border-green-600 bg-green-600 text-white",
-  cancelled: "border border-red-600 bg-red-600 text-white",
+  draft: "border border-[#B8C7D2] bg-[#EAF0F4] text-[#33495B]",
+  submitted: "border border-[#B8C7D2] bg-[#EAF0F4] text-[#33495B]",
+  approved: "border border-[#B8C7D2] bg-[#EAF0F4] text-[#33495B]",
+  rejected: "border border-[#B8C7D2] bg-[#EAF0F4] text-[#33495B]",
+  partially_received: "border border-[#B8C7D2] bg-[#EAF0F4] text-[#33495B]",
+  received: "border border-[#A8DCC5] bg-[#E8F7F0] text-[#17643A]",
+  cancelled: "border border-[#B8C7D2] bg-[#EAF0F4] text-[#33495B]",
 };
 
 function formatCurrency(
@@ -395,7 +395,7 @@ export default async function PurchaseOrderDetailPage({
 
               <span
                 data-po-status={order.status}
-                data-po-text-tone={["draft", "submitted", "received", "rejected", "cancelled"].includes(order.status) ? "light" : "dark"}
+                data-po-text-tone={order.status === "received" ? "success" : "dark"}
                 className={`inline-flex w-fit items-center justify-center whitespace-nowrap rounded-md px-3 py-1.5 text-xs font-semibold hexa-po-status-badge ${
                   statusStyles[order.status] ||
                   "bg-slate-100 text-slate-700"
@@ -841,12 +841,10 @@ export default async function PurchaseOrderDetailPage({
 
                         <td className="px-5 py-4 text-center">
                           <span
-                            className={`rounded-full px-3 py-1 text-xs font-semibold ${
+                            className={`inline-flex w-fit items-center justify-center whitespace-nowrap rounded-md border px-3 py-1 text-xs font-bold ${
                               receipt.status === "posted"
-                                ? "bg-emerald-100 text-emerald-700"
-                                : receipt.status === "cancelled"
-                                  ? "bg-red-100 text-red-700"
-                                  : "bg-amber-100 text-amber-700"
+                                ? "border-[#A8DCC5] bg-[#E8F7F0] text-[#17643A]"
+                                : "border-[#B8C7D2] bg-[#EAF0F4] text-[#33495B]"
                             }`}
                           >
                             {receipt.status === "posted"

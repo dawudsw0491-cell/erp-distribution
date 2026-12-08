@@ -58,6 +58,7 @@ type Props = {
   suppliers: Supplier[];
   warehouses: Warehouse[];
   variants: ProductVariant[];
+  supplierProductIds: Record<string, string[]>;
 };
 
 function createEmptyItem(productVariantId: string): PurchaseItem {
@@ -87,6 +88,7 @@ export default function PurchaseOrderForm({
   suppliers,
   warehouses,
   variants,
+  supplierProductIds,
 }: Props) {
   const [supplierId, setSupplierId] = useState(
     suppliers[0]?.id ?? ""
@@ -110,6 +112,10 @@ export default function PurchaseOrderForm({
   );
 
   const currency = selectedSupplier?.currency_code || "IDR";
+  const mappedProductIds = supplierProductIds[supplierId] ?? [];
+  const availableVariants = mappedProductIds.length > 0
+    ? variants.filter((variant) => mappedProductIds.includes(variant.product_id))
+    : variants;
 
   const totals = useMemo(() => {
     const subtotal = items.reduce((sum, item) => {
@@ -175,7 +181,7 @@ export default function PurchaseOrderForm({
 
     return (
       !item.product_variant_id ||
-      !variants.some((variant) => variant.id === item.product_variant_id) ||
+      !availableVariants.some((variant) => variant.id === item.product_variant_id) ||
       !Number.isFinite(quantity) ||
       quantity <= 0 ||
       !Number.isFinite(unitCost) ||
@@ -211,9 +217,20 @@ export default function PurchaseOrderForm({
               id="supplier_id"
               name="supplier_id"
               value={supplierId}
-              onChange={(event) =>
-                setSupplierId(event.target.value)
-              }
+              onChange={(event) => {
+                const nextSupplierId = event.target.value;
+                setSupplierId(nextSupplierId);
+                const nextMappedIds = supplierProductIds[nextSupplierId] ?? [];
+                const nextAvailable = nextMappedIds.length > 0
+                  ? variants.filter((variant) => nextMappedIds.includes(variant.product_id))
+                  : variants;
+                setItems((current) => current.map((item) => ({
+                  ...item,
+                  product_variant_id: nextAvailable.some((variant) => variant.id === item.product_variant_id)
+                    ? item.product_variant_id
+                    : nextAvailable[0]?.id ?? "",
+                })));
+              }}
               required
               className="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm"
             >
@@ -394,7 +411,7 @@ export default function PurchaseOrderForm({
                       required
                       className="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm"
                     >
-                      {variants.map((product) => (
+                      {availableVariants.map((product) => (
                         <option
                           key={product.id}
                           value={product.id}

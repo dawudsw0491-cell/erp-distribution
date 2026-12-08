@@ -5438,3 +5438,27 @@ html body:not(:has(.login-ambient)):has(main.hexa-dashboard-page) .erp-sidebar n
     background-color: #E8F0F8 !important;
   }
 }
+
+
+/* Operational data-table headers: uppercase with stronger hierarchy than row content. */
+html body:not(:has(.login-ambient)) main:not(.hexa-dashboard-page) table thead th {
+  text-transform: uppercase !important;
+  font-size: .80rem !important;
+  line-height: 1.25rem !important;
+  font-weight: 800 !important;
+  letter-spacing: .035em !important;
+}
+
+/* Product SKU link: subtle dark glass highlight only while the pointer is over the SKU. */
+html body:not(:has(.login-ambient)) main.hexa-master-data-theme table tbody td:first-child a[title="Lihat detail produk"] {
+  display: inline-block;
+  border-radius: 5px;
+  padding: 3px 7px;
+  transition: color .15s ease, background-color .15s ease, box-shadow .15s ease;
+}
+html body:not(:has(.login-ambient)) main.hexa-master-data-theme table tbody td:first-child a[title="Lihat detail produk"]:hover {
+  color: #0E2F5A !important;
+  background: rgba(14,47,90,.14) !important;
+  box-shadow: inset 0 0 0 1px rgba(14,47,90,.12), 0 1px 3px rgba(14,47,90,.10);
+  text-decoration: none !important;
+}

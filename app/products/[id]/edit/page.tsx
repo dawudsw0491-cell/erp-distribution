@@ -135,11 +135,11 @@ export default async function EditProductPage({
     <div className="min-h-screen bg-slate-100 md:flex md:h-screen md:min-h-0 md:overflow-hidden">
       <ErpSidebar activePath="/products" />
 
-      <main className="min-h-0 min-w-0 flex-1 overflow-y-auto bg-slate-100 p-4 md:h-screen md:p-8">
+      <main className="min-h-0 min-w-0 flex-1 overflow-y-auto bg-slate-100 p-4 md:h-screen md:p-8 hexa-master-data-theme hexa-master-data-theme">
         <div className="mx-auto max-w-5xl space-y-6">
           <div>
             <div className="flex items-center gap-2">
-              <ProductBackButton href={`/products/${id}`} label="Kembali ke Detail Produk" />
+              <ProductBackButton href={`/products/${id}`} label="Kembali ke Detail Produk" variant="purchase" />
               <h1 className="text-2xl font-bold text-slate-900">
               Edit Produk
               </h1>

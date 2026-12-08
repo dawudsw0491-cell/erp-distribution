@@ -4789,7 +4789,7 @@ main.hexa-purchases-theme .border-slate-100 {
 }
 
 
-/* Purchase module back controls: compact light-navy glass badges. */
+/* Purchase module back controls: clean navy glass badges. */
 main.hexa-purchases-theme a.hexa-back-solid,
 main.hexa-purchases-theme a.hexa-back-glass {
   width: auto !important;
@@ -4797,22 +4797,24 @@ main.hexa-purchases-theme a.hexa-back-glass {
   height: 34px !important;
   padding: 0 11px !important;
   gap: 7px;
-  border: 1px solid rgba(112, 157, 195, .48) !important;
+  border: 1px solid rgba(104, 157, 202, .42) !important;
   border-radius: 9999px !important;
-  background: linear-gradient(135deg, rgba(255,255,255,.88), rgba(222,237,250,.68)) !important;
-  color: #174b79 !important;
+  background: linear-gradient(135deg, rgba(23, 75, 121, .94), rgba(40, 107, 159, .88)) !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
   box-shadow:
-    0 3px 10px rgba(15,55,95,.09),
-    inset 0 1px 0 rgba(255,255,255,.96) !important;
-  backdrop-filter: blur(14px) saturate(145%) !important;
-  -webkit-backdrop-filter: blur(14px) saturate(145%) !important;
+    0 3px 9px rgba(15, 55, 95, .12),
+    inset 0 1px 0 rgba(255, 255, 255, .22) !important;
+  backdrop-filter: blur(12px) saturate(130%) !important;
+  -webkit-backdrop-filter: blur(12px) saturate(130%) !important;
 }
 main.hexa-purchases-theme a.hexa-back-solid:hover,
 main.hexa-purchases-theme a.hexa-back-glass:hover {
-  border-color: rgba(71, 130, 179, .62) !important;
-  background: linear-gradient(135deg, rgba(255,255,255,.98), rgba(205,226,245,.82)) !important;
-  color: #103b62 !important;
-  box-shadow: 0 5px 13px rgba(15,55,95,.13), inset 0 1px 0 #fff !important;
+  border-color: rgba(133, 190, 235, .62) !important;
+  background: linear-gradient(135deg, #1b5688, #347bad) !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  box-shadow: 0 5px 12px rgba(15, 55, 95, .17), inset 0 1px 0 rgba(255,255,255,.25) !important;
 }
 main.hexa-purchases-theme a.hexa-back-solid:focus-visible,
 main.hexa-purchases-theme a.hexa-back-glass:focus-visible {

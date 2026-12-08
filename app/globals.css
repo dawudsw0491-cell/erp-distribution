@@ -5423,3 +5423,18 @@ html body:not(:has(.login-ambient)):has(main.hexa-dashboard-page) .erp-sidebar n
     border-bottom-color: #A9C1D8 !important;
   }
 }
+
+
+/* Steel Blue row order correction: darkest stripe starts at the first/top data row. */
+@media screen {
+  html body:not(:has(.login-ambient)) main:not(.hexa-dashboard-page) table:not(.hexa-dashboard-bottom-table) tbody tr:nth-child(odd),
+  html body:not(:has(.login-ambient)) main:not(.hexa-dashboard-page) table:not(.hexa-dashboard-bottom-table) tbody tr:nth-child(odd) > td {
+    background: #B8D0E7 !important;
+    background-color: #B8D0E7 !important;
+  }
+  html body:not(:has(.login-ambient)) main:not(.hexa-dashboard-page) table:not(.hexa-dashboard-bottom-table) tbody tr:nth-child(even),
+  html body:not(:has(.login-ambient)) main:not(.hexa-dashboard-page) table:not(.hexa-dashboard-bottom-table) tbody tr:nth-child(even) > td {
+    background: #E8F0F8 !important;
+    background-color: #E8F0F8 !important;
+  }
+}

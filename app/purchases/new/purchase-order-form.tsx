@@ -424,6 +424,12 @@ export default function PurchaseOrderForm({
                       ))}
                     </select>
 
+                    {availableVariants.length === 0 && supplierMapping?.hasMappings && (
+                      <p className="mt-1 text-sm font-medium text-amber-700">
+                        Supplier belum memiliki produk aktif yang terhubung. Tambahkan relasi produk pada detail supplier sebelum membuat Purchase Order.
+                      </p>
+                    )}
+
                     {selectedProduct && (
                       <p className="mt-1 text-xs text-slate-500">
                         SKU: {selectedProduct.variant_sku}

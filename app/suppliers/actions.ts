@@ -26,7 +26,7 @@ function validateSupplierOptionalFields(formData: FormData): string | null {
     }
   }
   const email = getString(formData, "email");
-  if (email && !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) {
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     return "Format email supplier tidak valid.";
   }
   return null;

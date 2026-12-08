@@ -372,7 +372,7 @@ export default async function PurchaseOrderDetailPage({
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <div className="hexa-submodule-title-row">
-                <ProductBackButton href="/purchases" label="Kembali ke Pembelian" />
+                <ProductBackButton href="/purchases" label="Kembali ke Pembelian" variant="purchase" />
                 <h1 className="hexa-primary-title hexa-page-title text-2xl font-bold text-slate-900">
                   Detail Purchase Order
                 </h1>

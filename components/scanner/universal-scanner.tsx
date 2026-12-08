@@ -61,6 +61,25 @@ const FORMATS = [
   Html5QrcodeSupportedFormats.AZTEC,
 ];
 
+function isValidImeiCandidate(value: string): boolean {
+  if (!/^\d{15}$/.test(value)) return false;
+  let sum = 0;
+  for (let index = 0; index < value.length; index++) {
+    let digit = Number(value[index]);
+    if (index % 2 === 1) {
+      digit *= 2;
+      if (digit > 9) digit -= 9;
+    }
+    sum += digit;
+  }
+  return sum % 10 === 0;
+}
+
+function extractValidImei(rawValue: string): string | null {
+  const candidates = rawValue.match(/\d{15}/g) ?? [];
+  return candidates.find(isValidImeiCandidate) ?? null;
+}
+
 export default function UniversalScanner({
   onScan,
   label = "Universal Scanner",
@@ -75,6 +94,7 @@ export default function UniversalScanner({
   const scannerRef = useRef<Html5Qrcode | null>(null);
   const lastValueRef = useRef("");
   const lastTimeRef = useRef(0);
+  const lastInvalidToastRef = useRef(0);
   const toastTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const [scanning, setScanning] = useState(false);
@@ -197,11 +217,31 @@ export default function UniversalScanner({
         {
           fps: scanProfile === "imei" ? 15 : 10,
           ...(scanProfile === "imei"
+            ? { videoConstraints: { width: { ideal: 1280 }, height: { ideal: 720 } } }
+            : {}),
+          ...(scanProfile === "imei"
             ? {}
             : { qrbox: { width: 260, height: 150 } }),
           aspectRatio: 1.777778,
         },
         (decodedText) => {
+          if (scanProfile === "imei") {
+            const imei = extractValidImei(decodedText);
+            if (!imei) {
+              const now = Date.now();
+              if (now - lastInvalidToastRef.current > 2500) {
+                lastInvalidToastRef.current = now;
+                showToast(
+                  "error",
+                  "Barcode terbaca, tetapi tidak ditemukan IMEI 15 digit dengan checksum valid. Arahkan kamera ke barcode IMEI, bukan barcode EAN atau kode lain."
+                );
+              }
+              return;
+            }
+            if (requireConfirmation) stageScan(imei);
+            else void emitScan(imei);
+            return;
+          }
           if (requireConfirmation) stageScan(decodedText);
           else void emitScan(decodedText);
         },
@@ -247,6 +287,7 @@ export default function UniversalScanner({
     emitScan,
     requireConfirmation,
     scanProfile,
+    showToast,
     stageScan,
     scannerId,
     scanning,

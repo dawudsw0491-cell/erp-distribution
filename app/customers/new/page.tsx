@@ -33,7 +33,7 @@ async function NewCustomerContent({
       <div className="flex min-h-screen flex-col bg-gray-50 md:flex-row">
         <ErpSidebar activePath="/customers" />
 
-        <main className="min-w-0 flex-1 p-6 hexa-master-data-theme">
+        <main className="min-w-0 flex-1 p-6 hexa-master-data-theme hexa-master-data-theme">
           <div className="mx-auto max-w-4xl rounded-xl border border-red-200 bg-white p-6">
             <h1 className="text-xl font-bold text-red-700">
               Akses Ditolak
@@ -81,7 +81,7 @@ async function NewCustomerContent({
     <div className="flex min-h-screen flex-col bg-gray-50 md:flex-row">
       <ErpSidebar activePath="/customers" />
 
-      <main className="min-w-0 flex-1 hexa-master-data-theme">
+      <main className="min-w-0 flex-1 hexa-master-data-theme hexa-master-data-theme">
         <div className="mx-auto max-w-5xl p-6 lg:p-8">
           <div className="mb-6">
             <div className="flex items-center gap-2">
@@ -118,7 +118,7 @@ export default function NewCustomerPage({
   return (
     <Suspense
       fallback={
-        <main className="flex min-h-screen items-center justify-center bg-gray-50 hexa-master-data-theme">
+        <main className="flex min-h-screen items-center justify-center bg-gray-50 hexa-master-data-theme hexa-master-data-theme">
           <p className="text-sm text-gray-500">
             Memuat halaman tambah pelanggan...
           </p>

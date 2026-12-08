@@ -408,7 +408,7 @@ export default function SupplierForm() {
             <label className={labelClass}>Nama Legal</label>
             <input
               name="legal_name"
-              maxLength={200}
+              maxLength={255}
               placeholder="Nama sesuai dokumen legal"
               className={inputClass}
             />
@@ -427,7 +427,7 @@ export default function SupplierForm() {
             <label className={labelClass}>NPWP / Nomor Pajak</label>
             <input
               name="tax_number"
-              maxLength={100}
+              maxLength={50}
               className={inputClass}
             />
           </div>
@@ -444,7 +444,7 @@ export default function SupplierForm() {
             <label className={labelClass}>Contact Person</label>
             <input
               name="contact_person"
-              maxLength={150}
+              maxLength={100}
               className={inputClass}
             />
           </div>
@@ -464,7 +464,7 @@ export default function SupplierForm() {
             <input
               name="email"
               type="email"
-              maxLength={254}
+              maxLength={150}
               className={inputClass}
             />
           </div>

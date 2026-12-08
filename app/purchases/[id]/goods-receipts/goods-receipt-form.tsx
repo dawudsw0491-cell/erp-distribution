@@ -538,6 +538,7 @@ export default function GoodsReceiptForm({
                         label="Scanner IMEI untuk varian ini"
                         placeholder="Scan IMEI atau masukkan manual"
                         requireConfirmation
+                        scanProfile="imei"
                         onScan={(rawValue) => {
                           const value = rawValue.replace(/\D/g, "");
                           if (!isValidImei(value)) {

@@ -219,12 +219,24 @@ export default function UniversalScanner({
 
       scannerRef.current = scanner;
 
+      const selectedCameraIsRear = selectedCamera
+        ? /back|rear|environment|trás|belakang/i.test(selectedCamera.label)
+        : false;
+
+      // Use explicit MediaTrackConstraints instead of the library's camera-id
+      // shorthand. Some mobile browsers resolve the shorthand to the default
+      // (front) camera even when a rear-camera ID was selected.
+      const cameraConstraints: MediaTrackConstraints = selectedCamera
+        ? {
+            deviceId: { exact: selectedCamera.id },
+            ...(isMobileDevice
+              ? { facingMode: selectedCameraIsRear ? "environment" : "user" }
+              : {}),
+          }
+        : { facingMode: isMobileDevice ? "environment" : "user" };
+
       await scanner.start(
-        preferredCameraId
-          ? selectedCamera!.id
-          : isMobileDevice && !rearCamera
-            ? { facingMode: "environment" }
-            : selectedCamera?.id || availableCameras[0].id,
+        cameraConstraints,
         {
           fps: scanProfile === "imei" ? 15 : 10,
           ...(scanProfile === "imei"

@@ -384,7 +384,7 @@ export default function UniversalScanner({
         {!scanning ? (
           <button
             type="button"
-            onClick={startCamera}
+            onClick={() => void startCamera()}
             disabled={disabled || starting}
             className="hexa-supplier-primary-action inline-flex items-center gap-2 rounded-lg border border-[#071D36] bg-[#071D36] px-3 py-1.5 text-xs font-semibold hover:bg-[#0B315B] disabled:cursor-not-allowed"
           >

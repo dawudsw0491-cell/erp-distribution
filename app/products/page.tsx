@@ -277,7 +277,7 @@ async function ProductsContent({
             ) : (
               <>
                 <div className="overflow-x-auto">
-                  <table className="w-full min-w-[1120px] table-fixed text-center text-sm">
+                  <table id="product-list-table" className="w-full min-w-[1120px] table-fixed text-center text-sm">
                     <colgroup>
                       <col style={{ width: "10%" }} /><col style={{ width: "19%" }} /><col style={{ width: "12%" }} />
                       <col style={{ width: "10%" }} /><col style={{ width: "9%" }} /><col style={{ width: "11%" }} />

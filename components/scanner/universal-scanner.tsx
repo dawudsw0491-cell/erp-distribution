@@ -105,6 +105,12 @@ export default function UniversalScanner({
   >([]);
   const [cameraId, setCameraId] = useState("");
   const [error, setError] = useState("");
+  const [scanDiagnostic, setScanDiagnostic] = useState<{
+    format: string;
+    rawValue: string;
+    imei: string | null;
+    detectedAt: string;
+  } | null>(null);
   const [toast, setToast] = useState<{ type: "success" | "error"; message: string } | null>(null);
 
   const showToast = useCallback((type: "success" | "error", message: string) => {
@@ -254,29 +260,44 @@ export default function UniversalScanner({
             : { qrbox: { width: 260, height: 150 } }),
           aspectRatio: 1.777778,
         },
-        (decodedText) => {
+        (decodedText, decodedResult) => {
           if (scanProfile === "imei") {
+            const formatName =
+              decodedResult?.result?.format?.formatName || "Format tidak tersedia";
             const imei = extractValidImei(decodedText);
+
+            // Keep the decoder output separate from business validation so
+            // the operator can see whether decoding or IMEI validation failed.
+            setScanDiagnostic({
+              format: formatName,
+              rawValue: decodedText,
+              imei,
+              detectedAt: new Date().toLocaleTimeString(),
+            });
+
             if (!imei) {
               const now = Date.now();
               if (now - lastInvalidToastRef.current > 2500) {
                 lastInvalidToastRef.current = now;
                 showToast(
                   "error",
-                  "Barcode terbaca, tetapi tidak ditemukan IMEI 15 digit dengan checksum valid. Arahkan kamera ke barcode IMEI, bukan barcode EAN atau kode lain."
+                  "Barcode berhasil dibaca, tetapi hasilnya bukan IMEI 15 digit dengan checksum Luhn valid. Periksa format dan nomor hasil scan."
                 );
               }
               return;
             }
+
             if (requireConfirmation) stageScan(imei);
             else void emitScan(imei);
             return;
           }
+
           if (requireConfirmation) stageScan(decodedText);
           else void emitScan(decodedText);
         },
         () => {
-          // Frame tanpa barcode bukan error aplikasi.
+          // html5-qrcode invokes this for each frame without a match.
+          // Do not display per-frame errors; no match is normal while aiming.
         }
       );
 
@@ -463,6 +484,33 @@ export default function UniversalScanner({
           </select>
         )}
       </div>
+
+      {scanProfile === "imei" && scanning && (
+        <div className="space-y-2 rounded-lg border border-blue-200 bg-blue-50 p-3 text-xs text-gray-800" aria-live="polite">
+          <div className="flex items-center justify-between gap-2">
+            <span className="font-semibold text-gray-900">Diagnostik pemindaian IMEI</span>
+            <span className="text-gray-500">
+              {scanDiagnostic ? scanDiagnostic.detectedAt : "Menunggu barcode"}
+            </span>
+          </div>
+          {scanDiagnostic ? (
+            <>
+              <div><span className="font-semibold">Format:</span> {scanDiagnostic.format}</div>
+              <div>
+                <span className="font-semibold">Hasil mentah decoder:</span>
+                <code className="mt-1 block break-all rounded bg-white p-2 text-gray-900">{scanDiagnostic.rawValue}</code>
+              </div>
+              <div className={scanDiagnostic.imei ? "font-semibold text-green-700" : "font-semibold text-red-700"}>
+                {scanDiagnostic.imei
+                  ? `IMEI valid terdeteksi: ${scanDiagnostic.imei}`
+                  : "Decoder membaca barcode, tetapi hasilnya tidak memenuhi format IMEI 15 digit + checksum Luhn."}
+              </div>
+            </>
+          ) : (
+            <p>Belum ada barcode yang berhasil didekode. Kamera aktif, tetapi decoder belum menghasilkan teks. Coba arahkan satu barcode 1D tepat di tengah, tegak lurus, dan pastikan fokus tajam.</p>
+          )}
+        </div>
+      )}
 
       {error && (
         <div className="flex items-start justify-between gap-2 rounded-lg bg-red-50 p-3 text-sm text-red-700">

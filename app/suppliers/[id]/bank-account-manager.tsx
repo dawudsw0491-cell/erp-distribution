@@ -234,7 +234,7 @@ export default function BankAccountManager({ supplierId }: Props) {
       )}
 
       {/* Header */}
-      <div className="flex flex-col justify-between gap-4 rounded-xl border border-slate-200 bg-white p-5 sm:flex-row sm:items-center">
+      <div className="supplier-inner-glass flex flex-col justify-between gap-4 rounded-xl border p-5 sm:flex-row sm:items-center">
         <div>
           <h3 className="text-base font-semibold text-slate-800">
             Data Rekening Bank
@@ -262,7 +262,7 @@ export default function BankAccountManager({ supplierId }: Props) {
       {showForm && (
         <form
           onSubmit={handleSubmit}
-          className="space-y-6 rounded-xl border border-slate-200 bg-white p-5 md:p-6"
+          className="supplier-inner-glass space-y-6 rounded-xl border p-5 md:p-6"
         >
           <section className="space-y-4">
             <h2 className="border-b border-slate-200 pb-2 text-base font-semibold text-slate-800">
@@ -276,7 +276,7 @@ export default function BankAccountManager({ supplierId }: Props) {
                 </label>
                 <input
                   required
-                  maxLength={150}
+                  maxLength={100}
                   value={form.bankName}
                   onChange={(e) => updateField("bankName", e.target.value)}
                   className={inputClass}
@@ -287,7 +287,7 @@ export default function BankAccountManager({ supplierId }: Props) {
               <div>
                 <label className={labelClass}>Cabang Bank</label>
                 <input
-                  maxLength={150}
+                  maxLength={100}
                   value={form.bankBranch}
                   onChange={(e) => updateField("bankBranch", e.target.value)}
                   className={inputClass}
@@ -301,7 +301,7 @@ export default function BankAccountManager({ supplierId }: Props) {
                 </label>
                 <input
                   required
-                  maxLength={150}
+                  maxLength={255}
                   value={form.accountName}
                   onChange={(e) => updateField("accountName", e.target.value)}
                   className={inputClass}
@@ -406,13 +406,13 @@ export default function BankAccountManager({ supplierId }: Props) {
       {loading ? (
         <p className="py-6 text-center text-sm text-slate-500">Memuat rekening bank...</p>
       ) : accounts.length === 0 ? (
-        <div className="rounded-xl border border-slate-200 bg-white px-5 py-8 text-center">
+        <div className="supplier-inner-glass rounded-xl border px-5 py-8 text-center">
           <p className="text-sm text-slate-500">Belum ada rekening bank supplier.</p>
         </div>
       ) : (
         <div className="space-y-3">
           {accounts.map((account) => (
-            <article key={account.id} className="flex flex-col gap-4 rounded-xl border border-slate-200 bg-white p-4 sm:flex-row sm:items-center sm:justify-between">
+            <article key={account.id} className="supplier-bank-account-card flex flex-col gap-4 rounded-xl border p-4 sm:flex-row sm:items-center sm:justify-between">
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2">
                   <h4 className="font-semibold text-slate-900">{account.bank_name}</h4>

@@ -4652,3 +4652,138 @@ html body:not(:has(.login-ambient)) main.hexa-dashboard-page #dashboard-ops-tabl
   text-align: center !important;
 }
 
+
+
+/* Purchase workspace — Deep Navy Glass theme (scoped; sidebar remains unchanged). */
+main.hexa-purchases-theme {
+  color: #17324d;
+  background:
+    radial-gradient(ellipse 70% 42% at 88% 0%, rgba(69, 147, 207, .12), transparent 72%),
+    linear-gradient(145deg, #eaf2fa 0%, #e7f0fa 48%, #f2f7fc 100%) !important;
+  isolation: isolate;
+}
+main.hexa-purchases-theme > div {
+  position: relative;
+}
+main.hexa-purchases-theme h1,
+main.hexa-purchases-theme h2,
+main.hexa-purchases-theme h3 {
+  color: #102f50;
+}
+main.hexa-purchases-theme p {
+  text-wrap: pretty;
+}
+main.hexa-purchases-theme section:has(table),
+main.hexa-purchases-theme section.rounded-xl,
+main.hexa-purchases-theme > div > section {
+  border-color: rgba(157, 190, 220, .48) !important;
+  background: rgba(255, 255, 255, .68) !important;
+  box-shadow:
+    0 10px 28px rgba(16, 47, 80, .075),
+    inset 0 1px 0 rgba(255, 255, 255, .92) !important;
+  backdrop-filter: blur(16px) saturate(135%);
+  -webkit-backdrop-filter: blur(16px) saturate(135%);
+}
+main.hexa-purchases-theme .purchase-summary-card,
+main.hexa-purchases-theme .hexa-po-receipt-metric-card {
+  border: 1px solid rgba(139, 190, 229, .48) !important;
+  background:
+    linear-gradient(135deg, rgba(17, 59, 103, .94), rgba(26, 83, 132, .88) 58%, rgba(38, 103, 151, .84)) !important;
+  box-shadow:
+    0 9px 22px rgba(15, 55, 95, .18),
+    inset 0 1px 0 rgba(255, 255, 255, .22) !important;
+  backdrop-filter: blur(14px) saturate(130%);
+  -webkit-backdrop-filter: blur(14px) saturate(130%);
+}
+main.hexa-purchases-theme .purchase-summary-card p,
+main.hexa-purchases-theme .hexa-po-receipt-metric-card p,
+main.hexa-purchases-theme .purchase-summary-card span,
+main.hexa-purchases-theme .hexa-po-receipt-metric-card span {
+  color: #f5faff !important;
+}
+main.hexa-purchases-theme a.hexa-po-create-action,
+main.hexa-purchases-theme a.hexa-master-product-primary-action,
+main.hexa-purchases-theme button.hexa-master-product-primary-action,
+main.hexa-purchases-theme a[class~="bg-[#071D36]"],
+main.hexa-purchases-theme button[class~="bg-[#071D36]"] {
+  border: 1px solid rgba(133, 190, 235, .52) !important;
+  background: linear-gradient(135deg, rgba(17, 59, 103, .96), rgba(31, 91, 143, .94)) !important;
+  color: #ffffff !important;
+  box-shadow: 0 5px 14px rgba(15, 55, 95, .17), inset 0 1px 0 rgba(255,255,255,.2) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+main.hexa-purchases-theme a.hexa-po-create-action:hover,
+main.hexa-purchases-theme a.hexa-master-product-primary-action:hover,
+main.hexa-purchases-theme button.hexa-master-product-primary-action:hover {
+  background: linear-gradient(135deg, #174b79, #286b9f) !important;
+  box-shadow: 0 7px 17px rgba(15, 55, 95, .22), inset 0 1px 0 rgba(255,255,255,.24) !important;
+}
+main.hexa-purchases-theme .hexa-back-glass {
+  border: 1px solid rgba(148, 185, 217, .55) !important;
+  background: rgba(255, 255, 255, .62) !important;
+  color: #17456e !important;
+  box-shadow: 0 4px 12px rgba(16, 47, 80, .08), inset 0 1px 0 rgba(255,255,255,.95) !important;
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+}
+main.hexa-purchases-theme table {
+  color: #203d59 !important;
+  background: rgba(255, 255, 255, .52) !important;
+}
+main.hexa-purchases-theme table thead {
+  background: rgba(222, 235, 247, .82) !important;
+}
+main.hexa-purchases-theme table thead th {
+  color: #244765 !important;
+  border-bottom-color: rgba(130, 165, 196, .38) !important;
+}
+main.hexa-purchases-theme table tbody tr:nth-child(even) {
+  background: rgba(231, 241, 250, .38) !important;
+}
+main.hexa-purchases-theme table tbody tr:hover {
+  background: rgba(202, 225, 244, .38) !important;
+}
+main.hexa-purchases-theme table tbody td {
+  border-bottom-color: rgba(148, 177, 203, .26) !important;
+}
+main.hexa-purchases-theme input:not([type="checkbox"]):not([type="radio"]),
+main.hexa-purchases-theme select,
+main.hexa-purchases-theme textarea {
+  border-color: rgba(132, 169, 200, .52) !important;
+  background: rgba(255, 255, 255, .78) !important;
+  color: #17324d !important;
+  box-shadow: inset 0 1px 2px rgba(16, 47, 80, .035);
+}
+main.hexa-purchases-theme input:focus,
+main.hexa-purchases-theme select:focus,
+main.hexa-purchases-theme textarea:focus {
+  border-color: #5c91bd !important;
+  box-shadow: 0 0 0 3px rgba(63, 128, 180, .14) !important;
+}
+main.hexa-purchases-theme .bg-slate-50 {
+  background-color: rgba(226, 237, 247, .68) !important;
+}
+main.hexa-purchases-theme .bg-slate-100 {
+  background-color: rgba(224, 236, 247, .72) !important;
+}
+main.hexa-purchases-theme .text-slate-900,
+main.hexa-purchases-theme .text-slate-800 {
+  color: #17324d !important;
+}
+main.hexa-purchases-theme .text-slate-600,
+main.hexa-purchases-theme .text-slate-500 {
+  color: #58718a !important;
+}
+main.hexa-purchases-theme .border-slate-200,
+main.hexa-purchases-theme .border-slate-100 {
+  border-color: rgba(151, 181, 207, .42) !important;
+}
+@media (prefers-reduced-transparency: reduce) {
+  main.hexa-purchases-theme section,
+  main.hexa-purchases-theme .purchase-summary-card,
+  main.hexa-purchases-theme .hexa-po-receipt-metric-card {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+}

@@ -5526,3 +5526,32 @@ html body:not(:has(.login-ambient)) main #product-list-table tbody tr:hover > td
   background-image: none !important;
   box-shadow: inset 0 1px 0 rgba(14,47,90,.07), inset 0 -1px 0 rgba(14,47,90,.07);
 }
+
+
+/* PRIORITY FIX: enforce requested header/data-row colors above legacy zebra selectors. */
+@media screen {
+  html body:not(:has(.login-ambient)) main:not(.hexa-dashboard-page) table:not(.hexa-dashboard-bottom-table) thead tr > th,
+  html body:not(:has(.login-ambient)) main:not(.hexa-dashboard-page) table:not(.hexa-dashboard-bottom-table) thead > tr > th {
+    background: #B8D0E7 !important;
+    background-color: #B8D0E7 !important;
+    background-image: none !important;
+    color: #17365D !important;
+    -webkit-text-fill-color: #17365D !important;
+    border-color: #A9C1D8 !important;
+  }
+  html body:not(:has(.login-ambient)) main:not(.hexa-dashboard-page) table:not(.hexa-dashboard-bottom-table) tbody tr:nth-child(odd) > td,
+  html body:not(:has(.login-ambient)) main:not(.hexa-dashboard-page) table:not(.hexa-dashboard-bottom-table) tbody tr:nth-child(even) > td,
+  html body:not(:has(.login-ambient)) main:not(.hexa-dashboard-page) table:not(.hexa-dashboard-bottom-table) tbody tr:nth-child(odd),
+  html body:not(:has(.login-ambient)) main:not(.hexa-dashboard-page) table:not(.hexa-dashboard-bottom-table) tbody tr:nth-child(even) {
+    background: #FFFFFF !important;
+    background-color: #FFFFFF !important;
+    background-image: none !important;
+  }
+  html body:not(:has(.login-ambient)) main:not(.hexa-dashboard-page) table:not(.hexa-dashboard-bottom-table) tbody tr:hover > td,
+  html body:not(:has(.login-ambient)) main:not(.hexa-dashboard-page) table:not(.hexa-dashboard-bottom-table) tbody tr:hover {
+    background: #D6E4F1 !important;
+    background-color: #D6E4F1 !important;
+    background-image: none !important;
+    box-shadow: inset 0 1px 0 rgba(14,47,90,.07), inset 0 -1px 0 rgba(14,47,90,.07);
+  }
+}

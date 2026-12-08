@@ -278,7 +278,7 @@ async function SuppliersContent({
     <div className="flex min-h-screen flex-col md:flex-row">
       <ErpSidebar activePath="/suppliers" />
 
-      <main className="min-w-0 flex-1 bg-slate-100 p-5 md:p-8">
+      <main className="supplier-list-page min-w-0 flex-1 p-5 md:p-8">
         <div className="mx-auto max-w-7xl space-y-6">
 
           <header className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
@@ -295,7 +295,7 @@ async function SuppliersContent({
             {createAuth.authorized && (
               <Link
                 href="/suppliers/new"
-                className="hexa-customer-primary-action inline-flex items-center justify-center rounded-lg border px-5 py-2.5 text-sm font-semibold transition active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
+                className="hexa-supplier-primary-action inline-flex items-center justify-center rounded-lg border px-5 py-2.5 text-sm font-semibold transition active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
               >
                 + Buat Supplier
               </Link>

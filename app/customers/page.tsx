@@ -375,7 +375,7 @@ export default function CustomersPage({
   searchParams: SearchParams;
 }) {
   return (
-    <main className="min-h-screen min-w-0 flex-1 bg-gray-50">
+    <main className="min-h-screen min-w-0 flex-1 bg-gray-50 hexa-master-data-theme">
       <div className="mx-auto max-w-7xl p-6 lg:p-8">
         <Suspense fallback={<MasterDataLoading label="Master Pelanggan" />}>
           <CustomerContent searchParams={searchParams} />

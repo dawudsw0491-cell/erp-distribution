@@ -4686,14 +4686,14 @@ main.hexa-purchases-theme > div > section {
 }
 main.hexa-purchases-theme .purchase-summary-card,
 main.hexa-purchases-theme .hexa-po-receipt-metric-card {
-  border: 1px solid rgba(139, 190, 229, .48) !important;
-  background:
-    linear-gradient(135deg, rgba(17, 59, 103, .94), rgba(26, 83, 132, .88) 58%, rgba(38, 103, 151, .84)) !important;
+  border: 1px solid rgba(133, 190, 235, .52) !important;
+  /* Match the primary Create Purchase Order button tone. */
+  background: linear-gradient(135deg, #174b79, #286b9f) !important;
   box-shadow:
-    0 9px 22px rgba(15, 55, 95, .18),
-    inset 0 1px 0 rgba(255, 255, 255, .22) !important;
-  backdrop-filter: blur(14px) saturate(130%);
-  -webkit-backdrop-filter: blur(14px) saturate(130%);
+    0 5px 14px rgba(15, 55, 95, .17),
+    inset 0 1px 0 rgba(255, 255, 255, .20) !important;
+  backdrop-filter: blur(12px) saturate(130%);
+  -webkit-backdrop-filter: blur(12px) saturate(130%);
 }
 main.hexa-purchases-theme .purchase-summary-card p,
 main.hexa-purchases-theme .hexa-po-receipt-metric-card p,

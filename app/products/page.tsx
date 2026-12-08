@@ -77,11 +77,11 @@ async function ProductsContent({
     return (
       <div className="flex min-h-screen bg-slate-100 md:h-screen md:min-h-0 md:overflow-hidden">
         <ErpSidebar activePath="/products" />
-        <main className="flex flex-1 items-center justify-center bg-slate-100 px-4">
+        <main className="flex flex-1 items-center justify-center bg-slate-100 px-4 hexa-master-data-theme hexa-master-data-theme">
           <div className="w-full max-w-md rounded-xl border border-slate-200 bg-white p-8 text-center shadow-sm">
             <h1 className="text-xl font-bold text-slate-800">Akses Ditolak</h1>
             <p className="mt-3 text-sm text-slate-600">Anda tidak memiliki permission untuk melihat master data produk. Silakan hubungi administrator sistem.</p>
-            <ProductBackButton href="/" label="Kembali ke Dashboard" />
+            <ProductBackButton href="/" label="Kembali ke Dashboard" variant="purchase" />
           </div>
         </main>
       </div>
@@ -106,7 +106,7 @@ async function ProductsContent({
     return (
       <div className="flex min-h-screen bg-slate-100 md:h-screen md:min-h-0 md:overflow-hidden">
         <ErpSidebar activePath="/products" />
-        <main className="min-w-0 flex-1 bg-slate-100 p-6">
+        <main className="min-w-0 flex-1 bg-slate-100 p-6 hexa-master-data-theme hexa-master-data-theme">
           <div className="mx-auto max-w-7xl rounded-xl border border-red-200 bg-white p-6">
             <h1 className="text-lg font-bold text-red-700">Gagal Memuat Ringkasan Produk</h1>
             <p className="mt-2 text-sm text-slate-600">Terjadi kesalahan saat mengambil statistik produk.</p>
@@ -139,7 +139,7 @@ async function ProductsContent({
       return (
         <div className="flex min-h-screen bg-slate-100 md:h-screen md:min-h-0 md:overflow-hidden">
           <ErpSidebar activePath="/products" />
-          <main className="min-w-0 flex-1 bg-slate-100 p-6">
+          <main className="min-w-0 flex-1 bg-slate-100 p-6 hexa-master-data-theme hexa-master-data-theme">
             <div className="mx-auto max-w-7xl rounded-xl border border-red-200 bg-white p-6">
               <h1 className="text-lg font-bold text-red-700">Gagal Menjalankan Pencarian</h1>
               <p className="mt-2 text-sm text-slate-600">Terjadi kesalahan saat mencari kategori atau brand. Silakan coba kembali.</p>
@@ -203,7 +203,7 @@ async function ProductsContent({
     return (
       <div className="flex min-h-screen bg-slate-100 md:h-screen md:min-h-0 md:overflow-hidden">
         <ErpSidebar activePath="/products" />
-        <main className="min-w-0 flex-1 bg-slate-100 p-6">
+        <main className="min-w-0 flex-1 bg-slate-100 p-6 hexa-master-data-theme hexa-master-data-theme">
           <div className="mx-auto max-w-7xl rounded-xl border border-red-200 bg-white p-6">
             <h1 className="text-lg font-bold text-red-700">Gagal Memuat Data Produk</h1>
             <p className="mt-2 text-sm text-slate-600">Data produk tidak dapat diambil dari database. Silakan periksa koneksi atau hubungi administrator.</p>
@@ -223,7 +223,7 @@ async function ProductsContent({
   return (
     <div className="flex min-h-screen bg-slate-100 md:h-screen md:min-h-0 md:overflow-hidden">
       <ErpSidebar activePath="/products" />
-      <main className="min-h-0 min-w-0 flex-1 overflow-y-auto bg-slate-100 p-5 md:p-8">
+      <main className="min-h-0 min-w-0 flex-1 overflow-y-auto bg-slate-100 p-5 md:p-8 hexa-master-data-theme hexa-master-data-theme">
         <div className="mx-auto max-w-7xl space-y-6">
           <header className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
             <div>

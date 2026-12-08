@@ -138,7 +138,7 @@ async function PurchasesContent({
       <div className="min-h-screen bg-slate-100 md:flex md:h-screen md:min-h-0 md:overflow-hidden">
         <ErpSidebar activePath="/purchases" />
 
-        <main className="flex flex-1 items-center justify-center bg-slate-100 px-4">
+        <main className="hexa-purchases-theme flex flex-1 items-center justify-center bg-slate-100 px-4">
           <div className="w-full max-w-md rounded-xl border border-slate-200 bg-white p-8 text-center shadow-sm">
             <h1 className="text-xl font-bold text-slate-800">
               Akses Ditolak
@@ -262,7 +262,7 @@ async function PurchasesContent({
     return (
       <div className="min-h-screen bg-slate-100 md:flex md:h-screen md:min-h-0 md:overflow-hidden">
         <ErpSidebar activePath="/purchases" />
-        <main className="flex-1 bg-slate-100 p-6">
+        <main className="hexa-purchases-theme flex-1 bg-slate-100 p-6">
           <div className="rounded-xl border border-red-200 bg-white p-6">
             <h1 className="font-bold text-red-700">
               Gagal Memuat Statistik Purchase Order
@@ -290,7 +290,7 @@ async function PurchasesContent({
     return (
       <div className="min-h-screen bg-slate-100 md:flex md:h-screen md:min-h-0 md:overflow-hidden">
         <ErpSidebar activePath="/purchases" />
-        <main className="flex-1 bg-slate-100 p-6">
+        <main className="hexa-purchases-theme flex-1 bg-slate-100 p-6">
           <div className="rounded-xl border border-red-200 bg-white p-6">
             <h1 className="font-bold text-red-700">
               Gagal Memuat Purchase Order
@@ -322,7 +322,7 @@ async function PurchasesContent({
     <div className="min-h-screen bg-slate-100 md:flex md:h-screen md:min-h-0 md:overflow-hidden">
       <ErpSidebar activePath="/purchases" />
 
-      <main className="min-h-0 min-w-0 flex-1 overflow-y-auto bg-slate-100 p-4 md:h-screen md:p-8">
+      <main className="hexa-purchases-theme min-h-0 min-w-0 flex-1 overflow-y-auto bg-slate-100 p-4 md:h-screen md:p-8">
         <div className="mx-auto w-full max-w-7xl min-w-0 space-y-6">
 
           <header className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
@@ -551,7 +551,7 @@ export default function PurchasesPage({
   return (
     <Suspense
       fallback={
-        <main className="flex min-h-screen items-center justify-center bg-slate-100">
+        <main className="hexa-purchases-theme flex min-h-screen items-center justify-center bg-slate-100">
           <p className="text-sm text-slate-600">
             Memuat Purchase Order...
           </p>

@@ -4792,11 +4792,11 @@ main.hexa-purchases-theme .border-slate-100 {
 /* Purchase module back controls: clean navy glass badges. */
 main.hexa-purchases-theme a.hexa-back-solid,
 main.hexa-purchases-theme a.hexa-back-glass {
-  width: auto !important;
-  min-width: 36px;
+  width: 34px !important;
+  min-width: 34px !important;
   height: 34px !important;
-  padding: 0 11px !important;
-  gap: 7px;
+  padding: 0 !important;
+  gap: 0;
   border: 1px solid rgba(104, 157, 202, .42) !important;
   border-radius: 9999px !important;
   background: linear-gradient(135deg, rgba(23, 75, 121, .94), rgba(40, 107, 159, .88)) !important;

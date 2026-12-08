@@ -21,11 +21,11 @@ export default function NewWarehousePage() {
   return (
     <div className="flex min-h-screen flex-col bg-slate-100 md:flex-row">
       <ErpSidebar activePath="/warehouses" />
-      <main className="min-w-0 flex-1 p-6 md:p-8">
+      <main className="min-w-0 flex-1 p-6 md:p-8 hexa-master-data-theme">
       <div className="mx-auto w-full max-w-5xl">
         <div className="mb-6">
           <div className="flex items-center gap-2">
-            <ProductBackButton href="/warehouses" label="Kembali ke daftar warehouse" />
+            <ProductBackButton href="/warehouses" label="Kembali ke daftar warehouse" variant="purchase" />
             <h1 className="text-2xl font-bold text-slate-900">Tambah Warehouse</h1>
           </div>
           <p className="mt-1 text-sm text-slate-600">

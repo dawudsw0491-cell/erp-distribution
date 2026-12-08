@@ -3665,22 +3665,22 @@ html body:not(:has(.login-ambient)) main .hexa-po-pagination-next * {
 }
 
 
-/* Purchase Order visual contract: status colors and separate navy receipt metrics. */
-html body:not(:has(.login-ambient)) main .hexa-po-status-badge[data-po-status="draft"],
-html body:not(:has(.login-ambient)) main .hexa-po-status-badge[data-po-status="submitted"],
-html body:not(:has(.login-ambient)) main .hexa-po-status-badge[data-po-status="rejected"],
-html body:not(:has(.login-ambient)) main .hexa-po-status-badge[data-po-status="cancelled"] {
-  color: #FFFFFF !important;
-  -webkit-text-fill-color: #FFFFFF !important;
+/* Purchase Order badges: two coordinated translucent glass tones only. */
+html body:not(:has(.login-ambient)) main .hexa-po-status-badge {
+  background-image: none !important;
+  backdrop-filter: blur(8px) saturate(125%) !important;
+  -webkit-backdrop-filter: blur(8px) saturate(125%) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.58), 0 1px 2px rgba(7, 29, 54, 0.05) !important;
 }
-html body:not(:has(.login-ambient)) main .hexa-po-status-badge[data-po-status="received"] {
-  color: #FFFFFF !important;
-  -webkit-text-fill-color: #FFFFFF !important;
+html body:not(:has(.login-ambient)) main .hexa-po-status-badge:not([data-po-status="received"]),
+html body:not(:has(.login-ambient)) main .hexa-po-status-badge:not([data-po-status="received"]) .hexa-po-status-label {
+  color: #123452 !important;
+  -webkit-text-fill-color: #123452 !important;
 }
-html body:not(:has(.login-ambient)) main .hexa-po-status-badge[data-po-status="approved"],
-html body:not(:has(.login-ambient)) main .hexa-po-status-badge[data-po-status="partially_received"] {
-  color: #071D36 !important;
-  -webkit-text-fill-color: #071D36 !important;
+html body:not(:has(.login-ambient)) main .hexa-po-status-badge[data-po-status="received"],
+html body:not(:has(.login-ambient)) main .hexa-po-status-badge[data-po-status="received"] .hexa-po-status-label {
+  color: #17643A !important;
+  -webkit-text-fill-color: #17643A !important;
 }
 html body:not(:has(.login-ambient)) main .hexa-po-create-action,
 html body:not(:has(.login-ambient)) main .hexa-po-create-action * {

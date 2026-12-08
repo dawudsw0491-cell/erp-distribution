@@ -352,7 +352,7 @@ export default async function NewGoodsReceiptPage({
       <main className="hexa-purchases-theme min-w-0 flex-1 space-y-6 p-6">
         <div>
           <div className="hexa-submodule-title-row">
-            <ProductBackButton href={`/purchases/${id}`} label="Kembali ke Purchase Order" />
+            <ProductBackButton href={`/purchases/${id}`} label="Kembali ke Purchase Order" variant="purchase" />
             <h1 className="hexa-primary-title hexa-page-title text-2xl font-bold text-slate-900">
               Buat Goods Receipt
             </h1>

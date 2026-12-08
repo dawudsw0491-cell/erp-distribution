@@ -248,7 +248,7 @@ export default async function GoodsReceiptDetailPage({
     <div className="min-h-screen bg-slate-100 md:flex md:h-screen md:overflow-hidden">
       <ErpSidebar activePath="/purchases" />
 
-      <main className="min-h-0 min-w-0 flex-1 overflow-y-auto p-4 md:h-screen md:p-8">
+      <main className="hexa-purchases-theme min-h-0 min-w-0 flex-1 overflow-y-auto p-4 md:h-screen md:p-8">
         <div className="mx-auto w-full max-w-7xl space-y-6">
 
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">

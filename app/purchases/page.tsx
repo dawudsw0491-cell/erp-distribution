@@ -96,17 +96,13 @@ function statusLabel(status: string) {
 }
 
 function statusClass(status: string) {
-  const classes: Record<string, string> = {
-    draft: "border border-[#071D36] bg-[#071D36] text-white",
-    submitted: "border border-[#071D36] bg-[#071D36] text-white",
-    approved: "border border-blue-200 bg-blue-100 text-[#071D36]",
-    partially_received: "border border-blue-200 bg-blue-100 text-[#071D36]",
-    received: "border border-green-600 bg-green-600 text-white",
-    rejected: "border border-red-600 bg-red-600 text-white",
-    cancelled: "border border-red-600 bg-red-600 text-white",
-  };
+  // Two restrained glass tones only: navy for all non-completed states,
+  // emerald for successfully received orders.
+  if (status === "received") {
+    return "border border-emerald-700/25 bg-emerald-500/10 text-emerald-800 backdrop-blur-sm";
+  }
 
-  return classes[status] ?? "border border-slate-300 bg-slate-100 text-slate-800";
+  return "border border-[#071D36]/20 bg-[#071D36]/[0.06] text-[#071D36] backdrop-blur-sm";
 }
 
 function buildPageUrl(
@@ -495,7 +491,7 @@ async function PurchasesContent({
                           <td className="whitespace-nowrap px-5 py-4">
                             <span
                               data-po-status={order.status}
-                              data-po-text-tone={["draft", "submitted", "received", "rejected", "cancelled"].includes(order.status) ? "light" : "dark"}
+                              data-po-text-tone={order.status === "received" ? "success" : "dark"}
                               className={`inline-flex w-fit items-center justify-center whitespace-nowrap rounded-md px-3 py-1 text-xs font-semibold hexa-po-status-badge ${statusClass(order.status)}`}
                             >
                               <span className="hexa-po-status-label">{statusLabel(order.status)}</span>

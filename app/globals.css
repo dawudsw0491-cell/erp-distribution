@@ -5213,3 +5213,22 @@ html body:not(:has(.login-ambient)) main.hexa-master-data-theme :is(a,button)[cl
 html body:not(:has(.login-ambient)) main.hexa-master-data-theme :is(a,button)[class*="primary-action"]:hover {
   filter: brightness(1.06) !important;
 }
+
+
+/* MASTER DATA stat-card wrappers: remove contrasting panel visible in the gaps between cards. */
+html body:not(:has(.login-ambient)) main.hexa-master-data-theme :is(#product-stat-cards,#customer-stat-cards,#warehouse-stat-cards) {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-master-data-theme :is(#product-stat-cards,#customer-stat-cards,#warehouse-stat-cards)::before,
+html body:not(:has(.login-ambient)) main.hexa-master-data-theme :is(#product-stat-cards,#customer-stat-cards,#warehouse-stat-cards)::after {
+  content: none !important;
+  display: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}

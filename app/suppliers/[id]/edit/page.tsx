@@ -254,11 +254,11 @@ export default async function EditSupplierPage({
     <div className="flex min-h-screen flex-col md:flex-row">
       <ErpSidebar activePath="/suppliers" />
 
-      <main className="min-w-0 flex-1 bg-slate-100 p-5 md:p-8">
+      <main className="supplier-workspace min-w-0 flex-1 p-5 md:p-8">
         <div className="mx-auto max-w-5xl space-y-6">
           <header className="mb-6">
             <div className="flex items-center gap-2">
-              <ProductBackButton href={`/suppliers/${id}`} label="Kembali ke detail supplier" />
+              <ProductBackButton href={`/suppliers/${id}`} label="Kembali ke detail supplier" variant="purchase" />
               <h1 className="hexa-page-title text-2xl font-bold text-slate-900">
                 Edit Supplier
               </h1>
@@ -268,7 +268,7 @@ export default async function EditSupplierPage({
             </p>
           </header>
 
-          <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm md:p-6">
+          <section className="supplier-form-shell rounded-xl border p-5 md:p-6">
             <SupplierEditForm initialData={initialData} />
           </section>
         </div>

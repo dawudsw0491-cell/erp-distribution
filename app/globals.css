@@ -4920,3 +4920,35 @@ body:not(:has(.login-ambient)) main.supplier-detail-page .supplier-primary-addre
   -webkit-text-fill-color: #17643A !important;
 }
 
+
+
+/* Supplier submodules: contact, bank and product relationship surfaces. */
+body:not(:has(.login-ambient)) main.supplier-detail-page .supplier-inner-glass,
+body:not(:has(.login-ambient)) main.supplier-detail-page .supplier-bank-account-card {
+  background: rgba(255,255,255,0.76) !important;
+  background-color: rgba(255,255,255,0.76) !important;
+  border: 1px solid rgba(184,199,210,0.72) !important;
+  border-radius: 10px !important;
+  box-shadow: 0 5px 16px rgba(24,55,84,0.06), inset 0 1px 0 rgba(255,255,255,0.82) !important;
+  backdrop-filter: blur(12px);
+}
+
+body:not(:has(.login-ambient)) main.supplier-detail-page .supplier-status-complete {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid #A8DCC5 !important;
+  border-radius: 5px !important;
+  background: #E8F7F0 !important;
+  color: #17643A !important;
+  -webkit-text-fill-color: #17643A !important;
+}
+
+body:not(:has(.login-ambient)) main.supplier-detail-page .supplier-status-neutral {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid #B8C7D2 !important;
+  border-radius: 5px !important;
+  background: #EAF0F4 !important;
+  color: #33495B !important;
+  -webkit-text-fill-color: #33495B !important;
+}

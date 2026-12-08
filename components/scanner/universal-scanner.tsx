@@ -233,15 +233,24 @@ export default function UniversalScanner({
         ? selectedCamera.id
         : { facingMode: isMobileDevice ? "environment" : "user" };
 
+      // IMPORTANT: html5-qrcode v2.3.8 uses config.videoConstraints instead
+      // of cameraIdOrConfig whenever videoConstraints is present. Therefore
+      // the selected device ID must also be included in videoConstraints.
+      // Otherwise IMEI mode silently falls back to the browser default camera.
+      const imeiVideoConstraints: MediaTrackConstraints = {
+        ...(selectedCamera
+          ? { deviceId: { exact: selectedCamera.id } }
+          : { facingMode: { ideal: isMobileDevice ? "environment" : "user" } }),
+        width: { ideal: 1280 },
+        height: { ideal: 720 },
+      };
+
       await scanner.start(
         cameraRequest,
         {
           fps: scanProfile === "imei" ? 15 : 10,
           ...(scanProfile === "imei"
-            ? { videoConstraints: { width: { ideal: 1280 }, height: { ideal: 720 } } }
-            : {}),
-          ...(scanProfile === "imei"
-            ? {}
+            ? { videoConstraints: imeiVideoConstraints }
             : { qrbox: { width: 260, height: 150 } }),
           aspectRatio: 1.777778,
         },

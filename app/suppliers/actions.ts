@@ -10,6 +10,28 @@ export type CreateSupplierState = {
   error: string;
 };
 
+function validateSupplierOptionalFields(formData: FormData): string | null {
+  const limits: Record<string, number> = {
+    legal_name: 255,
+    contact_person: 100,
+    phone: 30,
+    email: 150,
+    tax_number: 50,
+    business_license_number: 100,
+    website: 255,
+  };
+  for (const [field, maxLength] of Object.entries(limits)) {
+    if (getString(formData, field).length > maxLength) {
+      return `Field ${field.replaceAll("_", " ")} maksimal ${maxLength} karakter.`;
+    }
+  }
+  const email = getString(formData, "email");
+  if (email && !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) {
+    return "Format email supplier tidak valid.";
+  }
+  return null;
+}
+
 export type RegionLevel =
   | "province"
   | "regency"
@@ -109,6 +131,9 @@ export async function createSupplierAction(
       error: "Anda tidak memiliki izin untuk menambahkan supplier.",
     };
   }
+
+  const optionalFieldError = validateSupplierOptionalFields(formData);
+  if (optionalFieldError) return { error: optionalFieldError };
 
   const supplierName = getString(formData, "supplier_name");
   const supplierType = getString(formData, "supplier_type");

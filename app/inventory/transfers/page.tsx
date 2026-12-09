@@ -1,4 +1,5 @@
 import StatusBadge from "@/components/ui/status-badge";
+import StatusBadge from "@/components/ui/status-badge";
 
 import { Suspense } from "react";
 import RealtimeFilterBar from "@/components/filters/realtime-filter-bar";
@@ -892,8 +893,7 @@ async function StockTransferContent({
                         </td>
 
                         <td className="whitespace-nowrap px-3 py-2 text-center align-middle">
-                          {STATUS_LABELS[transfer.inventoryStatus] ??
-                            transfer.inventoryStatus}
+                          <StatusBadge status={transfer.inventoryStatus} label={STATUS_LABELS[transfer.inventoryStatus] ?? transfer.inventoryStatus} />
                         </td>
 
                         <td className="px-3 py-2 text-center align-middle">

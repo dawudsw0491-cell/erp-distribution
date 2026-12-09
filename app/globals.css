@@ -4439,11 +4439,17 @@ html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-con
   box-shadow: none !important;
 }
 html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-content .hexa-dashboard-kpi-card {
-  background: #071D36 !important;
-  background-color: #071D36 !important;
-  background-image: none !important;
-  border: 1px solid #173F63 !important;
+  background: linear-gradient(135deg, rgba(119, 151, 176, .96) 0%, rgba(83, 117, 144, .95) 52%, rgba(53, 84, 110, .97) 100%) !important;
+  background-color: rgba(83, 117, 144, .95) !important;
+  background-image: linear-gradient(135deg, rgba(119, 151, 176, .96) 0%, rgba(83, 117, 144, .95) 52%, rgba(53, 84, 110, .97) 100%) !important;
+  border: 1px solid rgba(225, 239, 249, .48) !important;
   color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  opacity: 1 !important;
+  filter: none !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.34), 0 5px 14px rgba(35,63,86,.14) !important;
+  backdrop-filter: blur(10px) saturate(125%) !important;
+  -webkit-backdrop-filter: blur(10px) saturate(125%) !important;
 }
 html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-content .hexa-dashboard-kpi-card > span,
 html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-content .hexa-dashboard-kpi-card > span * {
@@ -4472,15 +4478,17 @@ html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-con
 html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-content section .hexa-dashboard-kpi-card:focus,
 html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-content section .hexa-dashboard-kpi-card:focus-visible,
 html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-content section .hexa-dashboard-kpi-card:active {
-  background: #071D36 !important;
-  background-color: #071D36 !important;
-  background-image: none !important;
-  border: 1px solid #173F63 !important;
+  background: linear-gradient(135deg, rgba(119, 151, 176, .96) 0%, rgba(83, 117, 144, .95) 52%, rgba(53, 84, 110, .97) 100%) !important;
+  background-color: rgba(83, 117, 144, .95) !important;
+  background-image: linear-gradient(135deg, rgba(119, 151, 176, .96) 0%, rgba(83, 117, 144, .95) 52%, rgba(53, 84, 110, .97) 100%) !important;
+  border: 1px solid rgba(225, 239, 249, .48) !important;
   color: #FFFFFF !important;
   -webkit-text-fill-color: #FFFFFF !important;
   opacity: 1 !important;
   filter: none !important;
-  box-shadow: none !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.34), 0 5px 14px rgba(35,63,86,.14) !important;
+  backdrop-filter: blur(10px) saturate(125%) !important;
+  -webkit-backdrop-filter: blur(10px) saturate(125%) !important;
   transform: none !important;
   transition: none !important;
 }
@@ -4511,15 +4519,17 @@ html body:not(:has(.login-ambient)) main.hexa-dashboard-page #dashboard-kpi-card
 html body:not(:has(.login-ambient)) main.hexa-dashboard-page #dashboard-kpi-cards > .hexa-dashboard-kpi-card:focus,
 html body:not(:has(.login-ambient)) main.hexa-dashboard-page #dashboard-kpi-cards > .hexa-dashboard-kpi-card:focus-visible,
 html body:not(:has(.login-ambient)) main.hexa-dashboard-page #dashboard-kpi-cards > .hexa-dashboard-kpi-card:active {
-  background: #071D36 !important;
-  background-color: #071D36 !important;
-  background-image: none !important;
-  border: 1px solid #173F63 !important;
+  background: linear-gradient(135deg, rgba(119, 151, 176, .96) 0%, rgba(83, 117, 144, .95) 52%, rgba(53, 84, 110, .97) 100%) !important;
+  background-color: rgba(83, 117, 144, .95) !important;
+  background-image: linear-gradient(135deg, rgba(119, 151, 176, .96) 0%, rgba(83, 117, 144, .95) 52%, rgba(53, 84, 110, .97) 100%) !important;
+  border: 1px solid rgba(225, 239, 249, .48) !important;
   color: #FFFFFF !important;
   -webkit-text-fill-color: #FFFFFF !important;
   opacity: 1 !important;
   filter: none !important;
-  box-shadow: none !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.34), 0 5px 14px rgba(35,63,86,.14) !important;
+  backdrop-filter: blur(10px) saturate(125%) !important;
+  -webkit-backdrop-filter: blur(10px) saturate(125%) !important;
   transform: none !important;
   transition: none !important;
 }
@@ -5280,15 +5290,18 @@ html body:not(:has(.login-ambient)) main.hexa-dashboard-page #dashboard-kpi-card
 html body:not(:has(.login-ambient)) main.hexa-dashboard-page #dashboard-kpi-cards > .hexa-dashboard-kpi-card:focus,
 html body:not(:has(.login-ambient)) main.hexa-dashboard-page #dashboard-kpi-cards > .hexa-dashboard-kpi-card:focus-visible,
 html body:not(:has(.login-ambient)) main.hexa-dashboard-page #dashboard-kpi-cards > .hexa-dashboard-kpi-card:active {
-  background: #1E6AA8 !important;
-  background-color: #1E6AA8 !important;
-  background-image: none !important;
-  border: 0 !important;
-  border-radius: 10px !important;
+  background: linear-gradient(135deg, rgba(119, 151, 176, .96) 0%, rgba(83, 117, 144, .95) 52%, rgba(53, 84, 110, .97) 100%) !important;
+  background-color: rgba(83, 117, 144, .95) !important;
+  background-image: linear-gradient(135deg, rgba(119, 151, 176, .96) 0%, rgba(83, 117, 144, .95) 52%, rgba(53, 84, 110, .97) 100%) !important;
+  border: 1px solid rgba(225, 239, 249, .48) !important;
   color: #FFFFFF !important;
   -webkit-text-fill-color: #FFFFFF !important;
-  box-shadow: none !important;
+  opacity: 1 !important;
   filter: none !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.34), 0 5px 14px rgba(35,63,86,.14) !important;
+  backdrop-filter: blur(10px) saturate(125%) !important;
+  -webkit-backdrop-filter: blur(10px) saturate(125%) !important;
+  border-radius: 10px !important;
   transform: none !important;
 }
 html body:not(:has(.login-ambient)) main.hexa-dashboard-page #dashboard-kpi-cards > .hexa-dashboard-kpi-card *,

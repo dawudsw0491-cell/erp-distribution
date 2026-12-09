@@ -5887,14 +5887,29 @@ html body:not(:has(.login-ambient)) main .hexa-do-quantity:focus {
   outline-offset: 1px !important;
 }
 
-/* Match the dashboard header and sidebar surface so their shared edge has no seam. */
-html body:not(:has(.login-ambient)) .erp-sidebar,
-html body:not(:has(.login-ambient)) .hexa-dashboard-header {
+/* Keep sidebar navy; give dashboard header its own smooth Steel Blue aurora. */
+html body:not(:has(.login-ambient)) .erp-sidebar {
   background-color: #062653 !important;
   background-image:
     radial-gradient(ellipse 92% 56% at 84% 29%, rgba(0, 105, 232, .48) 0%, rgba(0, 79, 190, .27) 38%, rgba(0, 53, 132, .08) 68%, transparent 82%),
     linear-gradient(180deg, #062653 0%, #05234D 46%, #031A39 100%) !important;
   border: 0 !important;
+  box-shadow: none !important;
+}
+html body:not(:has(.login-ambient)) .hexa-dashboard-header {
+  position: relative !important;
+  isolation: isolate !important;
+  overflow: hidden !important;
+  background-color: #071D36 !important;
+  background-image:
+    radial-gradient(ellipse 48% 150% at 54% 118%, rgba(87,183,232,.62) 0%, rgba(43,120,168,.34) 38%, transparent 76%),
+    radial-gradient(ellipse 42% 150% at 70% -58%, rgba(43,120,168,.66) 0%, rgba(30,106,168,.32) 44%, transparent 78%),
+    radial-gradient(ellipse 34% 120% at 28% 118%, rgba(36,108,156,.46) 0%, transparent 76%),
+    linear-gradient(108deg, #0E2F5A 0%, #123E63 48%, #071D36 100%) !important;
+  background-repeat: no-repeat !important;
+  border: 0 !important;
+  border-left: 0 !important;
+  outline: 0 !important;
   box-shadow: none !important;
 }
 html body:not(:has(.login-ambient)) .erp-sidebar > .erp-sidebar-brand,
@@ -6219,4 +6234,66 @@ html body:not(:has(.login-ambient)) main button.hexa-sales-primary-action svg {
   color: #FFFFFF !important;
   -webkit-text-fill-color: #FFFFFF !important;
   stroke: #FFFFFF !important;
+}
+
+
+/* DASHBOARD TABLES — uniform panel surface, identical header tone, Steel Blue glass rows. */
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page #dashboard-ops-tables {
+  column-gap: 12px !important;
+  row-gap: 12px !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-bottom-card,
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-uniform-table-card {
+  background: rgba(239, 247, 252, .96) !important;
+  background-color: rgba(239, 247, 252, .96) !important;
+  border-color: rgba(153, 190, 218, .48) !important;
+  box-shadow: 0 2px 8px rgba(15, 54, 86, .07) !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-bottom-card > div:first-child {
+  background: rgba(239, 247, 252, .96) !important;
+  border-bottom-color: rgba(153, 190, 218, .36) !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-bottom-table-wrap {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-bottom-table thead,
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-bottom-table thead tr,
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-bottom-table thead th {
+  background: linear-gradient(180deg, #1E6AA8 0%, #164B78 100%) !important;
+  background-color: #164B78 !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  border-color: rgba(255,255,255,.10) !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-bottom-table tbody {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-bottom-table tbody tr {
+  background: linear-gradient(110deg, rgba(43,120,168,.17), rgba(87,183,232,.10)) !important;
+  background-color: rgba(43,120,168,.14) !important;
+  border-top-color: rgba(111,166,203,.28) !important;
+  transition: background .15s ease !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-bottom-table tbody tr:hover {
+  background: linear-gradient(110deg, rgba(43,120,168,.25), rgba(87,183,232,.17)) !important;
+  background-color: rgba(43,120,168,.22) !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-bottom-table tbody td {
+  background: transparent !important;
+  background-color: transparent !important;
+  border-color: rgba(111,166,203,.22) !important;
+}
+/* Remove any old stripe/pattern pseudo layer and the visible left divider on the header. */
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-header::before,
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-header::after {
+  content: none !important;
+  display: none !important;
+  background: none !important;
+  background-image: none !important;
+  border: 0 !important;
 }

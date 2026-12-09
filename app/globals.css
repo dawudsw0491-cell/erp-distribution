@@ -5851,3 +5851,120 @@ html body:not(:has(.login-ambient)) .erp-sidebar-footer-card p:first-child {
 html body:not(:has(.login-ambient)) .erp-sidebar-footer-card p:last-child {
   color: #C6E7FF !important;
 }
+
+
+/* DEC 09 — precise sales DO table/action and seamless navy shell corrections. */
+html body:not(:has(.login-ambient)) main .hexa-sales-primary-action,
+html body:not(:has(.login-ambient)) main .hexa-sales-primary-action:is(:hover,:focus,:focus-visible,:active,:disabled) {
+  background: linear-gradient(135deg, #236B9A 0%, #2B73A5 100%) !important;
+  background-color: #236B9A !important;
+  background-image: linear-gradient(135deg, #236B9A 0%, #2B73A5 100%) !important;
+  border: 1px solid rgba(126,190,232,.78) !important;
+  border-radius: 9px !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  opacity: 1 !important;
+  box-shadow: 0 5px 13px rgba(24,75,112,.18), inset 0 1px 0 rgba(255,255,255,.22) !important;
+}
+html body:not(:has(.login-ambient)) main .hexa-sales-primary-action *,
+html body:not(:has(.login-ambient)) main .hexa-sales-primary-action svg {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  fill: currentColor !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+}
+html body:not(:has(.login-ambient)) main .hexa-sales-primary-action:hover:not(:disabled) {
+  filter: brightness(1.06) !important;
+}
+html body:not(:has(.login-ambient)) main .hexa-do-table {
+  table-layout: fixed !important;
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+}
+html body:not(:has(.login-ambient)) main .hexa-do-table-head th {
+  text-align: center !important;
+  vertical-align: middle !important;
+  white-space: nowrap !important;
+  text-transform: uppercase !important;
+  color: #173B5B !important;
+}
+html body:not(:has(.login-ambient)) main .hexa-do-table-row td {
+  vertical-align: middle !important;
+}
+html body:not(:has(.login-ambient)) main .hexa-do-table-row td:nth-child(1),
+html body:not(:has(.login-ambient)) main .hexa-do-table-row td:nth-child(2),
+html body:not(:has(.login-ambient)) main .hexa-do-table-row td:nth-child(3) {
+  text-align: center !important;
+}
+html body:not(:has(.login-ambient)) main .hexa-do-table-row td:nth-child(4),
+html body:not(:has(.login-ambient)) main .hexa-do-imei-list {
+  text-align: left !important;
+}
+html body:not(:has(.login-ambient)) main .hexa-do-imei-list {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+html body:not(:has(.login-ambient)) main .hexa-do-quantity {
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  color: #173B5B !important;
+  -webkit-text-fill-color: #173B5B !important;
+}
+html body:not(:has(.login-ambient)) main .hexa-do-quantity:focus {
+  background: rgba(255,255,255,.38) !important;
+  outline: 2px solid rgba(35,107,154,.28) !important;
+  outline-offset: 1px !important;
+}
+
+/* Match the dashboard header and sidebar surface so their shared edge has no seam. */
+html body:not(:has(.login-ambient)) .erp-sidebar,
+html body:not(:has(.login-ambient)) .hexa-dashboard-header {
+  background-color: #062653 !important;
+  background-image:
+    radial-gradient(ellipse 92% 56% at 84% 29%, rgba(0, 105, 232, .48) 0%, rgba(0, 79, 190, .27) 38%, rgba(0, 53, 132, .08) 68%, transparent 82%),
+    linear-gradient(180deg, #062653 0%, #05234D 46%, #031A39 100%) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+html body:not(:has(.login-ambient)) .erp-sidebar > .erp-sidebar-brand,
+html body:not(:has(.login-ambient)) .erp-sidebar > .erp-sidebar-footer,
+html body:not(:has(.login-ambient)) .hexa-dashboard-header {
+  border-top: 0 !important;
+  border-right: 0 !important;
+  border-bottom: 0 !important;
+  border-left: 0 !important;
+}
+html body:not(:has(.login-ambient)) .erp-sidebar > .erp-sidebar-brand,
+html body:not(:has(.login-ambient)) .erp-sidebar > .erp-sidebar-brand::before,
+html body:not(:has(.login-ambient)) .erp-sidebar > .erp-sidebar-brand::after {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+html body:not(:has(.login-ambient)) .hexa-dashboard-header::before,
+html body:not(:has(.login-ambient)) .hexa-dashboard-header::after {
+  content: none !important;
+  display: none !important;
+  background: none !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+html body:not(:has(.login-ambient)) .erp-sidebar-footer-card {
+  min-height: 0 !important;
+  padding: .55rem .35rem !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}

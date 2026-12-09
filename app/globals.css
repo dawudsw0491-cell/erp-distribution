@@ -1947,7 +1947,7 @@ body:not(:has(.login-ambient)) main h1[class] {
 /* Dashboard: solid, high-contrast card system; no decorative cover layers. */
 body:not(:has(.login-ambient)) .hexa-dashboard-page,
 body:not(:has(.login-ambient)) .hexa-dashboard-content {
-  background: #F1F5F9 !important;
+  background: #FFFFFF !important;
 }
 body:not(:has(.login-ambient)) .hexa-dashboard-content .hexa-kpi-card {
   background: #FFFFFF !important;
@@ -2247,7 +2247,7 @@ body:not(:has(.login-ambient)) .hexa-dashboard-header .hexa-notification-detail-
 
 /* Dashboard final surface system: one solid card color, no decorative cover/crop layers. */
 body:not(:has(.login-ambient)) .hexa-dashboard-content {
-  background: #F1F5F9 !important;
+  background: #FFFFFF !important;
 }
 body:not(:has(.login-ambient)) .hexa-dashboard-content .hexa-kpi-card,
 body:not(:has(.login-ambient)) .hexa-dashboard-content .hexa-dashboard-panel,

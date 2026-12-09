@@ -5310,9 +5310,10 @@ html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-con
   background: #FFFFFF !important;
   background-color: #FFFFFF !important;
   background-image: none !important;
-  border: 0 !important;
+  border: 1px solid #C5D8E8 !important;
+  border-radius: 12px !important;
   color: #17365D !important;
-  box-shadow: none !important;
+  box-shadow: 0 3px 12px rgba(16,42,67,.075), inset 0 1px 0 rgba(255,255,255,.95) !important;
 }
 html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-content > section.grid.xl\:grid-cols-5 > .hexa-dashboard-panel:first-child h2 {
   color: #0E2F5A !important;
@@ -6116,11 +6117,8 @@ html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-bot
 html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-bottom-table tbody tr {
   background: #FFFFFF !important;
   background-color: #FFFFFF !important;
-  border-top: 1px solid #CBD9E7 !important;
+  border-bottom: 1px solid #CBD9E7 !important;
   transition: background .15s ease !important;
-}
-html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-bottom-table tbody tr:first-child {
-  border-top: 0 !important;
 }
 html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-bottom-table tbody tr:hover {
   background: #F1F6FB !important;
@@ -6129,7 +6127,7 @@ html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-bot
 html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-bottom-table tbody td {
   background: transparent !important;
   background-color: transparent !important;
-  border-top: 1px solid #CBD9E7 !important;
+  border-top: 0 !important;
 }
 /* Remove any old stripe/pattern pseudo layer and the visible left divider on the header. */
 html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-header::before,

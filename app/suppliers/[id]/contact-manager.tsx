@@ -386,10 +386,10 @@ export default function ContactManager({ supplierId }: Props) {
         <table className="w-full text-left text-sm">
           <thead className="bg-[#EAF2FA] text-xs font-semibold uppercase tracking-wide text-[#173B5E]">
             <tr>
-              <th className="px-5 py-4">Nama Kontak</th>
-              <th className="px-5 py-4">Jabatan</th>
-              <th className="px-5 py-4">Telepon</th>
-              <th className="px-5 py-4">Email</th><th className="px-5 py-4">Aksi</th>
+              <th className="px-3 py-2 text-center align-middle">Nama Kontak</th>
+              <th className="px-3 py-2 text-center align-middle">Jabatan</th>
+              <th className="px-3 py-2 text-center align-middle">Telepon</th>
+              <th className="px-3 py-2 text-center align-middle">Email</th><th className="px-3 py-2 text-center align-middle">Aksi</th>
             </tr>
           </thead>
 
@@ -399,22 +399,22 @@ export default function ContactManager({ supplierId }: Props) {
                 key={contact.id}
                 className="transition hover:bg-blue-50/50"
               >
-                <td className="px-5 py-4">
+                <td className="px-3 py-2 text-center align-middle">
                   <p className="font-semibold text-slate-800">
                     {contact.contact_name}
                   </p></td>
 
-                <td className="px-5 py-4 text-slate-700">
+                <td className="px-3 py-2 text-slate-700 text-center align-middle">
                   {contact.position || "-"}
                 </td>
 
-                <td className="px-5 py-4 text-slate-700">
+                <td className="px-3 py-2 text-slate-700 text-center align-middle">
                   {contact.phone || "-"}
                 </td>
 
-                <td className="px-5 py-4 text-slate-700">
+                <td className="px-3 py-2 text-slate-700 text-center align-middle">
                   {contact.email || "-"}
-                </td><td className="px-5 py-4">
+                </td><td className="px-3 py-2 text-center align-middle">
                   <div className="flex flex-wrap gap-2">
                     <button
                       type="button"

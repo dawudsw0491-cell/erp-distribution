@@ -5291,7 +5291,7 @@ html body:not(:has(.login-ambient)) main.hexa-dashboard-page #dashboard-kpi-card
   color: #FFFFFF !important;
   stroke: #FFFFFF !important;
 }
-html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-content > section.grid.xl\:grid-cols-5 > .hexa-dashboard-panel:first-child {
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-content > section.grid.xl\:grid-cols-5 > .hexa-dashboard-panel {
   background: #FFFFFF !important;
   background-color: #FFFFFF !important;
   background-image: none !important;

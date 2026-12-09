@@ -666,21 +666,21 @@ export default async function PurchaseOrderDetailPage({
               <table className="w-full min-w-[1050px] text-sm text-slate-700">
                 <thead className="bg-slate-50 text-xs font-semibold uppercase tracking-wide text-slate-600">
                   <tr>
-                    <th className="px-4 py-3 text-left">Produk</th>
-                    <th className="px-4 py-3 text-center">Qty</th>
-                    <th className="px-4 py-3 text-center">Diterima</th>
-                    <th className="px-4 py-3 text-center">Sisa</th>
-                    <th className="px-4 py-3 text-center">Harga Satuan</th>
-                    <th className="px-4 py-3 text-center">Diskon</th>
-                    <th className="px-4 py-3 text-center">Pajak</th>
-                    <th className="px-4 py-3 text-center">Total</th>
+                    <th className="px-3 py-2 text-center align-middle">Produk</th>
+                    <th className="px-3 py-2 text-center align-middle">Qty</th>
+                    <th className="px-3 py-2 text-center align-middle">Diterima</th>
+                    <th className="px-3 py-2 text-center align-middle">Sisa</th>
+                    <th className="px-3 py-2 text-center align-middle">Harga Satuan</th>
+                    <th className="px-3 py-2 text-center align-middle">Diskon</th>
+                    <th className="px-3 py-2 text-center align-middle">Pajak</th>
+                    <th className="px-3 py-2 text-center align-middle">Total</th>
                   </tr>
                 </thead>
 
                 <tbody className="divide-y divide-slate-100">
                   {order.items.map((item) => (
                     <tr key={item.id} className="hover:bg-slate-50">
-                      <td className="px-4 py-3 text-left align-middle">
+                      <td className="px-3 py-2 align-middle text-center">
                         <p className="font-medium text-slate-900">
                           {item.product?.product_name || "-"}
                         </p>
@@ -703,15 +703,15 @@ export default async function PurchaseOrderDetailPage({
                         )}
                       </td>
 
-                      <td className="whitespace-nowrap px-4 py-3 text-center align-middle tabular-nums">
+                      <td className="whitespace-nowrap px-3 py-2 text-center align-middle tabular-nums">
                         {formatQuantity(item.quantity)}
                       </td>
 
-                      <td className="whitespace-nowrap px-4 py-3 text-center align-middle tabular-nums">
+                      <td className="whitespace-nowrap px-3 py-2 text-center align-middle tabular-nums">
                         {formatQuantity(item.received_quantity)}
                       </td>
 
-                      <td className="whitespace-nowrap px-4 py-3 text-center align-middle font-medium tabular-nums text-amber-700">
+                      <td className="whitespace-nowrap px-3 py-2 text-center align-middle font-medium tabular-nums text-amber-700">
                         {formatQuantity(
                           Math.max(
                             Number(item.quantity) -
@@ -721,19 +721,19 @@ export default async function PurchaseOrderDetailPage({
                         )}
                       </td>
 
-                      <td className="whitespace-nowrap px-4 py-3 text-center align-middle tabular-nums">
+                      <td className="whitespace-nowrap px-3 py-2 text-center align-middle tabular-nums">
                         {formatCurrency(item.unit_cost, currency)}
                       </td>
 
-                      <td className="whitespace-nowrap px-4 py-3 text-center align-middle tabular-nums">
+                      <td className="whitespace-nowrap px-3 py-2 text-center align-middle tabular-nums">
                         {formatCurrency(item.discount_amount, currency)}
                       </td>
 
-                      <td className="whitespace-nowrap px-4 py-3 text-center align-middle tabular-nums">
+                      <td className="whitespace-nowrap px-3 py-2 text-center align-middle tabular-nums">
                         {formatCurrency(item.tax_amount, currency)}
                       </td>
 
-                      <td className="whitespace-nowrap px-4 py-3 text-center align-middle font-semibold tabular-nums text-slate-900">
+                      <td className="whitespace-nowrap px-3 py-2 text-center align-middle font-semibold tabular-nums text-slate-900">
                         {formatCurrency(item.line_total, currency)}
                       </td>
                     </tr>
@@ -743,7 +743,7 @@ export default async function PurchaseOrderDetailPage({
                     <tr>
                       <td
                         colSpan={8}
-                        className="px-4 py-10 text-center text-slate-500"
+                        className="px-4 py-10 text-center text-slate-500 align-middle"
                       >
                         Belum ada item Purchase Order.
                       </td>
@@ -813,10 +813,10 @@ export default async function PurchaseOrderDetailPage({
                 <table className="w-full min-w-[650px] text-center text-sm">
                   <thead className="bg-slate-50 text-center text-xs uppercase text-slate-500">
                     <tr>
-                      <th className="px-5 py-3">Nomor GR</th>
-                      <th className="px-5 py-3">Tanggal</th>
-                      <th className="px-5 py-3">Status</th>
-                      <th className="px-5 py-3">Waktu Penerimaan</th>
+                      <th className="px-3 py-2 text-center align-middle">Nomor GR</th>
+                      <th className="px-3 py-2 text-center align-middle">Tanggal</th>
+                      <th className="px-3 py-2 text-center align-middle">Status</th>
+                      <th className="px-3 py-2 text-center align-middle">Waktu Penerimaan</th>
                     </tr>
                   </thead>
 
@@ -826,7 +826,7 @@ export default async function PurchaseOrderDetailPage({
                         key={receipt.id}
                         className="hover:bg-slate-50"
                       >
-                        <td className="px-5 py-4 text-center font-semibold text-blue-700">
+                        <td className="px-3 py-2 text-center font-semibold text-blue-700 align-middle">
                           <a
                             href={`/purchases/${id}/goods-receipts/${receipt.id}`}
                             className="hover:text-blue-900 hover:underline"
@@ -835,11 +835,11 @@ export default async function PurchaseOrderDetailPage({
                           </a>
                         </td>
 
-                        <td className="px-5 py-4 text-center text-slate-600">
+                        <td className="px-3 py-2 text-center text-slate-600 align-middle">
                           {formatDate(receipt.receipt_date)}
                         </td>
 
-                        <td className="px-5 py-4 text-center">
+                        <td className="px-3 py-2 text-center align-middle">
                           <span
                             className={`inline-flex w-fit items-center justify-center whitespace-nowrap rounded-md border px-3 py-1 text-xs font-bold ${
                               receipt.status === "posted"
@@ -855,7 +855,7 @@ export default async function PurchaseOrderDetailPage({
                           </span>
                         </td>
 
-                        <td className="px-5 py-4 text-slate-600">
+                        <td className="px-3 py-2 text-slate-600 text-center align-middle">
                           {formatDateTime(receipt.posted_at)}
                         </td>
                       </tr>

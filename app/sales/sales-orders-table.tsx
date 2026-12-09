@@ -21,13 +21,16 @@ const statusLabels: Record<string, string> = {
   returned: "Diretur",
 };
 function statusClass(status: string) {
-  // Same status badge treatment as Purchase: neutral grey by default,
-  // pale mint for completed transactions.
-  if (status === "delivered") {
-    return "border border-[#A8DCC5] bg-[#E8F7F0] text-[#17643A]";
-  }
-
-  return "border border-[#B8C7D2] bg-[#EAF0F4] text-[#33495B]";
+  const styles: Record<string, string> = {
+    draft: "border-slate-400 text-slate-600",
+    confirmed: "border-[#397FC1] text-[#2466A5]",
+    partially_delivered: "border-[#D5A13B] text-[#9A6500]",
+    delivered: "border-[#16A36A] text-[#087A4B]",
+    cancelled: "border-[#D34B55] text-[#C12D3A]",
+    partially_returned: "border-[#D68A43] text-[#A85A16]",
+    returned: "border-[#8B70C1] text-[#6D4AA0]",
+  };
+  return styles[status] ?? "border-slate-400 text-slate-600";
 }
 const money = (value: number | string | null) =>
   new Intl.NumberFormat("id-ID", { style: "currency", currency: "IDR", maximumFractionDigits: 0 }).format(Number(value ?? 0));

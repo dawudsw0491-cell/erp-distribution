@@ -401,7 +401,7 @@ async function StockOpnameContent({
                       ].map((heading) => (
                         <th
                           key={heading}
-                          className="px-4 py-4 text-center font-semibold align-middle"
+                          className="px-3 py-2 text-center font-semibold align-middle"
                         >
                           {heading}
                         </th>
@@ -420,7 +420,7 @@ async function StockOpnameContent({
                           key={session.id}
                           className="hover:bg-blue-50/40"
                         >
-                          <td className="px-4 py-4 text-center align-middle">
+                          <td className="px-3 py-2 text-center align-middle">
                             <p className="font-semibold text-slate-900">
                               {session.opname_number}
                             </p>
@@ -431,7 +431,7 @@ async function StockOpnameContent({
                             )}
                           </td>
 
-                          <td className="px-4 py-4 text-center align-middle">
+                          <td className="px-3 py-2 text-center align-middle">
                             <p className="font-medium text-slate-800">
                               {warehouse?.warehouse_name ?? "Gudang tidak ditemukan"}
                             </p>
@@ -440,7 +440,7 @@ async function StockOpnameContent({
                             </p>
                           </td>
 
-                          <td className="px-4 py-4 text-center align-middle">
+                          <td className="px-3 py-2 text-center align-middle">
                             <span
                               data-opname-status={session.status}
                               className={`hexa-opname-status-badge inline-flex w-fit items-center justify-center whitespace-nowrap rounded-md px-3 py-1 text-xs font-semibold ${
@@ -453,19 +453,19 @@ async function StockOpnameContent({
                             </span>
                           </td>
 
-                          <td className="stock-opname-created-by-cell px-4 py-4 text-center align-middle text-slate-600">
+                          <td className="stock-opname-created-by-cell px-3 py-2 text-center align-middle text-slate-600">
                             {session.created_by || "-"}
                           </td>
 
-                          <td className="px-4 py-4 text-center align-middle text-slate-600">
+                          <td className="px-3 py-2 text-center align-middle text-slate-600">
                             {dateFormat(session.created_at)}
                           </td>
 
-                          <td className="whitespace-nowrap px-4 py-4 text-slate-600">
+                          <td className="whitespace-nowrap px-3 py-2 text-slate-600 text-center align-middle">
                             {dateFormat(session.snapshot_at)}
                           </td>
 
-                          <td className="px-4 py-4">
+                          <td className="px-3 py-2 text-center align-middle">
                             <Link
                               href={`/inventory/opname/${session.id}`}
                               className="hexa-stock-opname-detail-action inline-flex whitespace-nowrap rounded-md bg-blue-600 px-3 py-2 text-xs font-semibold text-white hover:bg-blue-700"

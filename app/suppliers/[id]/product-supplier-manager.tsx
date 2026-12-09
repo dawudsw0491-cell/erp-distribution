@@ -448,14 +448,14 @@ export default function ProductSupplierManager({
           <table className="w-full min-w-[850px] text-left text-sm">
             <thead className="bg-[#EAF2FA] text-[#173B5E]">
               <tr>
-                <th className="p-3">SKU</th>
-                <th className="p-3">Nama Produk</th>
-                <th className="p-3">Harga Beli</th>
-                <th className="p-3">MOQ</th>
-                <th className="p-3">Lead Time</th>
-                <th className="p-3">Status</th>
+                <th className="px-3 py-2 text-center align-middle">SKU</th>
+                <th className="px-3 py-2 text-center align-middle">Nama Produk</th>
+                <th className="px-3 py-2 text-center align-middle">Harga Beli</th>
+                <th className="px-3 py-2 text-center align-middle">MOQ</th>
+                <th className="px-3 py-2 text-center align-middle">Lead Time</th>
+                <th className="px-3 py-2 text-center align-middle">Status</th>
                 {canUpdate && (
-                  <th className="p-3 text-right">Tindakan</th>
+                  <th className="px-3 py-2 text-center align-middle">Tindakan</th>
                 )}
               </tr>
             </thead>
@@ -463,11 +463,11 @@ export default function ProductSupplierManager({
             <tbody className="divide-y divide-slate-100">
               {relations.map((item) => (
                 <tr key={item.id} className="hover:bg-slate-50">
-                  <td className="p-3 font-medium text-slate-700">
+                  <td className="px-3 py-2 font-medium text-slate-700 text-center align-middle">
                     {item.products?.sku ?? "-"}
                   </td>
 
-                  <td className="p-3">
+                  <td className="px-3 py-2 text-center align-middle">
                     <div className="font-medium text-slate-900">
                       {item.products?.product_name ?? "-"}
                     </div>
@@ -477,7 +477,7 @@ export default function ProductSupplierManager({
                     </div>
                   </td>
 
-                  <td className="p-3 whitespace-nowrap">
+                  <td className="px-3 py-2 whitespace-nowrap text-center align-middle">
                     {formatCurrency(
                       item.purchase_price === null
                         ? null
@@ -486,15 +486,15 @@ export default function ProductSupplierManager({
                     )}
                   </td>
 
-                  <td className="p-3">
+                  <td className="px-3 py-2 text-center align-middle">
                     {item.minimum_order_quantity}
                   </td>
 
-                  <td className="p-3">
+                  <td className="px-3 py-2 text-center align-middle">
                     {item.lead_time_days} hari
                   </td>
 
-                  <td className="p-3">
+                  <td className="px-3 py-2 text-center align-middle">
                     <div className="flex flex-col items-start gap-1">
                       <span
                         className={item.is_active ? "supplier-status-complete px-2 py-1 text-xs font-bold" : "supplier-status-neutral px-2 py-1 text-xs font-bold"}
@@ -511,7 +511,7 @@ export default function ProductSupplierManager({
                   </td>
 
                   {canUpdate && (
-                    <td className="p-3">
+                    <td className="px-3 py-2 text-center align-middle">
                       <div className="flex justify-end gap-2">
                         <button
                           type="button"

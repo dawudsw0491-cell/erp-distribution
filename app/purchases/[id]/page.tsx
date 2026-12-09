@@ -1,3 +1,4 @@
+import StatusBadge from "@/components/ui/status-badge";
 import ProductBackButton from "@/app/products/product-back-button";
 import RealtimeFilterBar from "@/components/filters/realtime-filter-bar";
 
@@ -393,16 +394,7 @@ export default async function PurchaseOrderDetailPage({
                 </a>
               )}
 
-              <span
-                data-po-status={order.status}
-                data-po-text-tone={order.status === "received" ? "success" : "dark"}
-                className={`inline-flex w-fit items-center justify-center whitespace-nowrap rounded-md px-3 py-1.5 text-xs font-semibold hexa-po-status-badge ${
-                  statusStyles[order.status] ||
-                  "bg-slate-100 text-slate-700"
-                }`}
-              >
-                <span className="hexa-po-status-label">{statusLabels[order.status] || "Status tidak dikenali"}</span>
-              </span>
+              <StatusBadge status={order.status} label={statusLabels[order.status] || "Status tidak dikenali"} />
             </div>
           </div>
 
@@ -840,19 +832,7 @@ export default async function PurchaseOrderDetailPage({
                         </td>
 
                         <td className="px-3 py-2 text-center align-middle">
-                          <span
-                            className={`inline-flex w-fit items-center justify-center whitespace-nowrap rounded-md border px-3 py-1 text-xs font-bold ${
-                              receipt.status === "posted"
-                                ? "border-[#A8DCC5] bg-[#E8F7F0] text-[#17643A]"
-                                : "border-[#B8C7D2] bg-[#EAF0F4] text-[#33495B]"
-                            }`}
-                          >
-                            {receipt.status === "posted"
-                              ? "Diterima"
-                              : receipt.status === "cancelled"
-                                ? "Dibatalkan"
-                                : "Draft"}
-                          </span>
+                          <StatusBadge status={receipt.status} label={receipt.status === "posted" ? "Diterima" : receipt.status === "cancelled" ? "Dibatalkan" : "Draft"} />
                         </td>
 
                         <td className="px-3 py-2 text-slate-600 text-center align-middle">

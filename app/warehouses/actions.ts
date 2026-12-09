@@ -84,7 +84,7 @@ export async function updateWarehouseStatusAction(
   if (!/^[0-9a-f-]{36}$/i.test(warehouseId) || !["true", "false"].includes(nextStatus)) {
     return { success: false, message: "Data status warehouse tidak valid." };
   }
-  const auth = await getAuthorizationContext("master.update");
+  const auth = await getAuthorizationContext("master.manage_status");
   if (!auth.user) return { success: false, message: "Sesi login tidak valid." };
   if (!auth.authorized) return { success: false, message: "Anda tidak memiliki izin mengubah status warehouse." };
   const nextActive = nextStatus === "true";

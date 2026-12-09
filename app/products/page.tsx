@@ -91,11 +91,12 @@ async function ProductsContent({
   const [params, createPermissionResult, statusPermissionResult, statisticsResult] = await Promise.all([
     searchParams,
     supabase.rpc("has_permission", { required_permission: "master.create" }),
+    supabase.rpc("has_permission", { required_permission: "master.manage_status" }),
     supabase.rpc("get_product_statistics"),
   ]);
 
   const canCreate = createPermissionResult.data === true;
-  const canManageStatus = statusPermissionResult.data === true;\n  const canManageStatus = statusPermissionResult.data === true;
+  const canManageStatus = statusPermissionResult.data === true;
   const keyword = (params.q ?? "").trim().slice(0, 100);
   const searchKeyword = keyword.length >= 3 ? keyword : "";
   const status = params.status === "active" || params.status === "inactive" ? params.status : "";
@@ -316,7 +317,11 @@ async function ProductsContent({
                           <td className="whitespace-nowrap px-3 py-2 text-slate-700 text-center align-middle">{product.unit}</td>
                           <td className="whitespace-nowrap px-3 py-2 text-slate-700 text-center align-middle">{Number(product.minimum_stock).toLocaleString("id-ID")}</td>
                           <td className="whitespace-nowrap px-3 py-2 text-center align-middle">
-                            {canManageStatus ? (\n                              <StatusSwitch isActive={product.is_active} label={`Product ${product.sku}`} action={toggleProductStatus} fields={{ id: product.id }} />\n                            ) : (\n                              <span className="text-sm font-medium text-slate-600">{product.is_active ? "Aktif" : "Nonaktif"}</span>\n                            )}
+                            {canManageStatus ? (
+                              <StatusSwitch isActive={product.is_active} label={`Product ${product.sku}`} action={toggleProductStatus} fields={{ id: product.id }} />
+                            ) : (
+                              <span className="text-sm font-medium text-slate-600">{product.is_active ? "Aktif" : "Nonaktif"}</span>
+                            )}
                           </td>
                         </tr>
                       ))}

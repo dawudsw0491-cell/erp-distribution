@@ -24,6 +24,10 @@ function validateBankInput(input: BankAccountInput): string | null {
     return "Supplier ID wajib diisi.";
   }
 
+  if (input.bankName.trim().length > 100 || (input.bankBranch?.trim().length ?? 0) > 100 || input.accountName.trim().length > 255 || input.accountNumber.trim().length > 100) {
+    return "Nama bank/cabang maksimal 100 karakter, nama pemilik maksimal 255 karakter, dan nomor rekening maksimal 100 karakter.";
+  }
+
   if (!input.bankName?.trim()) {
     return "Nama bank wajib diisi.";
   }

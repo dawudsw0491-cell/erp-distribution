@@ -25,15 +25,27 @@ export default function CompanyIdentityForm({ profile }: { profile: CompanyProfi
           <input name="legal_name" maxLength={200} defaultValue={profile?.legal_name ?? ""} placeholder="Nama sesuai dokumen legal (opsional)" className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100" />
         </label>
         <div className="md:col-span-2">
-          <label className="text-sm font-medium text-slate-700">
-            Upload Logo Usaha
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+            <label className="text-sm font-medium text-slate-700">Upload Logo Usaha</label>
             <CompanyLogoFileInput />
-          </label>
-          <p className="mt-1 text-xs text-slate-500">Format PNG, JPG/JPEG, atau WebP. Maksimal 5 MB. Logo disimpan tanpa kompresi agresif dan akan menyesuaikan ukuran tampilan secara proporsional.</p>
+          </div>
+          <p className="mt-1 text-xs text-slate-500">Format PNG, JPG/JPEG, atau WebP. Maksimal 5 MB. Logo ditampilkan secara proporsional.</p>
           {profile?.logo_url && (
-            <div className="mt-3 flex min-h-20 items-center gap-3 rounded-lg border border-slate-200 bg-slate-50 p-3">
-              <img src={profile.logo_url} alt="Logo usaha saat ini" className="max-h-16 max-w-40 object-contain" />
-              <span className="text-xs text-slate-500">Logo yang saat ini digunakan</span>
+            <div className="mt-3 flex items-center">
+              <div className="relative inline-flex rounded border border-slate-200 bg-slate-50 p-1">
+                <img src={profile.logo_url} alt="Logo usaha saat ini" className="h-12 max-w-32 object-contain" />
+                <button
+                  type="submit"
+                  formNoValidate
+                  name="remove_logo"
+                  value="true"
+                  aria-label="Hapus logo usaha"
+                  title="Hapus logo"
+                  className="absolute -right-1 -top-1 inline-flex h-5 w-5 items-center justify-center bg-transparent text-lg font-semibold leading-none text-red-600 transition hover:text-red-800"
+                >
+                  ×
+                </button>
+              </div>
             </div>
           )}
         </div>

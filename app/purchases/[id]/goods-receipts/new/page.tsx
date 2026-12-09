@@ -14,7 +14,6 @@ export const instant = false;
 
 type PageProps = {
   params: Promise<{ id: string }>;
-  searchParams: Promise<{ error?: string }>;
 };
 
 type PurchaseOrderRow = {
@@ -73,41 +72,12 @@ type GoodsReceiptDraftItem = {
   quantity_received: number;
 };
 
-const errorMessages: Record<string, string> = {
-  invalid_id: "Purchase Order ID tidak valid.",
-  permission_denied: "Anda tidak memiliki izin membuat Goods Receipt.",
-  invalid_receipt_date: "Tanggal penerimaan tidak valid.",
-  notes_too_long: "Catatan terlalu panjang.",
-  invalid_items: "Data item penerimaan tidak valid.",
-  invalid_item_data: "Data item tidak valid.",
-  invalid_quantity: "Kuantitas penerimaan tidak valid.",
-  invalid_inventory_status: "Inventory status tidak valid.",
-  invalid_units: "Data unit tidak valid.",
-  invalid_unit_data: "Data unit tidak valid.",
-  invalid_unit_code: "Unit Code tidak valid.",
-  invalid_identifiers: "Data identifier tidak valid.",
-  invalid_identifier_data: "IMEI atau Serial Number tidak valid.",
-  invalid_item_notes: "Catatan item terlalu panjang.",
-  save_failed: "Goods Receipt gagal disimpan. Periksa data dan coba kembali.",
-};
-
-function getErrorMessage(error?: string): string | undefined {
-  if (!error) return undefined;
-
-  return (
-    errorMessages[error] ??
-    "Terjadi kesalahan saat membuat Goods Receipt."
-  );
-}
-
 export default async function NewGoodsReceiptPage({
   params,
-  searchParams,
 }: PageProps) {
   await connection();
 
   const { id } = await params;
-  const query = await searchParams;
 
   const { supabase } =
     await getAuthorizationContext("purchasing.view");
@@ -379,10 +349,10 @@ export default async function NewGoodsReceiptPage({
     <div className="flex min-h-screen bg-slate-50">
       <ErpSidebar />
 
-      <main className="min-w-0 flex-1 space-y-6 p-6">
+      <main className="hexa-purchases-theme min-w-0 flex-1 space-y-6 p-6">
         <div>
           <div className="hexa-submodule-title-row">
-            <ProductBackButton href={`/purchases/${id}`} label="Kembali ke Purchase Order" />
+            <ProductBackButton href={`/purchases/${id}`} label="Kembali ke Purchase Order" variant="purchase" />
             <h1 className="hexa-primary-title hexa-page-title text-2xl font-bold text-slate-900">
               Buat Goods Receipt
             </h1>
@@ -435,7 +405,6 @@ export default async function NewGoodsReceiptPage({
           purchaseOrderId={purchaseOrder.id}
           receiptItems={receiptItems}
           receiptDate={today}
-          errorMessage={getErrorMessage(query.error)}
         />
       </main>
     </div>

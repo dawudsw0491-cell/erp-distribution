@@ -96,17 +96,13 @@ function statusLabel(status: string) {
 }
 
 function statusClass(status: string) {
-  const classes: Record<string, string> = {
-    draft: "border border-[#071D36] bg-[#071D36] text-white",
-    submitted: "border border-[#071D36] bg-[#071D36] text-white",
-    approved: "border border-blue-200 bg-blue-100 text-[#071D36]",
-    partially_received: "border border-blue-200 bg-blue-100 text-[#071D36]",
-    received: "border border-green-600 bg-green-600 text-white",
-    rejected: "border border-red-600 bg-red-600 text-white",
-    cancelled: "border border-red-600 bg-red-600 text-white",
-  };
+  // Match the approved compact status badge reference:
+  // pale mint for completed receipt, soft neutral grey for every other state.
+  if (status === "received") {
+    return "border border-[#A8DCC5] bg-[#E8F7F0] text-[#17643A]";
+  }
 
-  return classes[status] ?? "border border-slate-300 bg-slate-100 text-slate-800";
+  return "border border-[#B8C7D2] bg-[#EAF0F4] text-[#33495B]";
 }
 
 function buildPageUrl(
@@ -142,7 +138,7 @@ async function PurchasesContent({
       <div className="min-h-screen bg-slate-100 md:flex md:h-screen md:min-h-0 md:overflow-hidden">
         <ErpSidebar activePath="/purchases" />
 
-        <main className="flex flex-1 items-center justify-center bg-slate-100 px-4">
+        <main className="hexa-purchases-theme flex flex-1 items-center justify-center bg-slate-100 px-4">
           <div className="w-full max-w-md rounded-xl border border-slate-200 bg-white p-8 text-center shadow-sm">
             <h1 className="text-xl font-bold text-slate-800">
               Akses Ditolak
@@ -266,7 +262,7 @@ async function PurchasesContent({
     return (
       <div className="min-h-screen bg-slate-100 md:flex md:h-screen md:min-h-0 md:overflow-hidden">
         <ErpSidebar activePath="/purchases" />
-        <main className="flex-1 bg-slate-100 p-6">
+        <main className="hexa-purchases-theme flex-1 bg-slate-100 p-6">
           <div className="rounded-xl border border-red-200 bg-white p-6">
             <h1 className="font-bold text-red-700">
               Gagal Memuat Statistik Purchase Order
@@ -294,7 +290,7 @@ async function PurchasesContent({
     return (
       <div className="min-h-screen bg-slate-100 md:flex md:h-screen md:min-h-0 md:overflow-hidden">
         <ErpSidebar activePath="/purchases" />
-        <main className="flex-1 bg-slate-100 p-6">
+        <main className="hexa-purchases-theme flex-1 bg-slate-100 p-6">
           <div className="rounded-xl border border-red-200 bg-white p-6">
             <h1 className="font-bold text-red-700">
               Gagal Memuat Purchase Order
@@ -326,7 +322,7 @@ async function PurchasesContent({
     <div className="min-h-screen bg-slate-100 md:flex md:h-screen md:min-h-0 md:overflow-hidden">
       <ErpSidebar activePath="/purchases" />
 
-      <main className="min-h-0 min-w-0 flex-1 overflow-y-auto bg-slate-100 p-4 md:h-screen md:p-8">
+      <main className="hexa-purchases-theme min-h-0 min-w-0 flex-1 overflow-y-auto bg-slate-100 p-4 md:h-screen md:p-8">
         <div className="mx-auto w-full max-w-7xl min-w-0 space-y-6">
 
           <header className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
@@ -495,7 +491,7 @@ async function PurchasesContent({
                           <td className="whitespace-nowrap px-5 py-4">
                             <span
                               data-po-status={order.status}
-                              data-po-text-tone={["draft", "submitted", "received", "rejected", "cancelled"].includes(order.status) ? "light" : "dark"}
+                              data-po-text-tone={order.status === "received" ? "success" : "dark"}
                               className={`inline-flex w-fit items-center justify-center whitespace-nowrap rounded-md px-3 py-1 text-xs font-semibold hexa-po-status-badge ${statusClass(order.status)}`}
                             >
                               <span className="hexa-po-status-label">{statusLabel(order.status)}</span>
@@ -555,7 +551,7 @@ export default function PurchasesPage({
   return (
     <Suspense
       fallback={
-        <main className="flex min-h-screen items-center justify-center bg-slate-100">
+        <main className="hexa-purchases-theme flex min-h-screen items-center justify-center bg-slate-100">
           <p className="text-sm text-slate-600">
             Memuat Purchase Order...
           </p>

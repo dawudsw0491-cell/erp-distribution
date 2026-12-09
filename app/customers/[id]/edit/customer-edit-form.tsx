@@ -60,7 +60,7 @@ export default function CustomerEditForm({
               id="customer_name"
               name="customer_name"
               required
-              maxLength={255}
+              maxLength={200}
               defaultValue={customer.customer_name}
               className={inputClass}
             />
@@ -105,7 +105,7 @@ export default function CustomerEditForm({
               id="email"
               name="email"
               type="email"
-              maxLength={255}
+              maxLength={150}
               defaultValue={customer.email ?? ""}
               placeholder="email@perusahaan.com"
               className={inputClass}
@@ -158,7 +158,7 @@ export default function CustomerEditForm({
               <input
                 id="city"
                 name="city"
-                maxLength={255}
+                maxLength={100}
                 defaultValue={customer.city ?? ""}
                 className={inputClass}
               />
@@ -171,7 +171,7 @@ export default function CustomerEditForm({
               <input
                 id="province"
                 name="province"
-                maxLength={255}
+                maxLength={100}
                 defaultValue={customer.province ?? ""}
                 className={inputClass}
               />

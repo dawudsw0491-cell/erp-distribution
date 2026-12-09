@@ -64,8 +64,9 @@ export default function StatusSwitch({
     return (
       <span
         role="status"
+        data-status={initialActive ? "active" : "inactive"}
         aria-label={`${label}: ${initialActive ? "Aktif" : "Tidak aktif"}`}
-        className={`text-xs font-bold ${initialActive ? "text-emerald-700" : "text-red-700"}`}
+        className="inline-flex items-center justify-center rounded-md px-2.5 py-1 text-xs font-semibold"
       >
         {initialActive ? "Aktif" : "Tidak Aktif"}
       </span>

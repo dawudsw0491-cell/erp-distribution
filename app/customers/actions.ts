@@ -47,52 +47,47 @@ function getCustomerData(formData: FormData) {
     getString(formData, "credit_limit") || "0"
   );
 
-  if (!customerName) {
-    return { error: "Nama pelanggan wajib diisi.", data: null };
-  }
+  if (!customerName) return { error: "invalid_customer_name", data: null };
+  if (customerName.length > 200) return { error: "customer_name_too_long", data: null };
 
   if (
     customerType !== "individual" &&
     customerType !== "company"
   ) {
-    return { error: "Tipe pelanggan tidak valid.", data: null };
+    return { error: "invalid_customer_type", data: null };
   }
 
   if (
     email &&
     !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
   ) {
-    return { error: "Format email tidak valid.", data: null };
+    return { error: "invalid_email", data: null };
   }
 
-  if (
-    !Number.isInteger(paymentTermDays) ||
-    paymentTermDays < 0
-  ) {
-    return {
-      error: "Termin pembayaran harus berupa bilangan bulat positif atau nol.",
-      data: null,
-    };
-  }
+  if (email && email.length > 150) return { error: "email_too_long", data: null };
+  if (!Number.isInteger(paymentTermDays) || paymentTermDays < 0) return { error: "invalid_payment_term", data: null };
+  if (!Number.isFinite(creditLimit) || creditLimit < 0) return { error: "invalid_credit_limit", data: null };
 
-  if (!Number.isFinite(creditLimit) || creditLimit < 0) {
-    return {
-      error: "Limit kredit harus berupa angka positif atau nol.",
-      data: null,
-    };
-  }
+  const phone = getOptionalString(formData, "phone");
+  const taxNumber = getOptionalString(formData, "tax_number");
+  const city = getOptionalString(formData, "city");
+  const province = getOptionalString(formData, "province");
+  if (phone && phone.length > 30) return { error: "phone_too_long", data: null };
+  if (taxNumber && taxNumber.length > 50) return { error: "tax_number_too_long", data: null };
+  if (city && city.length > 100) return { error: "city_too_long", data: null };
+  if (province && province.length > 100) return { error: "province_too_long", data: null };
 
   return {
     error: "",
     data: {
       customer_name: customerName,
       customer_type: customerType,
-      phone: getOptionalString(formData, "phone"),
+      phone,
       email,
-      tax_number: getOptionalString(formData, "tax_number"),
+      tax_number: taxNumber,
       address: getOptionalString(formData, "address"),
-      city: getOptionalString(formData, "city"),
-      province: getOptionalString(formData, "province"),
+      city,
+      province,
       payment_term_days: paymentTermDays,
       credit_limit: creditLimit,
     },
@@ -120,7 +115,7 @@ export async function createCustomerAction(
 
   if (!result.data) {
     redirect(
-      `/customers/new?error=${encodeURIComponent(result.error)}`
+      `/customers/new?error=${result.error}`
     );
   }
 
@@ -132,9 +127,7 @@ export async function createCustomerAction(
 
   if (error || !data) {
     redirect(
-      `/customers/new?error=${encodeURIComponent(
-        "Gagal menyimpan data pelanggan. Silakan periksa kembali data Anda."
-      )}`
+      `/customers/new?error=${'create_failed'}`
     );
   }
 
@@ -183,9 +176,7 @@ export async function updateCustomerAction(
 
   if (error || !data) {
     redirect(
-      `/customers/${id}/edit?error=${encodeURIComponent(
-        "Gagal memperbarui data pelanggan."
-      )}`
+      `/customers/${id}/edit?error=${'update_failed'}`
     );
   }
 

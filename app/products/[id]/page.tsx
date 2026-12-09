@@ -71,7 +71,7 @@ export default async function ProductDetailPage({
       <div className="min-h-screen bg-slate-50 md:flex md:h-screen md:overflow-hidden">
         <ErpSidebar activePath="/products" />
 
-        <main className="min-w-0 flex-1 p-4 md:p-6">
+        <main className="min-w-0 flex-1 p-4 md:p-6 hexa-master-data-theme">
           <div className="rounded-xl border border-red-200 bg-white p-6">
             <h1 className="text-lg font-semibold text-red-700">
               Akses Ditolak
@@ -81,7 +81,7 @@ export default async function ProductDetailPage({
               Anda tidak memiliki izin untuk melihat detail produk.
             </p>
 
-            <ProductBackButton href="/products" label="Kembali ke Produk" />
+            <ProductBackButton href="/products" label="Kembali ke Produk" variant="purchase" />
           </div>
         </main>
       </div>
@@ -117,7 +117,7 @@ export default async function ProductDetailPage({
       <div className="min-h-screen bg-slate-50 md:flex md:h-screen md:overflow-hidden">
         <ErpSidebar activePath="/products" />
 
-        <main className="min-w-0 flex-1 p-4 md:p-6">
+        <main className="min-w-0 flex-1 p-4 md:p-6 hexa-master-data-theme">
           <div className="rounded-xl border border-red-200 bg-white p-6">
             <h1 className="text-lg font-semibold text-red-700">
               Gagal Memuat Produk
@@ -127,7 +127,7 @@ export default async function ProductDetailPage({
               Terjadi kesalahan saat mengambil data produk.
             </p>
 
-            <ProductBackButton href="/products" label="Kembali ke Produk" />
+            <ProductBackButton href="/products" label="Kembali ke Produk" variant="purchase" />
           </div>
         </main>
       </div>
@@ -248,12 +248,12 @@ export default async function ProductDetailPage({
     <div className="min-h-screen bg-slate-50 md:flex md:h-screen md:min-h-0 md:overflow-hidden">
       <ErpSidebar activePath="/products" />
 
-      <main className="min-w-0 flex-1 overflow-y-auto p-4 md:p-6">
+      <main className="min-w-0 flex-1 overflow-y-auto p-4 md:p-6 hexa-master-data-theme">
         <div className="mx-auto max-w-5xl space-y-6">
           <header className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
             <div>
               <div className="flex items-center gap-2">
-                <ProductBackButton href="/products" label="Kembali ke Master Product" />
+                <ProductBackButton href="/products" label="Kembali ke Master Product" variant="purchase" />
                 <h1 className="text-2xl font-bold text-slate-800">
                 Detail Produk
                 </h1>
@@ -370,7 +370,7 @@ export default async function ProductDetailPage({
                 <h2 className="text-lg font-semibold text-slate-800">Varian, SKU, Spesifikasi & Garansi</h2>
                 <p className="mt-1 text-sm text-slate-500">Seluruh SKU dan spesifikasi yang melekat pada produk ini.</p>
               </div>
-              {product.is_active ? <Link href={`/products/${product.id}/variants`} className="hexa-master-product-primary-action rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium hover:bg-blue-700" style={{ color: "#FFFFFF", WebkitTextFillColor: "#FFFFFF" }}>Lihat & Kelola Varian</Link> : <span className="text-sm font-medium text-slate-500">Aktifkan Product dari daftar Master Product untuk mengakses SKU.</span>}
+
             </div>
             {productVariants && productVariants.length > 0 ? (
               <div className="mt-3 space-y-2">
@@ -380,13 +380,19 @@ export default async function ProductDetailPage({
                     <div key={variant.id} className="py-1">
                       <div className="mb-1 flex items-center justify-end gap-2">
                         <StatusSwitch isActive={variant.is_active} label={`SKU ${variant.variant_sku}`} />
-                        {product.is_active ? <Link href={`/products/${product.id}/variants/${variant.id}`} className="text-sm text-blue-600 hover:underline">Detail SKU</Link> : <span className="text-sm text-slate-400">SKU terkunci</span>}
+                        {product.is_active ? <Link href={`/products/${product.id}/variants/${variant.id}`} className="hexa-master-product-primary-action inline-flex items-center justify-center rounded-lg border border-[#071D36] bg-[#071D36] px-3 py-1.5 text-xs font-semibold">Detail SKU</Link> : <span className="text-sm text-slate-400">SKU terkunci</span>}
                       </div>
                       <div className="flex flex-wrap items-center gap-1.5">
-                        {(["RAM", "ROM", "COLOR"] as const).map((code) => (
+                        {(["NETWORK", "RAM", "ROM", "COLOR"] as const).map((code) => (
                           <span key={code} className="inline-flex items-center gap-1 rounded-full border border-[#071D36] bg-[#071D36] px-2.5 py-1 text-xs text-white" style={{ color: "#FFFFFF", WebkitTextFillColor: "#FFFFFF" }}>
-                            <span className="font-medium" style={{ color: "#FFFFFF", WebkitTextFillColor: "#FFFFFF" }}>{code === "COLOR" ? "Warna" : code}</span>
-                            <span className="font-semibold" style={{ color: "#FFFFFF", WebkitTextFillColor: "#FFFFFF" }}>{specs[code] || "-"}</span>
+                            {code === "COLOR" || code === "NETWORK" ? (
+                              <span className="font-semibold" style={{ color: "#FFFFFF", WebkitTextFillColor: "#FFFFFF" }}>{specs[code] || "-"}</span>
+                            ) : (
+                              <>
+                                <span className="font-medium" style={{ color: "#FFFFFF", WebkitTextFillColor: "#FFFFFF" }}>{code}</span>
+                                <span className="font-semibold" style={{ color: "#FFFFFF", WebkitTextFillColor: "#FFFFFF" }}>{specs[code] || "-"}</span>
+                              </>
+                            )}
                           </span>
                         ))}
                       </div>

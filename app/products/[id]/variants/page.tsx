@@ -104,35 +104,35 @@ export default async function ProductVariantsPage({ params }: Props) {
             {canCreate.data === true && (
               <Link
                 href={`/products/${id}/variants/new`}
-                className="group inline-flex items-center gap-1 text-sm font-bold text-[#17365D] transition-colors duration-150 hover:text-blue-700 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-4"
+                className="inline-flex items-center justify-center rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-700"
               >
                 + Buat Varian
               </Link>
             )}
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-3">
-            <div className="rounded-xl border border-slate-200 bg-white p-5">
-              <p className="text-sm text-slate-500">Total Varian</p>
-              <p className="mt-2 text-2xl font-bold text-slate-800">
+          <section id="product-stat-cards" className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+            <div className="hexa-master-product-stat-card rounded-xl border p-5 shadow-sm">
+              <p className="text-sm font-medium">Total Varian</p>
+              <p className="mt-2 text-2xl font-bold">
                 {totalVariants}
               </p>
             </div>
 
-            <div className="rounded-xl border border-slate-200 bg-white p-5">
-              <p className="text-sm text-slate-500">Varian Aktif</p>
-              <p className="mt-2 text-2xl font-bold text-green-700">
+            <div className="hexa-master-product-stat-card rounded-xl border p-5 shadow-sm">
+              <p className="text-sm font-medium">Varian Aktif</p>
+              <p className="mt-2 text-2xl font-bold">
                 {activeVariants}
               </p>
             </div>
 
-            <div className="rounded-xl border border-slate-200 bg-white p-5">
-              <p className="text-sm text-slate-500">Varian Nonaktif</p>
-              <p className="mt-2 text-2xl font-bold text-slate-600">
+            <div className="hexa-master-product-stat-card rounded-xl border p-5 shadow-sm">
+              <p className="text-sm font-medium">Varian Nonaktif</p>
+              <p className="mt-2 text-2xl font-bold">
                 {totalVariants - activeVariants}
               </p>
             </div>
-          </div>
+          </section>
 
           <section className="overflow-hidden rounded-xl border border-slate-200 bg-white">
             <div className="border-b border-slate-200 p-5">

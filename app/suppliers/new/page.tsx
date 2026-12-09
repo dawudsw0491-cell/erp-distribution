@@ -50,11 +50,11 @@ async function NewSupplierContent() {
     <div className="min-h-screen bg-slate-100 md:flex">
       <ErpSidebar activePath="/suppliers" />
 
-      <main className="min-w-0 flex-1 p-4 md:p-8">
+      <main className="supplier-workspace min-w-0 flex-1 p-4 md:p-8">
         <div className="mx-auto max-w-5xl">
           <header className="mb-6">
             <div className="flex items-center gap-2">
-              <ProductBackButton href="/suppliers" label="Kembali ke daftar supplier" />
+              <ProductBackButton href="/suppliers" label="Kembali ke daftar supplier" variant="purchase" />
               <h1 className="hexa-page-title text-2xl font-bold text-slate-900">
                 Tambah Supplier
               </h1>
@@ -64,7 +64,7 @@ async function NewSupplierContent() {
             </p>
           </header>
 
-          <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm md:p-8">
+          <div className="supplier-form-shell rounded-xl border p-5 md:p-8">
             <SupplierForm />
           </div>
         </div>

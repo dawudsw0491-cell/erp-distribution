@@ -58,6 +58,7 @@ type Props = {
   suppliers: Supplier[];
   warehouses: Warehouse[];
   variants: ProductVariant[];
+  supplierProductIds: Record<string, { hasMappings: boolean; productIds: string[] }>;
 };
 
 function createEmptyItem(productVariantId: string): PurchaseItem {
@@ -87,10 +88,14 @@ export default function PurchaseOrderForm({
   suppliers,
   warehouses,
   variants,
+  supplierProductIds,
 }: Props) {
-  const [supplierId, setSupplierId] = useState(
-    suppliers[0]?.id ?? ""
-  );
+  const initialSupplierId = suppliers[0]?.id ?? "";
+  const initialMapping = supplierProductIds[initialSupplierId];
+  const initialVariants = initialMapping?.hasMappings
+    ? variants.filter((variant) => initialMapping.productIds.includes(variant.product_id))
+    : variants;
+  const [supplierId, setSupplierId] = useState(initialSupplierId);
 
   const [orderDate, setOrderDate] = useState(() => {
     const today = new Date();
@@ -102,7 +107,7 @@ export default function PurchaseOrderForm({
   });
 
   const [items, setItems] = useState<PurchaseItem[]>([
-    createEmptyItem(variants[0]?.id ?? ""),
+    createEmptyItem(initialVariants[0]?.id ?? ""),
   ]);
 
   const selectedSupplier = suppliers.find(
@@ -110,6 +115,10 @@ export default function PurchaseOrderForm({
   );
 
   const currency = selectedSupplier?.currency_code || "IDR";
+  const supplierMapping = supplierProductIds[supplierId];
+  const availableVariants = supplierMapping?.hasMappings
+    ? variants.filter((variant) => supplierMapping.productIds.includes(variant.product_id))
+    : variants;
 
   const totals = useMemo(() => {
     const subtotal = items.reduce((sum, item) => {
@@ -157,7 +166,7 @@ export default function PurchaseOrderForm({
   function addItem() {
     setItems((current) => [
       ...current,
-      createEmptyItem(variants[0]?.id ?? ""),
+      createEmptyItem(availableVariants[0]?.id ?? ""),
     ]);
   }
 
@@ -175,7 +184,7 @@ export default function PurchaseOrderForm({
 
     return (
       !item.product_variant_id ||
-      !variants.some((variant) => variant.id === item.product_variant_id) ||
+      !availableVariants.some((variant) => variant.id === item.product_variant_id) ||
       !Number.isFinite(quantity) ||
       quantity <= 0 ||
       !Number.isFinite(unitCost) ||
@@ -211,9 +220,20 @@ export default function PurchaseOrderForm({
               id="supplier_id"
               name="supplier_id"
               value={supplierId}
-              onChange={(event) =>
-                setSupplierId(event.target.value)
-              }
+              onChange={(event) => {
+                const nextSupplierId = event.target.value;
+                setSupplierId(nextSupplierId);
+                const nextMapping = supplierProductIds[nextSupplierId];
+                const nextAvailable = nextMapping?.hasMappings
+                  ? variants.filter((variant) => nextMapping.productIds.includes(variant.product_id))
+                  : variants;
+                setItems((current) => current.map((item) => ({
+                  ...item,
+                  product_variant_id: nextAvailable.some((variant) => variant.id === item.product_variant_id)
+                    ? item.product_variant_id
+                    : nextAvailable[0]?.id ?? "",
+                })));
+              }}
               required
               className="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm"
             >
@@ -338,7 +358,7 @@ export default function PurchaseOrderForm({
 
         <div className="mt-5 space-y-5">
           {items.map((item, index) => {
-            const selectedProduct = variants.find(
+            const selectedProduct = availableVariants.find(
               (product) => product.id === item.product_variant_id
             );
 
@@ -394,7 +414,7 @@ export default function PurchaseOrderForm({
                       required
                       className="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm"
                     >
-                      {variants.map((product) => (
+                      {availableVariants.map((product) => (
                         <option
                           key={product.id}
                           value={product.id}
@@ -403,6 +423,12 @@ export default function PurchaseOrderForm({
                         </option>
                       ))}
                     </select>
+
+                    {availableVariants.length === 0 && supplierMapping?.hasMappings && (
+                      <p className="mt-1 text-sm font-medium text-amber-700">
+                        Supplier belum memiliki produk aktif yang terhubung. Tambahkan relasi produk pada detail supplier sebelum membuat Purchase Order.
+                      </p>
+                    )}
 
                     {selectedProduct && (
                       <p className="mt-1 text-xs text-slate-500">

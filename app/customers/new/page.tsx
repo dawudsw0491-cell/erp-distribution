@@ -33,7 +33,7 @@ async function NewCustomerContent({
       <div className="flex min-h-screen flex-col bg-gray-50 md:flex-row">
         <ErpSidebar activePath="/customers" />
 
-        <main className="min-w-0 flex-1 p-6">
+        <main className="min-w-0 flex-1 p-6 hexa-master-data-theme">
           <div className="mx-auto max-w-4xl rounded-xl border border-red-200 bg-white p-6">
             <h1 className="text-xl font-bold text-red-700">
               Akses Ditolak
@@ -58,6 +58,13 @@ async function NewCustomerContent({
 
   const errorMessages: Record<string, string> = {
     unauthorized: "Anda tidak memiliki hak akses.",
+    forbidden: "Anda tidak memiliki izin untuk menambahkan pelanggan.",
+    customer_name_too_long: "Nama pelanggan maksimal 200 karakter.",
+    phone_too_long: "Nomor telepon maksimal 30 karakter.",
+    email_too_long: "Email maksimal 150 karakter.",
+    tax_number_too_long: "NPWP maksimal 50 karakter.",
+    city_too_long: "Kota/Kabupaten maksimal 100 karakter.",
+    province_too_long: "Provinsi maksimal 100 karakter.",
     invalid_customer_name: "Nama pelanggan wajib diisi.",
     invalid_customer_type: "Jenis pelanggan tidak valid.",
     invalid_email: "Format email tidak valid.",
@@ -74,11 +81,11 @@ async function NewCustomerContent({
     <div className="flex min-h-screen flex-col bg-gray-50 md:flex-row">
       <ErpSidebar activePath="/customers" />
 
-      <main className="min-w-0 flex-1">
+      <main className="min-w-0 flex-1 hexa-master-data-theme">
         <div className="mx-auto max-w-5xl p-6 lg:p-8">
           <div className="mb-6">
             <div className="flex items-center gap-2">
-              <ProductBackButton href="/customers" label="Kembali ke daftar pelanggan" />
+              <ProductBackButton href="/customers" label="Kembali ke daftar pelanggan" variant="purchase" />
               <h1 className="hexa-page-title text-2xl font-bold text-gray-900">
                 Tambah Pelanggan
               </h1>
@@ -111,7 +118,7 @@ export default function NewCustomerPage({
   return (
     <Suspense
       fallback={
-        <main className="flex min-h-screen items-center justify-center bg-gray-50">
+        <main className="flex min-h-screen items-center justify-center bg-gray-50 hexa-master-data-theme">
           <p className="text-sm text-gray-500">
             Memuat halaman tambah pelanggan...
           </p>

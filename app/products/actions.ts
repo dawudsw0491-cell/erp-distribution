@@ -357,6 +357,17 @@ export async function createProduct(formData: FormData) {
     redirect("/products/new?error=invalid_barcode");
   }
 
+  if (barcode) {
+    const { data: variantBarcode, error: variantBarcodeError } = await auth.supabase
+      .from("product_variants")
+      .select("id")
+      .eq("barcode", barcode)
+      .limit(1)
+      .maybeSingle();
+    if (variantBarcodeError) redirect("/products/new?error=save_failed");
+    if (variantBarcode) redirect("/products/new?error=duplicate_barcode");
+  }
+
   if (!["goods", "service"].includes(productType)) {
     redirect("/products/new?error=invalid_type");
   }
@@ -482,7 +493,7 @@ export async function createProduct(formData: FormData) {
     if (variant.barcode) variantBarcodes.add(variant.barcode);
     if ([variant.ram, variant.rom, variant.color, variant.warranty].some((value) => value.length > 100)) redirect("/products/new?error=invalid_variants");
   }
-  const productPayload = { barcode, product_name: productName, category_id: categoryId, product_subcategory_id: null, product_condition: productCondition, brand_id: brandId, model_id: productType === "goods" ? modelId : null, product_type: productType, tracking_type: trackingType, unit, description, minimum_stock: minimumStock };
+  const productPayload = { barcode, product_name: productName, category_id: categoryId, product_condition: productCondition, brand_id: brandId, model_id: productType === "goods" ? modelId : null, product_type: productType, tracking_type: trackingType, unit, description, minimum_stock: minimumStock };
   const { data, error } = await auth.supabase.rpc("create_product_with_variants", { p_product: productPayload, p_variants: variants });
   if (error || !data?.product_id) {
     console.error("Create product with variants failed:", error);
@@ -524,7 +535,7 @@ export async function updateProduct(formData: FormData) {
 
   const { data: existingProduct, error: lookupError } = await auth.supabase
     .from("products")
-    .select("id, model_id")
+    .select("id, model_id, product_type")
     .eq("id", productId)
     .maybeSingle();
 
@@ -533,6 +544,18 @@ export async function updateProduct(formData: FormData) {
   }
 
   const editPath = `/products/${productId}/edit`;
+
+  // Barang yang sudah memiliki SKU varian tidak boleh diubah menjadi jasa.
+  // Konversi akan memutus relasi SKU dengan persediaan dan histori transaksi.
+  if (existingProduct.product_type === "goods" && String(formData.get("product_type") ?? "").trim().toLowerCase() === "service") {
+    const { count, error: variantCountError } = await auth.supabase
+      .from("product_variants")
+      .select("id", { count: "exact", head: true })
+      .eq("product_id", productId);
+    if (variantCountError || (count ?? 0) > 0) {
+      redirect(`${editPath}?error=goods_has_variants`);
+    }
+  }
 
   const productName = normalizeProductName(
     formData.get("product_name")
@@ -575,6 +598,17 @@ export async function updateProduct(formData: FormData) {
 
   if (barcode !== null && barcode.length > 255) {
     redirect(`${editPath}?error=invalid_barcode`);
+  }
+
+  if (barcode) {
+    const { data: variantBarcode, error: variantBarcodeError } = await auth.supabase
+      .from("product_variants")
+      .select("id")
+      .eq("barcode", barcode)
+      .limit(1)
+      .maybeSingle();
+    if (variantBarcodeError) redirect(`${editPath}?error=save_failed`);
+    if (variantBarcode) redirect(`${editPath}?error=duplicate`);
   }
 
   if (productType !== "goods" && productType !== "service") {
@@ -668,7 +702,6 @@ export async function updateProduct(formData: FormData) {
       barcode,
       product_name: productName,
       category_id: categoryId,
-      product_subcategory_id: null,
       product_condition: productCondition,
       brand_id: brandId,
       model_id: productType === "goods" ? modelId : null,
@@ -796,7 +829,7 @@ export async function toggleProductStatus(formData: FormData) {
    PRODUCT VARIANT SPECIFICATIONS
 ========================================================= */
 
-const VARIANT_SPECIFICATION_CODES = ["RAM", "ROM", "COLOR", "WARRANTY"] as const;
+const VARIANT_SPECIFICATION_CODES = ["NETWORK", "RAM", "ROM", "COLOR", "WARRANTY"] as const;
 
 async function saveVariantSpecifications(
   supabase: Awaited<ReturnType<typeof getAuthorizationContext>>["supabase"],
@@ -807,7 +840,7 @@ async function saveVariantSpecifications(
   const specifications = Object.fromEntries(
     VARIANT_SPECIFICATION_CODES.map((code) => [
       code,
-      String(formData.get(`spec_${code}`) ?? ""),
+      String(formData.get(code === "NETWORK" ? "network" : `spec_${code}`) ?? ""),
     ])
   );
 
@@ -836,6 +869,7 @@ export async function createProductVariant(formData: FormData) {
   const network = String(formData.get("network") ?? "").trim().toUpperCase();
   const barcode = String(formData.get("barcode") ?? "").trim() || null;
   const specifications = {
+    NETWORK: network,
     RAM: String(formData.get("spec_RAM") ?? "").trim(),
     ROM: String(formData.get("spec_ROM") ?? "").trim(),
     COLOR: String(formData.get("spec_COLOR") ?? "").trim(),
@@ -939,6 +973,9 @@ export async function updateProductVariant(formData: FormData) {
     .eq("id", variantId).eq("product_id", productId);
   if (updateError) {
     console.error("Update product variant failed:", updateError);
+    if (updateError.code === "23505") {
+      redirect(`${editPath}?error=duplicate_barcode`);
+    }
     redirect(`${editPath}?error=save_failed`);
   }
 

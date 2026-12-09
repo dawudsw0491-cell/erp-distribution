@@ -164,9 +164,11 @@ function BrandSelector({
             type="button"
             disabled={isSaving || !manualName.trim()}
             onClick={handleCreate}
-            className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700 disabled:opacity-50"
+            className="hexa-master-product-primary-action rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700 disabled:opacity-100"
           >
-            {isSaving ? "Menyimpan..." : "Simpan Brand"}
+            <span style={{ color: "#FFFFFF", WebkitTextFillColor: "#FFFFFF", opacity: 1 }}>
+              {isSaving ? "Menyimpan..." : "Simpan Brand"}
+            </span>
           </button>
         </div>
       )}
@@ -201,7 +203,7 @@ function ProductModelSelector({
 
   async function handleCreate() {
     if (!brandId || !modelCode.trim() || !modelName.trim() || isSaving) {
-      setError("Pilih Brand, lalu isi kode dan nama Product Model.");
+      setError("Pilih Brand, isi Kode Model, dan isi Nama Product Model sebelum menyimpan.");
       return;
     }
 
@@ -270,7 +272,7 @@ function ProductModelSelector({
       </select>
 
       {isManual && (
-        <div className="mt-3 space-y-2 rounded-lg border border-slate-200 bg-slate-50 p-3">
+        <div className="mt-3 space-y-2">
           <input
             value={modelCode}
             maxLength={50}
@@ -293,11 +295,13 @@ function ProductModelSelector({
           />
           <button
             type="button"
-            disabled={isSaving || !brandId || !modelCode.trim() || !modelName.trim()}
+            disabled={isSaving}
             onClick={handleCreate}
-            className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700 disabled:opacity-50"
+            className="hexa-master-product-primary-action rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700 disabled:opacity-100"
           >
-            {isSaving ? "Menyimpan..." : "Simpan Product Model"}
+            <span style={{ color: "#FFFFFF", WebkitTextFillColor: "#FFFFFF", opacity: 1 }}>
+              {isSaving ? "Menyimpan..." : "Simpan Product Model"}
+            </span>
           </button>
         </div>
       )}
@@ -595,7 +599,7 @@ export default function ProductForm({
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-2">
             <div><h2 className="font-semibold text-slate-800">Varian, SKU, Spesifikasi & Garansi</h2>
             <p className="mt-1 text-xs text-slate-500">Semua varian dibuat bersama produk. SKU varian dibuat otomatis setelah penyimpanan.</p></div>
-            <button type="button" onClick={() => setVariants((current) => [...current, { network: "", barcode: "", ram: "", rom: "", color: "", warranty: "" }])} className="rounded-lg border border-blue-200 px-3 py-2 text-sm font-medium text-blue-700 hover:bg-blue-50">+ Tambah Varian</button>
+            <button type="button" onClick={() => setVariants((current) => [...current, { network: "", barcode: "", ram: "", rom: "", color: "", warranty: "" }])} className="inline-flex items-center justify-center rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-800 shadow-sm transition hover:bg-slate-50">+ Tambah Varian</button>
           </div>
           <div className="space-y-4">
             {variants.map((variant, index) => (

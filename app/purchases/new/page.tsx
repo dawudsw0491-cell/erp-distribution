@@ -32,7 +32,7 @@ async function PurchaseOrderPageContent() {
     redirect("/purchases?error=permission_denied");
   }
 
-  const [supplierResult, warehouseResult, productResult, variantResult] =
+  const [supplierResult, warehouseResult, productResult, variantResult, supplierProductResult] =
     await Promise.all([
       supabase
         .from("suppliers")
@@ -59,13 +59,18 @@ async function PurchaseOrderPageContent() {
         .select("id, product_id, variant_sku, variant_name")
         .eq("is_active", true)
         .order("variant_sku"),
+
+      supabase
+        .from("product_suppliers")
+        .select("supplier_id, product_id, is_active"),
     ]);
 
   const loadError =
     supplierResult.error ||
     warehouseResult.error ||
     productResult.error ||
-    variantResult.error;
+    variantResult.error ||
+    supplierProductResult.error;
 
   if (loadError) {
     console.error("Purchase Order master data error:", loadError);
@@ -76,6 +81,11 @@ async function PurchaseOrderPageContent() {
   const productMap = new Map(
     (productResult.data ?? []).map((product) => [product.id, product])
   );
+  const supplierProductIds = (supplierProductResult.data ?? []).reduce<Record<string, { hasMappings: boolean; productIds: string[] }>>((acc, relation) => {
+    const entry = acc[relation.supplier_id] ??= { hasMappings: true, productIds: [] };
+    if (relation.is_active) entry.productIds.push(relation.product_id);
+    return acc;
+  }, {});
   const variants = (variantResult.data ?? []).flatMap((variant) => {
     const product = productMap.get(variant.product_id);
     if (!product) return [];
@@ -93,7 +103,7 @@ async function PurchaseOrderPageContent() {
     <div className="mx-auto max-w-6xl space-y-6">
       <div>
         <div className="hexa-submodule-title-row">
-          <ProductBackButton href="/purchases" label="Kembali ke Purchase Order" />
+          <ProductBackButton href="/purchases" label="Kembali ke Purchase Order" variant="purchase" />
           <h1 className="hexa-primary-title hexa-page-title text-2xl font-bold text-slate-900">
             Buat Purchase Order
           </h1>
@@ -130,6 +140,7 @@ async function PurchaseOrderPageContent() {
           suppliers={suppliers}
           warehouses={warehouses}
           variants={variants}
+          supplierProductIds={supplierProductIds}
         />
       )}
     </div>
@@ -141,7 +152,7 @@ function PurchaseOrderLoading() {
     <div className="mx-auto max-w-6xl space-y-6" role="status" aria-live="polite">
       <header className="space-y-2">
         <div className="hexa-submodule-title-row">
-          <ProductBackButton href="/purchases" label="Kembali ke Purchase Order" />
+          <ProductBackButton href="/purchases" label="Kembali ke Purchase Order" variant="purchase" />
           <h1 className="hexa-primary-title hexa-page-title text-2xl font-bold text-slate-900">Buat Purchase Order</h1>
         </div>
         <p className="text-sm text-slate-600">Masukkan informasi supplier dan daftar produk yang akan dibeli.</p>
@@ -168,7 +179,7 @@ export default function NewPurchasePage() {
     <div className="flex min-h-screen flex-col md:flex-row">
       <ErpSidebar activePath="/purchases" />
 
-      <main className="min-w-0 flex-1 bg-slate-100 p-5 md:p-8">
+      <main className="hexa-purchases-theme min-w-0 flex-1 bg-slate-100 p-5 md:p-8">
         <Suspense fallback={<PurchaseOrderLoading />}>
           <PurchaseOrderPageContent />
         </Suspense>

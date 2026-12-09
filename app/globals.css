@@ -443,15 +443,7 @@ body:not(:has(.login-ambient)) .erp-sidebar nav a,
 body:not(:has(.login-ambient)) .erp-sidebar nav button {
   box-shadow: none !important;
 }
-body:not(:has(.login-ambient)) .erp-sidebar nav a:hover,
-body:not(:has(.login-ambient)) .erp-sidebar nav button:hover {
-  color: #394fc1 !important;
-  background-color: #f1f5ff !important;
-}
-body:not(:has(.login-ambient)) .erp-sidebar nav a[aria-current="page"] {
-  color: #354ac0 !important;
-  background: #eaf0ff !important;
-}
+
 body:not(:has(.login-ambient)) .erp-sidebar nav a .erp-nav-icon,
 body:not(:has(.login-ambient)) .erp-sidebar nav button .erp-nav-icon {
   color: #2563eb;
@@ -542,9 +534,11 @@ body:not(:has(.login-ambient)) main section:has(> div > table) thead th {
   color: #475569;
   border-bottom: 1px solid #d1d5db !important;
 }
+body:not(:has(.login-ambient)) main section:has(> div > table) tbody th,
 body:not(:has(.login-ambient)) main section:has(> div > table) tbody td {
   border-bottom: 1px solid #e5e7eb !important;
 }
+body:not(:has(.login-ambient)) main section:has(> div > table) tbody tr:last-child th,
 body:not(:has(.login-ambient)) main section:has(> div > table) tbody tr:last-child td {
   border-bottom: 0 !important;
 }
@@ -665,7 +659,7 @@ body:not(:has(.login-ambient)) main h1.hexa-page-title + p,
 body:not(:has(.login-ambient)) main h1.hexa-page-title + div > p:first-child,
 body:not(:has(.login-ambient)) main h1.hexa-page-title ~ p:first-of-type {
   color: #475569 !important;
-  font-weight: 500 !important;
+  font-weight: 600 !important;
   font-size: .875rem;
   line-height: 1.55;
 }
@@ -1037,18 +1031,18 @@ body:not(:has(.login-ambient)) .erp-sidebar > div,
 body:not(:has(.login-ambient)) .erp-sidebar nav > div > div > div {
   border-color: transparent !important;
 }
-body:not(:has(.login-ambient)) main [class~="border-t"],
-body:not(:has(.login-ambient)) main [class~="border-b"] {
+body:not(:has(.login-ambient)) main [class~="border-t"]:not(#purchase-payment-summary-table tr),
+body:not(:has(.login-ambient)) main [class~="border-b"]:not(#purchase-payment-summary-table tr) {
   border-color: transparent !important;
 }
-body:not(:has(.login-ambient)) main [class~="border-slate-200"],
-body:not(:has(.login-ambient)) main [class~="border-slate-100"] {
+body:not(:has(.login-ambient)) main [class~="border-slate-200"]:not(#purchase-payment-summary-table tr),
+body:not(:has(.login-ambient)) main [class~="border-slate-100"]:not(#purchase-payment-summary-table tr) {
   border-color: transparent !important;
 }
-body:not(:has(.login-ambient)) main table tbody td {
+body:not(:has(.login-ambient)) main table tbody td:not(#purchase-payment-summary-table td) {
   border-bottom-color: transparent !important;
 }
-body:not(:has(.login-ambient)) main table tbody tr {
+body:not(:has(.login-ambient)) main table tbody tr:not(#purchase-payment-summary-table tr) {
   border-color: transparent !important;
 }
 body:not(:has(.login-ambient)) .erp-sidebar nav a,
@@ -1243,7 +1237,7 @@ body:not(:has(.login-ambient)) .erp-sidebar nav > p {
 .hexa-dashboard-header p {
   color: #D6EAF5 !important;
   opacity: 1 !important;
-  font-weight: 500 !important;
+  font-weight: 600 !important;
 }
 .hexa-dashboard-header .hexa-dashboard-title {
   color: #FFFFFF !important;
@@ -1710,17 +1704,16 @@ body:not(:has(.login-ambient)) main section.hexa-operational-summary::before {
 body:not(:has(.login-ambient)) main section.hexa-operational-summary::after {
   z-index: -1 !important;
 }
-body:not(:has(.login-ambient)) .hexa-dashboard-header .hexa-toolbar-account + div p {
-  color: #071D36 !important;
+body:not(:has(.login-ambient)) .hexa-dashboard-header .hexa-toolbar-account + div .hexa-account-panel-header p {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
   opacity: 1 !important;
   text-shadow: none !important;
 }
-body:not(:has(.login-ambient)) .hexa-dashboard-header .hexa-toolbar-account + div p:first-child {
-  color: #071D36 !important;
+body:not(:has(.login-ambient)) .hexa-dashboard-header .hexa-toolbar-account + div .hexa-account-panel-header p:first-child {
   font-weight: 800 !important;
 }
-body:not(:has(.login-ambient)) .hexa-dashboard-header .hexa-toolbar-account + div p:nth-child(2) {
-  color: #36536D !important;
+body:not(:has(.login-ambient)) .hexa-dashboard-header .hexa-toolbar-account + div .hexa-account-panel-header p:nth-child(2) {
   font-weight: 600 !important;
 }
 
@@ -1956,7 +1949,7 @@ body:not(:has(.login-ambient)) main h1[class] {
 /* Dashboard: solid, high-contrast card system; no decorative cover layers. */
 body:not(:has(.login-ambient)) .hexa-dashboard-page,
 body:not(:has(.login-ambient)) .hexa-dashboard-content {
-  background: #F1F5F9 !important;
+  background: #FFFFFF !important;
 }
 body:not(:has(.login-ambient)) .hexa-dashboard-content .hexa-kpi-card {
   background: #FFFFFF !important;
@@ -2256,7 +2249,7 @@ body:not(:has(.login-ambient)) .hexa-dashboard-header .hexa-notification-detail-
 
 /* Dashboard final surface system: one solid card color, no decorative cover/crop layers. */
 body:not(:has(.login-ambient)) .hexa-dashboard-content {
-  background: #F1F5F9 !important;
+  background: #FFFFFF !important;
 }
 body:not(:has(.login-ambient)) .hexa-dashboard-content .hexa-kpi-card,
 body:not(:has(.login-ambient)) .hexa-dashboard-content .hexa-dashboard-panel,
@@ -2396,12 +2389,12 @@ body:not(:has(.login-ambient)) .hexa-dashboard-content > section + section {
 }
 body:not(:has(.login-ambient)) .hexa-dashboard-content :is(.hexa-kpi-card,.hexa-dashboard-panel,.hexa-dashboard-chart,.hexa-dashboard-inventory,.hexa-dashboard-list,.hexa-dashboard-rotation) {
   overflow: visible !important;
-  border-radius: 10px !important;
+  border-radius: 12px !important;
   background: #FFFFFF !important;
   background-color: #FFFFFF !important;
   background-image: none !important;
-  border: 1px solid #C7D5E2 !important;
-  box-shadow: 0 1px 4px rgba(16,42,67,.06) !important;
+  border: 1px solid #C5D8E8 !important;
+  box-shadow: 0 3px 12px rgba(16,42,67,.075), inset 0 1px 0 rgba(255,255,255,.95) !important;
 }
 body:not(:has(.login-ambient)) .hexa-dashboard-content .hexa-dashboard-list .divide-y > div {
   background: transparent !important;
@@ -2757,12 +2750,29 @@ body:not(:has(.login-ambient)) main :is(button,a).hexa-solid-action svg {
   stroke: #FFFFFF !important;
 }
 .hexa-activity-dialog-header,
-.hexa-activity-dialog-header :is(p,h2,button,svg) {
+.hexa-notification-panel-header {
+  background: linear-gradient(135deg, rgba(76, 145, 190, .94) 0%, rgba(43, 105, 151, .92) 52%, rgba(20, 67, 108, .96) 100%) !important;
+  background-color: rgba(43, 105, 151, .92) !important;
+  border-bottom: 1px solid rgba(190, 224, 247, .42) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(135%) !important;
+  backdrop-filter: blur(14px) saturate(135%) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.26), 0 5px 14px rgba(8,35,61,.16) !important;
+}
+.hexa-activity-dialog-header :is(p,h2,button,svg),
+.hexa-notification-panel-header :is(p,span,button,svg) {
   color: #FFFFFF !important;
   -webkit-text-fill-color: #FFFFFF !important;
 }
-.hexa-notification-panel-header,
-.hexa-notification-panel-header :is(p,span,button,svg) {
+.hexa-account-panel-header {
+  border-radius: 11px 11px 0 0 !important;
+  background: linear-gradient(135deg, rgba(76, 145, 190, .94) 0%, rgba(43, 105, 151, .92) 52%, rgba(20, 67, 108, .96) 100%) !important;
+  background-color: rgba(43, 105, 151, .92) !important;
+  border-bottom: 1px solid rgba(190, 224, 247, .42) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(135%) !important;
+  backdrop-filter: blur(14px) saturate(135%) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.26) !important;
+}
+.hexa-account-panel-header p {
   color: #FFFFFF !important;
   -webkit-text-fill-color: #FFFFFF !important;
 }
@@ -3258,14 +3268,31 @@ body:not(:has(.login-ambient)) main :is(button,a).hexa-solid-action svg {
 }
 
 
-/* MASTER DATA > MASTER PRODUCT — explicit component-level visual contract */
+/* MASTER DATA > MASTER PRODUCT — primary action: navy card, plain solid-white label. */
 body:not(:has(.login-ambient)) .hexa-master-product-primary-action,
 body:not(:has(.login-ambient)) .hexa-master-product-primary-action *,
 body:not(:has(.login-ambient)) .hexa-master-product-primary-action:visited,
 body:not(:has(.login-ambient)) .hexa-master-product-primary-action:hover,
-body:not(:has(.login-ambient)) .hexa-master-product-primary-action:focus {
+body:not(:has(.login-ambient)) .hexa-master-product-primary-action:focus,
+body:not(:has(.login-ambient)) .hexa-master-product-primary-action:active,
+body:not(:has(.login-ambient)) .hexa-master-product-primary-action:disabled,
+body:not(:has(.login-ambient)) .hexa-master-product-primary-action:disabled * {
   color: #FFFFFF !important;
   -webkit-text-fill-color: #FFFFFF !important;
+  -webkit-text-stroke: 0 !important;
+  text-shadow: none !important;
+  filter: none !important;
+  paint-order: normal !important;
+  opacity: 1 !important;
+}
+body:not(:has(.login-ambient)) .hexa-master-product-primary-action {
+  background-color: #071D36;
+  background-image: none;
+  border-color: #071D36;
+}
+body:not(:has(.login-ambient)) .hexa-master-product-primary-action:hover {
+  background-color: #0B315B;
+  border-color: #0B315B;
 }
 body:not(:has(.login-ambient)) .hexa-master-product-primary-action svg {
   color: #FFFFFF !important;
@@ -3307,7 +3334,11 @@ body:not(:has(.login-ambient)) main :is(button,a).hexa-master-product-primary-ac
 body:not(:has(.login-ambient)) main :is(button,a).hexa-master-product-primary-action:visited,
 body:not(:has(.login-ambient)) main :is(button,a).hexa-master-product-primary-action:hover,
 body:not(:has(.login-ambient)) main :is(button,a).hexa-master-product-primary-action:focus,
-body:not(:has(.login-ambient)) main :is(button,a).hexa-master-product-primary-action:active {
+body:not(:has(.login-ambient)) main :is(button,a).hexa-master-product-primary-action:active,
+body:not(:has(.login-ambient)) main :is(button,a).hexa-master-product-primary-action:disabled,
+body:not(:has(.login-ambient)) main :is(button,a).hexa-master-product-primary-action[disabled],
+body:not(:has(.login-ambient)) main :is(button,a).hexa-master-product-primary-action:disabled *,
+body:not(:has(.login-ambient)) main :is(button,a).hexa-master-product-primary-action[disabled] * {
   color: #FFFFFF !important;
   -webkit-text-fill-color: #FFFFFF !important;
   text-shadow: none !important;
@@ -3622,13 +3653,28 @@ html body:not(:has(.login-ambient)) main .hexa-po-approve-action:active {
   color: #FFFFFF !important;
   -webkit-text-fill-color: #FFFFFF !important;
 }
-html body:not(:has(.login-ambient)) main .hexa-po-cancel-action,
-html body:not(:has(.login-ambient)) main .hexa-po-cancel-action *,
-html body:not(:has(.login-ambient)) main .hexa-po-cancel-action:hover,
-html body:not(:has(.login-ambient)) main .hexa-po-cancel-action:focus,
-html body:not(:has(.login-ambient)) main .hexa-po-cancel-action:active {
+html body:not(:has(.login-ambient)) main.hexa-purchases-theme button.hexa-po-cancel-action,
+html body:not(:has(.login-ambient)) main.hexa-purchases-theme button.hexa-po-cancel-action:is(:hover,:focus,:focus-visible,:active,:disabled) {
+  background: linear-gradient(135deg, rgba(239, 68, 68, .90) 0%, rgba(220, 38, 38, .88) 52%, rgba(153, 27, 27, .92) 100%) !important;
   background-color: #DC2626 !important;
-  border-color: #DC2626 !important;
+  background-image: linear-gradient(135deg, rgba(239, 68, 68, .90) 0%, rgba(220, 38, 38, .88) 52%, rgba(153, 27, 27, .92) 100%) !important;
+  border: 1px solid rgba(254, 205, 211, .50) !important;
+  border-radius: 8px !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.28), 0 5px 14px rgba(127,29,29,.22) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  outline: none !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-purchases-theme button.hexa-po-cancel-action:hover:not(:disabled) {
+  background: linear-gradient(135deg, rgba(239, 68, 68, .96) 0%, rgba(220, 38, 38, .94) 52%, rgba(153, 27, 27, .96) 100%) !important;
+  background-image: linear-gradient(135deg, rgba(239, 68, 68, .96) 0%, rgba(220, 38, 38, .94) 52%, rgba(153, 27, 27, .96) 100%) !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-purchases-theme button.hexa-po-cancel-action *,
+html body:not(:has(.login-ambient)) main.hexa-purchases-theme button.hexa-po-cancel-action:is(:hover,:focus,:focus-visible,:active,:disabled) * {
   color: #FFFFFF !important;
   -webkit-text-fill-color: #FFFFFF !important;
 }
@@ -3644,22 +3690,22 @@ html body:not(:has(.login-ambient)) main .hexa-po-pagination-next * {
 }
 
 
-/* Purchase Order visual contract: status colors and separate navy receipt metrics. */
-html body:not(:has(.login-ambient)) main .hexa-po-status-badge[data-po-status="draft"],
-html body:not(:has(.login-ambient)) main .hexa-po-status-badge[data-po-status="submitted"],
-html body:not(:has(.login-ambient)) main .hexa-po-status-badge[data-po-status="rejected"],
-html body:not(:has(.login-ambient)) main .hexa-po-status-badge[data-po-status="cancelled"] {
-  color: #FFFFFF !important;
-  -webkit-text-fill-color: #FFFFFF !important;
+/* Purchase Order badges: two coordinated translucent glass tones only. */
+html body:not(:has(.login-ambient)) main .hexa-po-status-badge {
+  background-image: none !important;
+  backdrop-filter: blur(8px) saturate(125%) !important;
+  -webkit-backdrop-filter: blur(8px) saturate(125%) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.58), 0 1px 2px rgba(7, 29, 54, 0.05) !important;
 }
-html body:not(:has(.login-ambient)) main .hexa-po-status-badge[data-po-status="received"] {
-  color: #FFFFFF !important;
-  -webkit-text-fill-color: #FFFFFF !important;
+html body:not(:has(.login-ambient)) main .hexa-po-status-badge:not([data-po-status="received"]),
+html body:not(:has(.login-ambient)) main .hexa-po-status-badge:not([data-po-status="received"]) .hexa-po-status-label {
+  color: #33495B !important;
+  -webkit-text-fill-color: #33495B !important;
 }
-html body:not(:has(.login-ambient)) main .hexa-po-status-badge[data-po-status="approved"],
-html body:not(:has(.login-ambient)) main .hexa-po-status-badge[data-po-status="partially_received"] {
-  color: #071D36 !important;
-  -webkit-text-fill-color: #071D36 !important;
+html body:not(:has(.login-ambient)) main .hexa-po-status-badge[data-po-status="received"],
+html body:not(:has(.login-ambient)) main .hexa-po-status-badge[data-po-status="received"] .hexa-po-status-label {
+  color: #17643A !important;
+  -webkit-text-fill-color: #17643A !important;
 }
 html body:not(:has(.login-ambient)) main .hexa-po-create-action,
 html body:not(:has(.login-ambient)) main .hexa-po-create-action * {
@@ -3718,12 +3764,21 @@ html body:not(:has(.login-ambient)) main .hexa-po-receipt-metric-card > p * {
 
 /* PO metric cards: explicit component-scoped surfaces and text. */
 html body:not(:has(.login-ambient)) main #purchase-summary-cards > .purchase-summary-card,
-html body:not(:has(.login-ambient)) main #accounting-summary-cards > .purchase-summary-card,
-html body:not(:has(.login-ambient)) main #purchase-receipt-metric-cards > .hexa-po-receipt-metric-card {
+html body:not(:has(.login-ambient)) main #accounting-summary-cards > .purchase-summary-card {
   background: #071D36 !important;
   background-color: #071D36 !important;
   background-image: none !important;
   border: 1px solid #071D36 !important;
+}
+html body:not(:has(.login-ambient)) main #purchase-receipt-metric-cards > .hexa-po-receipt-metric-card {
+  background: linear-gradient(135deg, #236B9A 0%, #2B73A5 100%) !important;
+  background-color: #236B9A !important;
+  background-image: linear-gradient(135deg, #236B9A 0%, #2B73A5 100%) !important;
+  border: 1px solid rgba(126, 190, 232, 0.78) !important;
+  border-radius: 9px !important;
+  box-shadow: 0 6px 14px rgba(24, 75, 112, 0.20), inset 0 1px 0 rgba(255,255,255,0.24) !important;
+  backdrop-filter: blur(12px) saturate(130%) !important;
+  -webkit-backdrop-filter: blur(12px) saturate(130%) !important;
 }
 html body:not(:has(.login-ambient)) main #purchase-summary-cards > .purchase-summary-card > p,
 html body:not(:has(.login-ambient)) main #accounting-summary-cards > .purchase-summary-card > p,
@@ -4261,4 +4316,1950 @@ html body:not(:has(.login-ambient)) main .sales-list-filter-layout .hexa-search-
     width: 100% !important;
     max-width: 100% !important;
   }
+}
+
+
+/* Global typography baseline: Roboto only; presentation geometry remains unchanged. */
+html {
+  font-family: var(--font-roboto), Roboto, Arial, sans-serif;
+}
+
+body,
+body * {
+  font-family: var(--font-roboto), Roboto, Arial, sans-serif !important;
+}
+
+/* Typography hierarchy requested for the ERP shell and module content. */
+body:not(:has(.login-ambient)) .erp-sidebar nav a,
+body:not(:has(.login-ambient)) .erp-sidebar nav button {
+  font-weight: 700;
+}
+
+body:not(:has(.login-ambient)) main h2,
+body:not(:has(.login-ambient)) main h3,
+body:not(:has(.login-ambient)) main h4,
+body:not(:has(.login-ambient)) main h5,
+body:not(:has(.login-ambient)) main h6 {
+  font-weight: 700;
+}
+
+
+/* Dashboard bottom lists: one outer card only; the table is not a nested card. */
+html body:not(:has(.login-ambient)) .hexa-dashboard-content .hexa-dashboard-bottom-card {
+  min-width: 0 !important;
+  overflow: hidden !important;
+  background: #FFFFFF !important;
+  background-color: #FFFFFF !important;
+  border: 1px solid #DCE5F0 !important;
+  border-radius: 10px !important;
+  box-shadow: 0 2px 8px rgba(15, 40, 70, .06) !important;
+}
+html body:not(:has(.login-ambient)) .hexa-dashboard-content .hexa-dashboard-bottom-card > .hexa-dashboard-bottom-table-wrap {
+  display: block !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: auto !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+html body:not(:has(.login-ambient)) .hexa-dashboard-content table.hexa-dashboard-bottom-table {
+  width: 100% !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-collapse: collapse !important;
+  border-spacing: 0 !important;
+  border-radius: 0 !important;
+  background: #FFFFFF !important;
+  background-color: #FFFFFF !important;
+  box-shadow: none !important;
+}
+html body:not(:has(.login-ambient)) .hexa-dashboard-content table.hexa-dashboard-bottom-table thead,
+html body:not(:has(.login-ambient)) .hexa-dashboard-content table.hexa-dashboard-bottom-table thead tr,
+html body:not(:has(.login-ambient)) .hexa-dashboard-content table.hexa-dashboard-bottom-table thead th {
+  background: #EAF0F7 !important;
+  background-color: #EAF0F7 !important;
+  color: #071D36 !important;
+  -webkit-text-fill-color: #071D36 !important;
+  font-weight: 700 !important;
+  border-bottom: 1px solid #D7E1EC !important;
+}
+html body:not(:has(.login-ambient)) .hexa-dashboard-content table.hexa-dashboard-bottom-table tbody,
+html body:not(:has(.login-ambient)) .hexa-dashboard-content table.hexa-dashboard-bottom-table tbody tr,
+html body:not(:has(.login-ambient)) .hexa-dashboard-content table.hexa-dashboard-bottom-table tbody td {
+  background: #FFFFFF !important;
+  background-color: #FFFFFF !important;
+}
+html body:not(:has(.login-ambient)) .hexa-dashboard-content table.hexa-dashboard-bottom-table tbody tr + tr td {
+  border-top: 1px solid #EDF1F5 !important;
+}
+html body:not(:has(.login-ambient)) .hexa-dashboard-content table.hexa-dashboard-bottom-table th,
+html body:not(:has(.login-ambient)) .hexa-dashboard-content table.hexa-dashboard-bottom-table td {
+  padding: 9px 12px !important;
+  vertical-align: middle !important;
+}
+html body:not(:has(.login-ambient)) .hexa-dashboard-content .hexa-dashboard-kpi-card,
+html body:not(:has(.login-ambient)) .hexa-dashboard-content .hexa-dashboard-kpi-card :is(span,svg) {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  opacity: 1 !important;
+}
+html body:not(:has(.login-ambient)) .hexa-dashboard-content .hexa-dashboard-kpi-card svg {
+  stroke: #FFFFFF !important;
+}
+
+
+html body:not(:has(.login-ambient)) .hexa-dashboard-content .hexa-dashboard-bottom-card {
+  background: #FFFFFF !important;
+  background-image: none !important;
+  border: 1px solid #DCE5F0 !important;
+  box-shadow: 0 2px 8px rgba(15,40,70,.06) !important;
+}
+html body:not(:has(.login-ambient)) .hexa-dashboard-content .hexa-dashboard-bottom-card > .hexa-dashboard-bottom-table-wrap {
+  background: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+html body:not(:has(.login-ambient)) .hexa-dashboard-content .hexa-dashboard-bottom-card table.hexa-dashboard-bottom-table {
+  background: #FFFFFF !important;
+  background-image: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+html body:not(:has(.login-ambient)) .hexa-dashboard-content .hexa-dashboard-bottom-card table.hexa-dashboard-bottom-table tbody,
+html body:not(:has(.login-ambient)) .hexa-dashboard-content .hexa-dashboard-bottom-card table.hexa-dashboard-bottom-table tbody tr,
+html body:not(:has(.login-ambient)) .hexa-dashboard-content .hexa-dashboard-bottom-card table.hexa-dashboard-bottom-table tbody td {
+  background: #FFFFFF !important;
+  background-image: none !important;
+}
+
+
+/* Dashboard single-source styling: remove inherited pastel surfaces and overlays. */
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-content .hexa-dashboard-panel,
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-content .hexa-dashboard-bottom-card,
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-content .hexa-dashboard-uniform-table-card {
+  background: #FFFFFF !important;
+  background-color: #FFFFFF !important;
+  background-image: none !important;
+  opacity: 1 !important;
+  filter: none !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-content .hexa-dashboard-panel::before,
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-content .hexa-dashboard-panel::after,
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-content .hexa-dashboard-kpi-card::before,
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-content .hexa-dashboard-kpi-card::after,
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-content .hexa-dashboard-bottom-card::before,
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-content .hexa-dashboard-bottom-card::after {
+  content: none !important;
+  display: none !important;
+  background: none !important;
+  box-shadow: none !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-content .hexa-dashboard-kpi-card {
+  background: linear-gradient(135deg, rgba(75, 112, 143, .98) 0%, rgba(43, 76, 105, .97) 52%, rgba(23, 48, 73, .98) 100%) !important;
+  background-color: rgba(43, 76, 105, .97) !important;
+  background-image: linear-gradient(135deg, rgba(75, 112, 143, .98) 0%, rgba(43, 76, 105, .97) 52%, rgba(23, 48, 73, .98) 100%) !important;
+  border: 1px solid rgba(204, 225, 241, .58) !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  opacity: 1 !important;
+  filter: none !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.30), 0 5px 14px rgba(12, 32, 54, .22) !important;
+  backdrop-filter: blur(10px) saturate(125%) !important;
+  -webkit-backdrop-filter: blur(10px) saturate(125%) !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-content .hexa-dashboard-kpi-card > span,
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-content .hexa-dashboard-kpi-card > span * {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-content .hexa-dashboard-bottom-card > div:first-child,
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-content .hexa-dashboard-bottom-card .hexa-dashboard-bottom-table-wrap,
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-content .hexa-dashboard-bottom-card table,
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-content .hexa-dashboard-bottom-card tbody,
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-content .hexa-dashboard-bottom-card tbody tr,
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-content .hexa-dashboard-bottom-card tbody td {
+  background: #FFFFFF !important;
+  background-color: #FFFFFF !important;
+  background-image: none !important;
+}
+
+
+
+
+/* SINGLE SOURCE OF TRUTH — all four dashboard KPI cards are identical. */
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-content section .hexa-dashboard-kpi-card,
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-content section .hexa-dashboard-kpi-card:hover,
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-content section .hexa-dashboard-kpi-card:focus,
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-content section .hexa-dashboard-kpi-card:focus-visible,
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-content section .hexa-dashboard-kpi-card:active {
+  background: linear-gradient(135deg, rgba(75, 112, 143, .98) 0%, rgba(43, 76, 105, .97) 52%, rgba(23, 48, 73, .98) 100%) !important;
+  background-color: rgba(43, 76, 105, .97) !important;
+  background-image: linear-gradient(135deg, rgba(75, 112, 143, .98) 0%, rgba(43, 76, 105, .97) 52%, rgba(23, 48, 73, .98) 100%) !important;
+  border: 1px solid rgba(204, 225, 241, .58) !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  opacity: 1 !important;
+  filter: none !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.30), 0 5px 14px rgba(12, 32, 54, .22) !important;
+  backdrop-filter: blur(10px) saturate(125%) !important;
+  -webkit-backdrop-filter: blur(10px) saturate(125%) !important;
+  transform: none !important;
+  transition: none !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-content section .hexa-dashboard-kpi-card *,
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-content section .hexa-dashboard-kpi-card *:hover {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  opacity: 1 !important;
+  text-shadow: none !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-content section .hexa-dashboard-kpi-card > span:first-child {
+  background: #123B60 !important;
+  background-color: #123B60 !important;
+  background-image: none !important;
+  border: 1px solid #2B5B80 !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-content section .hexa-dashboard-kpi-card svg {
+  color: #FFFFFF !important;
+  stroke: #FFFFFF !important;
+  fill: none !important;
+  opacity: 1 !important;
+}
+
+
+/* Dashboard final layout contract: KPI color and three table cards are identical. */
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page #dashboard-kpi-cards > .hexa-dashboard-kpi-card,
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page #dashboard-kpi-cards > .hexa-dashboard-kpi-card:hover,
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page #dashboard-kpi-cards > .hexa-dashboard-kpi-card:focus,
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page #dashboard-kpi-cards > .hexa-dashboard-kpi-card:focus-visible,
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page #dashboard-kpi-cards > .hexa-dashboard-kpi-card:active {
+  background: linear-gradient(135deg, rgba(75, 112, 143, .98) 0%, rgba(43, 76, 105, .97) 52%, rgba(23, 48, 73, .98) 100%) !important;
+  background-color: rgba(43, 76, 105, .97) !important;
+  background-image: linear-gradient(135deg, rgba(75, 112, 143, .98) 0%, rgba(43, 76, 105, .97) 52%, rgba(23, 48, 73, .98) 100%) !important;
+  border: 1px solid rgba(204, 225, 241, .58) !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  opacity: 1 !important;
+  filter: none !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.30), 0 5px 14px rgba(12, 32, 54, .22) !important;
+  backdrop-filter: blur(10px) saturate(125%) !important;
+  -webkit-backdrop-filter: blur(10px) saturate(125%) !important;
+  transform: none !important;
+  transition: none !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page #dashboard-kpi-cards > .hexa-dashboard-kpi-card *,
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page #dashboard-kpi-cards > .hexa-dashboard-kpi-card *:hover {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  opacity: 1 !important;
+  text-shadow: none !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page #dashboard-kpi-cards > .hexa-dashboard-kpi-card > span:first-child {
+  background: #123B60 !important;
+  background-color: #123B60 !important;
+  background-image: none !important;
+  border: 1px solid #2B5B80 !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page #dashboard-kpi-cards > .hexa-dashboard-kpi-card svg {
+  color: #FFFFFF !important;
+  stroke: #FFFFFF !important;
+  fill: none !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-content > section.grid.xl\:grid-cols-3 {
+  align-items: stretch !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-content .hexa-dashboard-uniform-table-card {
+  box-sizing: border-box !important;
+  align-self: stretch !important;
+  height: 100% !important;
+  min-height: 220px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  border: 1px solid #DCE5F0 !important;
+  border-radius: 10px !important;
+  background: #FFFFFF !important;
+  background-color: #FFFFFF !important;
+  background-image: none !important;
+  overflow: hidden !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-content .hexa-dashboard-uniform-table-card > div:first-child {
+  box-sizing: border-box !important;
+  flex: 0 0 62px !important;
+  height: 62px !important;
+  min-height: 62px !important;
+  padding: 9px 12px !important;
+  border: 0 !important;
+  border-bottom: 1px solid #DCE5F0 !important;
+  background: #FFFFFF !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-content .hexa-dashboard-uniform-table-card .hexa-dashboard-bottom-table-wrap {
+  box-sizing: border-box !important;
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  width: 100% !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  background: #FFFFFF !important;
+  background-color: #FFFFFF !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-content .hexa-dashboard-uniform-table-card table.hexa-dashboard-bottom-table {
+  width: 100% !important;
+  height: 100% !important;
+  table-layout: fixed !important;
+  border-collapse: collapse !important;
+  border-spacing: 0 !important;
+  margin: 0 !important;
+  background: #FFFFFF !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-content .hexa-dashboard-uniform-table-card thead tr {
+  height: 34px !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-content .hexa-dashboard-uniform-table-card thead th {
+  height: 34px !important;
+  padding: 8px 10px !important;
+  text-align: center !important;
+  vertical-align: middle !important;
+  background: #071D36 !important;
+  background-color: #071D36 !important;
+  background-image: none !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  border: 0 !important;
+  border-bottom: 1px solid #173F63 !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-content .hexa-dashboard-uniform-table-card tbody tr {
+  height: 44px !important;
+  background: #FFFFFF !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-content .hexa-dashboard-uniform-table-card tbody td {
+  padding: 8px 10px !important;
+  vertical-align: middle !important;
+  border-bottom: 1px solid #E2E8F0 !important;
+  background: #FFFFFF !important;
+}
+
+
+/* Dashboard tables: content-proportional columns, compact numbering, centered data. */
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-content .hexa-dashboard-uniform-table-card table.hexa-dashboard-bottom-table {
+  width: 100% !important;
+  table-layout: fixed !important;
+  border-collapse: collapse !important;
+  border-spacing: 0 !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-content .hexa-dashboard-uniform-table-card table.hexa-dashboard-bottom-table th,
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-content .hexa-dashboard-uniform-table-card table.hexa-dashboard-bottom-table td {
+  text-align: center !important;
+  vertical-align: middle !important;
+  box-sizing: border-box !important;
+  overflow-wrap: anywhere !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-content .hexa-dashboard-uniform-table-card table.hexa-dashboard-bottom-table th:first-child,
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-content .hexa-dashboard-uniform-table-card table.hexa-dashboard-bottom-table td:first-child {
+  width: 8% !important;
+  padding-left: 2px !important;
+  padding-right: 2px !important;
+  white-space: nowrap !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-content .hexa-dashboard-uniform-table-card table.hexa-dashboard-bottom-table th:nth-child(2),
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-content .hexa-dashboard-uniform-table-card table.hexa-dashboard-bottom-table td:nth-child(2) {
+  padding-left: 6px !important;
+  padding-right: 6px !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-content .hexa-dashboard-uniform-table-card table.hexa-dashboard-bottom-table th:last-child,
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-content .hexa-dashboard-uniform-table-card table.hexa-dashboard-bottom-table td:last-child {
+  padding-left: 4px !important;
+  padding-right: 4px !important;
+  white-space: nowrap !important;
+}
+
+
+/* Force center alignment for every header and body cell in all three dashboard tables. */
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page #dashboard-ops-tables table.hexa-dashboard-bottom-table th,
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page #dashboard-ops-tables table.hexa-dashboard-bottom-table td,
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page #dashboard-ops-tables table.hexa-dashboard-bottom-table th *,
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page #dashboard-ops-tables table.hexa-dashboard-bottom-table td * {
+  text-align: center !important;
+}
+
+
+
+/* Purchase workspace — Deep Navy Glass theme (scoped; sidebar remains unchanged). */
+main.hexa-purchases-theme {
+  color: #17324d;
+  background:
+    radial-gradient(ellipse 70% 42% at 88% 0%, rgba(69, 147, 207, .12), transparent 72%),
+    linear-gradient(145deg, #eaf2fa 0%, #e7f0fa 48%, #f2f7fc 100%) !important;
+  isolation: isolate;
+}
+main.hexa-purchases-theme > div {
+  position: relative;
+}
+main.hexa-purchases-theme h1,
+main.hexa-purchases-theme h2,
+main.hexa-purchases-theme h3 {
+  color: #102f50;
+}
+main.hexa-purchases-theme p {
+  text-wrap: pretty;
+}
+main.hexa-purchases-theme section:has(table),
+main.hexa-purchases-theme section.rounded-xl,
+main.hexa-purchases-theme > div > section {
+  border-color: rgba(157, 190, 220, .48) !important;
+  background: rgba(255, 255, 255, .68) !important;
+  box-shadow:
+    0 10px 28px rgba(16, 47, 80, .075),
+    inset 0 1px 0 rgba(255, 255, 255, .92) !important;
+  backdrop-filter: blur(16px) saturate(135%);
+  -webkit-backdrop-filter: blur(16px) saturate(135%);
+}
+main.hexa-purchases-theme .purchase-summary-card,
+main.hexa-purchases-theme .hexa-po-receipt-metric-card {
+  border: 1px solid rgba(133, 190, 235, .52) !important;
+  /* Match the primary Create Purchase Order button tone. */
+  background: linear-gradient(135deg, #174b79, #286b9f) !important;
+  box-shadow:
+    0 5px 14px rgba(15, 55, 95, .17),
+    inset 0 1px 0 rgba(255, 255, 255, .20) !important;
+  backdrop-filter: blur(12px) saturate(130%);
+  -webkit-backdrop-filter: blur(12px) saturate(130%);
+}
+main.hexa-purchases-theme .purchase-summary-card p,
+main.hexa-purchases-theme .hexa-po-receipt-metric-card p,
+main.hexa-purchases-theme .purchase-summary-card span,
+main.hexa-purchases-theme .hexa-po-receipt-metric-card span {
+  color: #f5faff !important;
+}
+main.hexa-purchases-theme a.hexa-po-create-action,
+main.hexa-purchases-theme a.hexa-master-product-primary-action,
+main.hexa-purchases-theme button.hexa-master-product-primary-action,
+main.hexa-purchases-theme a[class~="bg-[#071D36]"],
+main.hexa-purchases-theme button[class~="bg-[#071D36]"] {
+  border: 1px solid rgba(133, 190, 235, .52) !important;
+  background: linear-gradient(135deg, rgba(17, 59, 103, .96), rgba(31, 91, 143, .94)) !important;
+  color: #ffffff !important;
+  box-shadow: 0 5px 14px rgba(15, 55, 95, .17), inset 0 1px 0 rgba(255,255,255,.2) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+main.hexa-purchases-theme a.hexa-po-create-action:hover,
+main.hexa-purchases-theme a.hexa-master-product-primary-action:hover,
+main.hexa-purchases-theme button.hexa-master-product-primary-action:hover {
+  background: linear-gradient(135deg, #174b79, #286b9f) !important;
+  box-shadow: 0 7px 17px rgba(15, 55, 95, .22), inset 0 1px 0 rgba(255,255,255,.24) !important;
+}
+main.hexa-purchases-theme .hexa-back-glass {
+  border: 1px solid rgba(148, 185, 217, .55) !important;
+  background: rgba(255, 255, 255, .62) !important;
+  color: #17456e !important;
+  box-shadow: 0 4px 12px rgba(16, 47, 80, .08), inset 0 1px 0 rgba(255,255,255,.95) !important;
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+}
+main.hexa-purchases-theme table {
+  color: #203d59 !important;
+  background: rgba(255, 255, 255, .52) !important;
+}
+main.hexa-purchases-theme table thead {
+  background: rgba(222, 235, 247, .82) !important;
+}
+main.hexa-purchases-theme table thead th {
+  color: #244765 !important;
+  border-bottom-color: rgba(130, 165, 196, .38) !important;
+}
+main.hexa-purchases-theme table tbody tr:nth-child(even) {
+  background: rgba(231, 241, 250, .38) !important;
+}
+main.hexa-purchases-theme table tbody tr:hover {
+  background: rgba(202, 225, 244, .38) !important;
+}
+main.hexa-purchases-theme table tbody td {
+  border-bottom-color: rgba(148, 177, 203, .26) !important;
+}
+main.hexa-purchases-theme input:not([type="checkbox"]):not([type="radio"]),
+main.hexa-purchases-theme select,
+main.hexa-purchases-theme textarea {
+  border-color: rgba(132, 169, 200, .52) !important;
+  background: rgba(255, 255, 255, .78) !important;
+  color: #17324d !important;
+  box-shadow: inset 0 1px 2px rgba(16, 47, 80, .035);
+}
+main.hexa-purchases-theme input:focus,
+main.hexa-purchases-theme select:focus,
+main.hexa-purchases-theme textarea:focus {
+  border-color: #5c91bd !important;
+  box-shadow: 0 0 0 3px rgba(63, 128, 180, .14) !important;
+}
+main.hexa-purchases-theme .bg-slate-50 {
+  background-color: rgba(226, 237, 247, .68) !important;
+}
+main.hexa-purchases-theme .bg-slate-100 {
+  background-color: rgba(224, 236, 247, .72) !important;
+}
+main.hexa-purchases-theme .text-slate-900,
+main.hexa-purchases-theme .text-slate-800 {
+  color: #17324d !important;
+}
+main.hexa-purchases-theme .text-slate-600,
+main.hexa-purchases-theme .text-slate-500 {
+  color: #58718a !important;
+}
+main.hexa-purchases-theme .border-slate-200,
+main.hexa-purchases-theme .border-slate-100 {
+  border-color: rgba(151, 181, 207, .42) !important;
+}
+@media (prefers-reduced-transparency: reduce) {
+  main.hexa-purchases-theme section,
+  main.hexa-purchases-theme .purchase-summary-card,
+  main.hexa-purchases-theme .hexa-po-receipt-metric-card {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+}
+
+
+/* Purchase module back controls: clean navy glass badges. */
+main.hexa-purchases-theme a.hexa-back-solid,
+main.hexa-purchases-theme a.hexa-back-glass {
+  width: 34px !important;
+  min-width: 34px !important;
+  height: 34px !important;
+  padding: 0 !important;
+  gap: 0;
+  border: 1px solid rgba(133, 190, 235, .46) !important;
+  border-radius: 9px !important;
+  background: linear-gradient(145deg, rgba(23, 75, 121, .96), rgba(40, 107, 159, .90)) !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  box-shadow:
+    0 3px 9px rgba(15, 55, 95, .12),
+    inset 0 1px 0 rgba(255, 255, 255, .22) !important;
+  backdrop-filter: blur(12px) saturate(130%) !important;
+  -webkit-backdrop-filter: blur(12px) saturate(130%) !important;
+}
+main.hexa-purchases-theme a.hexa-back-solid:hover,
+main.hexa-purchases-theme a.hexa-back-glass:hover {
+  border-color: rgba(133, 190, 235, .62) !important;
+  background: linear-gradient(135deg, #1b5688, #347bad) !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  box-shadow: 0 5px 12px rgba(15, 55, 95, .17), inset 0 1px 0 rgba(255,255,255,.25) !important;
+}
+main.hexa-purchases-theme a.hexa-back-solid:focus-visible,
+main.hexa-purchases-theme a.hexa-back-glass:focus-visible {
+  outline: 2px solid rgba(54, 119, 171, .55) !important;
+  outline-offset: 2px;
+}
+
+
+/* SUPPLIER — reuse the approved Purchase Order glass visual language.
+   Scope is limited to Supplier list, detail, create, and edit workspaces. */
+body:not(:has(.login-ambient)) main.supplier-list-page,
+body:not(:has(.login-ambient)) main.supplier-detail-page,
+body:not(:has(.login-ambient)) main.supplier-workspace {
+  background-color: #EAF2FA !important;
+  background-image:
+    radial-gradient(ellipse at 12% 0%, rgba(93, 160, 211, 0.13), transparent 42%),
+    linear-gradient(135deg, #EAF2FA 0%, #E6EFF8 55%, #EDF4FA 100%) !important;
+}
+
+body:not(:has(.login-ambient)) main.supplier-list-page #supplier-stat-cards > .hexa-supplier-stat-card,
+body:not(:has(.login-ambient)) main.supplier-list-page #supplier-stat-cards > .hexa-supplier-stat-card:hover {
+  background: linear-gradient(135deg, #174B79 0%, #286B9F 100%) !important;
+  background-color: #174B79 !important;
+  background-image: linear-gradient(135deg, #174B79 0%, #286B9F 100%) !important;
+  border: 1px solid rgba(133, 190, 235, 0.5) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 8px 22px rgba(15, 55, 95, 0.12), inset 0 1px 0 rgba(255,255,255,0.18) !important;
+  backdrop-filter: blur(12px);
+}
+
+body:not(:has(.login-ambient)) main.supplier-list-page #supplier-stat-cards > .hexa-supplier-stat-card * {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}
+
+body:not(:has(.login-ambient)) main.supplier-list-page .hexa-supplier-primary-action,
+body:not(:has(.login-ambient)) main.supplier-list-page .hexa-supplier-primary-action:hover,
+body:not(:has(.login-ambient)) main.supplier-workspace .hexa-supplier-primary-action,
+body:not(:has(.login-ambient)) main.supplier-workspace .hexa-supplier-primary-action:hover,
+body:not(:has(.login-ambient)) main.supplier-detail-page .hexa-supplier-primary-action,
+body:not(:has(.login-ambient)) main.supplier-detail-page .hexa-supplier-primary-action:hover {
+  background: linear-gradient(135deg, #174B79 0%, #286B9F 100%) !important;
+  background-color: #174B79 !important;
+  background-image: linear-gradient(135deg, #174B79 0%, #286B9F 100%) !important;
+  border: 1px solid rgba(133, 190, 235, 0.5) !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  box-shadow: 0 3px 9px rgba(15, 55, 95, 0.14), inset 0 1px 0 rgba(255,255,255,0.18) !important;
+}
+
+body:not(:has(.login-ambient)) main.supplier-list-page > div > section:not(#supplier-stat-cards),
+body:not(:has(.login-ambient)) main.supplier-workspace .supplier-form-shell,
+body:not(:has(.login-ambient)) main.supplier-detail-page > div > section {
+  background: rgba(255, 255, 255, 0.76) !important;
+  background-color: rgba(255, 255, 255, 0.76) !important;
+  border: 1px solid rgba(184, 199, 210, 0.72) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 8px 22px rgba(24, 55, 84, 0.07), inset 0 1px 0 rgba(255,255,255,0.82) !important;
+  backdrop-filter: blur(14px);
+}
+
+body:not(:has(.login-ambient)) main.supplier-detail-page > div > section {
+  padding: 20px !important;
+}
+
+body:not(:has(.login-ambient)) main.supplier-list-page > div > section:not(#supplier-stat-cards) {
+  overflow: hidden;
+}
+
+body:not(:has(.login-ambient)) main.supplier-list-page table thead {
+  background: #EAF2FA !important;
+  color: #173B5E !important;
+}
+
+body:not(:has(.login-ambient)) main.supplier-list-page table thead th {
+  color: #173B5E !important;
+  font-weight: 700 !important;
+}
+
+body:not(:has(.login-ambient)) main.supplier-list-page table tbody tr:hover {
+  background: rgba(234, 242, 250, 0.7) !important;
+}
+
+body:not(:has(.login-ambient)) main.supplier-workspace .supplier-form-shell input,
+body:not(:has(.login-ambient)) main.supplier-workspace .supplier-form-shell select,
+body:not(:has(.login-ambient)) main.supplier-workspace .supplier-form-shell textarea {
+  background-color: rgba(255,255,255,0.92) !important;
+  border-color: #B8C7D2 !important;
+}
+
+body:not(:has(.login-ambient)) main.supplier-workspace .supplier-form-shell :is(h2, h3) {
+  color: #173B5E !important;
+  font-weight: 700 !important;
+}
+
+body:not(:has(.login-ambient)) main.supplier-detail-page .supplier-primary-address-badge {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid #A8DCC5 !important;
+  border-radius: 5px !important;
+  background: #E8F7F0 !important;
+  color: #17643A !important;
+  -webkit-text-fill-color: #17643A !important;
+}
+
+
+
+/* Supplier submodules: contact, bank and product relationship surfaces. */
+body:not(:has(.login-ambient)) main.supplier-detail-page .supplier-inner-glass,
+body:not(:has(.login-ambient)) main.supplier-detail-page .supplier-bank-account-card {
+  background: rgba(255,255,255,0.76) !important;
+  background-color: rgba(255,255,255,0.76) !important;
+  border: 1px solid rgba(184,199,210,0.72) !important;
+  border-radius: 10px !important;
+  box-shadow: 0 5px 16px rgba(24,55,84,0.06), inset 0 1px 0 rgba(255,255,255,0.82) !important;
+  backdrop-filter: blur(12px);
+}
+
+body:not(:has(.login-ambient)) main.supplier-detail-page .supplier-status-complete {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid #A8DCC5 !important;
+  border-radius: 5px !important;
+  background: #E8F7F0 !important;
+  color: #17643A !important;
+  -webkit-text-fill-color: #17643A !important;
+}
+
+body:not(:has(.login-ambient)) main.supplier-detail-page .supplier-status-neutral {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid #B8C7D2 !important;
+  border-radius: 5px !important;
+  background: #EAF0F4 !important;
+  color: #33495B !important;
+  -webkit-text-fill-color: #33495B !important;
+}
+
+
+/* FINAL SUPPLIER LIST OVERRIDE — align metric cards and create action with approved PO gradient. */
+html body:not(:has(.login-ambient)) main.supplier-list-page #supplier-stat-cards > div.hexa-supplier-stat-card,
+html body:not(:has(.login-ambient)) main.supplier-list-page #supplier-stat-cards > div.hexa-supplier-stat-card:hover {
+  background: linear-gradient(135deg, #174B79 0%, #286B9F 100%) !important;
+  background-color: #174B79 !important;
+  background-image: linear-gradient(135deg, #174B79 0%, #286B9F 100%) !important;
+  border: 1px solid rgba(133, 190, 235, 0.5) !important;
+  border-radius: 10px !important;
+  box-shadow: 0 5px 14px rgba(15, 55, 95, 0.17), inset 0 1px 0 rgba(255,255,255,0.20) !important;
+  color: #FFFFFF !important;
+}
+html body:not(:has(.login-ambient)) main.supplier-list-page #supplier-stat-cards > div.hexa-supplier-stat-card *,
+html body:not(:has(.login-ambient)) main.supplier-list-page #supplier-stat-cards > div.hexa-supplier-stat-card *::before,
+html body:not(:has(.login-ambient)) main.supplier-list-page #supplier-stat-cards > div.hexa-supplier-stat-card *::after {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}
+html body:not(:has(.login-ambient)) main.supplier-list-page a.hexa-supplier-primary-action,
+html body:not(:has(.login-ambient)) main.supplier-list-page a.hexa-supplier-primary-action:hover,
+html body:not(:has(.login-ambient)) main.supplier-list-page a.hexa-supplier-primary-action:focus-visible,
+html body:not(:has(.login-ambient)) main.supplier-list-page a.hexa-supplier-primary-action:active {
+  background: linear-gradient(135deg, #174B79 0%, #286B9F 100%) !important;
+  background-color: #174B79 !important;
+  background-image: linear-gradient(135deg, #174B79 0%, #286B9F 100%) !important;
+  border: 1px solid rgba(133, 190, 235, 0.5) !important;
+  border-radius: 9px !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  box-shadow: 0 5px 14px rgba(15, 55, 95, 0.17), inset 0 1px 0 rgba(255,255,255,0.20) !important;
+}
+
+
+/* Purchase Order opening/list metrics — exact same gradient palette as Supplier summary cards. */
+html body:not(:has(.login-ambient)) main.hexa-purchases-theme #purchase-summary-cards > div.purchase-summary-card,
+html body:not(:has(.login-ambient)) main.hexa-purchases-theme #purchase-summary-cards > div.purchase-summary-card:hover {
+  background: linear-gradient(135deg, #174B79 0%, #286B9F 100%) !important;
+  background-color: #174B79 !important;
+  background-image: linear-gradient(135deg, #174B79 0%, #286B9F 100%) !important;
+  border: 1px solid rgba(133, 190, 235, 0.5) !important;
+  border-radius: 10px !important;
+  box-shadow: 0 5px 14px rgba(15, 55, 95, 0.17), inset 0 1px 0 rgba(255,255,255,0.20) !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-purchases-theme #purchase-summary-cards > div.purchase-summary-card * {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}
+
+
+/* MASTER DATA SUMMARY CARDS — consistent with the approved Supplier and Purchase Order cards. */
+html body:not(:has(.login-ambient)) main #product-stat-cards > div.hexa-master-product-stat-card,
+html body:not(:has(.login-ambient)) main #product-stat-cards > div.hexa-master-product-stat-card:hover,
+html body:not(:has(.login-ambient)) main #customer-stat-cards > div.hexa-customer-stat-card,
+html body:not(:has(.login-ambient)) main #customer-stat-cards > div.hexa-customer-stat-card:hover,
+html body:not(:has(.login-ambient)) main #warehouse-stat-cards > div.hexa-warehouse-stat-card,
+html body:not(:has(.login-ambient)) main #warehouse-stat-cards > div.hexa-warehouse-stat-card:hover {
+  background: linear-gradient(135deg, #174B79 0%, #286B9F 100%) !important;
+  background-color: #174B79 !important;
+  background-image: linear-gradient(135deg, #174B79 0%, #286B9F 100%) !important;
+  border: 1px solid rgba(133, 190, 235, 0.5) !important;
+  border-radius: 10px !important;
+  box-shadow: 0 5px 14px rgba(15, 55, 95, 0.17), inset 0 1px 0 rgba(255,255,255,0.20) !important;
+  color: #FFFFFF !important;
+}
+html body:not(:has(.login-ambient)) main #product-stat-cards > div.hexa-master-product-stat-card *,
+html body:not(:has(.login-ambient)) main #customer-stat-cards > div.hexa-customer-stat-card *,
+html body:not(:has(.login-ambient)) main #warehouse-stat-cards > div.hexa-warehouse-stat-card * {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}
+
+
+/* MASTER DATA modules — shared Purchase Order visual contract (scoped to products, customers, warehouses). */
+html body:not(:has(.login-ambient)) main.hexa-master-data-theme {
+  color: #17324D;
+  background-color: #EAF2FA !important;
+  background-image:
+    radial-gradient(ellipse at 12% 0%, rgba(93,160,211,.13), transparent 42%),
+    linear-gradient(135deg, #EAF2FA 0%, #E6EFF8 55%, #EDF4FA 100%) !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-master-data-theme #product-stat-cards > .hexa-master-product-stat-card,
+html body:not(:has(.login-ambient)) main.hexa-master-data-theme #customer-stat-cards > .hexa-customer-stat-card,
+html body:not(:has(.login-ambient)) main.hexa-master-data-theme #warehouse-stat-cards > .hexa-warehouse-stat-card,
+html body:not(:has(.login-ambient)) main.hexa-master-data-theme #product-stat-cards > .hexa-master-product-stat-card:hover,
+html body:not(:has(.login-ambient)) main.hexa-master-data-theme #customer-stat-cards > .hexa-customer-stat-card:hover,
+html body:not(:has(.login-ambient)) main.hexa-master-data-theme #warehouse-stat-cards > .hexa-warehouse-stat-card:hover {
+  background: linear-gradient(135deg, #174B79 0%, #286B9F 100%) !important;
+  background-color: #174B79 !important;
+  background-image: linear-gradient(135deg, #174B79 0%, #286B9F 100%) !important;
+  border: 1px solid rgba(133,190,235,.5) !important;
+  border-radius: 10px !important;
+  box-shadow: 0 5px 14px rgba(15,55,95,.17), inset 0 1px 0 rgba(255,255,255,.20) !important;
+  color: #FFFFFF !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-master-data-theme #product-stat-cards > .hexa-master-product-stat-card *,
+html body:not(:has(.login-ambient)) main.hexa-master-data-theme #customer-stat-cards > .hexa-customer-stat-card *,
+html body:not(:has(.login-ambient)) main.hexa-master-data-theme #warehouse-stat-cards > .hexa-warehouse-stat-card * {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-master-data-theme a.hexa-customer-primary-action,
+html body:not(:has(.login-ambient)) main.hexa-master-data-theme a.hexa-master-product-primary-action,
+html body:not(:has(.login-ambient)) main.hexa-master-data-theme a.hexa-supplier-primary-action,
+html body:not(:has(.login-ambient)) main.hexa-master-data-theme a[class*="primary-action"] {
+  background: linear-gradient(135deg, #174B79 0%, #286B9F 100%) !important;
+  background-color: #174B79 !important;
+  background-image: linear-gradient(135deg, #174B79 0%, #286B9F 100%) !important;
+  border: 1px solid rgba(133,190,235,.5) !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  box-shadow: 0 5px 14px rgba(15,55,95,.17), inset 0 1px 0 rgba(255,255,255,.20) !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-master-data-theme a.hexa-back-solid {
+  display: inline-flex !important;
+  width: 34px !important;
+  min-width: 34px !important;
+  height: 34px !important;
+  padding: 0 !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border: 1px solid rgba(133,190,235,.46) !important;
+  border-radius: 9px !important;
+  background: linear-gradient(145deg, rgba(23,75,121,.96), rgba(40,107,159,.90)) !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  box-shadow: 0 3px 9px rgba(15,55,95,.12), inset 0 1px 0 rgba(255,255,255,.22) !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-master-data-theme a.hexa-back-solid:hover {
+  background: linear-gradient(135deg, #1B5688, #347BAD) !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-master-data-theme .hexa-po-status-badge,
+html body:not(:has(.login-ambient)) main.hexa-master-data-theme [role="status"][data-status] {
+  display: inline-flex !important;
+  width: fit-content !important;
+  max-width: 100% !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 4px 10px !important;
+  border: 1px solid #B8C7D2 !important;
+  border-radius: 4px !important;
+  background: #EAF0F4 !important;
+  background-image: none !important;
+  color: #33495B !important;
+  -webkit-text-fill-color: #33495B !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  line-height: 1.25 !important;
+  white-space: nowrap !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.58), 0 1px 2px rgba(7,29,54,.05) !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-master-data-theme .hexa-po-status-badge[data-status="active"],
+html body:not(:has(.login-ambient)) main.hexa-master-data-theme [role="status"][data-status="active"] {
+  border-color: #A8DCC5 !important;
+  background: #E8F7F0 !important;
+  color: #17643A !important;
+  -webkit-text-fill-color: #17643A !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-master-data-theme .hexa-po-status-badge[data-status="inactive"],
+html body:not(:has(.login-ambient)) main.hexa-master-data-theme [role="status"][data-status="inactive"] {
+  border-color: #B8C7D2 !important;
+  background: #EAF0F4 !important;
+  color: #33495B !important;
+  -webkit-text-fill-color: #33495B !important;
+}
+
+
+/* SUPPLIER DETAIL ACTIONS — translucent navy glass; no separate background on inline icon/text. */
+html body:not(:has(.login-ambient)) main.supplier-detail-page button.hexa-supplier-header-action,
+html body:not(:has(.login-ambient)) main.supplier-detail-page button.hexa-supplier-primary-action,
+html body:not(:has(.login-ambient)) main.supplier-detail-page button.hexa-supplier-header-action:is(:hover,:focus,:focus-visible,:active,:disabled),
+html body:not(:has(.login-ambient)) main.supplier-detail-page button.hexa-supplier-primary-action:is(:hover,:focus,:focus-visible,:active,:disabled) {
+  background: linear-gradient(135deg, rgba(23,75,121,.94) 0%, rgba(40,107,159,.84) 100%) !important;
+  background-color: rgba(23,75,121,.90) !important;
+  background-image: linear-gradient(135deg, rgba(23,75,121,.94) 0%, rgba(40,107,159,.84) 100%) !important;
+  border: 1px solid rgba(133,190,235,.62) !important;
+  border-radius: 9px !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  box-shadow: 0 5px 14px rgba(15,55,95,.14), inset 0 1px 0 rgba(255,255,255,.30) !important;
+  backdrop-filter: blur(12px) saturate(130%) !important;
+  -webkit-backdrop-filter: blur(12px) saturate(130%) !important;
+}
+html body:not(:has(.login-ambient)) main.supplier-detail-page button.hexa-supplier-header-action *,
+html body:not(:has(.login-ambient)) main.supplier-detail-page button.hexa-supplier-primary-action *,
+html body:not(:has(.login-ambient)) main.supplier-detail-page button.hexa-supplier-header-action:is(:hover,:focus,:focus-visible,:active,:disabled) *,
+html body:not(:has(.login-ambient)) main.supplier-detail-page button.hexa-supplier-primary-action:is(:hover,:focus,:focus-visible,:active,:disabled) * {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  text-shadow: none !important;
+}
+html body:not(:has(.login-ambient)) main.supplier-detail-page button .hexa-supplier-action-icon {
+  display: inline !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}
+html body:not(:has(.login-ambient)) main.supplier-detail-page .hexa-supplier-header-action:hover,
+html body:not(:has(.login-ambient)) main.supplier-detail-page .hexa-supplier-primary-action:hover {
+  filter: brightness(1.08) !important;
+}
+
+
+/* MASTER PRODUCT / CUSTOMER / WAREHOUSE — final palette matched to Supplier reference screenshot. */
+html body:not(:has(.login-ambient)) main.hexa-master-data-theme #product-stat-cards > .hexa-master-product-stat-card,
+html body:not(:has(.login-ambient)) main.hexa-master-data-theme #customer-stat-cards > .hexa-customer-stat-card,
+html body:not(:has(.login-ambient)) main.hexa-master-data-theme #warehouse-stat-cards > .hexa-warehouse-stat-card,
+html body:not(:has(.login-ambient)) main.hexa-master-data-theme #product-stat-cards > .hexa-master-product-stat-card:hover,
+html body:not(:has(.login-ambient)) main.hexa-master-data-theme #customer-stat-cards > .hexa-customer-stat-card:hover,
+html body:not(:has(.login-ambient)) main.hexa-master-data-theme #warehouse-stat-cards > .hexa-warehouse-stat-card:hover {
+  background: linear-gradient(135deg, #236B9A 0%, #2B73A5 100%) !important;
+  background-color: #236B9A !important;
+  background-image: linear-gradient(135deg, #236B9A 0%, #2B73A5 100%) !important;
+  border: 1px solid rgba(126, 190, 232, 0.78) !important;
+  border-radius: 9px !important;
+  box-shadow: 0 6px 14px rgba(24, 75, 112, 0.20), inset 0 1px 0 rgba(255,255,255,0.24) !important;
+  color: #FFFFFF !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-master-data-theme #product-stat-cards > .hexa-master-product-stat-card *,
+html body:not(:has(.login-ambient)) main.hexa-master-data-theme #customer-stat-cards > .hexa-customer-stat-card *,
+html body:not(:has(.login-ambient)) main.hexa-master-data-theme #warehouse-stat-cards > .hexa-warehouse-stat-card * {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-master-data-theme :is(a,button)[class*="primary-action"],
+html body:not(:has(.login-ambient)) main.hexa-master-data-theme :is(a,button)[class*="primary-action"]:is(:hover,:focus,:focus-visible,:active,:disabled) {
+  background: linear-gradient(135deg, #236B9A 0%, #2B73A5 100%) !important;
+  background-color: #236B9A !important;
+  background-image: linear-gradient(135deg, #236B9A 0%, #2B73A5 100%) !important;
+  border: 1px solid rgba(126,190,232,.78) !important;
+  border-radius: 9px !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  box-shadow: 0 5px 13px rgba(24,75,112,.18), inset 0 1px 0 rgba(255,255,255,.22) !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-master-data-theme :is(a,button)[class*="primary-action"] *,
+html body:not(:has(.login-ambient)) main.hexa-master-data-theme :is(a,button)[class*="primary-action"] svg {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  fill: currentColor !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-master-data-theme :is(a,button)[class*="primary-action"]:hover {
+  filter: brightness(1.06) !important;
+}
+
+
+/* MASTER DATA stat-card wrappers: remove contrasting panel visible in the gaps between cards. */
+html body:not(:has(.login-ambient)) main.hexa-master-data-theme :is(#product-stat-cards,#customer-stat-cards,#warehouse-stat-cards) {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-master-data-theme :is(#product-stat-cards,#customer-stat-cards,#warehouse-stat-cards)::before,
+html body:not(:has(.login-ambient)) main.hexa-master-data-theme :is(#product-stat-cards,#customer-stat-cards,#warehouse-stat-cards)::after {
+  content: none !important;
+  display: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+
+/* DASHBOARD THEME A — Navy Blue Professional.
+   Scope: dashboard shell, KPI cards, sales chart panel and operational tables.
+   The Stock Composition panel, donut colors, legend, labels and percentages are intentionally untouched. */
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page {
+  background: #FFFFFF !important;
+  background-color: #FFFFFF !important;
+  background-image: none !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page > .hexa-dashboard-header,
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-header {
+  position: relative !important;
+  isolation: isolate !important;
+  overflow: visible !important;
+  background-color: #071D36 !important;
+  background-image:
+    radial-gradient(ellipse 52% 150% at 58% 118%, rgba(87,183,232,.72) 0%, rgba(43,120,168,.42) 38%, transparent 76%),
+    radial-gradient(ellipse 38% 145% at 76% -55%, rgba(36,108,156,.58) 0%, rgba(30,106,168,.26) 46%, transparent 78%),
+    linear-gradient(108deg, #0E2F5A 0%, #123E63 48%, #071D36 100%) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-title-mark {
+  background: #3B82F6 !important;
+  box-shadow: 0 0 0 3px rgba(59,130,246,.16) !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-content {
+  background: #FFFFFF !important;
+  background-color: #FFFFFF !important;
+  background-image: none !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-content > div:first-of-type h1 {
+  color: #0E2F5A !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page #dashboard-kpi-cards > .hexa-dashboard-kpi-card,
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page #dashboard-kpi-cards > .hexa-dashboard-kpi-card:hover,
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page #dashboard-kpi-cards > .hexa-dashboard-kpi-card:focus,
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page #dashboard-kpi-cards > .hexa-dashboard-kpi-card:focus-visible,
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page #dashboard-kpi-cards > .hexa-dashboard-kpi-card:active {
+  background: linear-gradient(135deg, rgba(75, 112, 143, .98) 0%, rgba(43, 76, 105, .97) 52%, rgba(23, 48, 73, .98) 100%) !important;
+  background-color: rgba(43, 76, 105, .97) !important;
+  background-image: linear-gradient(135deg, rgba(75, 112, 143, .98) 0%, rgba(43, 76, 105, .97) 52%, rgba(23, 48, 73, .98) 100%) !important;
+  border: 1px solid rgba(204, 225, 241, .58) !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  opacity: 1 !important;
+  filter: none !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.30), 0 5px 14px rgba(12, 32, 54, .22) !important;
+  backdrop-filter: blur(10px) saturate(125%) !important;
+  -webkit-backdrop-filter: blur(10px) saturate(125%) !important;
+  border-radius: 10px !important;
+  transform: none !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page #dashboard-kpi-cards > .hexa-dashboard-kpi-card *,
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page #dashboard-kpi-cards > .hexa-dashboard-kpi-card *:hover {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page #dashboard-kpi-cards > .hexa-dashboard-kpi-card > span:first-child {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  border-radius: 9px !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page #dashboard-kpi-cards > .hexa-dashboard-kpi-card svg {
+  color: #FFFFFF !important;
+  stroke: #FFFFFF !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-content > section.grid.xl\:grid-cols-5 > .hexa-dashboard-panel {
+  background: #FFFFFF !important;
+  background-color: #FFFFFF !important;
+  background-image: none !important;
+  border: 1px solid #C5D8E8 !important;
+  border-radius: 12px !important;
+  color: #17365D !important;
+  box-shadow: 0 3px 12px rgba(16,42,67,.075), inset 0 1px 0 rgba(255,255,255,.95) !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-content > section.grid.xl\:grid-cols-5 > .hexa-dashboard-panel:first-child h2 {
+  color: #0E2F5A !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-content > section.grid.xl\:grid-cols-5 > .hexa-dashboard-panel:first-child > div > span {
+  color: #1E6AA8 !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-content > section.grid.xl\:grid-cols-5 > .hexa-dashboard-panel:first-child svg polyline,
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-content > section.grid.xl\:grid-cols-5 > .hexa-dashboard-panel:first-child svg circle {
+  stroke: #3B82F6 !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page #dashboard-ops-tables .hexa-dashboard-bottom-card {
+  box-sizing: border-box !important;
+  min-width: 0 !important;
+  background: #FFFFFF !important;
+  background-color: #FFFFFF !important;
+  background-image: none !important;
+  border: 1px solid #C5D8E8 !important;
+  border-radius: 12px !important;
+  box-shadow: 0 3px 12px rgba(16,42,67,.075), inset 0 1px 0 rgba(255,255,255,.95) !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page #dashboard-ops-tables .hexa-dashboard-bottom-card > div:first-child {
+  background: #FFFFFF !important;
+  background-color: #FFFFFF !important;
+  border-bottom: 1px solid #E2EBF5 !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page #dashboard-ops-tables .hexa-dashboard-bottom-card h2 {
+  color: #0E2F5A !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page #dashboard-ops-tables .hexa-dashboard-bottom-table thead,
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page #dashboard-ops-tables .hexa-dashboard-bottom-table thead tr,
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page #dashboard-ops-tables .hexa-dashboard-bottom-table thead th {
+  background: linear-gradient(180deg, #1E6AA8 0%, #164B78 100%) !important;
+  background-color: #164B78 !important;
+  background-image: linear-gradient(180deg, #1E6AA8 0%, #164B78 100%) !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page #dashboard-ops-tables .hexa-dashboard-bottom-table tbody tr {
+  background: #FFFFFF !important;
+}
+
+
+
+
+
+/* DASHBOARD THEME A finishing pass: keep toolbar controls inside the same navy-blue palette. */
+html body:not(:has(.login-ambient)):has(main.hexa-dashboard-page) .hexa-dashboard-header .hexa-toolbar-account,
+html body:not(:has(.login-ambient)):has(main.hexa-dashboard-page) .hexa-dashboard-header .hexa-toolbar-notification {
+  background: linear-gradient(135deg, #0E4778 0%, #1E6AA8 100%) !important;
+  background-color: #0E4778 !important;
+  border: 1px solid rgba(125,190,235,.42) !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 3px 10px rgba(5,25,49,.18), inset 0 1px 0 rgba(255,255,255,.12) !important;
+}
+html body:not(:has(.login-ambient)):has(main.hexa-dashboard-page) .hexa-dashboard-header .hexa-toolbar-account:hover,
+html body:not(:has(.login-ambient)):has(main.hexa-dashboard-page) .hexa-dashboard-header .hexa-toolbar-notification:hover {
+  background: linear-gradient(135deg, #15598F 0%, #287DB9 100%) !important;
+  color: #FFFFFF !important;
+}
+html body:not(:has(.login-ambient)):has(main.hexa-dashboard-page) .hexa-dashboard-header .hexa-toolbar-datetime,
+html body:not(:has(.login-ambient)):has(main.hexa-dashboard-page) .hexa-dashboard-header .hexa-toolbar-datetime * {
+  color: #EAF3FF !important;
+  -webkit-text-fill-color: #EAF3FF !important;
+}
+html body:not(:has(.login-ambient)):has(main.hexa-dashboard-page) .hexa-dashboard-header .hexa-toolbar-account > span:first-child {
+  background: #1685D0 !important;
+  color: #FFFFFF !important;
+}
+html body:not(:has(.login-ambient)):has(main.hexa-dashboard-page) .erp-sidebar nav .border-l {
+  border-color: rgba(210,230,250,.24) !important;
+}
+
+
+/* ERP DATA TABLE — Steel Blue zebra rows.
+   Applies to operational module tables only; dashboard tables and Stock Composition stay unchanged. */
+@media screen {
+  html body:not(:has(.login-ambient)) main:not(.hexa-dashboard-page) table:not(.hexa-dashboard-bottom-table) tbody tr:nth-child(odd),
+  html body:not(:has(.login-ambient)) main:not(.hexa-dashboard-page) table:not(.hexa-dashboard-bottom-table) tbody tr:nth-child(odd) > td {
+    background: #E8F0F8 !important;
+    background-color: #E8F0F8 !important;
+  }
+  html body:not(:has(.login-ambient)) main:not(.hexa-dashboard-page) table:not(.hexa-dashboard-bottom-table) tbody tr:nth-child(even),
+  html body:not(:has(.login-ambient)) main:not(.hexa-dashboard-page) table:not(.hexa-dashboard-bottom-table) tbody tr:nth-child(even) > td {
+    background: #B8D0E7 !important;
+    background-color: #B8D0E7 !important;
+  }
+  html body:not(:has(.login-ambient)) main:not(.hexa-dashboard-page) table:not(.hexa-dashboard-bottom-table) tbody tr:hover,
+  html body:not(:has(.login-ambient)) main:not(.hexa-dashboard-page) table:not(.hexa-dashboard-bottom-table) tbody tr:hover > td {
+    background: rgba(59, 130, 246, 0.10) !important;
+    background-color: rgba(59, 130, 246, 0.10) !important;
+  }
+  html body:not(:has(.login-ambient)) main:not(.hexa-dashboard-page) table:not(.hexa-dashboard-bottom-table) tbody td {
+    border-bottom-color: #A9C1D8 !important;
+  }
+}
+
+
+/* Steel Blue row order correction: darkest stripe starts at the first/top data row. */
+@media screen {
+  html body:not(:has(.login-ambient)) main:not(.hexa-dashboard-page) table:not(.hexa-dashboard-bottom-table) tbody tr:nth-child(odd),
+  html body:not(:has(.login-ambient)) main:not(.hexa-dashboard-page) table:not(.hexa-dashboard-bottom-table) tbody tr:nth-child(odd) > td {
+    background: #B8D0E7 !important;
+    background-color: #B8D0E7 !important;
+  }
+  html body:not(:has(.login-ambient)) main:not(.hexa-dashboard-page) table:not(.hexa-dashboard-bottom-table) tbody tr:nth-child(even),
+  html body:not(:has(.login-ambient)) main:not(.hexa-dashboard-page) table:not(.hexa-dashboard-bottom-table) tbody tr:nth-child(even) > td {
+    background: #E8F0F8 !important;
+    background-color: #E8F0F8 !important;
+  }
+}
+
+
+/* Operational data-table headers: uppercase with stronger hierarchy than row content. */
+html body:not(:has(.login-ambient)) main:not(.hexa-dashboard-page) table thead th {
+  text-transform: uppercase !important;
+  font-size: .80rem !important;
+  line-height: 1.25rem !important;
+  font-weight: 800 !important;
+  letter-spacing: .035em !important;
+}
+
+/* SKU links retain their normal appearance; hover emphasis belongs to the complete data row. */
+
+
+/* Steel Blue row hover: apply the subtle darkened glass effect across the entire data row. */
+html body:not(:has(.login-ambient)) main:not(.hexa-dashboard-page) table:not(.hexa-dashboard-bottom-table) tbody tr {
+  transition: background-color .16s ease, box-shadow .16s ease;
+}
+html body:not(:has(.login-ambient)) main:not(.hexa-dashboard-page) table:not(.hexa-dashboard-bottom-table) tbody tr:hover,
+html body:not(:has(.login-ambient)) main:not(.hexa-dashboard-page) table:not(.hexa-dashboard-bottom-table) tbody tr:hover > td {
+  background: rgba(59, 130, 246, 0.10) !important;
+  background-color: rgba(59, 130, 246, 0.10) !important;
+  box-shadow: none;
+}
+
+
+/* FINAL DATA TABLE ROW RULE — Row 1 is the header; Row 2 onward are plain white product/data rows. */
+@media screen {
+  html body:not(:has(.login-ambient)) main:not(.hexa-dashboard-page) table:not(.hexa-dashboard-bottom-table) thead,
+  html body:not(:has(.login-ambient)) main:not(.hexa-dashboard-page) table:not(.hexa-dashboard-bottom-table) thead tr,
+  html body:not(:has(.login-ambient)) main:not(.hexa-dashboard-page) table:not(.hexa-dashboard-bottom-table) thead th {
+    background: #B8D0E7 !important;
+    background-color: #B8D0E7 !important;
+    background-image: none !important;
+    color: #17365D !important;
+    -webkit-text-fill-color: #17365D !important;
+    border-color: #A9C1D8 !important;
+  }
+  html body:not(:has(.login-ambient)) main:not(.hexa-dashboard-page) table:not(.hexa-dashboard-bottom-table) tbody,
+  html body:not(:has(.login-ambient)) main:not(.hexa-dashboard-page) table:not(.hexa-dashboard-bottom-table) tbody tr,
+  html body:not(:has(.login-ambient)) main:not(.hexa-dashboard-page) table:not(.hexa-dashboard-bottom-table) tbody tr > td {
+    background: #FFFFFF !important;
+    background-color: #FFFFFF !important;
+    background-image: none !important;
+  }
+  html body:not(:has(.login-ambient)) main:not(.hexa-dashboard-page) table:not(.hexa-dashboard-bottom-table) tbody tr:hover,
+  html body:not(:has(.login-ambient)) main:not(.hexa-dashboard-page) table:not(.hexa-dashboard-bottom-table) tbody tr:hover > td {
+    background: rgba(59, 130, 246, 0.10) !important;
+    background-color: rgba(59, 130, 246, 0.10) !important;
+    background-image: none !important;
+    box-shadow: none;
+  }
+}
+
+
+/* MASTER PRODUCT TABLE — authoritative row styling, scoped by table ID to override legacy zebra rules. */
+html body:not(:has(.login-ambient)) main #product-list-table thead,
+html body:not(:has(.login-ambient)) main #product-list-table thead tr,
+html body:not(:has(.login-ambient)) main #product-list-table thead th {
+  background: #B8D0E7 !important;
+  background-color: #B8D0E7 !important;
+  background-image: none !important;
+  color: #17365D !important;
+  -webkit-text-fill-color: #17365D !important;
+  border-color: #A9C1D8 !important;
+  text-transform: uppercase !important;
+  font-size: .80rem !important;
+  line-height: 1.25rem !important;
+  font-weight: 800 !important;
+  letter-spacing: .035em !important;
+}
+html body:not(:has(.login-ambient)) main #product-list-table tbody,
+html body:not(:has(.login-ambient)) main #product-list-table tbody tr,
+html body:not(:has(.login-ambient)) main #product-list-table tbody tr > td {
+  background: #FFFFFF !important;
+  background-color: #FFFFFF !important;
+  background-image: none !important;
+}
+html body:not(:has(.login-ambient)) main #product-list-table tbody tr {
+  transition: background-color .16s ease, box-shadow .16s ease;
+}
+html body:not(:has(.login-ambient)) main #product-list-table tbody tr:hover,
+html body:not(:has(.login-ambient)) main #product-list-table tbody tr:hover > td {
+  background: rgba(59, 130, 246, 0.10) !important;
+  background-color: rgba(59, 130, 246, 0.10) !important;
+  background-image: none !important;
+  box-shadow: none;
+}
+
+
+/* PRIORITY FIX: enforce requested header/data-row colors above legacy zebra selectors. */
+@media screen {
+  html body:not(:has(.login-ambient)) main:not(.hexa-dashboard-page) table:not(.hexa-dashboard-bottom-table) thead tr > th,
+  html body:not(:has(.login-ambient)) main:not(.hexa-dashboard-page) table:not(.hexa-dashboard-bottom-table) thead > tr > th {
+    background: #B8D0E7 !important;
+    background-color: #B8D0E7 !important;
+    background-image: none !important;
+    color: #17365D !important;
+    -webkit-text-fill-color: #17365D !important;
+    border-color: #A9C1D8 !important;
+  }
+  html body:not(:has(.login-ambient)) main:not(.hexa-dashboard-page) table:not(.hexa-dashboard-bottom-table) tbody tr:nth-child(odd) > td,
+  html body:not(:has(.login-ambient)) main:not(.hexa-dashboard-page) table:not(.hexa-dashboard-bottom-table) tbody tr:nth-child(even) > td,
+  html body:not(:has(.login-ambient)) main:not(.hexa-dashboard-page) table:not(.hexa-dashboard-bottom-table) tbody tr:nth-child(odd),
+  html body:not(:has(.login-ambient)) main:not(.hexa-dashboard-page) table:not(.hexa-dashboard-bottom-table) tbody tr:nth-child(even) {
+    background: #FFFFFF !important;
+    background-color: #FFFFFF !important;
+    background-image: none !important;
+  }
+  html body:not(:has(.login-ambient)) main:not(.hexa-dashboard-page) table:not(.hexa-dashboard-bottom-table) tbody tr:hover > td,
+  html body:not(:has(.login-ambient)) main:not(.hexa-dashboard-page) table:not(.hexa-dashboard-bottom-table) tbody tr:hover {
+    background: rgba(59, 130, 246, 0.10) !important;
+    background-color: rgba(59, 130, 246, 0.10) !important;
+    background-image: none !important;
+    box-shadow: none;
+  }
+}
+
+
+/* Carry the same aurora palette into the upper sidebar, fading smoothly back to navy. */
+html body:not(:has(.login-ambient)):has(main.hexa-dashboard-page) .erp-sidebar {
+  position: relative !important;
+  isolation: isolate !important;
+  background-color: #0E2F5A !important;
+  background-image:
+    radial-gradient(ellipse 120% 34% at 100% 0%, rgba(106,90,224,.42) 0%, rgba(72,92,210,.20) 42%, transparent 82%),
+    radial-gradient(ellipse 110% 42% at 24% 0%, rgba(0,190,245,.36) 0%, rgba(20,120,205,.18) 45%, transparent 82%),
+    linear-gradient(180deg, rgba(14,68,116,.48) 0%, rgba(10,48,88,.22) 34%, rgba(7,29,54,0) 76%),
+    linear-gradient(180deg, #0E2F5A 0%, #0A274B 58%, #071D36 100%) !important;
+  border-right-color: rgba(61,151,211,.20) !important;
+}
+
+
+html body:not(:has(.login-ambient)):has(main.hexa-dashboard-page) .erp-sidebar {
+  position: relative !important;
+  isolation: isolate !important;
+  background-color: #0E2F5A !important;
+  background-image:
+    radial-gradient(ellipse 125% 38% at 100% 0%, rgba(28,75,145,.44) 0%, rgba(18,54,105,.22) 48%, transparent 84%),
+    radial-gradient(ellipse 115% 44% at 18% 0%, rgba(30,106,168,.34) 0%, rgba(14,63,112,.18) 48%, transparent 84%),
+    linear-gradient(180deg, #0E2F5A 0%, #0A274B 54%, #071D36 100%) !important;
+  border-right: 0 !important;
+  box-shadow: none !important;
+}
+
+
+/* SIDEBAR REFERENCE MATCH — one authoritative rule set for the supplied blue-glow design. */
+html body:not(:has(.login-ambient)) .erp-sidebar {
+  position: relative !important;
+  isolation: isolate !important;
+  overflow: hidden !important;
+  color: #F7FBFF !important;
+  background-color: #031936 !important;
+  background-image:
+    radial-gradient(ellipse 92% 56% at 84% 29%, rgba(0, 105, 232, .76) 0%, rgba(0, 79, 190, .48) 38%, rgba(0, 53, 132, .12) 68%, transparent 82%),
+    radial-gradient(ellipse 105% 72% at 48% 55%, rgba(7, 54, 127, .38) 0%, rgba(4, 37, 88, .18) 56%, transparent 82%),
+    linear-gradient(180deg, #062653 0%, #05234D 46%, #031A39 100%) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+html body:not(:has(.login-ambient)) .erp-sidebar-brand {
+  flex: 0 0 auto !important;
+  padding: 1.15rem 1rem 1.4rem !important;
+  background: transparent !important;
+  border: 0 !important;
+}
+html body:not(:has(.login-ambient)) .erp-sidebar-logo {
+  flex: 0 0 2.5rem !important;
+  border-radius: .8rem !important;
+  box-shadow: 0 4px 16px rgba(0, 151, 255, .22) !important;
+}
+html body:not(:has(.login-ambient)) .erp-sidebar .hexa-wordmark,
+html body:not(:has(.login-ambient)) .erp-sidebar .hexa-brand-word {
+  color: #FFFFFF !important;
+  text-shadow: none !important;
+}
+html body:not(:has(.login-ambient)) .erp-sidebar .hexa-brand-word-accent {
+  color: #08C5E8 !important;
+}
+html body:not(:has(.login-ambient)) .erp-sidebar .hexa-enterprise-label {
+  color: #EAF6FF !important;
+  opacity: 1 !important;
+  letter-spacing: .075em !important;
+  font-size: 9px !important;
+  font-weight: 800 !important;
+}
+html body:not(:has(.login-ambient)) .erp-sidebar-navigation {
+  padding: .9rem .95rem 1rem !important;
+  background: transparent !important;
+}
+html body:not(:has(.login-ambient)) .erp-sidebar .erp-sidebar-menu-item,
+html body:not(:has(.login-ambient)) .erp-sidebar .erp-sidebar-submenu-item {
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  border: 0 !important;
+  color: #F4F9FF !important;
+  border-radius: .35rem !important;
+}
+html body:not(:has(.login-ambient)) .erp-sidebar .erp-sidebar-menu-item:hover,
+html body:not(:has(.login-ambient)) .erp-sidebar .erp-sidebar-menu-item:focus-visible,
+html body:not(:has(.login-ambient)) .erp-sidebar .erp-sidebar-submenu-item:hover,
+html body:not(:has(.login-ambient)) .erp-sidebar .erp-sidebar-submenu-item:focus-visible {
+  background: transparent !important;
+  background-color: transparent !important;
+  color: #62DDFB !important;
+  outline-color: rgba(98, 221, 251, .65) !important;
+}
+html body:not(:has(.login-ambient)) .erp-sidebar .erp-sidebar-menu-item[aria-expanded="true"],
+html body:not(:has(.login-ambient)) .erp-sidebar .erp-sidebar-submenu-item[aria-current="page"] {
+  background: transparent !important;
+  background-color: transparent !important;
+  color: #FFFFFF !important;
+}
+html body:not(:has(.login-ambient)) .erp-sidebar .erp-nav-icon,
+html body:not(:has(.login-ambient)) .erp-sidebar .erp-nav-icon svg,
+html body:not(:has(.login-ambient)) .erp-sidebar .erp-sidebar-menu-item > svg {
+  color: #A9DFFF !important;
+  stroke: #A9DFFF !important;
+}
+html body:not(:has(.login-ambient)) .erp-sidebar .erp-sidebar-menu-item:hover .erp-nav-icon,
+html body:not(:has(.login-ambient)) .erp-sidebar .erp-sidebar-submenu-item:hover .erp-nav-icon {
+  color: #62DDFB !important;
+}
+html body:not(:has(.login-ambient)) .erp-sidebar .erp-sidebar-submenu {
+  border-left-color: rgba(133, 211, 255, .55) !important;
+  margin-left: 1.15rem !important;
+  padding-left: .65rem !important;
+}
+html body:not(:has(.login-ambient)) .erp-sidebar nav a span.ml-auto {
+  background: #08C5E8 !important;
+}
+html body:not(:has(.login-ambient)) .erp-sidebar-footer {
+  flex: 0 0 auto !important;
+  padding: .85rem !important;
+  background: transparent !important;
+  border: 0 !important;
+}
+html body:not(:has(.login-ambient)) .erp-sidebar-footer-card {
+  min-height: 4.4rem !important;
+  margin: 0 !important;
+  padding: .9rem .85rem !important;
+  border: 1px solid rgba(0, 174, 255, .62) !important;
+  border-radius: 1rem !important;
+  background:
+    linear-gradient(115deg, rgba(0, 91, 177, .34), rgba(4, 31, 70, .62)) !important;
+  box-shadow: inset 0 1px 0 rgba(190, 231, 255, .10), 0 0 16px rgba(0, 108, 214, .10) !important;
+}
+html body:not(:has(.login-ambient)) .erp-sidebar-footer-card p:first-child {
+  color: #FFFFFF !important;
+  font-weight: 800 !important;
+}
+html body:not(:has(.login-ambient)) .erp-sidebar-footer-card p:last-child {
+  color: #C6E7FF !important;
+}
+
+
+/* DEC 09 — precise sales DO table/action and seamless navy shell corrections. */
+html body:not(:has(.login-ambient)) main .hexa-sales-primary-action,
+html body:not(:has(.login-ambient)) main .hexa-sales-primary-action:is(:hover,:focus,:focus-visible,:active,:disabled) {
+  background: linear-gradient(135deg, #236B9A 0%, #2B73A5 100%) !important;
+  background-color: #236B9A !important;
+  background-image: linear-gradient(135deg, #236B9A 0%, #2B73A5 100%) !important;
+  border: 1px solid rgba(126,190,232,.78) !important;
+  border-radius: 9px !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  opacity: 1 !important;
+  box-shadow: 0 5px 13px rgba(24,75,112,.18), inset 0 1px 0 rgba(255,255,255,.22) !important;
+}
+html body:not(:has(.login-ambient)) main .hexa-sales-primary-action *,
+html body:not(:has(.login-ambient)) main .hexa-sales-primary-action svg {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  fill: currentColor !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+}
+html body:not(:has(.login-ambient)) main .hexa-sales-primary-action:hover:not(:disabled) {
+  filter: brightness(1.06) !important;
+}
+html body:not(:has(.login-ambient)) main .hexa-do-table {
+  table-layout: fixed !important;
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+}
+html body:not(:has(.login-ambient)) main .hexa-do-table-head th {
+  text-align: center !important;
+  vertical-align: middle !important;
+  white-space: nowrap !important;
+  text-transform: uppercase !important;
+  color: #173B5B !important;
+}
+html body:not(:has(.login-ambient)) main .hexa-do-table-row td {
+  vertical-align: middle !important;
+}
+html body:not(:has(.login-ambient)) main .hexa-do-table-row td:nth-child(1),
+html body:not(:has(.login-ambient)) main .hexa-do-table-row td:nth-child(2),
+html body:not(:has(.login-ambient)) main .hexa-do-table-row td:nth-child(3) {
+  text-align: center !important;
+}
+html body:not(:has(.login-ambient)) main .hexa-do-table-row td:nth-child(4),
+html body:not(:has(.login-ambient)) main .hexa-do-imei-list {
+  text-align: left !important;
+}
+html body:not(:has(.login-ambient)) main .hexa-do-imei-list {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+html body:not(:has(.login-ambient)) main .hexa-do-quantity {
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  color: #173B5B !important;
+  -webkit-text-fill-color: #173B5B !important;
+}
+html body:not(:has(.login-ambient)) main .hexa-do-quantity:focus {
+  background: rgba(255,255,255,.38) !important;
+  outline: 2px solid rgba(35,107,154,.28) !important;
+  outline-offset: 1px !important;
+}
+
+/* Keep sidebar navy; give dashboard header its own smooth Steel Blue aurora. */
+html body:not(:has(.login-ambient)) .erp-sidebar {
+  background-color: #062653 !important;
+  background-image:
+    radial-gradient(ellipse 92% 56% at 84% 29%, rgba(0, 105, 232, .48) 0%, rgba(0, 79, 190, .27) 38%, rgba(0, 53, 132, .08) 68%, transparent 82%),
+    linear-gradient(180deg, #062653 0%, #05234D 46%, #031A39 100%) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+html body:not(:has(.login-ambient)) .erp-sidebar > .erp-sidebar-brand,
+html body:not(:has(.login-ambient)) .erp-sidebar > .erp-sidebar-brand::before,
+html body:not(:has(.login-ambient)) .erp-sidebar > .erp-sidebar-brand::after {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+html body:not(:has(.login-ambient)) .hexa-dashboard-header::before,
+html body:not(:has(.login-ambient)) .hexa-dashboard-header::after {
+  content: none !important;
+  display: none !important;
+  background: none !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+html body:not(:has(.login-ambient)) .erp-sidebar-footer-card {
+  min-height: 0 !important;
+  padding: .55rem .35rem !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+
+
+
+/* FIX: keep the loading-state sidebar appearance after dashboard content hydrates.
+   The old dashboard-scoped Theme A selector applied a blue block to expanded menu groups. */
+html body:not(:has(.login-ambient)):has(main.hexa-dashboard-page) .erp-sidebar {
+  background-color: #031936 !important;
+  background-image:
+    radial-gradient(ellipse 92% 56% at 84% 29%, rgba(0, 105, 232, .76) 0%, rgba(0, 79, 190, .48) 38%, rgba(0, 53, 132, .12) 68%, transparent 82%),
+    radial-gradient(ellipse 105% 72% at 48% 55%, rgba(7, 54, 127, .38) 0%, rgba(4, 37, 88, .18) 56%, transparent 82%),
+    linear-gradient(180deg, #062653 0%, #05234D 46%, #031A39 100%) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+html body:not(:has(.login-ambient)):has(main.hexa-dashboard-page) .erp-sidebar > .erp-sidebar-brand,
+html body:not(:has(.login-ambient)):has(main.hexa-dashboard-page) .erp-sidebar > .erp-sidebar-footer {
+  background: transparent !important;
+  border: 0 !important;
+}
+html body:not(:has(.login-ambient)):has(main.hexa-dashboard-page) .erp-sidebar nav a[aria-current="page"],
+html body:not(:has(.login-ambient)):has(main.hexa-dashboard-page) .erp-sidebar nav button[aria-expanded="true"],
+html body:not(:has(.login-ambient)):has(main.hexa-dashboard-page) .erp-sidebar nav a:hover,
+html body:not(:has(.login-ambient)):has(main.hexa-dashboard-page) .erp-sidebar nav button:hover {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  color: #FFFFFF !important;
+  box-shadow: none !important;
+}
+html body:not(:has(.login-ambient)):has(main.hexa-dashboard-page) .erp-sidebar nav .border-l {
+  border-left-color: rgba(133, 211, 255, .55) !important;
+}
+html body:not(:has(.login-ambient)):has(main.hexa-dashboard-page) .erp-sidebar-footer-card {
+  background: linear-gradient(135deg, rgba(48, 126, 174, .48) 0%, rgba(31, 100, 151, .38) 48%, rgba(12, 54, 96, .56) 100%) !important;
+  background-color: rgba(35, 103, 151, .40) !important;
+  background-image: linear-gradient(135deg, rgba(48, 126, 174, .48) 0%, rgba(31, 100, 151, .38) 48%, rgba(12, 54, 96, .56) 100%) !important;
+  border: 1px solid rgba(116, 190, 232, .58) !important;
+  border-radius: 12px !important;
+  box-shadow: inset 0 1px 0 rgba(226, 245, 255, .18), inset 0 -1px 0 rgba(4, 30, 57, .18), 0 5px 14px rgba(0, 16, 38, .18) !important;
+}
+
+ 
+/* GLOBAL SUBMIT BUTTON STANDARD — match the supplied Steel Blue card button. */
+html body:not(:has(.login-ambient)) form button[type="submit"],
+html body:not(:has(.login-ambient)) form button:not([type]),
+html body:not(:has(.login-ambient)) form input[type="submit"] {
+  min-height: 2.35rem !important;
+  padding: .55rem 1rem !important;
+  border: 1px solid rgba(105, 174, 218, .92) !important;
+  border-radius: .5rem !important;
+  background: linear-gradient(135deg, #246C9C 0%, #2B78A8 100%) !important;
+  background-color: #246C9C !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  font-weight: 700 !important;
+  box-shadow:
+    0 4px 10px rgba(19, 69, 105, .20),
+    inset 0 1px 0 rgba(255, 255, 255, .20) !important;
+  transition: background .16s ease, box-shadow .16s ease, transform .16s ease !important;
+}
+html body:not(:has(.login-ambient)) form button[type="submit"] *,
+html body:not(:has(.login-ambient)) form button:not([type]) *,
+html body:not(:has(.login-ambient)) form button[type="submit"] svg,
+html body:not(:has(.login-ambient)) form button:not([type]) svg {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  fill: currentColor !important;
+}
+html body:not(:has(.login-ambient)) form button[type="submit"]:hover:not(:disabled),
+html body:not(:has(.login-ambient)) form button:not([type]):hover:not(:disabled),
+html body:not(:has(.login-ambient)) form input[type="submit"]:hover:not(:disabled) {
+  background: linear-gradient(135deg, #2B78A8 0%, #3487B8 100%) !important;
+  background-color: #2B78A8 !important;
+  box-shadow:
+    0 5px 12px rgba(19, 69, 105, .25),
+    inset 0 1px 0 rgba(255, 255, 255, .24) !important;
+}
+html body:not(:has(.login-ambient)) form button[type="submit"]:focus-visible,
+html body:not(:has(.login-ambient)) form button:not([type]):focus-visible,
+html body:not(:has(.login-ambient)) form input[type="submit"]:focus-visible {
+  outline: 2px solid rgba(43, 120, 168, .38) !important;
+  outline-offset: 2px !important;
+}
+html body:not(:has(.login-ambient)) form button[type="submit"]:disabled,
+html body:not(:has(.login-ambient)) form button:not([type]):disabled,
+html body:not(:has(.login-ambient)) form input[type="submit"]:disabled {
+  opacity: .58 !important;
+  cursor: not-allowed !important;
+}
+
+
+/* SIDEBAR HOVER CARDS — card surface appears only while a module item is hovered or keyboard-focused. */
+html body:not(:has(.login-ambient)) .erp-sidebar .erp-sidebar-menu-item,
+html body:not(:has(.login-ambient)) .erp-sidebar .erp-sidebar-submenu-item {
+  border: 1px solid transparent !important;
+  border-radius: 9px !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  transform: translateX(0);
+  transition:
+    background .16s ease,
+    border-color .16s ease,
+    box-shadow .16s ease,
+    transform .16s ease,
+    color .16s ease !important;
+}
+html body:not(:has(.login-ambient)) .erp-sidebar .erp-sidebar-menu-item:hover,
+html body:not(:has(.login-ambient)) .erp-sidebar .erp-sidebar-menu-item:focus-visible,
+html body:not(:has(.login-ambient)) .erp-sidebar .erp-sidebar-submenu-item:hover,
+html body:not(:has(.login-ambient)) .erp-sidebar .erp-sidebar-submenu-item:focus-visible {
+  background: linear-gradient(110deg, rgba(40, 126, 184, .48), rgba(21, 91, 151, .34)) !important;
+  background-color: rgba(30, 106, 168, .38) !important;
+  border-color: rgba(111, 194, 239, .48) !important;
+  color: #FFFFFF !important;
+  box-shadow:
+    0 3px 10px rgba(0, 13, 34, .18),
+    inset 0 1px 0 rgba(224, 245, 255, .12) !important;
+  transform: translateX(2px);
+  outline: none !important;
+}
+html body:not(:has(.login-ambient)) .erp-sidebar .erp-sidebar-menu-item:hover .erp-nav-icon,
+html body:not(:has(.login-ambient)) .erp-sidebar .erp-sidebar-menu-item:focus-visible .erp-nav-icon,
+html body:not(:has(.login-ambient)) .erp-sidebar .erp-sidebar-submenu-item:hover .erp-nav-icon,
+html body:not(:has(.login-ambient)) .erp-sidebar .erp-sidebar-submenu-item:focus-visible .erp-nav-icon {
+  color: #C6F1FF !important;
+  stroke: #C6F1FF !important;
+}
+html body:not(:has(.login-ambient)) .erp-sidebar .erp-sidebar-menu-item:hover > svg,
+html body:not(:has(.login-ambient)) .erp-sidebar .erp-sidebar-menu-item:focus-visible > svg {
+  color: #C6F1FF !important;
+}
+
+
+/* SALES MODULE — unify every button and button-style link to the supplied Steel Blue reference. */
+html body:not(:has(.login-ambient)) main.hexa-sales-module :is(button, input[type="submit"], a[class*="px-"]) {
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  display: inline-flex !important;
+  min-height: 40px !important;
+  min-width: 0 !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: .5rem !important;
+  padding: .55rem 1rem !important;
+  border: 1px solid rgba(105, 174, 218, .92) !important;
+  border-radius: 9px !important;
+  background: linear-gradient(135deg, #246C9C 0%, #2B78A8 100%) !important;
+  background-color: #246C9C !important;
+  background-image: linear-gradient(135deg, #246C9C 0%, #2B78A8 100%) !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  line-height: 1.25 !important;
+  text-decoration: none !important;
+  white-space: normal !important;
+  box-shadow:
+    0 4px 10px rgba(19, 69, 105, .20),
+    inset 0 1px 0 rgba(255, 255, 255, .20) !important;
+  transition: background .16s ease, box-shadow .16s ease, transform .16s ease, filter .16s ease !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-sales-module :is(button, input[type="submit"], a[class*="px-"]) *,
+html body:not(:has(.login-ambient)) main.hexa-sales-module :is(button, input[type="submit"], a[class*="px-"]) svg {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  fill: currentColor !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-sales-module :is(button, input[type="submit"], a[class*="px-"]):hover:not(:disabled) {
+  background: linear-gradient(135deg, #2B78A8 0%, #3487B8 100%) !important;
+  background-color: #2B78A8 !important;
+  background-image: linear-gradient(135deg, #2B78A8 0%, #3487B8 100%) !important;
+  border-color: rgba(130, 195, 235, .98) !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  box-shadow:
+    0 5px 12px rgba(19, 69, 105, .25),
+    inset 0 1px 0 rgba(255, 255, 255, .24) !important;
+  filter: brightness(1.03) !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-sales-module :is(button, input[type="submit"], a[class*="px-"]):active:not(:disabled) {
+  transform: translateY(1px) scale(.98) !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-sales-module :is(button, input[type="submit"], a[class*="px-"]):focus-visible {
+  outline: 2px solid rgba(43, 120, 168, .42) !important;
+  outline-offset: 2px !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-sales-module :is(button, input[type="submit"]):disabled,
+html body:not(:has(.login-ambient)) main.hexa-sales-module :is(button, input[type="submit"])[disabled] {
+  opacity: .58 !important;
+  cursor: not-allowed !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-sales-module :is(button, input[type="submit"]):disabled *,
+html body:not(:has(.login-ambient)) main.hexa-sales-module :is(button, input[type="submit"])[disabled] * {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}
+@media print {
+  html body main.hexa-sales-module :is(button, input[type="submit"], a[class*="px-"]) {
+    display: none !important;
+  }
+}
+
+
+/* Sales module back-navigation icon follows the same Steel Blue button surface. */
+html body:not(:has(.login-ambient)) main.hexa-sales-module a.hexa-back-solid {
+  display: inline-flex !important;
+  width: 40px !important;
+  min-width: 40px !important;
+  height: 40px !important;
+  min-height: 40px !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0 !important;
+  border: 1px solid rgba(105, 174, 218, .92) !important;
+  border-radius: 9px !important;
+  background: linear-gradient(135deg, #246C9C 0%, #2B78A8 100%) !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  box-shadow: 0 4px 10px rgba(19, 69, 105, .20), inset 0 1px 0 rgba(255,255,255,.20) !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-sales-module a.hexa-back-solid:hover {
+  background: linear-gradient(135deg, #2B78A8 0%, #3487B8 100%) !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-sales-module a.hexa-back-solid svg {
+  color: #FFFFFF !important;
+  stroke: #FFFFFF !important;
+}
+
+
+/* SIDEBAR FOOTER — Steel Blue glass card, replacing the previous flat block. */
+html body:not(:has(.login-ambient)) .erp-sidebar .erp-sidebar-footer-card {
+  position: relative !important;
+  overflow: hidden !important;
+  min-height: 4.35rem !important;
+  padding: .8rem .85rem !important;
+  border: 1px solid rgba(116, 190, 232, .58) !important;
+  border-radius: 12px !important;
+  background:
+    linear-gradient(135deg, rgba(48, 126, 174, .48) 0%, rgba(31, 100, 151, .38) 48%, rgba(12, 54, 96, .56) 100%) !important;
+  background-color: rgba(35, 103, 151, .40) !important;
+  -webkit-backdrop-filter: blur(12px) saturate(125%) !important;
+  backdrop-filter: blur(12px) saturate(125%) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(226, 245, 255, .18),
+    inset 0 -1px 0 rgba(4, 30, 57, .18),
+    0 5px 14px rgba(0, 16, 38, .18) !important;
+}
+html body:not(:has(.login-ambient)) .erp-sidebar .erp-sidebar-footer-card::before {
+  content: "" !important;
+  position: absolute !important;
+  inset: 0 !important;
+  pointer-events: none !important;
+  border-radius: inherit !important;
+  background: linear-gradient(115deg, rgba(255,255,255,.10), transparent 58%) !important;
+}
+html body:not(:has(.login-ambient)) .erp-sidebar .erp-sidebar-footer-card p {
+  position: relative !important;
+  z-index: 1 !important;
+}
+
+/* Status and metadata badges: softened corners, not sharp rectangular ends or full pills. */
+html body:not(:has(.login-ambient)) :is(.badge, .erp-badge, .status-badge, [data-slot="badge"]) {
+  border-radius: 6px !important;
+}
+
+
+/* FINAL FIX — DO submit button label must remain solid white in every state. */
+html body:not(:has(.login-ambient)) main button.hexa-sales-primary-action,
+html body:not(:has(.login-ambient)) main button.hexa-sales-primary-action:is(:hover,:focus,:focus-visible,:active,:disabled),
+html body:not(:has(.login-ambient)) button.hexa-sales-primary-action {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  text-shadow: none !important;
+}
+html body:not(:has(.login-ambient)) main button.hexa-sales-primary-action::first-line {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}
+html body:not(:has(.login-ambient)) main button.hexa-sales-primary-action > *,
+html body:not(:has(.login-ambient)) main button.hexa-sales-primary-action span,
+html body:not(:has(.login-ambient)) main button.hexa-sales-primary-action svg {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  stroke: #FFFFFF !important;
+}
+
+
+/* DASHBOARD TABLES — uniform panel surface, identical header tone, Steel Blue glass rows. */
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page #dashboard-ops-tables {
+  display: grid !important;
+  column-gap: 12px !important;
+  row-gap: 12px !important;
+  padding: 0 !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-bottom-card,
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-uniform-table-card {
+  background: #FFFFFF !important;
+  background-color: #FFFFFF !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-bottom-card > div:first-child {
+  background: #FFFFFF !important;
+  background-color: #FFFFFF !important;
+  border-bottom-color: #E2EBF5 !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-bottom-table-wrap {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-bottom-table thead,
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-bottom-table thead tr,
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-bottom-table thead th {
+  background: linear-gradient(180deg, #1E6AA8 0%, #164B78 100%) !important;
+  background-color: #164B78 !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  border-color: rgba(255,255,255,.10) !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-bottom-table tbody {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-bottom-table tbody tr {
+  background: #FFFFFF !important;
+  background-color: #FFFFFF !important;
+  border-bottom: 1px solid #CBD9E7 !important;
+  transition: background .15s ease !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-bottom-table tbody tr:hover {
+  background: #F1F6FB !important;
+  background-color: #F1F6FB !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-bottom-table tbody td {
+  background: transparent !important;
+  background-color: transparent !important;
+  border-top: 0 !important;
+}
+/* Remove any old stripe/pattern pseudo layer and the visible left divider on the header. */
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-header::before,
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-header::after {
+  content: none !important;
+  display: none !important;
+  background: none !important;
+  background-image: none !important;
+  border: 0 !important;
+}
+
+
+/* Glass treatment belongs to the table cells so it remains visible across browsers. */
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-bottom-table tbody td {
+  background: transparent !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  border-bottom: 1px solid #CBD9E7 !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-bottom-table tbody tr:hover td {
+  background: #F1F6FB !important;
+}
+
+
+/* DELIVERY ORDER CANCELLATION — match the red glass Logout card, not Steel Blue actions. */
+html body:not(:has(.login-ambient)) main.hexa-sales-module form.hexa-do-cancel-form {
+  display: flex !important;
+  width: fit-content !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  justify-content: flex-start !important;
+  gap: .5rem !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-sales-module form.hexa-do-cancel-form input.hexa-do-cancel-reason {
+  display: block !important;
+  box-sizing: border-box !important;
+  width: 390px !important;
+  min-width: 390px !important;
+  max-width: min(390px, calc(100vw - 64px)) !important;
+  min-height: 2rem !important;
+  padding: .45rem .7rem !important;
+  border: 1px solid #D5E1EC !important;
+  border-radius: 9px !important;
+  background: rgba(255,255,255,.92) !important;
+  color: #29445F !important;
+  font-size: 11px !important;
+  box-shadow: inset 0 1px 2px rgba(25,55,85,.04) !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-sales-module form.hexa-do-cancel-form input.hexa-do-cancel-reason::placeholder {
+  color: #91A2B4 !important;
+  opacity: 1 !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-sales-module form.hexa-do-cancel-form button.hexa-do-cancel-button,
+html body:not(:has(.login-ambient)) main.hexa-sales-module form.hexa-do-cancel-form button.hexa-do-cancel-button:hover:not(:disabled),
+html body:not(:has(.login-ambient)) main.hexa-sales-module form.hexa-do-cancel-form button.hexa-do-cancel-button:focus-visible {
+  display: inline-flex !important;
+  width: fit-content !important;
+  min-width: 0 !important;
+  min-height: 2.35rem !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: .55rem 1rem !important;
+  border: 1px solid rgba(255, 150, 164, .92) !important;
+  border-radius: 9px !important;
+  background: linear-gradient(180deg, #F43F5E 0%, #E11D36 52%, #BE1230 100%) !important;
+  background-color: #D91F3B !important;
+  background-image: linear-gradient(180deg, #F43F5E 0%, #E11D36 52%, #BE1230 100%) !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  line-height: 1.25 !important;
+  white-space: nowrap !important;
+  box-shadow: 0 4px 10px rgba(190, 18, 48, .28), inset 0 1px 0 rgba(255,255,255,.34), inset 0 -1px 0 rgba(110,0,22,.12) !important;
+  text-shadow: 0 1px 1px rgba(90,0,15,.16) !important;
+  filter: none !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-sales-module form.hexa-do-cancel-form button.hexa-do-cancel-button:active:not(:disabled) {
+  transform: translateY(1px) scale(.99) !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-sales-module form.hexa-do-cancel-form button.hexa-do-cancel-button:focus-visible {
+  outline: 2px solid rgba(225, 29, 54, .28) !important;
+  outline-offset: 2px !important;
 }

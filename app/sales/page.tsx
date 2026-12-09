@@ -16,18 +16,18 @@ export default async function SalesPage({searchParams}:{searchParams:Promise<{q?
   await connection();
   const {supabase,user,profile,authorized}=await getAuthorizationContext("sales.view");
   if(!user) redirect("/login");
-  if(!profile||!authorized) return <div className="min-h-screen bg-slate-100 md:flex"><ErpSidebar activePath="/sales"/><main className="p-8">Akses penjualan ditolak.</main></div>;
+  if(!profile||!authorized) return <div className="min-h-screen bg-slate-100 md:flex"><ErpSidebar activePath="/sales"/><main className="hexa-sales-module p-8">Akses penjualan ditolak.</main></div>;
   const params=await searchParams;
   const q=(params.q??"").trim().replace(/[,%()]/g,"").slice(0,80);
   const pageSize=50, requestedPage=Number.parseInt(params.page??"1",10);
   const page=Number.isSafeInteger(requestedPage)&&requestedPage>0?requestedPage:1;
   const allowed=["draft","confirmed","partially_delivered","delivered","cancelled"];
-  const status=allowed.includes(params.status??"")?params.status:"";
+  const status: string = allowed.includes(params.status ?? "") ? (params.status ?? "") : "";
   let query=supabase.from("sales_orders").select("id,sales_order_number,order_date,status,subtotal,payment_scheme,created_at,customers(customer_code,customer_name),warehouses(warehouse_code,warehouse_name)",{count:"exact"}).order("created_at",{ascending:false}).range((page-1)*pageSize,page*pageSize-1);
   if(q) query=query.ilike("sales_order_number",`%${q}%`);
   if(status) query=query.eq("status",status);
   const [{data,error,count},createPermission]=await Promise.all([query,supabase.rpc("has_permission",{required_permission:"sales.create"})]);
-  return <div className="min-h-screen bg-slate-100 md:flex md:h-screen md:overflow-hidden"><ErpSidebar activePath="/sales"/><main className="min-w-0 flex-1 overflow-y-auto p-4 md:p-8"><div className="mx-auto max-w-7xl space-y-6">
+  return <div className="min-h-screen bg-slate-100 md:flex md:h-screen md:overflow-hidden"><ErpSidebar activePath="/sales"/><main className="hexa-sales-module min-w-0 flex-1 overflow-y-auto p-4 md:p-8"><div className="mx-auto max-w-7xl space-y-6">
     {params.error&&<p className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700">Permintaan tidak dapat diproses ({params.error}). Periksa hak akses dan status transaksi.</p>}
     <header className="flex flex-wrap items-center justify-between gap-3"><div><h1 className="hexa-primary-title text-2xl font-bold text-slate-900">Penjualan</h1><p className="mt-1 text-sm text-slate-600">Pencatatan pesanan penjualan, pemenuhan barang, dan pemantauan proses pengiriman.</p></div>{createPermission.data===true&&<div className="flex flex-wrap gap-2"><Link href="/sales/invoices" className="hexa-customer-primary-action inline-flex items-center justify-center rounded-lg border px-5 py-2.5 text-sm font-semibold">Invoice</Link>{createPermission.data===true&&<Link href="/sales/new" className="hexa-customer-primary-action inline-flex items-center justify-center rounded-lg border px-5 py-2.5 text-sm font-semibold">+ Buat Penjualan</Link>}</div>}</header>
     <div className="sales-list-filter-layout"><RealtimeFilterBar key={[q,status].join("|")} initialKeyword={q} searchLabel="Nomor Sales Order" searchPlaceholder="Cari nomor SO..." hideSearchLabel hideResetButton filters={[{param:"status",label:"Status",initialValue:status,options:[{value:"",label:"Semua Status"},...allowed.map((value)=>({value,label:labels[value]}))]}]} /></div>

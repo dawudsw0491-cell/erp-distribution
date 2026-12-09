@@ -146,7 +146,7 @@ export default function ErpSidebar({
     }
   }
 
-  const [expandedGroups, setExpandedGroups] = useState<Record<string, boolean>>({});
+  const [expandedGroups, setExpandedGroups] = useState<Record<string, boolean>>({ "Master Data": true });
 
   if (!persistent) return null;
 
@@ -158,10 +158,10 @@ export default function ErpSidebar({
   }
 
   return (
-    <aside className="erp-sidebar flex min-h-screen w-64 shrink-0 flex-col bg-white/95">
-      <div className="border-b border-slate-200 px-5 py-5">
+    <aside className="erp-sidebar flex min-h-screen w-64 shrink-0 flex-col">
+      <div className="erp-sidebar-brand px-5 py-5">
         <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-600 via-blue-600 to-cyan-500 text-white shadow-[0_3px_9px_rgba(76,105,220,0.16)]">
+          <div className="erp-sidebar-logo flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-600 via-blue-600 to-cyan-500 text-white shadow-[0_3px_9px_rgba(76,105,220,0.16)]">
             <Boxes size={22} />
           </div>
 
@@ -177,7 +177,7 @@ export default function ErpSidebar({
         </div>
       </div>
 
-      <nav className="flex-1 space-y-1 overflow-y-auto px-5 py-5">
+      <nav className="erp-sidebar-navigation flex-1 space-y-1 overflow-y-auto px-5 py-5">
 
         {menuGroups.map((group) => {
           const hasChildren = Boolean(group.children?.length);
@@ -199,14 +199,14 @@ export default function ErpSidebar({
                   type="button"
                   onClick={() => toggleGroup(group.label, isExpanded)}
                   aria-expanded={isExpanded}
-                  className={`group flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-sm font-medium transition-colors duration-150 ${groupActive ? "bg-blue-50 text-blue-700" : "text-slate-600 hover:bg-slate-50 hover:text-indigo-700"}`}
+                  className={`erp-sidebar-menu-item group flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-sm font-medium transition-colors duration-150 ${groupActive ? "text-white" : "text-slate-100 hover:text-cyan-200"}`}
                 >
                   <span className="flex items-center gap-3">
                     <span
                       className={`erp-nav-icon  transition-colors duration-200 ${
                         groupActive
-                          ? "text-indigo-600"
-                          : "text-blue-500 group-hover:text-indigo-700"
+                          ? "text-cyan-300"
+                          : "text-sky-300 group-hover:text-cyan-200"
                       }`}
                     >
                       {group.icon}
@@ -230,7 +230,7 @@ export default function ErpSidebar({
                   }`}
                 >
                   <div className="min-h-0 overflow-hidden">
-                    <div className="ml-5 space-y-1 border-l border-indigo-100 py-1 pl-3">
+                    <div className="erp-sidebar-submenu ml-5 space-y-1 border-l border-sky-300/35 py-1 pl-3">
                       {group.children?.map((child) => {
                         const childActive = isRouteActive(
                           currentPath,
@@ -245,11 +245,11 @@ export default function ErpSidebar({
                             onMouseEnter={() => prefetchDestination(child.href)}
                             onFocus={() => prefetchDestination(child.href)}
                             onTouchStart={() => prefetchDestination(child.href)}
-                            className={`group/child flex items-center gap-2 rounded-md px-3 py-2 text-xs transition-colors duration-150 ${childActive ? "bg-blue-50 font-semibold text-blue-700" : "font-semibold text-slate-700 hover:bg-slate-50 hover:text-indigo-700"}`}
+                            className={`erp-sidebar-submenu-item group/child flex items-center gap-2 rounded-md px-3 py-2 text-xs transition-colors duration-150 ${childActive ? "font-semibold text-cyan-200" : "font-semibold text-slate-100 hover:text-cyan-200"}`}
                           >
                             {child.icon && (
                               <span
-                                className="erp-nav-icon text-cyan-600  group-hover/child:text-indigo-700"
+                                className="erp-nav-icon text-sky-300 group-hover/child:text-cyan-200"
                               >
                                 {child.icon}
                               </span>
@@ -258,7 +258,7 @@ export default function ErpSidebar({
                             <span>{child.label}</span>
 
                             {childActive && (
-                              <span className="ml-auto h-1.5 w-1.5 rounded-full bg-blue-600" />
+                              <span className="ml-auto h-1.5 w-1.5 rounded-full bg-cyan-300" />
                             )}
                           </Link>
                         );
@@ -278,14 +278,14 @@ export default function ErpSidebar({
               onMouseEnter={() => prefetchDestination(group.href || "/")}
               onFocus={() => prefetchDestination(group.href || "/")}
               onTouchStart={() => prefetchDestination(group.href || "/")}
-              className={`group flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-all duration-200 ${
+              className={`erp-sidebar-menu-item group flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-all duration-200 ${
                 groupActive
-                  ? "bg-blue-50 text-blue-700"
-                  : "font-semibold text-slate-700 hover:bg-indigo-50/70 hover:text-indigo-800"
+                  ? "text-white"
+                  : "font-semibold text-slate-100 hover:text-cyan-200"
               }`}
             >
               <span
-                className="erp-nav-icon text-blue-500  group-hover:text-violet-600"
+                className="erp-nav-icon text-sky-300 group-hover:text-cyan-200"
               >
                 {group.icon}
               </span>
@@ -300,12 +300,12 @@ export default function ErpSidebar({
         })}
       </nav>
 
-      <div className="border-t border-slate-200 p-4">
-        <div className="mb-3 rounded-xl border border-indigo-100/70 bg-gradient-to-br from-indigo-50/80 via-blue-50/70 to-cyan-50/80 p-3">
-          <p className="text-xs font-semibold text-slate-700">
+      <div className="erp-sidebar-footer p-4">
+        <div className="erp-sidebar-footer-card mb-3 rounded-xl border border-sky-300/35 bg-gradient-to-br from-sky-900/55 via-blue-950/45 to-slate-950/55 p-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
+          <p className="text-xs font-semibold text-white">
             HEXA Core ERP
           </p>
-          <p className="mt-1 text-[10px] text-slate-400">
+          <p className="mt-1 text-[10px] text-sky-200/80">
             Distribution Management System
           </p>
         </div>

@@ -10,6 +10,28 @@ export type CreateSupplierState = {
   error: string;
 };
 
+function validateSupplierOptionalFields(formData: FormData): string | null {
+  const limits: Record<string, number> = {
+    legal_name: 255,
+    contact_person: 100,
+    phone: 30,
+    email: 150,
+    tax_number: 50,
+    business_license_number: 100,
+    website: 255,
+  };
+  for (const [field, maxLength] of Object.entries(limits)) {
+    if (getString(formData, field).length > maxLength) {
+      return `Field ${field.replaceAll("_", " ")} maksimal ${maxLength} karakter.`;
+    }
+  }
+  const email = getString(formData, "email");
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    return "Format email supplier tidak valid.";
+  }
+  return null;
+}
+
 export type RegionLevel =
   | "province"
   | "regency"
@@ -72,7 +94,7 @@ export async function searchSupplierRegionsAction(
     p_level: level,
     p_keyword: searchKeyword,
     p_parent_id: parentId,
-    p_required_permission: "suppliers.create",
+    p_required_permission: "suppliers.view",
   });
 
   if (error) {
@@ -109,6 +131,9 @@ export async function createSupplierAction(
       error: "Anda tidak memiliki izin untuk menambahkan supplier.",
     };
   }
+
+  const optionalFieldError = validateSupplierOptionalFields(formData);
+  if (optionalFieldError) return { error: optionalFieldError };
 
   const supplierName = getString(formData, "supplier_name");
   const supplierType = getString(formData, "supplier_type");
@@ -235,6 +260,9 @@ export async function updateSupplierAction(
       error: "Anda tidak memiliki izin untuk mengubah supplier.",
     };
   }
+
+  const optionalFieldError = validateSupplierOptionalFields(formData);
+  if (optionalFieldError) return { error: optionalFieldError };
 
   const supplierId = getString(formData, "supplier_id");
 
@@ -366,7 +394,7 @@ export async function updateSupplierAction(
  * Mengambil kode pos dari master wilayah lokal berdasarkan ID desa/kelurahan.
  */
 export async function searchSupplierPostalCodeAction(villageId: string): Promise<{ postalCode: string; error: string }> {
-  const auth = await getAuthorizationContext("suppliers.create");
+  const auth = await getAuthorizationContext("suppliers.view");
   if (!auth.user || !auth.authorized) {
     return { postalCode: "", error: "Anda tidak memiliki izin mengakses rekomendasi kode pos." };
   }
@@ -408,7 +436,7 @@ export async function updateSupplierStatusAction(
     return { success: false, message: "Data perubahan status supplier tidak valid." };
   }
 
-  const auth = await getAuthorizationContext("suppliers.update");
+  const auth = await getAuthorizationContext("suppliers.manage_status");
   if (!auth.user) return { success: false, message: "Sesi login tidak valid." };
   if (!auth.authorized) {
     return { success: false, message: "Anda tidak memiliki izin mengubah status supplier." };

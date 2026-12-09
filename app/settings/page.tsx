@@ -10,7 +10,6 @@ type SettingItem = {
   title: string;
   description: string;
   href: string;
-  permissionLabel: string;
 };
 
 function SettingCard({
@@ -21,23 +20,17 @@ function SettingCard({
   return (
     <Link
       href={item.href}
-      className="group rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition hover:border-blue-300 hover:shadow-md"
+      className="group block min-h-[88px] rounded-lg border border-slate-200 bg-white p-3 shadow-sm transition hover:border-blue-300 hover:shadow-md"
     >
-      <div className="flex items-start justify-between gap-4">
+      <div className="min-w-0">
         <div>
           <h2 className="font-semibold text-slate-900 group-hover:text-blue-700">
             {item.title}
           </h2>
-          <p className="mt-2 text-sm leading-6 text-slate-600">
+          <p className="mt-1 text-sm leading-5 text-slate-600">
             {item.description}
           </p>
-          <p className="mt-4 text-xs text-slate-400">
-            Akses: {item.permissionLabel}
-          </p>
         </div>
-        <span aria-hidden="true" className="text-lg text-slate-400 group-hover:text-blue-600">
-          →
-        </span>
       </div>
     </Link>
   );
@@ -73,29 +66,43 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
   if (usersAccess.authorized) {
     availableItems.push({
       title: "Pengguna dan Akses",
-      description:
-        "Kelola akun pengguna, penetapan role, status akun, dan proses administrasi pengguna yang sudah tersedia.",
+      description: "Kelola akun, role, dan status pengguna.",
       href: "/users",
-      permissionLabel: "users.manage",
     });
   }
 
   if (masterAccess.authorized) {
     availableItems.push({
       title: "Master Data",
-      description:
-        "Buka pengelolaan produk, varian, pelanggan, supplier, dan data referensi perusahaan.",
+      description: "Kelola produk, pelanggan, supplier, dan referensi.",
       href: "/master-data",
-      permissionLabel: "master.view",
     });
 
     availableItems.push({
       title: "Gudang",
-      description:
-        "Kelola data gudang dan referensi lokasi operasional melalui modul Warehouse.",
+      description: "Kelola gudang dan lokasi operasional.",
       href: "/warehouses",
-      permissionLabel: "master.view",
     });
+  }
+
+  if (profile) {
+    availableItems.push(
+      {
+        title: "Reset Database",
+        description: "Administrasi reset data operasional.",
+        href: "/settings/database-reset",
+      },
+      {
+        title: "Reset Role & Akses",
+        description: "Pemulihan konfigurasi role dan permission.",
+        href: "/settings/role-reset",
+      },
+      {
+        title: "Backup Database",
+        description: "Ekspor data dan laporan backup.",
+        href: "/settings/database-backup",
+      },
+    );
   }
 
   if (!profile || availableItems.length === 0) {
@@ -126,13 +133,7 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
       <main className="min-w-0 flex-1 overflow-y-auto p-5 md:p-8">
         <div className="mx-auto max-w-6xl space-y-7">
           <header>
-            <p className="text-xs font-semibold uppercase tracking-wider text-blue-700">
-              Administration
-            </p>
             <h1 className="hexa-primary-title mt-2 text-2xl font-bold text-slate-900">Pengaturan Sistem</h1>
-            <p className="mt-2 max-w-3xl text-sm leading-6 text-slate-600">
-              Pusat akses ke konfigurasi dan administrasi yang sudah tersedia. Setiap menu tetap menggunakan permission dan validasi pada modul sumbernya.
-            </p>
           </header>
 
           {usersAccess.authorized && (
@@ -142,19 +143,17 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
                 <p className="mt-1 text-sm leading-6 text-slate-600">Kelola identitas penerbit invoice dan dokumen usaha. Perubahan nama dan informasi usaha digunakan pada tampilan invoice cetak.</p>
               </div>
               {notice.saved === "company_profile" && <p className="mb-4 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-sm text-emerald-800">Identitas usaha berhasil disimpan.</p>}
+              {notice.saved === "company_logo_removed" && <p className="mb-4 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-sm text-emerald-800">Logo usaha berhasil dihapus.</p>}
               {notice.error && <p className="mb-4 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">Identitas usaha gagal diproses ({notice.error}). Periksa data dan izin akses.</p>}
               <CompanyIdentityForm profile={companyProfile} />
             </section>
           )}
 
-          <section className="settings-admin-section">
-            <div className="mb-4">
-              <h2 className="font-semibold text-slate-900">Administrasi yang tersedia</h2>
-              <p className="mt-1 text-sm text-slate-500">
-                Menu ditampilkan berdasarkan permission akun yang sedang login.
-              </p>
+          <section className="settings-admin-section space-y-4">
+            <div>
+              <h2 className="font-semibold text-slate-900">Administrasi Sistem</h2>
             </div>
-            <div className="settings-admin-grid grid gap-4 md:grid-cols-2">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
               {availableItems.map((item) => (
                 <SettingCard key={item.href} item={item} />
               ))}

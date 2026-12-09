@@ -5,6 +5,7 @@ import {
   createSupplierBankAccountAction,
   getSupplierBankAccountsAction,
   updateSupplierBankAccountAction,
+  setPrimarySupplierBankAccountAction,
 } from "../bank-actions";
 
 type BankAccount = {
@@ -188,6 +189,26 @@ export default function BankAccountManager({ supplierId }: Props) {
     }
   }
 
+  async function handleSetPrimary(accountId: string) {
+    if (saving) return;
+    setSaving(true);
+    setError("");
+    setMessage("");
+    try {
+      const result = await setPrimarySupplierBankAccountAction(supplierId, accountId);
+      if (!result.success) {
+        setError(result.message);
+        return;
+      }
+      setMessage(result.message);
+      await loadAccounts();
+    } catch {
+      setError("Gagal mengubah rekening utama supplier.");
+    } finally {
+      setSaving(false);
+    }
+  }
+
   function closeForm() {
     setShowForm(false);
     setEditingId(null);
@@ -213,7 +234,7 @@ export default function BankAccountManager({ supplierId }: Props) {
       )}
 
       {/* Header */}
-      <div className="flex flex-col justify-between gap-4 rounded-xl border border-slate-200 bg-white p-5 sm:flex-row sm:items-center">
+      <div className="supplier-inner-glass flex flex-col justify-between gap-4 rounded-xl border p-5 sm:flex-row sm:items-center">
         <div>
           <h3 className="text-base font-semibold text-slate-800">
             Data Rekening Bank
@@ -241,7 +262,7 @@ export default function BankAccountManager({ supplierId }: Props) {
       {showForm && (
         <form
           onSubmit={handleSubmit}
-          className="space-y-6 rounded-xl border border-slate-200 bg-white p-5 md:p-6"
+          className="supplier-inner-glass space-y-6 rounded-xl border p-5 md:p-6"
         >
           <section className="space-y-4">
             <h2 className="border-b border-slate-200 pb-2 text-base font-semibold text-slate-800">
@@ -255,7 +276,7 @@ export default function BankAccountManager({ supplierId }: Props) {
                 </label>
                 <input
                   required
-                  maxLength={150}
+                  maxLength={100}
                   value={form.bankName}
                   onChange={(e) => updateField("bankName", e.target.value)}
                   className={inputClass}
@@ -266,7 +287,7 @@ export default function BankAccountManager({ supplierId }: Props) {
               <div>
                 <label className={labelClass}>Cabang Bank</label>
                 <input
-                  maxLength={150}
+                  maxLength={100}
                   value={form.bankBranch}
                   onChange={(e) => updateField("bankBranch", e.target.value)}
                   className={inputClass}
@@ -280,7 +301,7 @@ export default function BankAccountManager({ supplierId }: Props) {
                 </label>
                 <input
                   required
-                  maxLength={150}
+                  maxLength={255}
                   value={form.accountName}
                   onChange={(e) => updateField("accountName", e.target.value)}
                   className={inputClass}
@@ -385,17 +406,18 @@ export default function BankAccountManager({ supplierId }: Props) {
       {loading ? (
         <p className="py-6 text-center text-sm text-slate-500">Memuat rekening bank...</p>
       ) : accounts.length === 0 ? (
-        <div className="rounded-xl border border-slate-200 bg-white px-5 py-8 text-center">
+        <div className="supplier-inner-glass rounded-xl border px-5 py-8 text-center">
           <p className="text-sm text-slate-500">Belum ada rekening bank supplier.</p>
         </div>
       ) : (
         <div className="space-y-3">
           {accounts.map((account) => (
-            <article key={account.id} className="flex flex-col gap-4 rounded-xl border border-slate-200 bg-white p-4 sm:flex-row sm:items-center sm:justify-between">
+            <article key={account.id} className="supplier-bank-account-card flex flex-col gap-4 rounded-xl border p-4 sm:flex-row sm:items-center sm:justify-between">
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2">
                   <h4 className="font-semibold text-slate-900">{account.bank_name}</h4>
-                  <span className={account.is_active ? "rounded-md bg-green-600 px-2 py-1 text-xs font-bold text-white" : "rounded-md bg-slate-200 px-2 py-1 text-xs font-bold text-slate-700"}>
+                  {account.is_primary && <span className="supplier-primary-address-badge px-2 py-1 text-xs font-bold">Rekening Utama</span>}
+                  <span className={account.is_active ? "supplier-status-complete px-2 py-1 text-xs font-bold" : "supplier-status-neutral px-2 py-1 text-xs font-bold"}>
                     {account.is_active ? "Aktif" : "Nonaktif"}
                   </span>
                 </div>
@@ -405,6 +427,9 @@ export default function BankAccountManager({ supplierId }: Props) {
                 {account.notes && <p className="mt-2 text-xs text-slate-500">{account.notes}</p>}
               </div>
               <div className="flex shrink-0 flex-wrap gap-2">
+                {!account.is_primary && account.is_active && (
+                  <button type="button" disabled={saving} onClick={() => handleSetPrimary(account.id)} className="rounded-lg border border-[#A8DCC5] bg-[#E8F7F0] px-3 py-2 text-xs font-bold text-[#17643A] hover:bg-[#DDF2E8] disabled:opacity-50">Jadikan Utama</button>
+                )}
                 <button type="button" disabled={saving} onClick={() => openEditForm(account)} className="rounded-lg border border-slate-300 px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-50">Edit</button>
               </div>
             </article>

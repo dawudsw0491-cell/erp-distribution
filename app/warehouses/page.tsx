@@ -100,7 +100,7 @@ async function WarehousePageContent({
     <div className="flex min-h-screen bg-slate-100">
       <ErpSidebar activePath="/warehouses" />
 
-      <main className="min-w-0 flex-1 p-6 md:p-8">
+      <main className="min-w-0 flex-1 p-6 md:p-8 hexa-master-data-theme">
         <div className="mx-auto max-w-7xl">
           <div className="mb-7 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
             <div>

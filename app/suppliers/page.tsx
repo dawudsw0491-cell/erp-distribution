@@ -372,28 +372,28 @@ async function SuppliersContent({
                   <table className="w-full text-left text-sm">
                     <thead className="bg-slate-50 text-slate-700">
                       <tr>
-                        <th className="whitespace-nowrap px-5 py-4 font-semibold">
+                        <th className="whitespace-nowrap px-3 py-2 font-semibold text-center align-middle">
                           Kode
                         </th>
-                        <th className="whitespace-nowrap px-5 py-4 font-semibold">
+                        <th className="whitespace-nowrap px-3 py-2 font-semibold text-center align-middle">
                           Nama Supplier
                         </th>
-                        <th className="whitespace-nowrap px-5 py-4 font-semibold">
+                        <th className="whitespace-nowrap px-3 py-2 font-semibold text-center align-middle">
                           Jenis
                         </th>
-                        <th className="whitespace-nowrap px-5 py-4 font-semibold">
+                        <th className="whitespace-nowrap px-3 py-2 font-semibold text-center align-middle">
                           Kontak
                         </th>
-                        <th className="whitespace-nowrap px-5 py-4 font-semibold">
+                        <th className="whitespace-nowrap px-3 py-2 font-semibold text-center align-middle">
                           Lokasi
                         </th>
-                        <th className="whitespace-nowrap px-5 py-4 font-semibold">
+                        <th className="whitespace-nowrap px-3 py-2 font-semibold text-center align-middle">
                           Termin
                         </th>
-                        <th className="whitespace-nowrap px-5 py-4 font-semibold">
+                        <th className="whitespace-nowrap px-3 py-2 font-semibold text-center align-middle">
                           Limit Kredit
                         </th>
-                        <th className="whitespace-nowrap px-5 py-4 font-semibold">
+                        <th className="whitespace-nowrap px-3 py-2 font-semibold text-center align-middle">
                           Status
                         </th>
                       </tr>
@@ -405,7 +405,7 @@ async function SuppliersContent({
                           key={supplier.id}
                           className="transition hover:bg-slate-50"
                         >
-                          <td className="whitespace-nowrap px-5 py-4 font-semibold">
+                          <td className="whitespace-nowrap px-3 py-2 font-semibold text-center align-middle">
                             <Link
                               href={`/suppliers/${supplier.id}`}
                               className="text-[#17365D] hover:text-slate-900 hover:underline"
@@ -414,35 +414,35 @@ async function SuppliersContent({
                             </Link>
                           </td>
 
-                          <td className="px-5 py-4 font-medium text-slate-900">
+                          <td className="px-3 py-2 font-medium text-slate-900 text-center align-middle">
                             {supplier.supplier_name}
                           </td>
 
-                          <td className="whitespace-nowrap px-5 py-4 text-slate-700">
+                          <td className="whitespace-nowrap px-3 py-2 text-slate-700 text-center align-middle">
                             {supplier.supplier_type === "company"
                               ? "Perusahaan"
                               : "Perorangan"}
                           </td>
 
-                          <td className="px-5 py-4 text-slate-700">
+                          <td className="px-3 py-2 text-slate-700 text-center align-middle">
                             <div>{supplier.phone || "-"}</div>
                             <div className="mt-1 text-xs text-slate-500">
                               {supplier.email || "-"}
                             </div>
                           </td>
 
-                          <td className="px-5 py-4 text-slate-700">
+                          <td className="px-3 py-2 text-slate-700 text-center align-middle">
                             <div>{supplier.city || "-"}</div>
                             <div className="mt-1 text-xs text-slate-500">
                               {supplier.province || "-"}
                             </div>
                           </td>
 
-                          <td className="whitespace-nowrap px-5 py-4 text-slate-700">
+                          <td className="whitespace-nowrap px-3 py-2 text-slate-700 text-center align-middle">
                             {supplier.payment_term_days} hari
                           </td>
 
-                          <td className="whitespace-nowrap px-5 py-4 text-slate-700">
+                          <td className="whitespace-nowrap px-3 py-2 text-slate-700 text-center align-middle">
                             {formatCurrency(
                               supplier.credit_limit === null
                                 ? null
@@ -451,7 +451,7 @@ async function SuppliersContent({
                             )}
                           </td>
 
-                          <td className="whitespace-nowrap px-5 py-4 text-center">
+                          <td className="whitespace-nowrap px-3 py-2 text-center align-middle">
                             {statusAuth.authorized ? (
                               <StatusSwitch
                                 isActive={supplier.is_active}

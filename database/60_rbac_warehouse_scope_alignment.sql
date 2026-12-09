@@ -47,15 +47,18 @@ BEGIN
                 v_warehouse_id := NULLIF(v_row ->> 'warehouse_id', '')::uuid;
 
             WHEN 'product_units' THEN
-                -- Preserve already-unassigned/historical units, but do not let an
-                -- assigned unit shed its warehouse scope through an UPDATE to NULL.
+                -- Warehouse scope may be cleared only when the unit enters a
+                -- terminal location state that is defined by product_units:
+                -- sold or in_transit. All other transitions retain warehouse scope.
                 v_warehouse_id := NULLIF(v_row ->> 'warehouse_id', '')::uuid;
                 IF v_warehouse_id IS NULL THEN
-                    IF TG_OP = 'UPDATE' THEN
-                        IF NULLIF(to_jsonb(OLD) ->> 'warehouse_id', '') IS NOT NULL THEN
-                            RAISE EXCEPTION 'Product Unit warehouse scope cannot be cleared'
-                                USING ERRCODE = '42501';
-                        END IF;
+                    IF COALESCE(v_row ->> 'unit_status', '') IN ('sold', 'in_transit') THEN
+                        CONTINUE;
+                    END IF;
+                    IF TG_OP = 'UPDATE'
+                       AND NULLIF(to_jsonb(OLD) ->> 'warehouse_id', '') IS NOT NULL THEN
+                        RAISE EXCEPTION 'Product Unit warehouse scope cannot be cleared'
+                            USING ERRCODE = '42501';
                     END IF;
                     CONTINUE;
                 END IF;

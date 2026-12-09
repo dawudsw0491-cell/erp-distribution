@@ -1029,18 +1029,18 @@ body:not(:has(.login-ambient)) .erp-sidebar > div,
 body:not(:has(.login-ambient)) .erp-sidebar nav > div > div > div {
   border-color: transparent !important;
 }
-body:not(:has(.login-ambient)) main [class~="border-t"],
-body:not(:has(.login-ambient)) main [class~="border-b"] {
+body:not(:has(.login-ambient)) main [class~="border-t"]:not(#purchase-payment-summary-table tr),
+body:not(:has(.login-ambient)) main [class~="border-b"]:not(#purchase-payment-summary-table tr) {
   border-color: transparent !important;
 }
-body:not(:has(.login-ambient)) main [class~="border-slate-200"],
-body:not(:has(.login-ambient)) main [class~="border-slate-100"] {
+body:not(:has(.login-ambient)) main [class~="border-slate-200"]:not(#purchase-payment-summary-table tr),
+body:not(:has(.login-ambient)) main [class~="border-slate-100"]:not(#purchase-payment-summary-table tr) {
   border-color: transparent !important;
 }
-body:not(:has(.login-ambient)) main table tbody td {
+body:not(:has(.login-ambient)) main table tbody td:not(#purchase-payment-summary-table td) {
   border-bottom-color: transparent !important;
 }
-body:not(:has(.login-ambient)) main table tbody tr {
+body:not(:has(.login-ambient)) main table tbody tr:not(#purchase-payment-summary-table tr) {
   border-color: transparent !important;
 }
 body:not(:has(.login-ambient)) .erp-sidebar nav a,

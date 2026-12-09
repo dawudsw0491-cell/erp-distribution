@@ -5970,3 +5970,52 @@ html body:not(:has(.login-ambient)):has(main.hexa-dashboard-page) .erp-sidebar-f
   border-radius: 0 !important;
   box-shadow: none !important;
 }
+
+ 
+/* GLOBAL SUBMIT BUTTON STANDARD — match the supplied Steel Blue card button. */
+html body:not(:has(.login-ambient)) form button[type="submit"],
+html body:not(:has(.login-ambient)) form button:not([type]),
+html body:not(:has(.login-ambient)) form input[type="submit"] {
+  min-height: 2.35rem !important;
+  padding: .55rem 1rem !important;
+  border: 1px solid rgba(105, 174, 218, .92) !important;
+  border-radius: .5rem !important;
+  background: linear-gradient(135deg, #246C9C 0%, #2B78A8 100%) !important;
+  background-color: #246C9C !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  font-weight: 700 !important;
+  box-shadow:
+    0 4px 10px rgba(19, 69, 105, .20),
+    inset 0 1px 0 rgba(255, 255, 255, .20) !important;
+  transition: background .16s ease, box-shadow .16s ease, transform .16s ease !important;
+}
+html body:not(:has(.login-ambient)) form button[type="submit"] *,
+html body:not(:has(.login-ambient)) form button:not([type]) *,
+html body:not(:has(.login-ambient)) form button[type="submit"] svg,
+html body:not(:has(.login-ambient)) form button:not([type]) svg {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  fill: currentColor !important;
+}
+html body:not(:has(.login-ambient)) form button[type="submit"]:hover:not(:disabled),
+html body:not(:has(.login-ambient)) form button:not([type]):hover:not(:disabled),
+html body:not(:has(.login-ambient)) form input[type="submit"]:hover:not(:disabled) {
+  background: linear-gradient(135deg, #2B78A8 0%, #3487B8 100%) !important;
+  background-color: #2B78A8 !important;
+  box-shadow:
+    0 5px 12px rgba(19, 69, 105, .25),
+    inset 0 1px 0 rgba(255, 255, 255, .24) !important;
+}
+html body:not(:has(.login-ambient)) form button[type="submit"]:focus-visible,
+html body:not(:has(.login-ambient)) form button:not([type]):focus-visible,
+html body:not(:has(.login-ambient)) form input[type="submit"]:focus-visible {
+  outline: 2px solid rgba(43, 120, 168, .38) !important;
+  outline-offset: 2px !important;
+}
+html body:not(:has(.login-ambient)) form button[type="submit"]:disabled,
+html body:not(:has(.login-ambient)) form button:not([type]):disabled,
+html body:not(:has(.login-ambient)) form input[type="submit"]:disabled {
+  opacity: .58 !important;
+  cursor: not-allowed !important;
+}

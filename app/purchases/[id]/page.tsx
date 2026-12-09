@@ -667,13 +667,13 @@ export default async function PurchaseOrderDetailPage({
                 <thead className="bg-slate-50 text-xs font-semibold uppercase tracking-wide text-slate-600">
                   <tr>
                     <th className="px-4 py-3 text-left">Produk</th>
-                    <th className="px-4 py-3 text-right">Qty</th>
-                    <th className="px-4 py-3 text-right">Diterima</th>
-                    <th className="px-4 py-3 text-right">Sisa</th>
-                    <th className="px-4 py-3 text-right">Harga Satuan</th>
-                    <th className="px-4 py-3 text-right">Diskon</th>
-                    <th className="px-4 py-3 text-right">Pajak</th>
-                    <th className="px-4 py-3 text-right">Total</th>
+                    <th className="px-4 py-3 text-center">Qty</th>
+                    <th className="px-4 py-3 text-center">Diterima</th>
+                    <th className="px-4 py-3 text-center">Sisa</th>
+                    <th className="px-4 py-3 text-center">Harga Satuan</th>
+                    <th className="px-4 py-3 text-center">Diskon</th>
+                    <th className="px-4 py-3 text-center">Pajak</th>
+                    <th className="px-4 py-3 text-center">Total</th>
                   </tr>
                 </thead>
 
@@ -703,15 +703,15 @@ export default async function PurchaseOrderDetailPage({
                         )}
                       </td>
 
-                      <td className="whitespace-nowrap px-4 py-3 text-right align-middle tabular-nums">
+                      <td className="whitespace-nowrap px-4 py-3 text-center align-middle tabular-nums">
                         {formatQuantity(item.quantity)}
                       </td>
 
-                      <td className="whitespace-nowrap px-4 py-3 text-right align-middle tabular-nums">
+                      <td className="whitespace-nowrap px-4 py-3 text-center align-middle tabular-nums">
                         {formatQuantity(item.received_quantity)}
                       </td>
 
-                      <td className="whitespace-nowrap px-4 py-3 text-right align-middle font-medium tabular-nums text-amber-700">
+                      <td className="whitespace-nowrap px-4 py-3 text-center align-middle font-medium tabular-nums text-amber-700">
                         {formatQuantity(
                           Math.max(
                             Number(item.quantity) -
@@ -721,19 +721,19 @@ export default async function PurchaseOrderDetailPage({
                         )}
                       </td>
 
-                      <td className="whitespace-nowrap px-4 py-3 text-right align-middle tabular-nums">
+                      <td className="whitespace-nowrap px-4 py-3 text-center align-middle tabular-nums">
                         {formatCurrency(item.unit_cost, currency)}
                       </td>
 
-                      <td className="whitespace-nowrap px-4 py-3 text-right align-middle tabular-nums">
+                      <td className="whitespace-nowrap px-4 py-3 text-center align-middle tabular-nums">
                         {formatCurrency(item.discount_amount, currency)}
                       </td>
 
-                      <td className="whitespace-nowrap px-4 py-3 text-right align-middle tabular-nums">
+                      <td className="whitespace-nowrap px-4 py-3 text-center align-middle tabular-nums">
                         {formatCurrency(item.tax_amount, currency)}
                       </td>
 
-                      <td className="whitespace-nowrap px-4 py-3 text-right align-middle font-semibold tabular-nums text-slate-900">
+                      <td className="whitespace-nowrap px-4 py-3 text-center align-middle font-semibold tabular-nums text-slate-900">
                         {formatCurrency(item.line_total, currency)}
                       </td>
                     </tr>

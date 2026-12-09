@@ -1,3 +1,4 @@
+import StatusBadge from "@/components/ui/status-badge";
 
 import { Suspense } from "react";
 import SupplierSearchForm from "./supplier-search-form";
@@ -463,7 +464,7 @@ async function SuppliersContent({
                                 }}
                               />
                             ) : (
-                              <span className="text-sm font-semibold text-slate-700">{supplier.is_active ? "Aktif" : "Nonaktif"}</span>
+                              <StatusBadge status={supplier.is_active ? "active" : "inactive"} label={supplier.is_active ? "Aktif" : "Nonaktif"} />
                             )}
                           </td>
                         </tr>

@@ -53,7 +53,7 @@ async function WarehousePageContent({
   if (!auth.authorized) redirect("/");
 
   const canCreateWarehouse = createAuth.authorized;
-  const canUpdateWarehouse = updateAuth.authorized;
+  const canManageWarehouseStatus = statusAuth.authorized;
 
   let query = auth.supabase
     .from("warehouses")
@@ -214,7 +214,7 @@ async function WarehousePageContent({
                           {warehouse.phone || "-"}
                         </td>
                         <td className="px-3 py-2 text-center align-middle">
-                          {canUpdateWarehouse ? (
+                          {canManageWarehouseStatus ? (
                             <StatusSwitch
                               isActive={warehouse.is_active}
                               label={`Status warehouse ${warehouse.warehouse_code}`}

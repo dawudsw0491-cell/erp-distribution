@@ -404,19 +404,19 @@ export default async function ReportsPage({
                 <table className="w-full min-w-[640px] text-center text-sm">
                   <thead className="border-b border-slate-200 text-xs uppercase text-slate-500">
                     <tr>
-                      <th className="px-3 py-3">Nomor PO</th>
-                      <th className="px-3 py-3">Tanggal</th>
-                      <th className="px-3 py-3">Status</th>
-                      <th className="px-3 py-3">Nilai</th>
+                      <th className="px-3 py-2 text-center align-middle">Nomor PO</th>
+                      <th className="px-3 py-2 text-center align-middle">Tanggal</th>
+                      <th className="px-3 py-2 text-center align-middle">Status</th>
+                      <th className="px-3 py-2 text-center align-middle">Nilai</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100">
                     {purchaseOrders.slice(0, 10).map((row) => (
                       <tr key={row.id}>
-                        <td className="px-3 py-3 font-medium text-slate-900">{row.po_number}</td>
-                        <td className="px-3 py-3 text-slate-600">{formatDate(row.order_date)}</td>
-                        <td className="px-3 py-3 text-slate-600">{row.status}</td>
-                        <td className="px-3 py-3 tabular-nums text-slate-900">{formatCurrency(row.grand_total)}</td>
+                        <td className="px-3 py-2 font-medium text-slate-900 text-center align-middle">{row.po_number}</td>
+                        <td className="px-3 py-2 text-slate-600 text-center align-middle">{formatDate(row.order_date)}</td>
+                        <td className="px-3 py-2 text-slate-600 text-center align-middle">{row.status}</td>
+                        <td className="px-3 py-2 tabular-nums text-slate-900 text-center align-middle">{formatCurrency(row.grand_total)}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -439,17 +439,17 @@ export default async function ReportsPage({
                 <table className="w-full min-w-[560px] text-left text-sm">
                   <thead className="border-b border-slate-200 text-xs uppercase text-slate-500">
                     <tr>
-                      <th className="px-3 py-3">Nomor GR</th>
-                      <th className="px-3 py-3">Tanggal</th>
-                      <th className="px-3 py-3">Status</th>
+                      <th className="px-3 py-2 text-center align-middle">Nomor GR</th>
+                      <th className="px-3 py-2 text-center align-middle">Tanggal</th>
+                      <th className="px-3 py-2 text-center align-middle">Status</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100">
                     {receipts.slice(0, 10).map((row) => (
                       <tr key={row.id}>
-                        <td className="px-3 py-3 font-medium text-slate-900">{row.receipt_number}</td>
-                        <td className="px-3 py-3 text-slate-600">{formatDate(row.receipt_date)}</td>
-                        <td className="px-3 py-3 text-slate-600">{row.status}</td>
+                        <td className="px-3 py-2 font-medium text-slate-900 text-center align-middle">{row.receipt_number}</td>
+                        <td className="px-3 py-2 text-slate-600 text-center align-middle">{formatDate(row.receipt_date)}</td>
+                        <td className="px-3 py-2 text-slate-600 text-center align-middle">{row.status}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -472,19 +472,19 @@ export default async function ReportsPage({
                 <table className="w-full min-w-[680px] text-left text-sm">
                   <thead className="border-b border-slate-200 text-xs uppercase text-slate-500">
                     <tr>
-                      <th className="px-3 py-3">Referensi</th>
-                      <th className="px-3 py-3">Tanggal Posting</th>
-                      <th className="px-3 py-3">Jenis</th>
-                      <th className="px-3 py-3 text-right">Kuantitas</th>
+                      <th className="px-3 py-2 text-center align-middle">Referensi</th>
+                      <th className="px-3 py-2 text-center align-middle">Tanggal Posting</th>
+                      <th className="px-3 py-2 text-center align-middle">Jenis</th>
+                      <th className="px-3 py-2 text-center align-middle">Kuantitas</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100">
                     {movements.slice(0, 10).map((row) => (
                       <tr key={row.id}>
-                        <td className="px-3 py-3 font-medium text-slate-900">{row.source_reference_number || row.id.slice(0, 8)}</td>
-                        <td className="px-3 py-3 text-slate-600">{formatDate(row.posted_at)}</td>
-                        <td className="px-3 py-3 text-slate-600">{row.movement_type}</td>
-                        <td className="px-3 py-3 text-right tabular-nums text-slate-900">{formatNumber(row.quantity_delta)}</td>
+                        <td className="px-3 py-2 font-medium text-slate-900 text-center align-middle">{row.source_reference_number || row.id.slice(0, 8)}</td>
+                        <td className="px-3 py-2 text-slate-600 text-center align-middle">{formatDate(row.posted_at)}</td>
+                        <td className="px-3 py-2 text-slate-600 text-center align-middle">{row.movement_type}</td>
+                        <td className="px-3 py-2 tabular-nums text-slate-900 text-center align-middle">{formatNumber(row.quantity_delta)}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -507,17 +507,17 @@ export default async function ReportsPage({
                 <table className="w-full min-w-[560px] text-left text-sm">
                   <thead className="border-b border-slate-200 text-xs uppercase text-slate-500">
                     <tr>
-                      <th className="px-3 py-3">Nomor Opname</th>
-                      <th className="px-3 py-3">Tanggal Dibuat</th>
-                      <th className="px-3 py-3">Status</th>
+                      <th className="px-3 py-2 text-center align-middle">Nomor Opname</th>
+                      <th className="px-3 py-2 text-center align-middle">Tanggal Dibuat</th>
+                      <th className="px-3 py-2 text-center align-middle">Status</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100">
                     {opnameSessions.slice(0, 10).map((row) => (
                       <tr key={row.id}>
-                        <td className="px-3 py-3 font-medium text-slate-900">{row.opname_number}</td>
-                        <td className="px-3 py-3 text-slate-600">{formatDate(row.created_at)}</td>
-                        <td className="px-3 py-3 text-slate-600">{row.status}</td>
+                        <td className="px-3 py-2 font-medium text-slate-900 text-center align-middle">{row.opname_number}</td>
+                        <td className="px-3 py-2 text-slate-600 text-center align-middle">{formatDate(row.created_at)}</td>
+                        <td className="px-3 py-2 text-slate-600 text-center align-middle">{row.status}</td>
                       </tr>
                     ))}
                   </tbody>

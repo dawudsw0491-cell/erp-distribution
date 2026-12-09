@@ -176,13 +176,13 @@ async function UsersContent() {
           <table className="w-full text-left text-sm">
             <thead className="bg-gray-100">
               <tr>
-                <th className="p-3 text-center font-bold text-slate-700">User ID</th>
-                <th className="p-3 text-center font-bold text-slate-700">Nama</th>
-                <th className="p-3 text-center font-bold text-slate-700">Username</th>
-                <th className="p-3 text-center font-bold text-slate-700">Role</th>
-                <th className="p-3 text-center font-bold text-slate-700">Status</th>
-                <th className="p-3 text-center font-bold text-slate-700">PIN</th>
-                <th className="p-3 text-center font-bold text-slate-700">Kelola</th>
+                <th className="px-3 py-2 text-center font-bold text-slate-700 align-middle">User ID</th>
+                <th className="px-3 py-2 text-center font-bold text-slate-700 align-middle">Nama</th>
+                <th className="px-3 py-2 text-center font-bold text-slate-700 align-middle">Username</th>
+                <th className="px-3 py-2 text-center font-bold text-slate-700 align-middle">Role</th>
+                <th className="px-3 py-2 text-center font-bold text-slate-700 align-middle">Status</th>
+                <th className="px-3 py-2 text-center font-bold text-slate-700 align-middle">PIN</th>
+                <th className="px-3 py-2 text-center font-bold text-slate-700 align-middle">Kelola</th>
               </tr>
             </thead>
 
@@ -193,19 +193,19 @@ async function UsersContent() {
 
                 return (
                   <tr key={item.id} className="border-t">
-                    <td className="p-3 font-medium">
+                    <td className="px-3 py-2 font-medium text-center align-middle">
                       {item.user_code || "-"}
                     </td>
 
-                    <td className="p-3">{item.full_name || "-"}</td>
+                    <td className="px-3 py-2 text-center align-middle">{item.full_name || "-"}</td>
 
-                    <td className="p-3">{item.username || "-"}</td>
+                    <td className="px-3 py-2 text-center align-middle">{item.username || "-"}</td>
 
-                    <td className="p-3">
+                    <td className="px-3 py-2 text-center align-middle">
                       {role?.role_name || role?.role_code || "-"}
                     </td>
 
-                    <td className="p-3">
+                    <td className="px-3 py-2 text-center align-middle">
                       {item.deletion_pending ? (
                         <span className="rounded-full bg-yellow-100 px-2 py-1 text-xs text-yellow-800">
                           Penghapusan Diproses
@@ -217,13 +217,13 @@ async function UsersContent() {
                       )}
                     </td>
 
-                    <td className="p-3">
+                    <td className="px-3 py-2 text-center align-middle">
                       {item.must_change_password
                         ? "Menunggu aktivasi PIN"
                         : "Aktif"}
                     </td>
 
-                    <td className="p-3">
+                    <td className="px-3 py-2 text-center align-middle">
                       <div className="flex flex-wrap items-center gap-2">
                         <UserStatusButton
                           userId={item.id}
@@ -244,7 +244,7 @@ async function UsersContent() {
 
               {!users?.length && (
                 <tr>
-                  <td colSpan={7} className="p-6 text-center text-gray-500">
+                  <td colSpan={7} className="p-6 text-center text-gray-500 align-middle">
                     Belum ada pengguna.
                   </td>
                 </tr>
@@ -270,40 +270,40 @@ async function UsersContent() {
           <table className="w-full text-left text-sm">
             <thead className="bg-gray-100">
               <tr>
-                <th className="p-3 text-center font-bold text-slate-700">User ID</th>
-                <th className="p-3 text-center font-bold text-slate-700">Nama Pengguna</th>
-                <th className="p-3 text-center font-bold text-slate-700">Dilakukan Oleh</th>
-                <th className="p-3 text-center font-bold text-slate-700">Waktu Permintaan</th>
-                <th className="p-3 text-center font-bold text-slate-700">Waktu Selesai</th>
-                <th className="p-3 text-center font-bold text-slate-700">Status</th>
-                <th className="p-3 text-center font-bold text-slate-700">Keterangan</th>
+                <th className="px-3 py-2 text-center font-bold text-slate-700 align-middle">User ID</th>
+                <th className="px-3 py-2 text-center font-bold text-slate-700 align-middle">Nama Pengguna</th>
+                <th className="px-3 py-2 text-center font-bold text-slate-700 align-middle">Dilakukan Oleh</th>
+                <th className="px-3 py-2 text-center font-bold text-slate-700 align-middle">Waktu Permintaan</th>
+                <th className="px-3 py-2 text-center font-bold text-slate-700 align-middle">Waktu Selesai</th>
+                <th className="px-3 py-2 text-center font-bold text-slate-700 align-middle">Status</th>
+                <th className="px-3 py-2 text-center font-bold text-slate-700 align-middle">Keterangan</th>
               </tr>
             </thead>
 
             <tbody>
               {deletionRequests?.map((request) => (
                 <tr key={request.id} className="border-t align-top">
-                  <td className="p-3 font-medium">
+                  <td className="px-3 py-2 font-medium text-center align-middle">
                     {request.target_user_code || "-"}
                   </td>
 
-                  <td className="p-3">
+                  <td className="px-3 py-2 text-center align-middle">
                     {request.target_full_name || "-"}
                   </td>
 
-                  <td className="p-3">
+                  <td className="px-3 py-2 text-center align-middle">
                     {request.actor_user_code || "-"}
                   </td>
 
-                  <td className="p-3 whitespace-nowrap">
+                  <td className="px-3 py-2 whitespace-nowrap text-center align-middle">
                     {formatDate(request.requested_at)}
                   </td>
 
-                  <td className="p-3 whitespace-nowrap">
+                  <td className="px-3 py-2 whitespace-nowrap text-center align-middle">
                     {formatDate(request.completed_at)}
                   </td>
 
-                  <td className="p-3">
+                  <td className="px-3 py-2 text-center align-middle">
                     <span
                       className={`inline-block whitespace-nowrap rounded-full px-2 py-1 text-xs font-medium ${getStatusStyle(request.status)}`}
                     >
@@ -311,7 +311,7 @@ async function UsersContent() {
                     </span>
                   </td>
 
-                  <td className="max-w-xs p-3">
+                  <td className="max-w-xs px-3 py-2 text-center align-middle">
                     {request.error_message ? (
                       <span className="text-red-600">
                         {request.error_message}
@@ -335,7 +335,7 @@ async function UsersContent() {
                 <tr>
                   <td
                     colSpan={7}
-                    className="p-6 text-center text-gray-500"
+                    className="p-6 text-center text-gray-500 align-middle"
                   >
                     Belum ada riwayat penghapusan pengguna.
                   </td>

@@ -155,17 +155,17 @@ export default async function ProductVariantsPage({ params }: Props) {
                 <table className="w-full text-center text-sm">
                   <thead className="bg-slate-50 text-slate-600">
                     <tr>
-                      <th className="px-5 py-3 text-center">SKU Varian</th>
-                      <th className="px-5 py-3 text-center">Nama Varian</th>
-                      <th className="px-5 py-3 text-center">Barcode</th>
-                      <th className="px-5 py-3 text-center">Status</th>
+                      <th className="px-3 py-2 text-center align-middle">SKU Varian</th>
+                      <th className="px-3 py-2 text-center align-middle">Nama Varian</th>
+                      <th className="px-3 py-2 text-center align-middle">Barcode</th>
+                      <th className="px-3 py-2 text-center align-middle">Status</th>
                     </tr>
                   </thead>
 
                   <tbody className="divide-y divide-slate-100">
                     {variants?.map((variant) => (
                       <tr key={variant.id}>
-                        <td className="px-5 py-4 text-center font-medium">
+                        <td className="px-3 py-2 text-center font-medium align-middle">
   <Link
     href={`/products/${id}/variants/${variant.id}`}
     className="text-blue-600 hover:text-blue-800 hover:underline"
@@ -173,13 +173,13 @@ export default async function ProductVariantsPage({ params }: Props) {
     {variant.variant_sku}
   </Link>
 </td>
-                        <td className="px-5 py-4 text-center text-slate-700">
+                        <td className="px-3 py-2 text-center text-slate-700 align-middle">
                           {variant.variant_name}
                         </td>
-                        <td className="px-5 py-4 text-center text-slate-600">
+                        <td className="px-3 py-2 text-center text-slate-600 align-middle">
                           {variant.barcode || "-"}
                         </td>
-                        <td className="px-5 py-4 text-center">
+                        <td className="px-3 py-2 text-center align-middle">
                           <StatusSwitch isActive={variant.is_active} label={`SKU ${variant.variant_sku}`} />
                         </td>
                       </tr>

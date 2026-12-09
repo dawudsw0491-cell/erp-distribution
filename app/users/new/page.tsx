@@ -47,7 +47,7 @@ async function NewUserContent() {
   return (
     <main className="w-full max-w-none space-y-6 p-6">
       <div className="space-y-3">
-        <ProductBackButton href="/users" label="Kembali ke User Management" />
+        <ProductBackButton href="/users" label="Kembali ke User Management" variant="purchase" />
         <div>
           <h1 className="text-2xl font-bold">Tambah User</h1>
           <p className="text-sm text-gray-500">

@@ -166,12 +166,12 @@ async function WarehousePageContent({
               <table className="w-full text-left text-sm">
                 <thead className="bg-slate-50 text-xs uppercase text-slate-500">
                   <tr>
-                    <th className="px-5 py-4 text-center">Kode</th>
-                    <th className="px-5 py-4 text-left">Nama Warehouse</th>
-                    <th className="px-5 py-4 text-center">Lokasi</th>
-                    <th className="px-5 py-4 text-center">Contact Person</th>
-                    <th className="px-5 py-4 text-center">Telepon</th>
-                    <th className="px-5 py-4 text-center">Status</th>
+                    <th className="px-3 py-2 text-center align-middle">Kode</th>
+                    <th className="px-3 py-2 text-center align-middle">Nama Warehouse</th>
+                    <th className="px-3 py-2 text-center align-middle">Lokasi</th>
+                    <th className="px-3 py-2 text-center align-middle">Contact Person</th>
+                    <th className="px-3 py-2 text-center align-middle">Telepon</th>
+                    <th className="px-3 py-2 text-center align-middle">Status</th>
                     
                   </tr>
                 </thead>
@@ -181,7 +181,7 @@ async function WarehousePageContent({
                     <tr>
                       <td
                         colSpan={6}
-                        className="px-5 py-12 text-center text-slate-500"
+                        className="px-5 py-12 text-center text-slate-500 align-middle"
                       >
                         Belum ada data warehouse.
                       </td>
@@ -189,22 +189,22 @@ async function WarehousePageContent({
                   ) : (
                     warehouseList.map((warehouse) => (
                       <tr key={warehouse.id} className="hover:bg-slate-50">
-                        <td className="whitespace-nowrap px-5 py-4 text-center font-semibold text-[#17365D]">
+                        <td className="whitespace-nowrap px-3 py-2 text-center font-semibold text-[#17365D] align-middle">
                           <Link href={`/warehouses/${warehouse.id}`} className="hover:underline">{warehouse.warehouse_code}</Link>
                         </td>
-                        <td className="px-5 py-4 text-left font-medium">{warehouse.warehouse_name}</td>
-                        <td className="px-5 py-4 text-center text-slate-600">
+                        <td className="px-3 py-2 font-medium text-center align-middle">{warehouse.warehouse_name}</td>
+                        <td className="px-3 py-2 text-center text-slate-600 align-middle">
                           {[warehouse.city, warehouse.province]
                             .filter(Boolean)
                             .join(", ") || "-"}
                         </td>
-                        <td className="px-5 py-4 text-center text-slate-600">
+                        <td className="px-3 py-2 text-center text-slate-600 align-middle">
                           {warehouse.contact_person || "-"}
                         </td>
-                        <td className="px-5 py-4 text-center text-slate-600">
+                        <td className="px-3 py-2 text-center text-slate-600 align-middle">
                           {warehouse.phone || "-"}
                         </td>
-                        <td className="px-5 py-4 text-center">
+                        <td className="px-3 py-2 text-center align-middle">
                           <StatusSwitch
                             isActive={warehouse.is_active}
                             label={`Status warehouse ${warehouse.warehouse_code}`}

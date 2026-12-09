@@ -1,3 +1,4 @@
+import StatusBadge from "@/components/ui/status-badge";
 
 import Link from "next/link";
 import { redirect } from "next/navigation";
@@ -304,11 +305,7 @@ async function UsersContent() {
                   </td>
 
                   <td className="px-3 py-2 text-center align-middle">
-                    <span
-                      className={`inline-block whitespace-nowrap rounded-full px-2 py-1 text-xs font-medium ${getStatusStyle(request.status)}`}
-                    >
-                      {request.status}
-                    </span>
+                    <StatusBadge status={request.status.toLowerCase()} label={request.status} />
                   </td>
 
                   <td className="max-w-xs px-3 py-2 text-center align-middle">

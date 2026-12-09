@@ -35,10 +35,10 @@ export type UserActionResult = {
 };
 
 const ROLE_PREFIX: Record<string, string> = {
-  owner: "OWN",
-  manager: "MGR",
+  super_admin: "OWN",
+  admin_1: "MGR",
   finance: "FIN",
-  purchasing: "PUR",
+  admin: "ADM",
   warehouse: "WHS",
   auditor: "AUD",
   sales: "SAL",
@@ -92,7 +92,7 @@ async function verifyActiveOwner() {
     .from("user_roles")
     .select("roles!inner(role_code, is_active)")
     .eq("user_id", user.id)
-    .eq("roles.role_code", "owner")
+    .eq("roles.role_code", "super_admin")
     .eq("roles.is_active", true)
     .maybeSingle();
 
@@ -523,7 +523,7 @@ if (targetUser.deletion_pending) {
         .from("user_roles")
         .select("roles!inner(role_code, is_active)")
         .eq("user_id", targetUserId)
-        .eq("roles.role_code", "owner")
+        .eq("roles.role_code", "super_admin")
         .eq("roles.is_active", true)
         .maybeSingle();
 
@@ -539,7 +539,7 @@ if (targetUser.deletion_pending) {
           await admin
             .from("user_roles")
             .select("user_id")
-            .eq("roles.role_code", "owner")
+            .eq("roles.role_code", "super_admin")
             .eq("roles.is_active", true);
 
         if (assignmentsError || !ownerAssignments) {

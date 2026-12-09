@@ -5267,11 +5267,11 @@ html body:not(:has(.login-ambient)) main.hexa-dashboard-page #dashboard-kpi-card
   background: linear-gradient(135deg, #1E6AA8 0%, #2B84C6 100%) !important;
   background-color: #1E6AA8 !important;
   background-image: linear-gradient(135deg, #1E6AA8 0%, #2B84C6 100%) !important;
-  border: 1px solid #6CA8D8 !important;
+  border: 0 !important;
   border-radius: 10px !important;
   color: #FFFFFF !important;
   -webkit-text-fill-color: #FFFFFF !important;
-  box-shadow: 0 5px 14px rgba(14,47,90,.17), inset 0 1px 0 rgba(255,255,255,.22) !important;
+  box-shadow: none !important;
   filter: none !important;
   transform: none !important;
 }
@@ -5295,9 +5295,9 @@ html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-con
   background: #FFFFFF !important;
   background-color: #FFFFFF !important;
   background-image: none !important;
-  border: 1px solid #D7E5F4 !important;
+  border: 0 !important;
   color: #17365D !important;
-  box-shadow: 0 3px 12px rgba(14,47,90,.06) !important;
+  box-shadow: none !important;
 }
 html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-content > section.grid.xl\:grid-cols-5 > .hexa-dashboard-panel:first-child h2 {
   color: #0E2F5A !important;
@@ -5313,8 +5313,8 @@ html body:not(:has(.login-ambient)) main.hexa-dashboard-page #dashboard-ops-tabl
   background: #FFFFFF !important;
   background-color: #FFFFFF !important;
   background-image: none !important;
-  border: 1px solid #D7E5F4 !important;
-  box-shadow: 0 3px 12px rgba(14,47,90,.06) !important;
+  border: 0 !important;
+  box-shadow: none !important;
 }
 html body:not(:has(.login-ambient)) main.hexa-dashboard-page #dashboard-ops-tables .hexa-dashboard-bottom-card > div:first-child {
   background: #FFFFFF !important;
@@ -6070,8 +6070,8 @@ html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-bot
 html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-uniform-table-card {
   background: #FFFFFF !important;
   background-color: #FFFFFF !important;
-  border-color: #D7E5F4 !important;
-  box-shadow: 0 2px 8px rgba(15, 54, 86, .05) !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
 }
 html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-bottom-card > div:first-child {
   background: #FFFFFF !important;

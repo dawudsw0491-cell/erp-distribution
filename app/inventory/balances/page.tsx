@@ -1,3 +1,4 @@
+import StatusBadge from "@/components/ui/status-badge";
 
 import { Suspense } from "react";
 import Link from "next/link";
@@ -716,7 +717,7 @@ async function StockBalanceContent({
                                         {row.units?.map((unit) => (
                                           <div key={unit.id} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 border-b border-slate-100 py-2 text-xs last:border-b-0">
                                             <span className="break-all font-mono text-slate-800">{(unit.product_unit_identifiers ?? []).map((identifier) => identifier.identifier_value).join(" / ") || unit.unit_code}</span>
-                                            <span className="whitespace-nowrap text-center font-medium text-slate-700">{unit.unit_status}</span>
+                                            <StatusBadge status={unit.unit_status} label={unit.unit_status} />
                                           </div>
                                         ))}
                                       </div>

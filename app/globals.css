@@ -6199,3 +6199,24 @@ html body:not(:has(.login-ambient)) .erp-sidebar .erp-sidebar-footer-card p {
 html body:not(:has(.login-ambient)) :is(.badge, .erp-badge, .status-badge, [data-slot="badge"]) {
   border-radius: 6px !important;
 }
+
+
+/* FINAL FIX — DO submit button label must remain solid white in every state. */
+html body:not(:has(.login-ambient)) main button.hexa-sales-primary-action,
+html body:not(:has(.login-ambient)) main button.hexa-sales-primary-action:is(:hover,:focus,:focus-visible,:active,:disabled),
+html body:not(:has(.login-ambient)) button.hexa-sales-primary-action {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  text-shadow: none !important;
+}
+html body:not(:has(.login-ambient)) main button.hexa-sales-primary-action::first-line {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}
+html body:not(:has(.login-ambient)) main button.hexa-sales-primary-action > *,
+html body:not(:has(.login-ambient)) main button.hexa-sales-primary-action span,
+html body:not(:has(.login-ambient)) main button.hexa-sales-primary-action svg {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  stroke: #FFFFFF !important;
+}

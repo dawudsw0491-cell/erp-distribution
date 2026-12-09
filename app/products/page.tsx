@@ -94,7 +94,8 @@ async function ProductsContent({
     supabase.rpc("get_product_statistics"),
   ]);
 
-  const canCreate = createPermissionResult.data === true;\n  const canManageStatus = statusPermissionResult.data === true;
+  const canCreate = createPermissionResult.data === true;
+  const canManageStatus = statusPermissionResult.data === true;\n  const canManageStatus = statusPermissionResult.data === true;
   const keyword = (params.q ?? "").trim().slice(0, 100);
   const searchKeyword = keyword.length >= 3 ? keyword : "";
   const status = params.status === "active" || params.status === "inactive" ? params.status : "";

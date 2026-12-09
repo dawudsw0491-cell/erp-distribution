@@ -1,3 +1,4 @@
+import StatusBadge from "@/components/ui/status-badge";
 
 import { connection } from "next/server";
 import { notFound, redirect } from "next/navigation";
@@ -265,15 +266,7 @@ export default async function GoodsReceiptDetailPage({
               </p>
             </div>
 
-            <span
-              className={`inline-flex w-fit items-center justify-center whitespace-nowrap rounded-md border px-3 py-1 text-xs font-bold ${
-                receipt.status === "posted"
-                  ? "border-[#A8DCC5] bg-[#E8F7F0] text-[#17643A]"
-                  : "border-[#B8C7D2] bg-[#EAF0F4] text-[#33495B]"
-              }`}
-            >
-              {statusLabels[receipt.status] || "Status tidak dikenali"}
-            </span>
+            <StatusBadge status={receipt.status} label={statusLabels[receipt.status] || "Status tidak dikenali"} />
           </div>
 
           {query.created === "1" && (

@@ -6297,3 +6297,14 @@ html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-hea
   background-image: none !important;
   border: 0 !important;
 }
+
+
+/* Glass treatment belongs to the table cells so it remains visible across browsers. */
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-bottom-table tbody td {
+  background: rgba(43, 120, 168, .13) !important;
+  -webkit-backdrop-filter: blur(5px) saturate(118%) !important;
+  backdrop-filter: blur(5px) saturate(118%) !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-bottom-table tbody tr:hover td {
+  background: rgba(43, 120, 168, .22) !important;
+}

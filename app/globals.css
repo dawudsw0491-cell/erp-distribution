@@ -2387,12 +2387,12 @@ body:not(:has(.login-ambient)) .hexa-dashboard-content > section + section {
 }
 body:not(:has(.login-ambient)) .hexa-dashboard-content :is(.hexa-kpi-card,.hexa-dashboard-panel,.hexa-dashboard-chart,.hexa-dashboard-inventory,.hexa-dashboard-list,.hexa-dashboard-rotation) {
   overflow: visible !important;
-  border-radius: 10px !important;
+  border-radius: 12px !important;
   background: #FFFFFF !important;
   background-color: #FFFFFF !important;
   background-image: none !important;
-  border: 1px solid #C7D5E2 !important;
-  box-shadow: 0 1px 4px rgba(16,42,67,.06) !important;
+  border: 1px solid #C5D8E8 !important;
+  box-shadow: 0 3px 12px rgba(16,42,67,.075), inset 0 1px 0 rgba(255,255,255,.95) !important;
 }
 body:not(:has(.login-ambient)) .hexa-dashboard-content .hexa-dashboard-list .divide-y > div {
   background: transparent !important;
@@ -6114,19 +6114,22 @@ html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-bot
   background-color: transparent !important;
 }
 html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-bottom-table tbody tr {
-  background: linear-gradient(110deg, rgba(35,107,154,.30), rgba(87,183,232,.22)) !important;
-  background-color: rgba(43,120,168,.24) !important;
-  border-top-color: rgba(111,166,203,.28) !important;
+  background: #FFFFFF !important;
+  background-color: #FFFFFF !important;
+  border-top: 1px solid #CBD9E7 !important;
   transition: background .15s ease !important;
 }
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-bottom-table tbody tr:first-child {
+  border-top: 0 !important;
+}
 html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-bottom-table tbody tr:hover {
-  background: linear-gradient(110deg, rgba(43,120,168,.25), rgba(87,183,232,.17)) !important;
-  background-color: rgba(43,120,168,.22) !important;
+  background: #F1F6FB !important;
+  background-color: #F1F6FB !important;
 }
 html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-bottom-table tbody td {
   background: transparent !important;
   background-color: transparent !important;
-  border-color: rgba(111,166,203,.22) !important;
+  border-top: 1px solid #CBD9E7 !important;
 }
 /* Remove any old stripe/pattern pseudo layer and the visible left divider on the header. */
 html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-header::before,
@@ -6141,10 +6144,11 @@ html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-hea
 
 /* Glass treatment belongs to the table cells so it remains visible across browsers. */
 html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-bottom-table tbody td {
-  background: rgba(43, 120, 168, .22) !important;
-  -webkit-backdrop-filter: blur(5px) saturate(118%) !important;
-  backdrop-filter: blur(5px) saturate(118%) !important;
+  background: transparent !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  border-bottom: 1px solid #CBD9E7 !important;
 }
 html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-bottom-table tbody tr:hover td {
-  background: rgba(43, 120, 168, .30) !important;
+  background: #F1F6FB !important;
 }

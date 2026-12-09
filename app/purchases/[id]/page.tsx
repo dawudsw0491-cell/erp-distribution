@@ -544,7 +544,7 @@ export default async function PurchaseOrderDetailPage({
 
               <form
                 action={cancelPurchaseOrderAction}
-                className="mt-4 space-y-3"
+                className="mt-4 flex flex-col items-start gap-3"
               >
                 <input
                   type="hidden"
@@ -565,15 +565,15 @@ export default async function PurchaseOrderDetailPage({
                     name="cancellation_reason"
                     required
                     maxLength={1000}
-                    rows={3}
+                    rows={2}
                     placeholder="Tuliskan alasan pembatalan Purchase Order..."
-                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-800 outline-none focus:border-red-500 focus:ring-2 focus:ring-red-100"
+                    className="w-full resize-y rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-800 outline-none focus:border-red-500 focus:ring-2 focus:ring-red-100"
                   />
                 </div>
 
                 <button
                   type="submit"
-                  className="hexa-po-cancel-action rounded-lg bg-red-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-red-700 active:scale-[.97]"
+                  className="hexa-po-cancel-action block w-fit rounded-lg bg-red-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-red-700 active:scale-[.97]"
                 >
                   Batalkan Purchase Order
                 </button>

@@ -100,16 +100,6 @@ const statusLabels: Record<string, string> = {
   cancelled: "Dibatalkan",
 };
 
-const statusStyles: Record<string, string> = {
-  draft: "border border-[#B8C7D2] bg-[#EAF0F4] text-[#33495B]",
-  submitted: "border border-[#B8C7D2] bg-[#EAF0F4] text-[#33495B]",
-  approved: "border border-[#B8C7D2] bg-[#EAF0F4] text-[#33495B]",
-  rejected: "border border-[#B8C7D2] bg-[#EAF0F4] text-[#33495B]",
-  partially_received: "border border-[#B8C7D2] bg-[#EAF0F4] text-[#33495B]",
-  received: "border border-[#A8DCC5] bg-[#E8F7F0] text-[#17643A]",
-  cancelled: "border border-[#B8C7D2] bg-[#EAF0F4] text-[#33495B]",
-};
-
 function formatCurrency(
   value: number,
   currency: string

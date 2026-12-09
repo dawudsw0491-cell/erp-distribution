@@ -6068,14 +6068,15 @@ html body:not(:has(.login-ambient)) main.hexa-dashboard-page #dashboard-ops-tabl
 }
 html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-bottom-card,
 html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-uniform-table-card {
-  background: rgba(239, 247, 252, .96) !important;
-  background-color: rgba(239, 247, 252, .96) !important;
-  border-color: rgba(153, 190, 218, .48) !important;
-  box-shadow: 0 2px 8px rgba(15, 54, 86, .07) !important;
+  background: #FFFFFF !important;
+  background-color: #FFFFFF !important;
+  border-color: #D7E5F4 !important;
+  box-shadow: 0 2px 8px rgba(15, 54, 86, .05) !important;
 }
 html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-bottom-card > div:first-child {
-  background: rgba(239, 247, 252, .96) !important;
-  border-bottom-color: rgba(153, 190, 218, .36) !important;
+  background: #FFFFFF !important;
+  background-color: #FFFFFF !important;
+  border-bottom-color: #E2EBF5 !important;
 }
 html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-bottom-table-wrap {
   background: transparent !important;

@@ -105,7 +105,7 @@ export default function UserForm({ roles }: UserFormProps) {
         <button
           type="button"
           onClick={() => setResult(null)}
-          className="rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white"
+          className="hexa-customer-primary-action inline-flex items-center justify-center rounded-lg border px-5 py-2.5 text-sm font-semibold transition"
         >
           Buat Akun Berikutnya
         </button>

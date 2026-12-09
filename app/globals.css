@@ -2762,6 +2762,7 @@ body:not(:has(.login-ambient)) main :is(button,a).hexa-solid-action svg {
   -webkit-text-fill-color: #FFFFFF !important;
 }
 .hexa-account-panel-header {
+  border-radius: 11px 11px 0 0 !important;
   background: linear-gradient(135deg, rgba(76, 145, 190, .94) 0%, rgba(43, 105, 151, .92) 52%, rgba(20, 67, 108, .96) 100%) !important;
   background-color: rgba(43, 105, 151, .92) !important;
   border-bottom: 1px solid rgba(190, 224, 247, .42) !important;

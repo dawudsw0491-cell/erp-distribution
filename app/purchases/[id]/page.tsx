@@ -872,7 +872,7 @@ export default async function PurchaseOrderDetailPage({
               <h2 className="px-5 py-4 text-lg font-semibold text-slate-900">
                 Ringkasan Pembayaran
               </h2>
-              <table className="w-full table-fixed text-sm">
+              <table id="purchase-payment-summary-table" className="w-full table-fixed border-collapse text-sm">
                 <colgroup>
                   <col className="w-[55%]" />
                   <col className="w-[45%]" />

@@ -6062,3 +6062,75 @@ html body:not(:has(.login-ambient)) .erp-sidebar .erp-sidebar-menu-item:hover > 
 html body:not(:has(.login-ambient)) .erp-sidebar .erp-sidebar-menu-item:focus-visible > svg {
   color: #C6F1FF !important;
 }
+
+
+/* SALES MODULE — unify every button and button-style link to the supplied Steel Blue reference. */
+html body:not(:has(.login-ambient)) main.hexa-sales-module :is(button, input[type="submit"], a[class*="px-"]) {
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  display: inline-flex !important;
+  min-height: 40px !important;
+  min-width: 0 !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: .5rem !important;
+  padding: .55rem 1rem !important;
+  border: 1px solid rgba(105, 174, 218, .92) !important;
+  border-radius: 9px !important;
+  background: linear-gradient(135deg, #246C9C 0%, #2B78A8 100%) !important;
+  background-color: #246C9C !important;
+  background-image: linear-gradient(135deg, #246C9C 0%, #2B78A8 100%) !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  line-height: 1.25 !important;
+  text-decoration: none !important;
+  white-space: normal !important;
+  box-shadow:
+    0 4px 10px rgba(19, 69, 105, .20),
+    inset 0 1px 0 rgba(255, 255, 255, .20) !important;
+  transition: background .16s ease, box-shadow .16s ease, transform .16s ease, filter .16s ease !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-sales-module :is(button, input[type="submit"], a[class*="px-"]) *,
+html body:not(:has(.login-ambient)) main.hexa-sales-module :is(button, input[type="submit"], a[class*="px-"]) svg {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  fill: currentColor !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-sales-module :is(button, input[type="submit"], a[class*="px-"]):hover:not(:disabled) {
+  background: linear-gradient(135deg, #2B78A8 0%, #3487B8 100%) !important;
+  background-color: #2B78A8 !important;
+  background-image: linear-gradient(135deg, #2B78A8 0%, #3487B8 100%) !important;
+  border-color: rgba(130, 195, 235, .98) !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  box-shadow:
+    0 5px 12px rgba(19, 69, 105, .25),
+    inset 0 1px 0 rgba(255, 255, 255, .24) !important;
+  filter: brightness(1.03) !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-sales-module :is(button, input[type="submit"], a[class*="px-"]):active:not(:disabled) {
+  transform: translateY(1px) scale(.98) !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-sales-module :is(button, input[type="submit"], a[class*="px-"]):focus-visible {
+  outline: 2px solid rgba(43, 120, 168, .42) !important;
+  outline-offset: 2px !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-sales-module :is(button, input[type="submit"]):disabled,
+html body:not(:has(.login-ambient)) main.hexa-sales-module :is(button, input[type="submit"])[disabled] {
+  opacity: .58 !important;
+  cursor: not-allowed !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-sales-module :is(button, input[type="submit"]):disabled *,
+html body:not(:has(.login-ambient)) main.hexa-sales-module :is(button, input[type="submit"])[disabled] * {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}
+@media print {
+  html body main.hexa-sales-module :is(button, input[type="submit"], a[class*="px-"]) {
+    display: none !important;
+  }
+}

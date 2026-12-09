@@ -5238,7 +5238,7 @@ html body:not(:has(.login-ambient)) main.hexa-dashboard-page > .hexa-dashboard-h
 html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-header {
   position: relative !important;
   isolation: isolate !important;
-  overflow: hidden !important;
+  overflow: visible !important;
   background-color: #071D36 !important;
   background-image:
     radial-gradient(ellipse 52% 150% at 58% 118%, rgba(87,183,232,.72) 0%, rgba(43,120,168,.42) 38%, transparent 76%),

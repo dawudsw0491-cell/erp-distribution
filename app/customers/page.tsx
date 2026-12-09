@@ -89,9 +89,10 @@ async function CustomerContent({
 
   const requestedPage = Math.max(1, Number(params.page) || 1);
 
-  const [{ supabase, authorized }, createAuthorization] = await Promise.all([
+  const [{ supabase, authorized }, createAuthorization, statusAuthorization] = await Promise.all([
     getAuthorizationContext("master.view"),
     getAuthorizationContext("master.create"),
+    getAuthorizationContext("master.manage_status"),
   ]);
 
   if (!authorized) {
@@ -314,12 +315,16 @@ async function CustomerContent({
                     </td>
 
                     <td className="px-3 py-2 text-center align-middle">
-                      <StatusSwitch
-                        isActive={customer.is_active}
-                        label={`Status pelanggan ${customer.customer_code}`}
-                        action={updateCustomerStatusAction}
-                        fields={{ id: customer.id, is_active: customer.is_active ? "false" : "true" }}
-                      />
+                      {statusAuthorization.authorized ? (
+                        <StatusSwitch
+                          isActive={customer.is_active}
+                          label={`Status pelanggan ${customer.customer_code}`}
+                          action={updateCustomerStatusAction}
+                          fields={{ id: customer.id, is_active: customer.is_active ? "false" : "true" }}
+                        />
+                      ) : (
+                        <span className="text-sm font-medium text-slate-600">{customer.is_active ? "Aktif" : "Nonaktif"}</span>
+                      )}
                     </td>
 
                     

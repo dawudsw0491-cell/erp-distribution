@@ -193,7 +193,7 @@ export async function updateCustomerAction(
 export async function updateCustomerStatusAction(
   formData: FormData
 ): Promise<{ success: boolean; isActive?: boolean; message: string }> {
-  const auth = await getAuthorizationContext("master.update");
+  const auth = await getAuthorizationContext("master.manage_status");
   if (!auth.user) return { success: false, message: "Sesi login tidak valid." };
   const id = getString(formData, "id");
   const status = getString(formData, "is_active");

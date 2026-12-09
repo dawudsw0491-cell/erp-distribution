@@ -1,3 +1,4 @@
+import StatusBadge from "@/components/ui/status-badge";
 
 import { Suspense } from "react";
 import { redirect } from "next/navigation";
@@ -171,19 +172,6 @@ function dateFormat(value: string | null | undefined) {
     dateStyle: "medium",
     timeStyle: "short",
   });
-}
-
-function statusClass(status: string) {
-  const classes: Record<string, string> = {
-    draft: "border border-[#071D36] bg-[#071D36] text-white",
-    counting: "border border-blue-600 bg-blue-600 text-white",
-    review: "border border-amber-600 bg-amber-600 text-white",
-    approved: "border border-blue-600 bg-blue-600 text-white",
-    posted: "border border-green-600 bg-green-600 text-white",
-    cancelled: "border border-red-600 bg-red-600 text-white",
-  };
-
-  return classes[status] ?? "bg-slate-100 text-slate-700";
 }
 
 function varianceClass(value: number) {
@@ -706,15 +694,7 @@ async function StockOpnameDetailContent({
                 </p>
               </div>
 
-              <span
-                data-opname-status={session.status}
-                className={`hexa-opname-status-badge inline-flex w-fit items-center justify-center whitespace-nowrap rounded-md px-3 py-1 text-xs font-semibold ${statusClass(
-                  session.status
-                )}`}
-              >
-                {SESSION_STATUS_LABELS[session.status] ??
-                  session.status.toUpperCase()}
-              </span>
+              <StatusBadge status={session.status} label={SESSION_STATUS_LABELS[session.status] ?? session.status.toUpperCase()} />
             </div>
           </header>
 

@@ -854,7 +854,7 @@ async function StockTransferContent({
                       ].map((heading) => (
                         <th
                           key={heading}
-                          className="whitespace-nowrap px-4 py-4 text-center font-semibold"
+                          className="whitespace-nowrap px-3 py-2 text-center font-semibold align-middle"
                         >
                           {heading}
                         </th>
@@ -868,7 +868,7 @@ async function StockTransferContent({
                         key={transfer.id}
                         className="hover:bg-blue-50/40"
                       >
-                        <td className="whitespace-nowrap px-4 py-4 text-center">
+                        <td className="whitespace-nowrap px-3 py-2 text-center align-middle">
                           <p className="font-semibold text-slate-900">
                             {transfer.reference}
                           </p>
@@ -879,7 +879,7 @@ async function StockTransferContent({
                           )}
                         </td>
 
-                        <td className="whitespace-nowrap px-4 py-4 text-center">
+                        <td className="whitespace-nowrap px-3 py-2 text-center align-middle">
                           <p className="font-semibold text-slate-900">
                             {transfer.product?.product_name ?? "Produk tidak ditemukan"}
                           </p>
@@ -893,24 +893,24 @@ async function StockTransferContent({
                           )}
                         </td>
 
-                        <td className="px-4 py-4">
+                        <td className="px-3 py-2 text-center align-middle">
                           {transfer.sourceWarehouse?.warehouse_name ?? "-"}
                         </td>
 
-                        <td className="px-4 py-4">
+                        <td className="px-3 py-2 text-center align-middle">
                           {transfer.destinationWarehouse?.warehouse_name ?? "-"}
                         </td>
 
-                        <td className="whitespace-nowrap px-4 py-4 text-center font-semibold text-slate-900">
+                        <td className="whitespace-nowrap px-3 py-2 text-center font-semibold text-slate-900 align-middle">
                           {numberFormat(transfer.quantity)}
                         </td>
 
-                        <td className="whitespace-nowrap px-4 py-4">
+                        <td className="whitespace-nowrap px-3 py-2 text-center align-middle">
                           {STATUS_LABELS[transfer.inventoryStatus] ??
                             transfer.inventoryStatus}
                         </td>
 
-                        <td className="px-4 py-4">
+                        <td className="px-3 py-2 text-center align-middle">
                           <span
                             className={`hexa-stock-transfer-status-badge inline-flex rounded-md px-3 py-1 text-xs font-semibold ${statusClass(
                               transfer.status
@@ -920,11 +920,11 @@ async function StockTransferContent({
                           </span>
                         </td>
 
-                        <td className="whitespace-nowrap px-4 py-4 text-center text-slate-600">
+                        <td className="whitespace-nowrap px-3 py-2 text-center text-slate-600 align-middle">
                           {dateFormat(transfer.createdAt)}
                         </td>
 
-                        <td className="px-4 py-4">
+                        <td className="px-3 py-2 text-center align-middle">
                           {transfer.status === "draft" &&
                           transfer.consistent ? (
                             <form action={processInventoryTransferAction}>

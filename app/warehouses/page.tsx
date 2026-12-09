@@ -43,10 +43,17 @@ async function WarehousePageContent({
   const currentPage = Math.max(1, Number(params.page) || 1);
   const pageSize = 10;
 
-  const auth = await getAuthorizationContext("master.view");
+  const [auth, createAuth, updateAuth] = await Promise.all([
+    getAuthorizationContext("master.view"),
+    getAuthorizationContext("master.create"),
+    getAuthorizationContext("master.update"),
+  ]);
 
   if (!auth.user) redirect("/login");
   if (!auth.authorized) redirect("/");
+
+  const canCreateWarehouse = createAuth.authorized;
+  const canUpdateWarehouse = updateAuth.authorized;
 
   let query = auth.supabase
     .from("warehouses")
@@ -108,16 +115,18 @@ async function WarehousePageContent({
                 Master Warehouse
               </h1>
               <p className="mt-1 text-sm text-slate-600">
-                Administrasi lokasi penyimpanan, kapasitas operasional, dan status gudang.
+                Administrasi lokasi penyimpanan dan status gudang.
               </p>
             </div>
 
-            <Link
-              href="/warehouses/new"
-              className="hexa-customer-primary-action inline-flex items-center justify-center rounded-lg border px-5 py-2.5 text-sm font-semibold transition active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
-            >
-              + Buat Warehouse
-            </Link>
+            {canCreateWarehouse && (
+              <Link
+                href="/warehouses/new"
+                className="hexa-customer-primary-action inline-flex items-center justify-center rounded-lg border px-5 py-2.5 text-sm font-semibold transition active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
+              >
+                + Buat Warehouse
+              </Link>
+            )}
           </div>
 
           
@@ -205,12 +214,18 @@ async function WarehousePageContent({
                           {warehouse.phone || "-"}
                         </td>
                         <td className="px-3 py-2 text-center align-middle">
-                          <StatusSwitch
-                            isActive={warehouse.is_active}
-                            label={`Status warehouse ${warehouse.warehouse_code}`}
-                            action={updateWarehouseStatusAction}
-                            fields={{ warehouse_id: warehouse.id, is_active: warehouse.is_active ? "false" : "true" }}
-                          />
+                          {canUpdateWarehouse ? (
+                            <StatusSwitch
+                              isActive={warehouse.is_active}
+                              label={`Status warehouse ${warehouse.warehouse_code}`}
+                              action={updateWarehouseStatusAction}
+                              fields={{ warehouse_id: warehouse.id, is_active: warehouse.is_active ? "false" : "true" }}
+                            />
+                          ) : (
+                            <span className="text-sm font-medium text-slate-600">
+                              {warehouse.is_active ? "Aktif" : "Nonaktif"}
+                            </span>
+                          )}
                         </td>
                         
 

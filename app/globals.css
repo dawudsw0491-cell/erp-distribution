@@ -3762,12 +3762,21 @@ html body:not(:has(.login-ambient)) main .hexa-po-receipt-metric-card > p * {
 
 /* PO metric cards: explicit component-scoped surfaces and text. */
 html body:not(:has(.login-ambient)) main #purchase-summary-cards > .purchase-summary-card,
-html body:not(:has(.login-ambient)) main #accounting-summary-cards > .purchase-summary-card,
-html body:not(:has(.login-ambient)) main #purchase-receipt-metric-cards > .hexa-po-receipt-metric-card {
+html body:not(:has(.login-ambient)) main #accounting-summary-cards > .purchase-summary-card {
   background: #071D36 !important;
   background-color: #071D36 !important;
   background-image: none !important;
   border: 1px solid #071D36 !important;
+}
+html body:not(:has(.login-ambient)) main #purchase-receipt-metric-cards > .hexa-po-receipt-metric-card {
+  background: linear-gradient(135deg, #236B9A 0%, #2B73A5 100%) !important;
+  background-color: #236B9A !important;
+  background-image: linear-gradient(135deg, #236B9A 0%, #2B73A5 100%) !important;
+  border: 1px solid rgba(126, 190, 232, 0.78) !important;
+  border-radius: 9px !important;
+  box-shadow: 0 6px 14px rgba(24, 75, 112, 0.20), inset 0 1px 0 rgba(255,255,255,0.24) !important;
+  backdrop-filter: blur(12px) saturate(130%) !important;
+  -webkit-backdrop-filter: blur(12px) saturate(130%) !important;
 }
 html body:not(:has(.login-ambient)) main #purchase-summary-cards > .purchase-summary-card > p,
 html body:not(:has(.login-ambient)) main #accounting-summary-cards > .purchase-summary-card > p,

@@ -35,8 +35,8 @@ export type UserActionResult = {
 };
 
 const ROLE_PREFIX: Record<string, string> = {
-  super_admin: "OWN",
-  admin_1: "MGR",
+  super_admin: "SAD",
+  admin_1: "A1",
   finance: "FIN",
   admin: "ADM",
   warehouse: "WHS",

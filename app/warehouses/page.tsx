@@ -43,10 +43,10 @@ async function WarehousePageContent({
   const currentPage = Math.max(1, Number(params.page) || 1);
   const pageSize = 10;
 
-  const [auth, createAuth, updateAuth] = await Promise.all([
+  const [auth, createAuth, statusAuth] = await Promise.all([
     getAuthorizationContext("master.view"),
     getAuthorizationContext("master.create"),
-    getAuthorizationContext("master.update"),
+    getAuthorizationContext("master.manage_status"),
   ]);
 
   if (!auth.user) redirect("/login");

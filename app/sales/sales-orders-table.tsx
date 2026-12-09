@@ -20,15 +20,15 @@ const statusLabels: Record<string, string> = {
   partially_returned: "Retur Sebagian",
   returned: "Diretur",
 };
-const statusStyles: Record<string, string> = {
-  draft: "border-slate-600 bg-slate-600 text-white",
-  confirmed: "border-blue-600 bg-blue-600 text-white",
-  partially_delivered: "border-amber-600 bg-amber-600 text-white",
-  delivered: "border-emerald-600 bg-emerald-600 text-white",
-  cancelled: "border-red-600 bg-red-600 text-white",
-  partially_returned: "border-orange-600 bg-orange-600 text-white",
-  returned: "border-violet-600 bg-violet-600 text-white",
-};
+function statusClass(status: string) {
+  // Same status badge treatment as Purchase: neutral grey by default,
+  // pale mint for completed transactions.
+  if (status === "delivered") {
+    return "border border-[#A8DCC5] bg-[#E8F7F0] text-[#17643A]";
+  }
+
+  return "border border-[#B8C7D2] bg-[#EAF0F4] text-[#33495B]";
+}
 const money = (value: number | string | null) =>
   new Intl.NumberFormat("id-ID", { style: "currency", currency: "IDR", maximumFractionDigits: 0 }).format(Number(value ?? 0));
 const date = (value: string) =>
@@ -61,7 +61,7 @@ export default function SalesOrdersTable({ rows }: { rows: SalesRow[] }) {
               <td className="border-b border-slate-200 px-5 py-4 text-right whitespace-nowrap font-medium tabular-nums text-slate-900">{money(row.total)}</td>
               <td className="border-b border-slate-200 px-5 py-4 text-slate-700">{row.payment}</td>
               <td className="border-b border-slate-200 px-5 py-4 text-center">
-                <span data-sales-status={row.status} style={{ color: "#FFFFFF", WebkitTextFillColor: "#FFFFFF" }} className={`hexa-sales-status-badge inline-flex items-center justify-center whitespace-nowrap rounded-md border px-3 py-1 text-xs font-semibold text-white ${statusStyles[row.status] ?? "border-slate-600 bg-slate-600 text-white"}`}>{statusLabels[row.status] ?? row.status}</span>
+                <span data-po-status={row.status === "delivered" ? "received" : row.status} data-po-text-tone={row.status === "delivered" ? "success" : "dark"} className={`hexa-po-status-badge inline-flex w-fit items-center justify-center whitespace-nowrap rounded-md px-3 py-1 text-xs font-semibold ${statusClass(row.status)}`}><span className="hexa-po-status-label">{statusLabels[row.status] ?? row.status}</span></span>
               </td>
             </tr>
           ))}

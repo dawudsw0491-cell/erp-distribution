@@ -63,8 +63,8 @@ export default function SalesOrdersTable({ rows }: { rows: SalesRow[] }) {
               <td className="border-b border-slate-200 px-5 py-4 text-center whitespace-nowrap text-slate-700">{date(row.order_date)}</td>
               <td className="border-b border-slate-200 px-5 py-4 text-right whitespace-nowrap font-medium tabular-nums text-slate-900">{money(row.total)}</td>
               <td className="border-b border-slate-200 px-5 py-4 text-slate-700">{row.payment}</td>
-              <td className="border-b border-slate-200 px-5 py-4 text-center">
-                <span data-po-status={row.status === "delivered" ? "received" : row.status} data-po-text-tone={row.status === "delivered" ? "success" : "dark"} className={`hexa-po-status-badge inline-flex w-fit items-center justify-center whitespace-nowrap rounded-md px-3 py-1 text-xs font-semibold ${statusClass(row.status)}`}><span className="hexa-po-status-label">{statusLabels[row.status] ?? row.status}</span></span>
+              <td className="border-b border-slate-200 px-5 py-4 text-center align-middle">
+                <span className={`inline-flex min-h-6 min-w-[76px] items-center justify-center whitespace-nowrap rounded-md border bg-transparent px-2.5 py-1 text-center text-[11px] font-semibold leading-none ${statusClass(row.status)}`}>{statusLabels[row.status] ?? row.status}</span>
               </td>
             </tr>
           ))}

@@ -1,3 +1,4 @@
+import StatusBadge from "@/components/ui/status-badge";
 import { connection } from "next/server";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
@@ -43,7 +44,7 @@ export default async function WarehouseDetailPage({ params }: PageProps) {
             <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Kode Warehouse</p>
             <p className="mt-1 text-xl font-bold text-[#17365D]">{warehouse.warehouse_code}</p>
             <p className="mt-2 text-base font-semibold text-slate-900">{warehouse.warehouse_name}</p>
-            <p data-status={warehouse.is_active ? "active" : "inactive"} className="mt-2 hexa-po-status-badge">{warehouse.is_active ? "Aktif" : "Nonaktif"}</p>
+            <div className="mt-2"><StatusBadge status={warehouse.is_active ? "active" : "inactive"} label={warehouse.is_active ? "Aktif" : "Nonaktif"} /></div>
           </section>
 
           <div className="grid gap-5 md:grid-cols-2">

@@ -46,7 +46,7 @@ async function UsersContent() {
     .from("user_roles")
     .select("roles!inner(role_code, is_active)")
     .eq("user_id", user.id)
-    .eq("roles.role_code", "owner")
+    .eq("roles.role_code", "super_admin")
     .eq("roles.is_active", true)
     .maybeSingle();
 

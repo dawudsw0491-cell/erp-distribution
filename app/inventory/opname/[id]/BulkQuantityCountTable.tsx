@@ -619,13 +619,13 @@ export default function BulkQuantityCountTable({
           <table className="w-full min-w-[950px] border-collapse text-sm">
             <thead>
               <tr className="border-y border-slate-200 bg-slate-50 text-left text-xs text-slate-600">
-                <th className="px-3 py-3">Produk</th>
-                <th className="px-3 py-3">Status</th>
-                <th className="px-3 py-3 text-right">Snapshot</th>
-                <th className="px-3 py-3 text-right">Aktual</th>
-                <th className="px-3 py-3 text-right">Selisih</th>
-                <th className="px-3 py-3">Catatan</th>
-                <th className="px-3 py-3">Kondisi</th>
+                <th className="px-3 py-2 text-center align-middle">Produk</th>
+                <th className="px-3 py-2 text-center align-middle">Status</th>
+                <th className="px-3 py-2 text-center align-middle">Snapshot</th>
+                <th className="px-3 py-2 text-center align-middle">Aktual</th>
+                <th className="px-3 py-2 text-center align-middle">Selisih</th>
+                <th className="px-3 py-2 text-center align-middle">Catatan</th>
+                <th className="px-3 py-2 text-center align-middle">Kondisi</th>
               </tr>
             </thead>
 
@@ -652,7 +652,7 @@ export default function BulkQuantityCountTable({
                     key={item.id}
                     className="border-b border-slate-100 hover:bg-slate-50"
                   >
-                    <td className="px-3 py-3">
+                    <td className="px-3 py-2 text-center align-middle">
                       <p className="font-semibold text-slate-900">
                         {product.product_name}
                       </p>
@@ -661,21 +661,21 @@ export default function BulkQuantityCountTable({
                       </p>
                     </td>
 
-                    <td className="px-3 py-3">
+                    <td className="px-3 py-2 text-center align-middle">
                       <span className="rounded-full bg-slate-100 px-2 py-1 text-xs text-slate-700">
                         {STATUS_LABELS[item.inventory_status] ??
                           item.inventory_status}
                       </span>
                     </td>
 
-                    <td className="px-3 py-3 text-right font-medium">
+                    <td className="px-3 py-2 font-medium text-center align-middle">
                       {formatNumber(item.snapshot_quantity)}{" "}
                       <span className="text-xs text-slate-500">
                         {product.unit?.trim().toUpperCase() || "-"}
                       </span>
                     </td>
 
-                    <td className="px-3 py-3">
+                    <td className="px-3 py-2 text-center align-middle">
                       <input
                         type="text"
                         inputMode="decimal"
@@ -693,7 +693,7 @@ export default function BulkQuantityCountTable({
                       />
                     </td>
 
-                    <td className="px-3 py-3 text-right font-semibold">
+                    <td className="px-3 py-2 font-semibold text-center align-middle">
                       {variance === null ? (
                         <span className="text-slate-400">-</span>
                       ) : (
@@ -712,7 +712,7 @@ export default function BulkQuantityCountTable({
                       )}
                     </td>
 
-                    <td className="px-3 py-3">
+                    <td className="px-3 py-2 text-center align-middle">
                       <input
                         type="text"
                         value={notes[item.id] ?? ""}
@@ -726,7 +726,7 @@ export default function BulkQuantityCountTable({
                       />
                     </td>
 
-                    <td className="px-3 py-3">
+                    <td className="px-3 py-2 text-center align-middle">
                       {!hasCount ? (
                         <span className="text-xs font-medium text-amber-700">
                           Belum dihitung
@@ -753,7 +753,7 @@ export default function BulkQuantityCountTable({
                 <tr>
                   <td
                     colSpan={7}
-                    className="px-4 py-10 text-center text-sm text-slate-500"
+                    className="px-4 py-10 text-center text-sm text-slate-500 align-middle"
                   >
                     Tidak ada item yang sesuai dengan filter.
                   </td>

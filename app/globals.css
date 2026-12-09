@@ -6134,3 +6134,31 @@ html body:not(:has(.login-ambient)) main.hexa-sales-module :is(button, input[typ
     display: none !important;
   }
 }
+
+
+/* Sales module back-navigation icon follows the same Steel Blue button surface. */
+html body:not(:has(.login-ambient)) main.hexa-sales-module a.hexa-back-solid {
+  display: inline-flex !important;
+  width: 40px !important;
+  min-width: 40px !important;
+  height: 40px !important;
+  min-height: 40px !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0 !important;
+  border: 1px solid rgba(105, 174, 218, .92) !important;
+  border-radius: 9px !important;
+  background: linear-gradient(135deg, #246C9C 0%, #2B78A8 100%) !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  box-shadow: 0 4px 10px rgba(19, 69, 105, .20), inset 0 1px 0 rgba(255,255,255,.20) !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-sales-module a.hexa-back-solid:hover {
+  background: linear-gradient(135deg, #2B78A8 0%, #3487B8 100%) !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-sales-module a.hexa-back-solid svg {
+  color: #FFFFFF !important;
+  stroke: #FFFFFF !important;
+}

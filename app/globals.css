@@ -4480,7 +4480,7 @@ html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-con
   -webkit-text-fill-color: #FFFFFF !important;
   opacity: 1 !important;
   filter: none !important;
-  box-shadow: 0 2px 8px rgba(7,29,54,.14) !important;
+  box-shadow: none !important;
   transform: none !important;
   transition: none !important;
 }
@@ -4519,7 +4519,7 @@ html body:not(:has(.login-ambient)) main.hexa-dashboard-page #dashboard-kpi-card
   -webkit-text-fill-color: #FFFFFF !important;
   opacity: 1 !important;
   filter: none !important;
-  box-shadow: 0 2px 8px rgba(7,29,54,.14) !important;
+  box-shadow: none !important;
   transform: none !important;
   transition: none !important;
 }

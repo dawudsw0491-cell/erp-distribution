@@ -1702,17 +1702,16 @@ body:not(:has(.login-ambient)) main section.hexa-operational-summary::before {
 body:not(:has(.login-ambient)) main section.hexa-operational-summary::after {
   z-index: -1 !important;
 }
-body:not(:has(.login-ambient)) .hexa-dashboard-header .hexa-toolbar-account + div p {
-  color: #071D36 !important;
+body:not(:has(.login-ambient)) .hexa-dashboard-header .hexa-toolbar-account + div .hexa-account-panel-header p {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
   opacity: 1 !important;
   text-shadow: none !important;
 }
-body:not(:has(.login-ambient)) .hexa-dashboard-header .hexa-toolbar-account + div p:first-child {
-  color: #071D36 !important;
+body:not(:has(.login-ambient)) .hexa-dashboard-header .hexa-toolbar-account + div .hexa-account-panel-header p:first-child {
   font-weight: 800 !important;
 }
-body:not(:has(.login-ambient)) .hexa-dashboard-header .hexa-toolbar-account + div p:nth-child(2) {
-  color: #36536D !important;
+body:not(:has(.login-ambient)) .hexa-dashboard-header .hexa-toolbar-account + div .hexa-account-panel-header p:nth-child(2) {
   font-weight: 600 !important;
 }
 

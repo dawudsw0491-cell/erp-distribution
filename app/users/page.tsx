@@ -129,23 +129,7 @@ async function UsersContent() {
     }).format(new Date(value));
   }
 
-  function getStatusStyle(status: string) {
-    switch (status) {
-      case "COMPLETED":
-        return "bg-green-100 text-green-700";
-
-      case "FAILED":
-        return "bg-red-100 text-red-700";
-
-      case "PENDING_AUTH_DELETE":
-        return "bg-yellow-100 text-yellow-800";
-
-      default:
-        return "bg-gray-100 text-gray-700";
-    }
-  }
-
-  return (
+    return (
     <main className="space-y-8 p-6">
       {/* HEADER */}
       <div className="flex items-center justify-between">

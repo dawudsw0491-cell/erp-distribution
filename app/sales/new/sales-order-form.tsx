@@ -46,11 +46,11 @@ export default function SalesOrderForm({customers,warehouses,variants,mode="crea
   <table className="w-full min-w-[760px] border-collapse text-left">
    <thead className="border-y border-slate-200 bg-slate-50 text-[11px] font-bold text-slate-600">
     <tr>
-     <th className="px-3 py-3">Produk / SKU dan unit</th>
-     <th className="w-28 px-3 py-3 text-right">Kuantitas</th>
-     <th className="w-40 px-3 py-3 text-right">Harga jual</th>
-     <th className="w-32 px-3 py-3 text-right">Subtotal</th>
-     <th className="w-20 px-3 py-3 text-right">Aksi</th>
+     <th className="px-3 py-2 text-center align-middle">Produk / SKU dan unit</th>
+     <th className="w-28 px-3 py-2 text-center align-middle">Kuantitas</th>
+     <th className="w-40 px-3 py-2 text-center align-middle">Harga jual</th>
+     <th className="w-32 px-3 py-2 text-center align-middle">Subtotal</th>
+     <th className="w-20 px-3 py-2 text-center align-middle">Aksi</th>
     </tr>
    </thead>
    <tbody className="divide-y divide-slate-200">
@@ -61,7 +61,7 @@ export default function SalesOrderForm({customers,warehouses,variants,mode="crea
      const tracked=variant?.tracking_type==="imei"||variant?.tracking_type==="serial";
      const availableCount=tracked?units.length:(stock?.available??0);
      return <tr key={index} className="align-top">
-      <td className="min-w-0 px-3 py-3">
+      <td className="min-w-0 px-3 py-2 text-center align-middle">
        <label className="flex min-w-0 flex-col gap-1 text-xs font-semibold">
         Produk / SKU
         <select value={item.product_variant_id} onChange={event=>update(index,"product_variant_id",event.target.value)} className="w-full min-w-0 rounded-lg border border-slate-300 bg-white p-2.5 text-sm font-normal text-slate-700 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100">
@@ -90,18 +90,18 @@ export default function SalesOrderForm({customers,warehouses,variants,mode="crea
         <p className="mt-2 text-[11px] leading-relaxed text-slate-500">Pilih satu IMEI/unit untuk setiap kuantitas. Alokasi unit akan digunakan saat membuat DO.</p>
        </div>}
       </td>
-      <td className="px-3 py-3">
+      <td className="px-3 py-2 text-center align-middle">
        <label className="flex flex-col gap-1 text-right text-xs font-semibold">Kuantitas
         <input type="number" min="0.001" step="0.001" value={item.quantity} onChange={event=>update(index,"quantity",event.target.value)} className="w-full rounded-lg border border-slate-300 bg-white p-2.5 text-sm font-normal text-slate-700 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100"/>
        </label>
       </td>
-      <td className="px-3 py-3">
+      <td className="px-3 py-2 text-center align-middle">
        <label className="flex flex-col gap-1 text-right text-xs font-semibold">Harga jual
         <input type="number" min="0" step="0.01" value={item.unit_price} onChange={event=>update(index,"unit_price",event.target.value)} className="w-full rounded-lg border border-slate-300 bg-white p-2.5 text-sm text-slate-700 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100"/>
        </label>
       </td>
-      <td className="px-3 py-3 text-right text-sm font-bold tabular-nums text-slate-800">{new Intl.NumberFormat("id-ID",{style:"currency",currency:"IDR",maximumFractionDigits:0}).format(Number(item.quantity||0)*Number(item.unit_price||0))}</td>
-      <td className="px-3 py-3 text-right">
+      <td className="px-3 py-2 text-sm font-bold tabular-nums text-slate-800 text-center align-middle">{new Intl.NumberFormat("id-ID",{style:"currency",currency:"IDR",maximumFractionDigits:0}).format(Number(item.quantity||0)*Number(item.unit_price||0))}</td>
+      <td className="px-3 py-2 text-center align-middle">
        <button type="button" disabled={items.length===1} onClick={()=>setItems(rows=>rows.filter((_,rowIndex)=>rowIndex!==index))} className="text-xs font-semibold text-red-600 transition hover:text-red-700 disabled:opacity-30">Hapus</button>
       </td>
      </tr>;

@@ -6084,7 +6084,6 @@ html body:not(:has(.login-ambient)) main button.hexa-sales-primary-action svg {
 /* DASHBOARD TABLES — uniform panel surface, identical header tone, Steel Blue glass rows. */
 html body:not(:has(.login-ambient)) main.hexa-dashboard-page #dashboard-ops-tables {
   display: grid !important;
-  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
   column-gap: 12px !important;
   row-gap: 12px !important;
   padding: 0 !important;

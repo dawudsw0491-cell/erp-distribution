@@ -241,13 +241,13 @@ async function CustomerContent({
           <table className="w-full min-w-[900px] text-sm">
             <thead className="bg-gray-50 text-xs uppercase text-gray-500">
               <tr>
-                <th className="px-5 py-3 text-center">Kode Pelanggan</th>
-                <th className="px-5 py-3 text-left">Nama Pelanggan</th>
-                <th className="px-5 py-3 text-center">Jenis</th>
-                <th className="px-5 py-3 text-center">Kontak</th>
-                <th className="px-5 py-3 text-center">Termin</th>
-                <th className="px-5 py-3 text-center">Limit Kredit</th>
-                <th className="px-5 py-3 text-center">Status</th>
+                <th className="px-3 py-2 text-center align-middle">Kode Pelanggan</th>
+                <th className="px-3 py-2 text-center align-middle">Nama Pelanggan</th>
+                <th className="px-3 py-2 text-center align-middle">Jenis</th>
+                <th className="px-3 py-2 text-center align-middle">Kontak</th>
+                <th className="px-3 py-2 text-center align-middle">Termin</th>
+                <th className="px-3 py-2 text-center align-middle">Limit Kredit</th>
+                <th className="px-3 py-2 text-center align-middle">Status</th>
                 
               </tr>
             </thead>
@@ -257,7 +257,7 @@ async function CustomerContent({
                 <tr>
                   <td
                     colSpan={7}
-                    className="px-5 py-10 text-center text-red-600"
+                    className="px-5 py-10 text-center text-red-600 align-middle"
                   >
                     Gagal memuat data pelanggan.
                   </td>
@@ -266,7 +266,7 @@ async function CustomerContent({
                 <tr>
                   <td
                     colSpan={7}
-                    className="px-5 py-10 text-center text-gray-500"
+                    className="px-5 py-10 text-center text-gray-500 align-middle"
                   >
                     Belum ada data pelanggan.
                   </td>
@@ -277,11 +277,11 @@ async function CustomerContent({
                     key={customer.id}
                     className="hover:bg-gray-50"
                   >
-                    <td className="px-5 py-4 text-center font-semibold text-blue-700">
+                    <td className="px-3 py-2 text-center font-semibold text-blue-700 align-middle">
                       <Link href={`/customers/${customer.id}`} className="hover:underline">{customer.customer_code}</Link>
                     </td>
 
-                    <td className="px-5 py-4 text-left">
+                    <td className="px-3 py-2 text-center align-middle">
                       <p className="font-medium text-gray-900">
                         {customer.customer_name}
                       </p>
@@ -290,13 +290,13 @@ async function CustomerContent({
                       </p>
                     </td>
 
-                    <td className="px-5 py-4 text-center text-gray-600">
+                    <td className="px-3 py-2 text-center text-gray-600 align-middle">
                       {customer.customer_type === "company"
                         ? "Perusahaan"
                         : "Perorangan"}
                     </td>
 
-                    <td className="px-5 py-4 text-center text-gray-600">
+                    <td className="px-3 py-2 text-center text-gray-600 align-middle">
                       <p>{customer.phone || "-"}</p>
                       {customer.email && (
                         <p className="mt-1 text-xs text-gray-500">
@@ -305,15 +305,15 @@ async function CustomerContent({
                       )}
                     </td>
 
-                    <td className="px-5 py-4 text-center text-gray-600">
+                    <td className="px-3 py-2 text-center text-gray-600 align-middle">
                       {customer.payment_term_days} hari
                     </td>
 
-                    <td className="px-5 py-4 text-center text-gray-600">
+                    <td className="px-3 py-2 text-center text-gray-600 align-middle">
                       {formatCurrency(customer.credit_limit)}
                     </td>
 
-                    <td className="px-5 py-4 text-center">
+                    <td className="px-3 py-2 text-center align-middle">
                       <StatusSwitch
                         isActive={customer.is_active}
                         label={`Status pelanggan ${customer.customer_code}`}

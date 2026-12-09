@@ -285,36 +285,36 @@ async function ProductsContent({
                     </colgroup>
                     <thead className="bg-slate-50 text-slate-900">
                       <tr>
-                        <th className="whitespace-nowrap px-5 py-4 font-semibold">SKU</th>
-                        <th className="whitespace-nowrap px-5 py-4 font-semibold">Nama Produk</th>
-                        <th className="whitespace-nowrap px-5 py-4 font-semibold">Kategori</th>
-                        <th className="whitespace-nowrap px-5 py-4 font-semibold">Brand</th>
-                        <th className="whitespace-nowrap px-5 py-4 font-semibold">Jenis</th>
-                        <th className="whitespace-nowrap px-5 py-4 font-semibold">Tracking</th>
-                        <th className="whitespace-nowrap px-5 py-4 font-semibold">Satuan</th>
-                        <th className="whitespace-nowrap px-5 py-4 font-semibold">Minimum Stok</th>
-                        <th className="whitespace-nowrap px-5 py-4 font-semibold">Status</th>
+                        <th className="whitespace-nowrap px-3 py-2 font-semibold text-center align-middle">SKU</th>
+                        <th className="whitespace-nowrap px-3 py-2 font-semibold text-center align-middle">Nama Produk</th>
+                        <th className="whitespace-nowrap px-3 py-2 font-semibold text-center align-middle">Kategori</th>
+                        <th className="whitespace-nowrap px-3 py-2 font-semibold text-center align-middle">Brand</th>
+                        <th className="whitespace-nowrap px-3 py-2 font-semibold text-center align-middle">Jenis</th>
+                        <th className="whitespace-nowrap px-3 py-2 font-semibold text-center align-middle">Tracking</th>
+                        <th className="whitespace-nowrap px-3 py-2 font-semibold text-center align-middle">Satuan</th>
+                        <th className="whitespace-nowrap px-3 py-2 font-semibold text-center align-middle">Minimum Stok</th>
+                        <th className="whitespace-nowrap px-3 py-2 font-semibold text-center align-middle">Status</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-slate-100">
                       {products?.map((product) => (
                         <tr key={product.id} className="transition hover:bg-blue-50/40">
-                          <td className="whitespace-nowrap px-5 py-4 font-semibold">
+                          <td className="whitespace-nowrap px-3 py-2 font-semibold text-center align-middle">
                             <a href={`/products/${product.id}`} className="text-blue-700 hover:text-blue-900 hover:underline" title="Lihat detail produk">
                               {product.sku}
                             </a>
                           </td>
-                          <td className="px-5 py-4 font-medium text-slate-900">
+                          <td className="px-3 py-2 font-medium text-slate-900 text-center align-middle">
                             <div>{product.product_name}</div>
                             {product.barcode && <div className="mt-1 text-xs text-slate-500">Barcode: {product.barcode}</div>}
                           </td>
-                          <td className="whitespace-nowrap px-5 py-4 text-slate-700">{(product.category as unknown as { category_name: string } | null)?.category_name ?? "-"}</td>
-                          <td className="whitespace-nowrap px-5 py-4 text-slate-700">{(product.brand as unknown as { brand_name: string } | null)?.brand_name ?? "-"}</td>
-                          <td className="whitespace-nowrap px-5 py-4 text-slate-700">{getProductTypeLabel(product.product_type)}</td>
-                          <td className="whitespace-nowrap px-5 py-4 text-slate-700">{getTrackingLabel(product.tracking_type)}</td>
-                          <td className="whitespace-nowrap px-5 py-4 text-slate-700">{product.unit}</td>
-                          <td className="whitespace-nowrap px-5 py-4 text-slate-700">{Number(product.minimum_stock).toLocaleString("id-ID")}</td>
-                          <td className="whitespace-nowrap px-5 py-4">
+                          <td className="whitespace-nowrap px-3 py-2 text-slate-700 text-center align-middle">{(product.category as unknown as { category_name: string } | null)?.category_name ?? "-"}</td>
+                          <td className="whitespace-nowrap px-3 py-2 text-slate-700 text-center align-middle">{(product.brand as unknown as { brand_name: string } | null)?.brand_name ?? "-"}</td>
+                          <td className="whitespace-nowrap px-3 py-2 text-slate-700 text-center align-middle">{getProductTypeLabel(product.product_type)}</td>
+                          <td className="whitespace-nowrap px-3 py-2 text-slate-700 text-center align-middle">{getTrackingLabel(product.tracking_type)}</td>
+                          <td className="whitespace-nowrap px-3 py-2 text-slate-700 text-center align-middle">{product.unit}</td>
+                          <td className="whitespace-nowrap px-3 py-2 text-slate-700 text-center align-middle">{Number(product.minimum_stock).toLocaleString("id-ID")}</td>
+                          <td className="whitespace-nowrap px-3 py-2 text-center align-middle">
                             <StatusSwitch isActive={product.is_active} label={`Product ${product.sku}`} action={toggleProductStatus} fields={{ id: product.id }} />
                           </td>
                         </tr>

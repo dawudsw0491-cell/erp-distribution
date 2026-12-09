@@ -520,7 +520,7 @@ export default async function PurchaseOrderDetailPage({
 
                   <button
                     type="submit"
-                    className="hexa-po-cancel-action w-auto min-w-[140px] rounded-md bg-red-600 px-3 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-red-700 active:scale-[.97]" style={{ color: "#FFFFFF", WebkitTextFillColor: "#FFFFFF" }}
+                    className="group flex w-fit items-center justify-center rounded-lg border border-red-200/50 bg-gradient-to-br from-red-500/90 via-red-600/85 to-red-800/90 px-4 py-3 text-center text-xs font-bold !text-white shadow-[inset_0_1px_0_rgba(255,255,255,.28),0_5px_14px_rgba(127,29,29,.22)] backdrop-blur-md transition duration-150 hover:from-red-500 hover:via-red-600 hover:to-red-800 active:translate-y-px active:scale-[.99] active:shadow-inner disabled:cursor-not-allowed disabled:opacity-50"
                   >
                     Batalkan Purchase Order
                   </button>
@@ -573,7 +573,7 @@ export default async function PurchaseOrderDetailPage({
 
                 <button
                   type="submit"
-                  className="hexa-po-cancel-action block w-fit rounded-lg bg-red-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-red-700 active:scale-[.97]"
+                  className="group flex w-fit items-center justify-center rounded-lg border border-red-200/50 bg-gradient-to-br from-red-500/90 via-red-600/85 to-red-800/90 px-4 py-3 text-center text-xs font-bold !text-white shadow-[inset_0_1px_0_rgba(255,255,255,.28),0_5px_14px_rgba(127,29,29,.22)] backdrop-blur-md transition duration-150 hover:from-red-500 hover:via-red-600 hover:to-red-800 active:translate-y-px active:scale-[.99] active:shadow-inner disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   Batalkan Purchase Order
                 </button>

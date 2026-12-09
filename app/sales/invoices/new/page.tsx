@@ -15,7 +15,28 @@ export default async function NewInvoicePage({searchParams}:{searchParams:Promis
  if(!user) redirect("/login");
  if(!profile||!authorized) redirect("/sales/invoices?error=permission_denied");
  const {delivery_order_id:id=""}=await searchParams;
- if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id)) redirect("/sales?error=invalid_delivery_order");
+ if(!id){
+  const {data:sourceOrders,error:sourceError}=await supabase.from("delivery_orders")
+   .select("id,delivery_order_number,delivery_date,customers(customer_name),sales_orders(sales_order_number),delivery_order_items(id,quantity,sales_order_items(unit_price),sales_invoice_items(quantity,sales_invoices(status)))")
+   .eq("status","posted").order("created_at",{ascending:false}).limit(100);
+  if(sourceError){console.error("Load posted DO sources failed:",sourceError);return <PageError message="Daftar Delivery Order selesai gagal dimuat."/>;}
+  type SourceItem={quantity:number|string;sales_order_items:{unit_price:number|string}|{unit_price:number|string}[]|null;sales_invoice_items:{quantity:number|string;sales_invoices:{status:string}|{status:string}[]|null}[]};
+  type SourceOrder={id:string;delivery_order_number:string;delivery_date:string;customers:{customer_name:string}|{customer_name:string}[]|null;sales_orders:{sales_order_number:string}|{sales_order_number:string}[]|null;delivery_order_items:SourceItem[]};
+  const sources=((sourceOrders??[]) as unknown as SourceOrder[]).map(source=>{
+   const remaining=source.delivery_order_items.reduce((acc,item)=>{
+    const invoiced=item.sales_invoice_items.reduce((sum,invoiceItem)=>{
+     const invoice=Array.isArray(invoiceItem.sales_invoices)?invoiceItem.sales_invoices[0]:invoiceItem.sales_invoices;
+     return sum+(invoice&&invoice.status!=="void"?Number(invoiceItem.quantity):0);
+    },0);
+    const soItem=Array.isArray(item.sales_order_items)?item.sales_order_items[0]:item.sales_order_items;
+    const qty=Math.max(0,Number(item.quantity)-invoiced);
+    return {quantity:acc.quantity+qty,amount:acc.amount+qty*Number(soItem?.unit_price??0)};
+   },{quantity:0,amount:0});
+   return {...source,remaining};
+  }).filter(source=>source.remaining.quantity>0);
+  return <div className="min-h-screen bg-slate-100 md:flex"><ErpSidebar activePath="/sales"/><main className="hexa-sales-module min-w-0 flex-1 p-4 md:p-8"><div className="mx-auto max-w-6xl space-y-5"><ProductBackButton href="/sales/invoices" label="Kembali ke Daftar Invoice"/><header><h1 className="text-2xl font-bold">Pilih Delivery Order</h1><p className="mt-1 text-sm text-slate-500">Invoice hanya dapat diterbitkan dari DO berstatus selesai / posted dan masih memiliki kuantitas yang belum ditagihkan.</p></header><section className="overflow-hidden rounded-xl border bg-white"><div className="border-b px-5 py-4 font-semibold">DO tersedia untuk invoice</div>{!sources.length?<p className="p-8 text-sm text-slate-500">Tidak ada Delivery Order selesai dengan sisa kuantitas yang dapat ditagihkan.</p>:<div className="divide-y">{sources.map(source=>{const customer=Array.isArray(source.customers)?source.customers[0]:source.customers;const salesOrder=Array.isArray(source.sales_orders)?source.sales_orders[0]:source.sales_orders;return <div key={source.id} className="flex flex-wrap items-center justify-between gap-4 p-4"><div><p className="font-semibold">{source.delivery_order_number}</p><p className="mt-1 text-xs text-slate-500">{salesOrder?.sales_order_number??"—"} · {customer?.customer_name??"—"} · {source.delivery_date}</p><p className="mt-1 text-sm text-slate-700">{source.remaining.quantity} unit belum ditagihkan · {money(source.remaining.amount)}</p></div><Link href={`/sales/invoices/new?delivery_order_id=${source.id}`} className="hexa-customer-primary-action inline-flex items-center justify-center rounded-lg border px-4 py-2 text-sm font-semibold">Buat Invoice</Link></div>;})}</div>}</section></div></main></div>;
+ }
+ if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id)) redirect("/sales/invoices?error=invalid_delivery_order");
 
  const {data:order,error:orderError}=await supabase.from("delivery_orders")
   .select("id,delivery_order_number,delivery_date,status,customers(customer_name),sales_orders(id,sales_order_number,payment_scheme,payment_due_date)")

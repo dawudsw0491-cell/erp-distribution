@@ -1,3 +1,4 @@
+import StatusBadge from "@/components/ui/status-badge";
 
 import { Suspense } from "react";
 import Link from "next/link";
@@ -441,16 +442,7 @@ async function StockOpnameContent({
                           </td>
 
                           <td className="px-3 py-2 text-center align-middle">
-                            <span
-                              data-opname-status={session.status}
-                              className={`hexa-opname-status-badge inline-flex w-fit items-center justify-center whitespace-nowrap rounded-md px-3 py-1 text-xs font-semibold ${
-                                STATUS_CLASSES[session.status] ??
-                                "border border-slate-300 bg-slate-100 text-slate-800"
-                              }`}
-                            >
-                              {STATUS_LABELS[session.status] ??
-                                session.status}
-                            </span>
+                            <StatusBadge status={session.status} label={STATUS_LABELS[session.status] ?? session.status} />
                           </td>
 
                           <td className="stock-opname-created-by-cell px-3 py-2 text-center align-middle text-slate-600">

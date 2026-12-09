@@ -389,12 +389,12 @@ export default async function GoodsReceiptDetailPage({
               <table className="w-full min-w-[900px] text-sm text-slate-700">
                 <thead className="bg-slate-50 text-xs font-semibold uppercase tracking-wide text-slate-600">
                   <tr>
-                    <th className="px-5 py-3 text-left">Produk</th>
-                    <th className="px-5 py-3 text-right">Quantity</th>
-                    <th className="px-5 py-3 text-right">Harga Satuan</th>
-                    <th className="px-5 py-3 text-right">Diskon</th>
-                    <th className="px-5 py-3 text-right">Pajak</th>
-                    <th className="px-5 py-3 text-center">Status Inventory</th>
+                    <th className="px-3 py-2 text-center align-middle">Produk</th>
+                    <th className="px-3 py-2 text-center align-middle">Quantity</th>
+                    <th className="px-3 py-2 text-center align-middle">Harga Satuan</th>
+                    <th className="px-3 py-2 text-center align-middle">Diskon</th>
+                    <th className="px-3 py-2 text-center align-middle">Pajak</th>
+                    <th className="px-3 py-2 text-center align-middle">Status Inventory</th>
                   </tr>
                 </thead>
 
@@ -405,7 +405,7 @@ export default async function GoodsReceiptDetailPage({
 
                     return (
                       <tr key={item.id}>
-                        <td className="px-5 py-3 text-left align-middle">
+                        <td className="px-3 py-2 align-middle text-center">
                           <p className="font-medium text-slate-900">
                             {product?.product_name || "-"}
                           </p>
@@ -431,23 +431,23 @@ export default async function GoodsReceiptDetailPage({
                           )}
                         </td>
 
-                        <td className="whitespace-nowrap px-5 py-3 text-right align-middle tabular-nums">
+                        <td className="whitespace-nowrap px-3 py-2 align-middle tabular-nums text-center">
                           {formatQuantity(item.quantity_received)}
                         </td>
 
-                        <td className="px-5 py-4 text-center tabular-nums">
+                        <td className="px-3 py-2 text-center tabular-nums align-middle">
                           {formatCurrency(item.unit_cost)}
                         </td>
 
-                        <td className="px-5 py-4 text-center tabular-nums">
+                        <td className="px-3 py-2 text-center tabular-nums align-middle">
                           {formatCurrency(item.discount_amount)}
                         </td>
 
-                        <td className="px-5 py-4 text-center tabular-nums">
+                        <td className="px-3 py-2 text-center tabular-nums align-middle">
                           {formatCurrency(item.tax_amount)}
                         </td>
 
-                        <td className="px-5 py-4">
+                        <td className="px-3 py-2 text-center align-middle">
                           {item.inventory_status}
                         </td>
                       </tr>
@@ -456,7 +456,7 @@ export default async function GoodsReceiptDetailPage({
 
                   {receipt.items.length === 0 && (
                     <tr>
-                      <td colSpan={6} className="px-5 py-8 text-center text-slate-500">
+                      <td colSpan={6} className="px-5 py-8 text-center text-slate-500 align-middle">
                         Belum ada item penerimaan.
                       </td>
                     </tr>

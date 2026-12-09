@@ -6162,3 +6162,40 @@ html body:not(:has(.login-ambient)) main.hexa-sales-module a.hexa-back-solid svg
   color: #FFFFFF !important;
   stroke: #FFFFFF !important;
 }
+
+
+/* SIDEBAR FOOTER — Steel Blue glass card, replacing the previous flat block. */
+html body:not(:has(.login-ambient)) .erp-sidebar .erp-sidebar-footer-card {
+  position: relative !important;
+  overflow: hidden !important;
+  min-height: 4.35rem !important;
+  padding: .8rem .85rem !important;
+  border: 1px solid rgba(116, 190, 232, .58) !important;
+  border-radius: 12px !important;
+  background:
+    linear-gradient(135deg, rgba(48, 126, 174, .48) 0%, rgba(31, 100, 151, .38) 48%, rgba(12, 54, 96, .56) 100%) !important;
+  background-color: rgba(35, 103, 151, .40) !important;
+  -webkit-backdrop-filter: blur(12px) saturate(125%) !important;
+  backdrop-filter: blur(12px) saturate(125%) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(226, 245, 255, .18),
+    inset 0 -1px 0 rgba(4, 30, 57, .18),
+    0 5px 14px rgba(0, 16, 38, .18) !important;
+}
+html body:not(:has(.login-ambient)) .erp-sidebar .erp-sidebar-footer-card::before {
+  content: "" !important;
+  position: absolute !important;
+  inset: 0 !important;
+  pointer-events: none !important;
+  border-radius: inherit !important;
+  background: linear-gradient(115deg, rgba(255,255,255,.10), transparent 58%) !important;
+}
+html body:not(:has(.login-ambient)) .erp-sidebar .erp-sidebar-footer-card p {
+  position: relative !important;
+  z-index: 1 !important;
+}
+
+/* Status and metadata badges: softened corners, not sharp rectangular ends or full pills. */
+html body:not(:has(.login-ambient)) :is(.badge, .erp-badge, .status-badge, [data-slot="badge"]) {
+  border-radius: 6px !important;
+}

@@ -534,9 +534,11 @@ body:not(:has(.login-ambient)) main section:has(> div > table) thead th {
   color: #475569;
   border-bottom: 1px solid #d1d5db !important;
 }
+body:not(:has(.login-ambient)) main section:has(> div > table) tbody th,
 body:not(:has(.login-ambient)) main section:has(> div > table) tbody td {
   border-bottom: 1px solid #e5e7eb !important;
 }
+body:not(:has(.login-ambient)) main section:has(> div > table) tbody tr:last-child th,
 body:not(:has(.login-ambient)) main section:has(> div > table) tbody tr:last-child td {
   border-bottom: 0 !important;
 }

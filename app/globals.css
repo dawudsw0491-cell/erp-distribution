@@ -6268,7 +6268,10 @@ html body:not(:has(.login-ambient)) main.hexa-sales-module form.hexa-do-cancel-f
 /* GLOBAL STATUS BADGE — compact semantic outline treatment across every module. */
 html body:not(:has(.login-ambient)) main :is(
   [data-status],
-  [class*="status-"],
+  [class*="status-badge"], [class*="status-chip"], [class*="status-label"],
+  [class*="status-cancelled"], [class*="status-canceled"], [class*="status-rejected"],
+  [class*="status-dibatalkan"], [class*="status-ditolak"],
+  [class*="status-active"], [class*="status-aktif"],
   .hexa-po-status-badge,
   span[class*="rounded-full"][class*="bg-"],
   span[class*="rounded-md"][class*="border"][class*="text-"]
@@ -6299,7 +6302,7 @@ html body:not(:has(.login-ambient)) main :is(
   [data-status="active"], [data-status="aktif"], [data-status="available"],
   [data-status="posted"], [data-status="approved"], [data-status="completed"],
   [data-status="delivered"], [data-status="success"], [data-status="received"],
-  [data-status="paid"], [data-status="returned"], [data-status="lunas"],
+  [data-status="paid"], [data-status="returned"], [data-status="lunas"],\n  [data-po-status="received"], [data-po-status="approved"],
   [class*="status-active"], [class*="status-aktif"],
   span[class*="bg-green-"], span[class*="bg-emerald-"],
   span[class*="border-green-"], span[class*="border-emerald-"],
@@ -6314,7 +6317,7 @@ html body:not(:has(.login-ambient)) main :is(
   [data-status="inactive"], [data-status="nonaktif"],
   [data-status="cancelled"], [data-status="canceled"], [data-status="dibatalkan"],
   [data-status="rejected"], [data-status="ditolak"], [data-status="void"],
-  [data-status="failed"],
+  [data-status="failed"], [data-po-status="cancelled"], [data-po-status="rejected"],
   [class*="status-cancelled"], [class*="status-canceled"],
   [class*="status-rejected"], [class*="status-dibatalkan"], [class*="status-ditolak"],
   span[class*="bg-red-"], span[class*="bg-rose-"],
@@ -6329,7 +6332,7 @@ html body:not(:has(.login-ambient)) main :is(
 html body:not(:has(.login-ambient)) main :is(
   [data-status="draft"], [data-status="pending"], [data-status="submitted"],
   [data-status="partially_received"], [data-status="partially_paid"],
-  [data-status="partial"], [data-status="quarantine"],
+  [data-status="partial"], [data-status="quarantine"],\n  [data-po-status="draft"], [data-po-status="submitted"], [data-po-status="partially_received"],
   span[class*="bg-amber-"], span[class*="bg-yellow-"],
   span[class*="border-amber-"], span[class*="border-yellow-"],
   span[class*="border-[#D68A43]"], span[class*="text-[#A85A16]"],
@@ -6349,4 +6352,23 @@ html body:not(:has(.login-ambient)) main :is(
   background: #FFFFFF !important;
   color: #526579 !important;
   -webkit-text-fill-color: #526579 !important;
+}
+
+html body:not(:has(.login-ambient)) main :is(
+  [data-status="confirmed"], [data-status="in_transit"],
+  span[class*="border-[#397FC1]"], span[class*="text-[#2466A5]"]
+):not(button):not(a) {
+  border-color: #397FC1 !important;
+  background: #FFFFFF !important;
+  color: #2466A5 !important;
+  -webkit-text-fill-color: #2466A5 !important;
+}
+html body:not(:has(.login-ambient)) main :is(
+  [data-status="partially_returned"], [data-status="returned"],
+  span[class*="border-[#8B70C1]"], span[class*="text-[#6D4AA0]"]
+):not(button):not(a) {
+  border-color: #8B70C1 !important;
+  background: #FFFFFF !important;
+  color: #6D4AA0 !important;
+  -webkit-text-fill-color: #6D4AA0 !important;
 }

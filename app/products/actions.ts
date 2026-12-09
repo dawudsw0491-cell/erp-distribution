@@ -740,7 +740,7 @@ export async function updateProduct(formData: FormData) {
 ========================================================= */
 
 export async function toggleProductStatus(formData: FormData) {
-  const auth = await getAuthorizationContext("master.update");
+  const auth = await getAuthorizationContext("master.manage_status");
 
   if (!auth.user) return { success: false, message: "Sesi login berakhir. Silakan login kembali." };
   if (!auth.authorized) return { success: false, message: "Anda tidak memiliki izin mengubah status produk." };
@@ -993,7 +993,7 @@ export async function updateProductVariant(formData: FormData) {
 }
 
 export async function toggleProductVariantStatus(formData: FormData) {
-  const auth = await getAuthorizationContext("master.update");
+  const auth = await getAuthorizationContext("master.manage_status");
 
   if (!auth.user) return { success: false, message: "Sesi login berakhir. Silakan login kembali." };
   if (!auth.authorized) return { success: false, message: "Anda tidak memiliki izin mengubah status SKU." };

@@ -1,5 +1,4 @@
 import StatusBadge from "@/components/ui/status-badge";
-import StatusBadge from "@/components/ui/status-badge";
 
 import { Suspense } from "react";
 import RealtimeFilterBar from "@/components/filters/realtime-filter-bar";

@@ -5230,8 +5230,8 @@ html body:not(:has(.login-ambient)) main.hexa-master-data-theme :is(#product-sta
    Scope: dashboard shell, KPI cards, sales chart panel and operational tables.
    The Stock Composition panel, donut colors, legend, labels and percentages are intentionally untouched. */
 html body:not(:has(.login-ambient)) main.hexa-dashboard-page {
-  background: #F3F8FF !important;
-  background-color: #F3F8FF !important;
+  background: #FFFFFF !important;
+  background-color: #FFFFFF !important;
   background-image: none !important;
 }
 html body:not(:has(.login-ambient)) main.hexa-dashboard-page > .hexa-dashboard-header,
@@ -5252,8 +5252,8 @@ html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-tit
   box-shadow: 0 0 0 3px rgba(59,130,246,.16) !important;
 }
 html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-content {
-  background: #F3F8FF !important;
-  background-color: #F3F8FF !important;
+  background: #FFFFFF !important;
+  background-color: #FFFFFF !important;
   background-image: none !important;
 }
 html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-content > div:first-of-type h1 {

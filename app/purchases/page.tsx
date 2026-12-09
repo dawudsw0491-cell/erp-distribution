@@ -444,20 +444,20 @@ async function PurchasesContent({
                   <table className="w-full text-center text-sm">
                     <thead className="bg-slate-50 text-center text-slate-700">
                       <tr>
-                        <th className="whitespace-nowrap px-5 py-4 text-center">Nomor PO</th>
-                        <th className="whitespace-nowrap px-5 py-4">Supplier</th>
-                        <th className="whitespace-nowrap px-5 py-4">Warehouse</th>
-                        <th className="whitespace-nowrap px-5 py-4">Tanggal</th>
-                        <th className="whitespace-nowrap px-5 py-4">Estimasi</th>
-                        <th className="whitespace-nowrap px-5 py-4">Total</th>
-                        <th className="whitespace-nowrap px-5 py-4">Status</th>
+                        <th className="whitespace-nowrap px-3 py-2 text-center align-middle">Nomor PO</th>
+                        <th className="whitespace-nowrap px-3 py-2 text-center align-middle">Supplier</th>
+                        <th className="whitespace-nowrap px-3 py-2 text-center align-middle">Warehouse</th>
+                        <th className="whitespace-nowrap px-3 py-2 text-center align-middle">Tanggal</th>
+                        <th className="whitespace-nowrap px-3 py-2 text-center align-middle">Estimasi</th>
+                        <th className="whitespace-nowrap px-3 py-2 text-center align-middle">Total</th>
+                        <th className="whitespace-nowrap px-3 py-2 text-center align-middle">Status</th>
                       </tr>
                     </thead>
 
                     <tbody className="divide-y divide-slate-100">
                       {orders?.map((order: PurchaseOrderRow) => (
                         <tr key={order.id} className="hover:bg-blue-50/40">
-                          <td className="whitespace-nowrap px-5 py-4 font-semibold">
+                          <td className="whitespace-nowrap px-3 py-2 font-semibold text-center align-middle">
                             <Link
                               href={`/purchases/${order.id}`}
                               className="text-blue-700 hover:underline"
@@ -466,29 +466,29 @@ async function PurchasesContent({
                             </Link>
                           </td>
 
-                          <td className="px-5 py-4 text-center text-slate-700">
+                          <td className="px-3 py-2 text-center text-slate-700 align-middle">
                             {order.supplier?.[0]?.supplier_name ?? "-"}
                           </td>
 
-                          <td className="px-5 py-4 text-slate-700">
+                          <td className="px-3 py-2 text-slate-700 text-center align-middle">
                             {order.warehouse?.[0]?.warehouse_name ?? "-"}
                           </td>
 
-                          <td className="whitespace-nowrap px-5 py-4 text-center text-slate-700">
+                          <td className="whitespace-nowrap px-3 py-2 text-center text-slate-700 align-middle">
                             {formatDate(order.order_date)}
                           </td>
 
-                          <td className="whitespace-nowrap px-5 py-4 text-slate-700">
+                          <td className="whitespace-nowrap px-3 py-2 text-slate-700 text-center align-middle">
                             {order.expected_date
                               ? formatDate(order.expected_date)
                               : "-"}
                           </td>
 
-                          <td className="whitespace-nowrap px-5 py-4 text-center font-medium text-slate-800">
+                          <td className="whitespace-nowrap px-3 py-2 text-center font-medium text-slate-800 align-middle">
                             {formatCurrency(Number(order.grand_total))}
                           </td>
 
-                          <td className="whitespace-nowrap px-5 py-4">
+                          <td className="whitespace-nowrap px-3 py-2 text-center align-middle">
                             <span
                               data-po-status={order.status}
                               data-po-text-tone={order.status === "received" ? "success" : "dark"}

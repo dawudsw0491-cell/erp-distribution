@@ -1,3 +1,4 @@
+import StatusBadge from "@/components/ui/status-badge";
 import Link from "next/link";
 
 type SalesRow = {
@@ -20,18 +21,6 @@ const statusLabels: Record<string, string> = {
   partially_returned: "Retur Sebagian",
   returned: "Diretur",
 };
-function statusClass(status: string) {
-  const styles: Record<string, string> = {
-    draft: "border-slate-400 text-slate-600",
-    confirmed: "border-[#397FC1] text-[#2466A5]",
-    partially_delivered: "border-[#D5A13B] text-[#9A6500]",
-    delivered: "border-[#16A36A] text-[#087A4B]",
-    cancelled: "border-[#D34B55] text-[#C12D3A]",
-    partially_returned: "border-[#D68A43] text-[#A85A16]",
-    returned: "border-[#8B70C1] text-[#6D4AA0]",
-  };
-  return styles[status] ?? "border-slate-400 text-slate-600";
-}
 const money = (value: number | string | null) =>
   new Intl.NumberFormat("id-ID", { style: "currency", currency: "IDR", maximumFractionDigits: 0 }).format(Number(value ?? 0));
 const date = (value: string) =>
@@ -64,7 +53,7 @@ export default function SalesOrdersTable({ rows }: { rows: SalesRow[] }) {
               <td className="border-b border-slate-200 px-3 py-2 text-center align-middle whitespace-nowrap font-medium tabular-nums text-slate-900">{money(row.total)}</td>
               <td className="border-b border-slate-200 px-3 py-2 text-center align-middle text-slate-700">{row.payment}</td>
               <td className="border-b border-slate-200 px-3 py-2 text-center align-middle">
-                <span className={`inline-flex min-h-6 min-w-[76px] items-center justify-center whitespace-nowrap rounded-md border bg-transparent px-2.5 py-1 text-center text-[11px] font-semibold leading-none ${statusClass(row.status)}`}>{statusLabels[row.status] ?? row.status}</span>
+                <StatusBadge status={row.status} label={statusLabels[row.status] ?? row.status} />
               </td>
             </tr>
           ))}

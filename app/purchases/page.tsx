@@ -1,3 +1,4 @@
+import StatusBadge from "@/components/ui/status-badge";
 
 import { Suspense } from "react";
 import Link from "next/link";
@@ -95,15 +96,6 @@ function statusLabel(status: string) {
   return labels[status] ?? "Status tidak dikenali";
 }
 
-function statusClass(status: string) {
-  // Match the approved compact status badge reference:
-  // pale mint for completed receipt, soft neutral grey for every other state.
-  if (status === "received") {
-    return "border border-[#A8DCC5] bg-[#E8F7F0] text-[#17643A]";
-  }
-
-  return "border border-[#B8C7D2] bg-[#EAF0F4] text-[#33495B]";
-}
 
 function buildPageUrl(
   page: number,
@@ -489,13 +481,7 @@ async function PurchasesContent({
                           </td>
 
                           <td className="whitespace-nowrap px-3 py-2 text-center align-middle">
-                            <span
-                              data-po-status={order.status}
-                              data-po-text-tone={order.status === "received" ? "success" : "dark"}
-                              className={`inline-flex w-fit items-center justify-center whitespace-nowrap rounded-md px-3 py-1 text-xs font-semibold hexa-po-status-badge ${statusClass(order.status)}`}
-                            >
-                              <span className="hexa-po-status-label">{statusLabel(order.status)}</span>
-                            </span>
+                            <StatusBadge status={order.status} label={statusLabel(order.status)} />
                           </td>
                         </tr>
                       ))}

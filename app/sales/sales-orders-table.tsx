@@ -43,13 +43,13 @@ export default function SalesOrdersTable({ rows }: { rows: SalesRow[] }) {
       <table className="w-full min-w-[900px] border-separate border-spacing-0 text-center text-sm">
         <thead className="bg-slate-50">
           <tr className="text-xs font-bold text-slate-700">
-            <th className="px-3 py-2 text-center">Nomor SO</th>
-            <th className="px-3 py-2 text-center">Pelanggan</th>
-            <th className="px-3 py-2 text-center">Warehouse</th>
-            <th className="px-3 py-2 text-center">Tanggal</th>
-            <th className="px-3 py-2 text-center">Nilai</th>
-            <th className="px-3 py-2 text-center">Pembayaran</th>
-            <th className="px-3 py-2 text-center">Status</th>
+            <th className="px-3 py-2 text-center align-middle">Nomor SO</th>
+            <th className="px-3 py-2 text-center align-middle">Pelanggan</th>
+            <th className="px-3 py-2 text-center align-middle">Warehouse</th>
+            <th className="px-3 py-2 text-center align-middle">Tanggal</th>
+            <th className="px-3 py-2 text-center align-middle">Nilai</th>
+            <th className="px-3 py-2 text-center align-middle">Pembayaran</th>
+            <th className="px-3 py-2 text-center align-middle">Status</th>
           </tr>
         </thead>
         <tbody>

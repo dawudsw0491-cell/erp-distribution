@@ -1,3 +1,4 @@
+import StatusBadge from "@/components/ui/status-badge";
 
 import { Suspense } from "react";
 import RealtimeFilterBar from "@/components/filters/realtime-filter-bar";
@@ -132,21 +133,6 @@ function trackingLabel(value: string) {
   return labels[value] ?? value;
 }
 
-function statusClass(status: string) {
-  if (status === "posted") {
-    return "rounded-md bg-emerald-600 text-white";
-  }
-
-  if (status === "draft") {
-    return "rounded-md bg-slate-500 text-white";
-  }
-
-  if (status === "cancelled") {
-    return "rounded-md bg-red-600 text-white";
-  }
-
-  return "rounded-md bg-slate-500 text-white";
-}
 
 async function StockTransferContent({
   searchParams,
@@ -911,13 +897,7 @@ async function StockTransferContent({
                         </td>
 
                         <td className="px-3 py-2 text-center align-middle">
-                          <span
-                            className={`hexa-stock-transfer-status-badge inline-flex rounded-md px-3 py-1 text-xs font-semibold ${statusClass(
-                              transfer.status
-                            )}`}
-                          >
-                            {transfer.status === "posted" ? "Selesai" : transfer.status === "cancelled" ? "Dibatalkan" : "Draft"}
-                          </span>
+                          <StatusBadge status={transfer.status} label={transfer.status === "posted" ? "Selesai" : transfer.status === "cancelled" ? "Dibatalkan" : "Draft"} />
                         </td>
 
                         <td className="whitespace-nowrap px-3 py-2 text-center text-slate-600 align-middle">

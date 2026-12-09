@@ -2749,12 +2749,28 @@ body:not(:has(.login-ambient)) main :is(button,a).hexa-solid-action svg {
   stroke: #FFFFFF !important;
 }
 .hexa-activity-dialog-header,
-.hexa-activity-dialog-header :is(p,h2,button,svg) {
+.hexa-notification-panel-header {
+  background: linear-gradient(135deg, rgba(76, 145, 190, .94) 0%, rgba(43, 105, 151, .92) 52%, rgba(20, 67, 108, .96) 100%) !important;
+  background-color: rgba(43, 105, 151, .92) !important;
+  border-bottom: 1px solid rgba(190, 224, 247, .42) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(135%) !important;
+  backdrop-filter: blur(14px) saturate(135%) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.26), 0 5px 14px rgba(8,35,61,.16) !important;
+}
+.hexa-activity-dialog-header :is(p,h2,button,svg),
+.hexa-notification-panel-header :is(p,span,button,svg) {
   color: #FFFFFF !important;
   -webkit-text-fill-color: #FFFFFF !important;
 }
-.hexa-notification-panel-header,
-.hexa-notification-panel-header :is(p,span,button,svg) {
+.hexa-account-panel-header {
+  background: linear-gradient(135deg, rgba(76, 145, 190, .94) 0%, rgba(43, 105, 151, .92) 52%, rgba(20, 67, 108, .96) 100%) !important;
+  background-color: rgba(43, 105, 151, .92) !important;
+  border-bottom: 1px solid rgba(190, 224, 247, .42) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(135%) !important;
+  backdrop-filter: blur(14px) saturate(135%) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.26) !important;
+}
+.hexa-account-panel-header p {
   color: #FFFFFF !important;
   -webkit-text-fill-color: #FFFFFF !important;
 }

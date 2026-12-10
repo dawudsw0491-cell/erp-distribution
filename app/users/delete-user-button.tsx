@@ -27,7 +27,7 @@ export default function DeleteUserButton({
     }
 
     const confirmed = window.confirm(
-      `PERINGATAN!\n\nApakah Anda yakin ingin menghapus akun ${userCode} secara permanen?\n\nTindakan ini tidak dapat dibatalkan.`
+      `PERINGATAN!\\n\\nApakah Anda yakin ingin menghapus akun ${userCode} secara permanen?\\n\\nTindakan ini tidak dapat dibatalkan.`
     );
 
     if (!confirmed) return;
@@ -53,7 +53,7 @@ export default function DeleteUserButton({
         type="button"
         onClick={handleDelete}
         disabled={isPending}
-        className="rounded-md bg-red-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-red-700 disabled:opacity-50"
+        className="hexa-user-delete-glass rounded-md px-3 py-1.5 text-xs font-semibold text-white transition disabled:cursor-not-allowed disabled:opacity-50"
       >
         {isPending ? "Menghapus..." : "Hapus"}
       </button>

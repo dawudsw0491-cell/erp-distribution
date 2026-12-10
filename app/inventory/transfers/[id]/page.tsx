@@ -179,7 +179,7 @@ async function StockTransferDetailPage({ params }: { params: Params }) {
                 <button type="submit" className="hexa-stock-transfer-cancel-button inline-flex min-h-10 cursor-pointer items-center justify-center rounded-lg px-4 py-2.5 text-sm font-bold">Batalkan Transfer</button>
               </form>
             </section>
-          )}}
+          )}
 
           {outbound.status === "posted" && <div className="rounded-lg border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-800">Transfer telah selesai diposting. Pembatalan draft tidak tersedia.</div>}
           {outbound.status === "cancelled" && <div className="rounded-lg border border-slate-200 bg-slate-50 p-4 text-sm text-slate-600">Draft telah dibatalkan. Stok tetap berada di gudang asal.</div>}

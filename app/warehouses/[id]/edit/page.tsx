@@ -15,7 +15,7 @@ async function EditWarehouseContent({ params }: PageProps) {
   await connection();
 
   const { id } = await params;
-  const auth = await getAuthorizationContext("master.update");
+  const auth = await getAuthorizationContext("master.manage_status");
 
   if (!auth.user) redirect("/login");
   if (!auth.authorized) redirect("/");

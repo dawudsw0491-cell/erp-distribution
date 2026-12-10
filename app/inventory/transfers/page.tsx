@@ -747,8 +747,8 @@ async function StockTransferContent({
                 secara atomik melalui database.
               </li>
               <li>
-                Produk IMEI/serial harus dipindahkan satu unit
-                dengan identitas yang valid.
+                Pilih beberapa identitas IMEI/serial sekaligus; seluruh unit
+                disimpan dalam satu referensi dan satu proses approval.
               </li>
               <li>
                 Transfer hanya dapat diproses jika stok sumber

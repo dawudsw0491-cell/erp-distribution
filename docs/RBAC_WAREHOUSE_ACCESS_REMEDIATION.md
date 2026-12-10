@@ -210,6 +210,7 @@ The following development migrations are applied and their source files are main
 - Both rejection tests ran inside rollback-protected database blocks; no test movement or balance changes were retained.
 - Authenticated execution of `reconcile_stock_opname(uuid)` now returns false at the privilege check.
 - Goods Receipt unit-to-movement references: 7 of 7 rows are linked; no broken foreign-key references remain. Two recovered receipt units intentionally point to aggregate purchase movements under the earlier recovery design, which avoids mutating posted movement history.
+- Role-permission inspection found Admin 1 has `purchasing.approve` but not `inventory.update`; the Goods Receipt purchase-posting path now uses the approval permission it actually requires.
 - Recomputed posted-movement quantity/status buckets match all current `inventory_balances` rows. No aggregate ledger-vs-balance mismatch was found.
 
 ### 12.4 Data integrity issue requiring physical reconciliation
@@ -240,3 +241,13 @@ The latest Supabase security advisor reports:
 - Leaked-password protection is a separate Auth configuration warning and was not changed as part of the Warehouse database audit.
 
 The advisor output is not treated as proof that all business RPCs are unsafe; each exposed RPC still requires its own body/permission review. The remaining cross-role and transaction tests above are not marked passed.
+
+
+### 12.7 Performance findings
+
+The Inventory Balance SELECT policy duplication was removed. The remaining performance advisor findings are not treated as automatic index-removal or index-creation instructions:
+
+- 54 unindexed foreign-key findings remain across the wider database. Several Warehouse/Inventory composite foreign keys are flagged even though the operational paths already have separate product, variant, warehouse and session indexes. Add composite indexes only after checking the exact join/filter plans and write overhead.
+- 37 indexes are currently reported unused in this low-volume development project. No indexes were dropped because low usage in development is not proof that an index is unnecessary in production.
+- Four multiple-permissive-policy findings remain, including the owner/own-row SELECT policy pair on `user_warehouse_access`. The `inventory_balances` duplicate SELECT policy finding was removed.
+- The Stock Transfer page still fetches a broad set of product units and the latest 2,000 movements. A bounded, server-filtered unit lookup is a future scalability improvement; it has not been changed without a tested interaction design.

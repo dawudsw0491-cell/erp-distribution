@@ -208,6 +208,9 @@ The following development migrations are applied and their source files are main
 - Aggregate IMEI transfer without a unit ID was rejected when the balance was entirely represented by registered IMEI units.
 - Generic negative IMEI adjustment without a unit ID was rejected under the same condition.
 - Both rejection tests ran inside rollback-protected database blocks; no test movement or balance changes were retained.
+- Full no-variance Stock Opname lifecycle on WH-JKY passed in a rollback-only test: create, start, bulk count, submit review, owner approval and post. No session or movement from the test was retained.
+- A temporary IMEI fixture test confirmed that a missing serialized unit blocks Stock Opname review submission. The fixture, identifier and session were rolled back.
+- Stock Opname start on WH-SOC was correctly rejected by the existing registered-unit/bucket guard because of the live three-unit discrepancy described below.
 - Authenticated execution of `reconcile_stock_opname(uuid)` now returns false at the privilege check.
 - Goods Receipt unit-to-movement references: 7 of 7 rows are linked; no broken foreign-key references remain. Two recovered receipt units intentionally point to aggregate purchase movements under the earlier recovery design, which avoids mutating posted movement history.
 - Role-permission inspection found Admin 1 has `purchasing.approve` but not `inventory.update`; the Goods Receipt purchase-posting path now uses the approval permission it actually requires.
@@ -226,9 +229,9 @@ One existing IMEI variant remains inconsistent at unit-location level:
 
 ### 12.5 Remaining validation and explicit blockers
 
-1. Cross-role RLS tests are still pending. The development project currently has only a Super Admin user assignment; Admin and Admin 1 roles exist and are active but have no assigned test users. Warehouse role is inactive and has no active warehouse assignment. Finance role is inactive. Do not change real role assignments merely to manufacture test coverage.
+1. Cross-role RLS tests are still pending. The development project currently has only one Super Admin assignment; Admin and Admin 1 roles exist and are active but have zero assigned users. Warehouse and Finance roles are inactive and have zero assigned users. Do not change real role assignments merely to manufacture test coverage.
 2. Stock Opname's missing-unit disposition remains a business-rule gap. Review is now blocked when a serialized unit is missing. A dedicated missing/lost lifecycle state and its accounting/valuation treatment require a separate approved design before enabling automatic posting of missing units.
-3. End-to-end positive tests for quantity-tracked and serial-tracked transfer, Goods Receipt posting, full Stock Opname, and rollback under concurrent requests remain pending isolated test fixtures. Current development data does not provide all required tracking types and controlled test identities.
+3. End-to-end positive tests for quantity-tracked and serial-tracked transfer, Goods Receipt posting and rollback under concurrent requests remain pending isolated test fixtures. Current development catalog contains only IMEI-tracked products; no quantity- or serial-tracked goods exist. There is no draft Goods Receipt available for a safe posting test.
 4. Frontend runtime/build/lint verification has not been run, following the project instruction not to run build/dev automatically.
 5. No production database or Vercel deployment was changed.
 

@@ -142,7 +142,7 @@ The following items remain open and were not guessed:
 
 ## 11. Warehouse global scope and historical read implementation — 2026-12-10
 
-Source migration: `20261210021000_warehouse_global_scope_and_history_access.sql`  
+Source migration: `20261210010107_warehouse_global_scope_and_history_access.sql`  
 Applied to development project `vwxzlvsigxeopibnfuhp`.
 
 - Added `public.can_manage_warehouse_master()`: Super Admin and active Admin 1 only.

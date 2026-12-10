@@ -203,3 +203,44 @@ export async function processInventoryTransferAction(
 
   redirect("/inventory/transfers?posted=1");
 }
+
+export async function cancelInventoryTransferAction(
+  formData: FormData
+): Promise<never> {
+  const movementGroupId = getString(formData, "movement_group_id");
+  const reason = getString(formData, "reason");
+
+  if (!isValidUUID(movementGroupId)) {
+    redirect("/inventory/transfers?error=invalid_id");
+  }
+
+  if (!reason || reason.length > 1000) {
+    redirect("/inventory/transfers?error=cancel_reason_required");
+  }
+
+  const { supabase, user, profile, authorized } =
+    await getAuthorizationContext("inventory.transfer");
+
+  if (!user) redirect("/login");
+  if (!profile || !authorized) {
+    redirect("/inventory/transfers?error=permission_denied");
+  }
+
+  const { data, error } = await supabase.rpc("cancel_draft_inventory_transfer", {
+    p_movement_group_id: movementGroupId,
+    p_reason: reason,
+  });
+
+  if (error || !data) {
+    console.error("Cancel Inventory Transfer failed:", error);
+    redirect("/inventory/transfers?error=cancel_failed");
+  }
+
+  revalidatePath("/inventory");
+  revalidatePath("/inventory/transfers");
+  revalidatePath("/inventory/balances");
+  revalidatePath("/inventory/movements");
+  revalidatePath("/inventory/units");
+
+  redirect("/inventory/transfers?cancelled=1");
+}

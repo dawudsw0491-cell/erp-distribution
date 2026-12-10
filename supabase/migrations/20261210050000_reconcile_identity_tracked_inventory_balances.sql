@@ -97,6 +97,13 @@ BEGIN
         WHERE product_variant_id = p_product_variant_id
           AND warehouse_id = v_warehouse_id;
 
+        IF v_new_reserved <> v_balance.reserved_quantity
+           OR v_new_quarantine <> v_balance.quarantine_quantity
+           OR v_new_damaged <> v_balance.damaged_quantity
+           OR v_new_repair <> v_balance.repair_quantity THEN
+            RAISE EXCEPTION 'Non-available identity status mismatch for warehouse %; reconcile each status bucket separately.', v_warehouse_id;
+        END IF;
+
         v_new_on_hand := v_new_available + v_new_reserved + v_new_quarantine + v_new_damaged + v_new_repair;
         v_new_avg := CASE WHEN v_new_on_hand = 0 THEN 0 ELSE round(v_new_value / v_new_on_hand, 6) END;
 

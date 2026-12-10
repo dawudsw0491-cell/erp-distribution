@@ -1,6 +1,7 @@
 import StatusBadge from "@/components/ui/status-badge";
 
 import { Suspense } from "react";
+import Link from "next/link";
 import RealtimeFilterBar from "@/components/filters/realtime-filter-bar";
 import { redirect } from "next/navigation";
 import { connection } from "next/server";
@@ -10,7 +11,6 @@ import ProductBackButton from "@/app/products/product-back-button";
 import { getAuthorizationContext } from "@/lib/auth/authorization";
 
 import StockTransferForm from "./stock-transfer-form";
-import StockTransferDetail from "./stock-transfer-detail";
 
 export const metadata = {
   title: "Stock Transfer | HEXACORE ERP",
@@ -717,25 +717,12 @@ async function StockTransferContent({
                         </td>
 
                         <td className="px-3 py-2 text-center align-middle">
-                          <StockTransferDetail
-                            transfer={{
-                              id: transfer.id,
-                              reference: transfer.reference,
-                              productName: transfer.product?.product_name ?? "Produk tidak ditemukan",
-                              sku: transfer.variant?.variant_sku ?? transfer.product?.sku ?? "-",
-                              sourceWarehouse: transfer.sourceWarehouse?.warehouse_name ?? "-",
-                              destinationWarehouse: transfer.destinationWarehouse?.warehouse_name ?? "-",
-                              quantity: transfer.quantity,
-                              inventoryStatus: transfer.inventoryStatus,
-                              status: transfer.status,
-                              createdAt: transfer.createdAt,
-                              notes: transfer.notes,
-                              identity: transfer.productUnitId
-                                ? (unitMap.get(transfer.productUnitId)?.product_unit_identifiers ?? []).map((item) => item.identifier_value).filter(Boolean)
-                                : [],
-                              consistent: transfer.consistent,
-                            }}
-                          />
+                          <Link
+                            href={`/inventory/transfers/${transfer.id}`}
+                            className="hexa-solid-action inline-flex min-h-9 cursor-pointer items-center justify-center whitespace-nowrap rounded-lg border border-[#69AEDA] bg-[#246C9C] px-3 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-[#2B78A8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#397FC1] focus-visible:ring-offset-2"
+                          >
+                            Detail
+                          </Link>
                         </td>
                       </tr>
                     ))}

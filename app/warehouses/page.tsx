@@ -5,6 +5,7 @@ import { connection } from "next/server";
 import { redirect } from "next/navigation";
 import ErpSidebar from "@/components/layout/erp-sidebar";
 import { getAuthorizationContext } from "@/lib/auth/authorization";
+import { getWarehouseMasterContext } from "@/lib/auth/warehouse-authorization";
 import { updateWarehouseStatusAction } from "./actions";
 import StatusSwitch from "@/app/products/status-switch";
 import WarehouseSearchForm from "./warehouse-search-form";
@@ -43,17 +44,16 @@ async function WarehousePageContent({
   const currentPage = Math.min(100000, Math.max(1, Math.floor(Number(params.page) || 1)));
   const pageSize = 10;
 
-  const [auth, createAuth, statusAuth] = await Promise.all([
+  const [auth, warehouseMasterAuth] = await Promise.all([
     getAuthorizationContext("master.view"),
-    getAuthorizationContext("master.manage_status"),
-    getAuthorizationContext("master.manage_status"),
+    getWarehouseMasterContext(),
   ]);
 
   if (!auth.user) redirect("/login");
   if (!auth.authorized) redirect("/");
 
-  const canCreateWarehouse = createAuth.authorized;
-  const canManageWarehouseStatus = statusAuth.authorized;
+  const canCreateWarehouse = warehouseMasterAuth.authorized;
+  const canManageWarehouseStatus = warehouseMasterAuth.authorized;
 
   let query = auth.supabase
     .from("warehouses")

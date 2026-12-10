@@ -27,12 +27,14 @@ export default function StatusSwitch({
   const router = useRouter();
   const [isActive, setIsActive] = useState(initialActive);
   const [isPending, startTransition] = useTransition();
+  const [feedback, setFeedback] = useState<string | null>(null);
 
   function handleToggle() {
     if (!action || disabled || isPending) return;
 
     const previous = isActive;
     const next = !previous;
+    setFeedback(null);
     setIsActive(next);
 
     const formData = new FormData();
@@ -43,23 +45,19 @@ export default function StatusSwitch({
         const result = await action(formData);
         if (!result.success) {
           setIsActive(previous);
+          setFeedback(result.message || "Perubahan status gagal disimpan.");
           return;
         }
 
         setIsActive(result.isActive ?? next);
-
-        // Re-fetch the current server-rendered page after the database confirms
-        // the toggle, so product/SKU status labels and summary values update.
         router.refresh();
       } catch {
         setIsActive(previous);
+        setFeedback("Terjadi kesalahan saat menyimpan perubahan status.");
       }
     });
   }
 
-  // Read-only status labels must use the latest server prop directly.
-  // Keeping a useState snapshot here would preserve the old label after
-  // router.refresh() because React can retain the mounted client component.
   if (!action) {
     return (
       <span
@@ -74,30 +72,37 @@ export default function StatusSwitch({
   }
 
   return (
-    <button
-      type="button"
-      role="switch"
-      aria-checked={isActive}
-      aria-busy={isPending}
-      aria-label={`${label}: ${isActive ? "ON" : "OFF"}`}
-      title={`${label}: ${isActive ? "Nonaktifkan" : "Aktifkan"}`}
-      disabled={disabled || isPending}
-      onClick={handleToggle}
-      className="inline-flex cursor-default rounded-full border-0 bg-transparent p-0 outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-600 disabled:cursor-default"
-    >
-      <span className="inline-flex items-center gap-1.5">
-        <span
-          aria-hidden="true"
-          className={`relative inline-flex h-5 w-9 shrink-0 items-center rounded-full ${isActive ? "bg-teal-400" : "bg-slate-300"}`}
-        >
+    <span className="inline-flex flex-col items-center gap-1">
+      <button
+        type="button"
+        role="switch"
+        aria-checked={isActive}
+        aria-busy={isPending}
+        aria-label={`${label}: ${isActive ? "ON" : "OFF"}`}
+        title={`${label}: ${isActive ? "Nonaktifkan" : "Aktifkan"}`}
+        disabled={disabled || isPending}
+        onClick={handleToggle}
+        className="inline-flex cursor-default rounded-full border-0 bg-transparent p-0 outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-600 disabled:cursor-default"
+      >
+        <span className="inline-flex items-center gap-1.5">
           <span
-            className={`absolute left-0.5 top-0.5 h-4 w-4 rounded-full bg-white shadow-sm transition-transform duration-100 ${isActive ? "translate-x-4" : "translate-x-0"}`}
-          />
+            aria-hidden="true"
+            className={`relative inline-flex h-5 w-9 shrink-0 items-center rounded-full ${isActive ? "bg-teal-400" : "bg-slate-300"}`}
+          >
+            <span
+              className={`absolute left-0.5 top-0.5 h-4 w-4 rounded-full bg-white shadow-sm transition-transform duration-100 ${isActive ? "translate-x-4" : "translate-x-0"}`}
+            />
+          </span>
+          <span className={`w-8 text-center text-[10px] font-semibold uppercase leading-none ${isActive ? "text-teal-700" : "text-slate-500"}`}>
+            {isActive ? "ON" : "OFF"}
+          </span>
         </span>
-        <span className={`w-8 text-center text-[10px] font-semibold uppercase leading-none ${isActive ? "text-teal-700" : "text-slate-500"}`}>
-          {isActive ? "ON" : "OFF"}
+      </button>
+      {feedback && (
+        <span role="alert" aria-live="polite" className="max-w-40 text-center text-[11px] font-medium text-red-700">
+          {feedback}
         </span>
-      </span>
-    </button>
+      )}
+    </span>
   );
 }

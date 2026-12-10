@@ -124,7 +124,7 @@ async function StockTransferDetailPage({ params }: { params: Params }) {
             </div>
             <div className="grid gap-4 py-5 md:grid-cols-2">
               <div className="border-0 bg-transparent p-0 shadow-none">
-                <div className="flex items-center gap-2 text-[#315F83]"><Package size={17}/><h2 className="text-sm font-extrabold text-left">Produk Yang Dipindahkan</h2></div>
+                <div className="flex items-center justify-start text-left text-[#315F83]"><h2 className="text-left text-sm font-extrabold">Produk Yang Dipindahkan</h2></div>
                 <p className="mt-3 text-base font-bold text-slate-900">{product?.product_name ?? "Produk tidak ditemukan"}</p>
                 <p className="mt-1 text-sm text-slate-600">SKU: {variant?.variant_sku ?? product?.sku ?? "-"}</p>
                 {variant?.variant_name && <p className="mt-1 text-xs text-slate-500">Varian: {variant.variant_name}</p>}
@@ -142,7 +142,7 @@ async function StockTransferDetailPage({ params }: { params: Params }) {
                   </div>
                 )}
               </div>
-              <div className="rounded-lg border border-slate-200 bg-slate-50 p-4">
+              <div className="border-0 bg-transparent p-0 shadow-none">
                 <h2 className="text-sm font-extrabold text-left text-[#315F83]">Rute Perpindahan Gudang</h2>
                 <div className="mt-3 grid grid-cols-[1fr_auto_1fr] items-center gap-2">
                   <div><p className="text-[10px] font-semibold text-slate-500">GUDANG ASAL</p><p className="mt-1 text-sm font-bold text-slate-900">{source?.warehouse_name ?? "-"}</p><p className="text-xs text-slate-500">{source?.warehouse_code ?? ""}</p></div>

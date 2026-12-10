@@ -192,18 +192,21 @@ async function UsersContent() {
                     </td>
 
                     <td className="px-3 py-2 text-center align-middle">
-                      <div className="flex flex-wrap items-center justify-center gap-2">
-                        <UserStatusButton
-                          userId={item.id}
-                          isActive={item.is_active}
-                          isCurrentUser={isCurrentUser}
-                        />
-
-                        <DeleteUserButton
-                          userId={item.id}
-                          userCode={item.user_code || "akun ini"}
-                          isCurrentUser={isCurrentUser}
-                        />
+                      <div className="grid grid-cols-2 items-center justify-items-center gap-2">
+                        <div className="flex min-w-0 justify-center">
+                          <UserStatusButton
+                            userId={item.id}
+                            isActive={item.is_active}
+                            isCurrentUser={isCurrentUser}
+                          />
+                        </div>
+                        <div className="flex min-w-0 justify-center">
+                          <DeleteUserButton
+                            userId={item.id}
+                            userCode={item.user_code || "akun ini"}
+                            isCurrentUser={isCurrentUser}
+                          />
+                        </div>
                       </div>
                     </td>
                   </tr>

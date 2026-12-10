@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { connection } from "next/server";
 import { ArrowRight, CalendarClock, Hash, Package } from "lucide-react";

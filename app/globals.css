@@ -6263,3 +6263,28 @@ html body:not(:has(.login-ambient)) main.hexa-sales-module form.hexa-do-cancel-f
   outline: 2px solid rgba(225, 29, 54, .28) !important;
   outline-offset: 2px !important;
 }
+
+
+/* WAREHOUSE AUDIT — steel-blue table header and restrained row hover. */
+html body:not(:has(.login-ambient)) main.hexa-master-data-theme .hexa-master-data-table thead {
+  background: #315F83 !important;
+  color: #FFFFFF !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-master-data-theme .hexa-master-data-table thead th {
+  background: #315F83 !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  font-weight: 700 !important;
+  text-align: center !important;
+  white-space: nowrap !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-master-data-theme .hexa-master-data-table tbody tr {
+  background: #FFFFFF !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-master-data-theme .hexa-master-data-table tbody tr:hover {
+  background: #DCEAF5 !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-master-data-theme .hexa-master-data-table tbody td {
+  text-align: center !important;
+  vertical-align: middle !important;
+}

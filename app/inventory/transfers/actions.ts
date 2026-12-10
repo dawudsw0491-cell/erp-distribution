@@ -29,6 +29,7 @@ function isValidQuantity(value: string): boolean {
 const VALID_STATUSES = [
   "available",
   "reserved",
+  "quarantine",
   "damaged",
   "repair",
 ] as const;

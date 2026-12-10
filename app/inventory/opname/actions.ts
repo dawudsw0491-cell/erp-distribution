@@ -108,7 +108,10 @@ export async function startStockOpnameAction(
 
   if (error) {
     console.error("Start Stock Opname failed:", error);
-    redirect(`/inventory/opname/${sessionId}?error=start_failed`);
+    const errorCode = error.message.includes("Registered IMEI units exceed")
+      ? "unit_reconciliation_required"
+      : "start_failed";
+    redirect(`/inventory/opname/${sessionId}?error=${errorCode}`);
   }
 
   refreshOpname(sessionId);

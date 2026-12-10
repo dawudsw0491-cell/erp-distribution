@@ -53,18 +53,7 @@ export default function DeleteUserButton({
         type="button"
         onClick={handleDelete}
         disabled={isPending}
-        className="rounded-md px-3 py-1.5 text-xs font-bold transition disabled:cursor-not-allowed"
-        style={{
-          background: "linear-gradient(135deg, rgba(79, 139, 180, 0.94) 0%, rgba(49, 95, 131, 0.90) 55%, rgba(35, 75, 108, 0.94) 100%)",
-          backgroundColor: "#315F83",
-          border: "1px solid rgba(160, 205, 235, 0.86)",
-          color: "#FFFFFF",
-          WebkitTextFillColor: "#FFFFFF",
-          opacity: 1,
-          boxShadow: "0 5px 14px rgba(35, 75, 108, 0.22), inset 0 1px 0 rgba(255,255,255,0.28)",
-          backdropFilter: "blur(12px) saturate(130%)",
-          WebkitBackdropFilter: "blur(12px) saturate(130%)",
-        }}
+        className="hexa-user-delete-glass rounded-md px-3 py-1.5 text-xs font-bold transition disabled:cursor-not-allowed"
       >
         {isPending ? "Menghapus..." : "Hapus"}
       </button>

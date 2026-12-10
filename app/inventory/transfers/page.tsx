@@ -107,6 +107,8 @@ const ERROR_MESSAGES: Record<string, string> = {
   notes_too_long: "Catatan maksimal 2.000 karakter.",
   permission_denied: "Anda tidak memiliki permission transfer gudang.",
   create_failed: "Gagal membuat draft transfer. Periksa stok dan data produk.",
+  insufficient_stock: "Transfer ditolak: saldo pada bucket stok gudang asal tidak mencukupi untuk kuantitas yang diminta.",
+  imei_identity_required: "Transfer IMEI agregat ditolak karena stok tersebut sudah direpresentasikan oleh unit terdaftar. Pilih dan transfer unit IMEI individual.",
   invalid_id: "ID transfer tidak valid.",
   post_failed: "Gagal memproses transfer. Periksa stok dan status draft.",
 };

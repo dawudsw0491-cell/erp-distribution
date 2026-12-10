@@ -9,10 +9,8 @@ import ErpSidebar from "@/components/layout/erp-sidebar";
 import ProductBackButton from "@/app/products/product-back-button";
 import { getAuthorizationContext } from "@/lib/auth/authorization";
 
-import {
-  createInventoryTransferAction,
-  processInventoryTransferAction,
-} from "./actions";
+import { processInventoryTransferAction } from "./actions";
+import StockTransferForm from "./stock-transfer-form";
 
 export const metadata = {
   title: "Stock Transfer | HEXACORE ERP",
@@ -37,6 +35,7 @@ type ProductRow = {
   tracking_type: string;
   unit: string;
   is_active: boolean;
+  product_type: string;
 };
 
 type VariantRow = {
@@ -186,7 +185,7 @@ async function StockTransferContent({
   ] = await Promise.all([
     supabase
       .from("products")
-      .select("id, sku, product_name, tracking_type, unit, is_active")
+      .select("id, sku, product_name, tracking_type, unit, is_active, product_type")
       .order("sku", { ascending: true }),
 
     supabase
@@ -529,208 +528,11 @@ async function StockTransferContent({
                 Belum tersedia produk aktif untuk ditransfer.
               </div>
             ) : (
-              <form
-                action={createInventoryTransferAction}
-                className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3"
-              >
-                <div>
-                  <label
-                    htmlFor="transfer-product"
-                    className="mb-2 block text-sm font-medium text-slate-700"
-                  >
-                    Produk
-                  </label>
-                  <select
-                    id="transfer-product"
-                    name="product_variant_id"
-                    required
-                    defaultValue=""
-                    className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm"
-                  >
-                    <option value="" disabled>
-                      Pilih produk
-                    </option>
-                    {activeVariants.map((product) => (
-                      <option key={product.id} value={product.id}>
-                        {product.product_name} · {product.variant_sku} ({product.variant_name}) -{" "}
-                        {trackingLabel(product.tracking_type)}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-
-                <div>
-                  <label
-                    htmlFor="transfer-source"
-                    className="mb-2 block text-sm font-medium text-slate-700"
-                  >
-                    Gudang Asal
-                  </label>
-                  <select
-                    id="transfer-source"
-                    name="source_warehouse_id"
-                    required
-                    defaultValue=""
-                    className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm"
-                  >
-                    <option value="" disabled>
-                      Pilih gudang asal
-                    </option>
-                    {warehouses.map((warehouse) => (
-                      <option key={warehouse.id} value={warehouse.id}>
-                        {warehouse.warehouse_name} ({warehouse.warehouse_code})
-                      </option>
-                    ))}
-                  </select>
-                </div>
-
-                <div>
-                  <label
-                    htmlFor="transfer-destination"
-                    className="mb-2 block text-sm font-medium text-slate-700"
-                  >
-                    Gudang Tujuan
-                  </label>
-                  <select
-                    id="transfer-destination"
-                    name="destination_warehouse_id"
-                    required
-                    defaultValue=""
-                    className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm"
-                  >
-                    <option value="" disabled>
-                      Pilih gudang tujuan
-                    </option>
-                    {warehouses.map((warehouse) => (
-                      <option key={warehouse.id} value={warehouse.id}>
-                        {warehouse.warehouse_name} ({warehouse.warehouse_code})
-                      </option>
-                    ))}
-                  </select>
-                </div>
-
-                <div>
-                  <label
-                    htmlFor="transfer-status"
-                    className="mb-2 block text-sm font-medium text-slate-700"
-                  >
-                    Status Persediaan
-                  </label>
-                  <select
-                    id="transfer-status"
-                    name="inventory_status"
-                    required
-                    defaultValue="available"
-                    className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm"
-                  >
-                    {OPERATIONAL_STATUSES.map((value) => (
-                      <option key={value} value={value}>
-                        {STATUS_LABELS[value]}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-
-                <div>
-                  <label
-                    htmlFor="transfer-quantity"
-                    className="mb-2 block text-sm font-medium text-slate-700"
-                  >
-                    Quantity
-                  </label>
-                  <input
-                    id="transfer-quantity"
-                    name="quantity"
-                    type="number"
-                    min="0.001"
-                    max="999999999999999"
-                    step="0.001"
-                    required
-                    defaultValue="1"
-                    className="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm"
-                  />
-                  <p className="mt-1 text-xs text-slate-500">
-                    Untuk produk IMEI dan serial, pilih seluruh unit individual. Quantity harus sama dengan jumlah unit yang dipilih. Produk quantity menggunakan quantity tanpa memilih unit.
-                  </p>
-                </div>
-
-                <div>
-                  <label
-                    htmlFor="transfer-unit"
-                    className="mb-2 block text-sm font-medium text-slate-700"
-                  >
-                    Unit IMEI / Serial
-                  </label>
-                  <select
-                    id="transfer-unit"
-                    name="product_unit_ids"
-                    multiple
-                    size={5}
-                    className="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm"
-                  >
-                    {units.map((unit) => {
-                      const identifiers =
-                        unit.product_unit_identifiers ?? [];
-
-                      const identifierText = identifiers
-                        .map((item) => item.identifier_value)
-                        .join(" / ");
-
-                      const product = productMap.get(unit.product_id);
-                      const variant = unit.product_variant_id
-                        ? variantMap.get(unit.product_variant_id)
-                        : undefined;
-                      const warehouse = unit.warehouse_id
-                        ? warehouseMap.get(unit.warehouse_id)
-                        : undefined;
-
-                      return (
-                        <option key={unit.id} value={unit.id}>
-                          {variant?.variant_sku ?? `${product?.sku ?? unit.unit_code} · Variant belum teridentifikasi`}
-                          {" - "}
-                          {unit.unit_code}
-                          {identifierText
-                            ? ` - ${identifierText}`
-                            : ""}
-                          {" - "}
-                          {warehouse?.warehouse_name ?? "Gudang tidak diketahui"}
-                          {" - "}
-                          {STATUS_LABELS[unit.unit_status] ?? unit.unit_status}
-                        </option>
-                      );
-                    })}
-                  </select>
-                  <p className="mt-1 text-xs text-slate-500">
-                    Pilih unit untuk memindahkan satu unit ber-IMEI/serial. Kosongkan pilihan untuk memindahkan stok agregat SKU (hanya untuk produk IMEI dan quantity).
-                  </p>
-                </div>
-
-                <div className="md:col-span-2 xl:col-span-3">
-                  <label
-                    htmlFor="transfer-notes"
-                    className="mb-2 block text-sm font-medium text-slate-700"
-                  >
-                    Catatan
-                  </label>
-                  <textarea
-                    id="transfer-notes"
-                    name="notes"
-                    rows={3}
-                    maxLength={2000}
-                    placeholder="Keterangan atau alasan transfer..."
-                    className="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm"
-                  />
-                </div>
-
-                <div className="md:col-span-2 xl:col-span-3">
-                  <button
-                    type="submit"
-                    className="hexa-stock-transfer-primary-action inline-flex min-h-10 items-center justify-center rounded-lg border px-5 py-2.5 text-sm font-semibold"
-                  >
-                    Buat Draft Transfer
-                  </button>
-                </div>
-              </form>
+              <StockTransferForm
+                variants={activeVariants}
+                warehouses={warehouses}
+                units={units}
+              />       </form>
             )}
           </section>
 

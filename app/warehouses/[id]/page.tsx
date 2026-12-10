@@ -13,7 +13,7 @@ export default async function WarehouseDetailPage({ params }: PageProps) {
   const { id } = await params;
   const [auth, updateAuth] = await Promise.all([
     getAuthorizationContext("master.view"),
-    getAuthorizationContext("master.update"),
+    getAuthorizationContext("master.manage_status"),
   ]);
   if (!auth.user) redirect("/login");
   if (!auth.authorized) redirect("/");

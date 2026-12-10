@@ -167,21 +167,19 @@ async function StockTransferDetailPage({ params }: { params: Params }) {
           {canAct && (
             <section className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
               <h2 className="text-sm font-extrabold uppercase text-slate-900">Konfirmasi Perpindahan</h2>
-              <div className="mt-4 grid items-stretch gap-4 md:grid-cols-[minmax(180px,1fr)_minmax(0,560px)]">
-                <form action={processInventoryTransferAction} className="flex items-end pb-3">
-                  <input type="hidden" name="movement_group_id" value={id}/>
-                  <button type="submit" className="hexa-stock-transfer-process-button hexa-solid-action inline-flex min-h-10 cursor-pointer items-center justify-center rounded-lg px-4 py-2.5 text-sm font-bold">Proses Transfer</button>
-                </form>
-                <form action={cancelInventoryTransferAction} className="hexa-stock-transfer-cancel-form flex w-full min-w-0 flex-col items-start gap-2 rounded-lg border border-slate-200 bg-slate-50 p-3">
-                  <input type="hidden" name="movement_group_id" value={id}/>
-                  <label className="w-full max-w-[480px] text-xs font-semibold text-slate-700">Alasan pembatalan wajib
-                    <input name="reason" required minLength={3} maxLength={1000} placeholder="Masukkan alasan pembatalan" className="mt-1 min-h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm font-normal text-slate-800 focus:border-[#397FC1] focus:outline-none focus:ring-2 focus:ring-[#397FC1]/20"/>
-                  </label>
-                  <button type="submit" className="hexa-stock-transfer-cancel-button inline-flex min-h-10 cursor-pointer items-center justify-center rounded-lg px-4 py-2.5 text-sm font-bold">Batalkan Draft</button>
-                </form>
-              </div>
+              <form action={processInventoryTransferAction} className="mt-4">
+                <input type="hidden" name="movement_group_id" value={id}/>
+                <button type="submit" className="hexa-stock-transfer-process-button hexa-solid-action inline-flex min-h-10 cursor-pointer items-center justify-center rounded-lg px-4 py-2.5 text-sm font-bold">Proses Transfer</button>
+              </form>
+              <form action={cancelInventoryTransferAction} className="hexa-stock-transfer-cancel-form mt-4 flex w-full max-w-[560px] flex-col items-start gap-2 rounded-lg border border-slate-200 bg-slate-50 p-3">
+                <input type="hidden" name="movement_group_id" value={id}/>
+                <label className="w-full max-w-[480px] text-xs font-semibold text-slate-700">Alasan pembatalan wajib
+                  <input name="reason" required minLength={3} maxLength={1000} placeholder="Masukkan alasan pembatalan" className="mt-1 min-h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm font-normal text-slate-800 focus:border-[#397FC1] focus:outline-none focus:ring-2 focus:ring-[#397FC1]/20"/>
+                </label>
+                <button type="submit" className="hexa-stock-transfer-cancel-button inline-flex min-h-10 cursor-pointer items-center justify-center rounded-lg px-4 py-2.5 text-sm font-bold">Batalkan Transfer</button>
+              </form>
             </section>
-          )}
+          )}}
 
           {outbound.status === "posted" && <div className="rounded-lg border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-800">Transfer telah selesai diposting. Pembatalan draft tidak tersedia.</div>}
           {outbound.status === "cancelled" && <div className="rounded-lg border border-slate-200 bg-slate-50 p-4 text-sm text-slate-600">Draft telah dibatalkan. Stok tetap berada di gudang asal.</div>}

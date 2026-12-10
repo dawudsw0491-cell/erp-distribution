@@ -9,7 +9,6 @@ import ErpSidebar from "@/components/layout/erp-sidebar";
 import ProductBackButton from "@/app/products/product-back-button";
 import { getAuthorizationContext } from "@/lib/auth/authorization";
 
-import { processInventoryTransferAction } from "./actions";
 import StockTransferForm from "./stock-transfer-form";
 import StockTransferDetail from "./stock-transfer-detail";
 
@@ -22,6 +21,7 @@ type SearchParams = Promise<{
   error?: string;
   created?: string;
   posted?: string;
+  cancelled?: string;
   q?: string;
   transfer_status?: string;
   inventory_status?: string;

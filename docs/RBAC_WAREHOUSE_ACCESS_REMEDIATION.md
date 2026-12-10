@@ -132,7 +132,30 @@ Branch: `fix/warehouse-audit-remediation-20261210`
 
 The following items remain open and were not guessed:
 
-1. Historical access policy for inactive warehouses: decide whether inactive warehouses remain readable for historical transactions while remaining unavailable for new operational writes.
-2. Warehouse scope for core roles: decide whether Admin and Admin 1 should retain global access to all active warehouses or be restricted through `user_warehouse_access`.
-3. Cross-warehouse transaction/rollback validation must be completed after the warehouse-scope policy is confirmed and suitable isolated test records/identities are available.
-4. UI source changes have not been runtime-verified. Build/dev execution was intentionally not run.
+1. Historical access policy is implemented: SELECT policies use `has_warehouse_history_access()`; operational checks continue to use active-only `has_warehouse_access()`.
+2. Core-role scope is implemented: Super Admin, Admin 1, Admin and Finance retain global access to active warehouses; Warehouse role remains assignment-scoped through `user_warehouse_access`.
+3. Warehouse master writes are restricted to Super Admin and Admin 1. Admin is read-only for Warehouse master data.
+4. Cross-warehouse transaction/rollback validation and inactive-warehouse end-to-end workflow tests remain pending. No isolated transaction fixtures or second test warehouse were created.
+5. Warehouse source UI authorization was aligned with `master.manage_status` so Admin 1 and Super Admin can create/edit while Admin cannot.
+6. UI source changes have not been runtime-verified. Build/dev execution was intentionally not run.
+
+
+## 11. Warehouse global scope and historical read implementation — 2026-12-10
+
+Source migration: `20261210021000_warehouse_global_scope_and_history_access.sql`  
+Applied to development project `vwxzlvsigxeopibnfuhp`.
+
+- Added `public.can_manage_warehouse_master()`: Super Admin and active Admin 1 only.
+- Added `public.has_warehouse_history_access(uuid)`: permits read-only historical visibility for Admin 1, Admin, Finance and assigned Warehouse users, including when the warehouse is inactive.
+- Kept `public.has_warehouse_access(uuid)` active-only for operational/write scope.
+- Rewrote 24 SELECT RLS policies from the active-only helper to the historical-read helper.
+- Warehouse INSERT, UPDATE and DELETE policies now require `can_manage_warehouse_master()`.
+- The shared status guard now treats Admin 1/Super Admin as full Warehouse master managers without broadening permissions on other master-data tables.
+- Warehouse list, create action, detail edit control and update action now use `master.manage_status` authorization so the application UI matches the database rule.
+
+Initial role helper checks returned:
+- Super Admin: `can_manage_master=true`, active scope=true, history scope=true.
+- Admin 1: `can_manage_master=true`, active scope=true, history scope=true.
+- Admin: `can_manage_master=false`, active scope=true, history scope=true.
+
+The helper checks above were run against an active warehouse. The inactive warehouse read-vs-write distinction and actual cross-warehouse posting/rollback still require isolated transaction tests. No warehouse records were intentionally changed. No build, dev server, or deployment was run.

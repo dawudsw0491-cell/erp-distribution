@@ -105,3 +105,34 @@ Cross-role tests require dedicated development identities and two test warehouse
 No live database migration has been applied. The live migration ledger remains at seven entries through `20261120081908 canonical_variant_sku_and_unit_label` at the last read-only check. Migration 60 is not in that ledger.
 
 The source remains pending development-database execution, transaction tests, advisor review and final verification.
+
+## 8. Warehouse master-data status permission remediation — 2026-12-10
+
+Migration `20261210004907_warehouse_status_permission_scope_fix` is applied to the development project.
+
+- The `warehouses` UPDATE policy now permits either `master.update` or `master.manage_status`.
+- `guard_master_data_status_change()` now rejects changes to non-status warehouse fields when the caller has status-management permission but lacks the normal update permission.
+- The warehouse status trigger now fires for every INSERT and UPDATE, not only updates that explicitly name `is_active`.
+- Admin 1 status toggle was tested as the authenticated role inside a transaction and rolled back successfully.
+- Admin 1 editing a non-status field was rejected by the trigger with SQLSTATE `42501`.
+- Admin editing a non-status field was accepted in a rolled-back transaction.
+- Admin changing `is_active` was rejected with SQLSTATE `42501`.
+- Status of the real warehouse records was not changed by these tests.
+
+## 9. Warehouse application changes — source branch
+
+Branch: `fix/warehouse-audit-remediation-20261210`
+
+- Shared `StatusSwitch` now displays the server action error message and restores the previous switch value after a rejected action.
+- Warehouse pagination now redirects page numbers above the actual final page to the last valid page.
+- Warehouse page heading uses uppercase title text.
+- Warehouse table uses a scoped steel-blue header, white body rows, centered cell alignment, and a restrained steel-blue hover state.
+
+## 10. Remaining decisions and validation
+
+The following items remain open and were not guessed:
+
+1. Historical access policy for inactive warehouses: decide whether inactive warehouses remain readable for historical transactions while remaining unavailable for new operational writes.
+2. Warehouse scope for core roles: decide whether Admin and Admin 1 should retain global access to all active warehouses or be restricted through `user_warehouse_access`.
+3. Cross-warehouse transaction/rollback validation must be completed after the warehouse-scope policy is confirmed and suitable isolated test records/identities are available.
+4. UI source changes have not been runtime-verified. Build/dev execution was intentionally not run.

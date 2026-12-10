@@ -136,7 +136,7 @@ The following items remain open and were not guessed:
 2. Core-role scope is implemented: Super Admin, Admin 1, Admin and Finance retain global access to active warehouses; Warehouse role remains assignment-scoped through `user_warehouse_access`.
 3. Warehouse master writes are restricted to Super Admin and Admin 1. Admin is read-only for Warehouse master data.
 4. Cross-warehouse transaction/rollback validation and inactive-warehouse end-to-end workflow tests remain pending. No isolated transaction fixtures or second test warehouse were created.
-5. Warehouse source UI authorization was aligned with `master.manage_status` so Admin 1 and Super Admin can create/edit while Admin cannot.
+5. Warehouse source UI authorization was aligned with `can_manage_warehouse_master()` so active Admin 1 and Super Admin can create/edit while Admin remains read-only.
 6. UI source changes have not been runtime-verified. Build/dev execution was intentionally not run.
 
 
@@ -151,7 +151,7 @@ Applied to development project `vwxzlvsigxeopibnfuhp`.
 - Rewrote 24 SELECT RLS policies from the active-only helper to the historical-read helper.
 - Warehouse INSERT, UPDATE and DELETE policies now require `can_manage_warehouse_master()`.
 - The shared status guard now treats Admin 1/Super Admin as full Warehouse master managers without broadening permissions on other master-data tables.
-- Warehouse list, create action, detail edit control, edit route and update action now use `master.manage_status` authorization so the application UI matches the database rule.
+- Warehouse list, create action, detail edit control, edit route and update action now use the database helper `can_manage_warehouse_master()` so the application UI matches the database rule.
 
 Initial role helper checks returned:
 - Super Admin: `can_manage_master=true`, active scope=true, history scope=true.
@@ -190,9 +190,11 @@ The following development migrations are applied and their source files are main
 
 ### 12.2 Application changes
 
-- `app/warehouses/actions.ts` now asks the database's `can_manage_warehouse_master()` helper for the actual write authorization instead of relying on the broader `master.manage_status` permission.
+- `lib/auth/warehouse-authorization.ts` centralizes the database's `can_manage_warehouse_master()` check. Warehouse list, detail, edit route and all server actions use this helper instead of treating `master.manage_status` as the final write authorization.
+- `app/warehouses/actions.ts` verifies that the helper returns true before create, edit or status changes.
 - Warehouse edit action now verifies that an UPDATE returned a row; it no longer reports success when RLS silently updates zero rows.
 - Stock Transfer form and server action now expose the `quarantine` status, matching the statuses accepted by the database transfer RPC. The label is no longer presented as historical-only.
+- Sales Delivery Order creation now rejects fractional IMEI quantities before creating a draft.
 
 ### 12.3 Development verification completed
 

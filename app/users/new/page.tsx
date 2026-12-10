@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import { createClient } from "@/lib/supabase/server";
+import { isCurrentUserSuperAdmin } from "@/lib/auth/authorization";
 import UserForm from "./user-form";
 import ProductBackButton from "@/app/products/product-back-button";
 
@@ -25,14 +26,8 @@ async function NewUserContent() {
 
   if (!user) redirect("/login");
 
-  const { data: ownerRole } = await supabase
-    .from("user_roles")
-    .select("roles!inner(role_code)")
-    .eq("user_id", user.id)
-    .eq("roles.role_code", "owner")
-    .maybeSingle();
-
-  if (!ownerRole) redirect("/");
+  const isSuperAdmin = await isCurrentUserSuperAdmin();
+  if (!isSuperAdmin) redirect("/");
 
   const { data: roles, error } = await supabase
     .from("roles")

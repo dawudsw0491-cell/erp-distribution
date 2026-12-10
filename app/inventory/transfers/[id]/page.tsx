@@ -68,26 +68,36 @@ async function StockTransferDetailPage({ params }: { params: Params }) {
   const inbound = movements.find((item) => item.movement_type === "transfer_in");
   if (!outbound) notFound();
 
-  const [productResult, variantResult, sourceResult, destinationResult, unitResult] =
+  const [variantResult, sourceResult, destinationResult, transferUnitsResult] =
     await Promise.all([
-      supabase.from("products").select("id,sku,product_name,tracking_type").eq("id", outbound.product_id).maybeSingle(),
       outbound.product_variant_id
-        ? supabase.from("product_variants").select("id,variant_sku,variant_name").eq("id", outbound.product_variant_id).maybeSingle()
+        ? supabase.from("product_variants").select("id,product_id,variant_sku,variant_name").eq("id", outbound.product_variant_id).maybeSingle()
         : Promise.resolve({ data: null, error: null }),
       supabase.from("warehouses").select("id,warehouse_code,warehouse_name").eq("id", outbound.warehouse_id).maybeSingle(),
       inbound
         ? supabase.from("warehouses").select("id,warehouse_code,warehouse_name").eq("id", inbound.warehouse_id).maybeSingle()
         : Promise.resolve({ data: null, error: null }),
-      outbound.product_unit_id
-        ? supabase.from("product_units").select("id,unit_code,unit_status,product_unit_identifiers(identifier_type,identifier_value)").eq("id", outbound.product_unit_id).maybeSingle()
-        : Promise.resolve({ data: null, error: null }),
+      supabase.from("inventory_transfer_units")
+        .select("product_unit_id,product_units(id,unit_code,unit_status,product_unit_identifiers(identifier_type,identifier_value))")
+        .eq("movement_group_id", id),
     ]);
 
-  const product = productResult.data;
   const variant = variantResult.data;
+  const productId = outbound.product_id ?? variant?.product_id ?? null;
+  const { data: product } = productId
+    ? await supabase.from("products").select("id,sku,product_name,tracking_type").eq("id", productId).maybeSingle()
+    : { data: null };
   const source = sourceResult.data;
   const destination = destinationResult.data;
-  const unit = unitResult.data as ( { id: string; unit_code: string; unit_status: string; product_unit_identifiers: UnitIdentifier[] } | null);
+  const transferUnits = (transferUnitsResult.data ?? [])
+    .map((row: any) => row.product_units)
+    .filter((unit: any) => unit && unit.id);
+  const legacyUnit = outbound.product_unit_id
+    ? await supabase.from("product_units").select("id,unit_code,unit_status,product_unit_identifiers(identifier_type,identifier_value)").eq("id", outbound.product_unit_id).maybeSingle()
+    : null;
+  const identityUnits = transferUnits.length > 0
+    ? transferUnits
+    : legacyUnit?.data ? [legacyUnit.data] : [];
   const consistent = Boolean(
     inbound &&
     inbound.status === outbound.status &&
@@ -98,7 +108,7 @@ async function StockTransferDetailPage({ params }: { params: Params }) {
     inbound.product_unit_id === outbound.product_unit_id &&
     inbound.warehouse_id !== outbound.warehouse_id
   );
-  const identity = unit?.product_unit_identifiers ?? [];
+  const identity = identityUnits.flatMap((item: any) => item.product_unit_identifiers ?? []);
   const canAct = outbound.status === "draft" && consistent;
 
   return (
@@ -128,14 +138,15 @@ async function StockTransferDetailPage({ params }: { params: Params }) {
                 <p className="mt-3 text-base font-bold text-slate-900">{product?.product_name ?? "Produk tidak ditemukan"}</p>
                 <p className="mt-1 text-sm text-slate-600">SKU: {variant?.variant_sku ?? product?.sku ?? "-"}</p>
                 {variant?.variant_name && <p className="mt-1 text-xs text-slate-500">Varian: {variant.variant_name}</p>}
-                {identity.length > 0 && (
+                {identityUnits.length > 0 && (
                   <div className="mt-3 border-t border-slate-200/80 pt-2">
-                    <p className="mb-2 text-[10px] font-bold uppercase tracking-wide text-slate-500">Identitas IMEI / Serial</p>
+                    <p className="mb-2 text-[10px] font-bold uppercase tracking-wide text-slate-500">IDENTITAS UNIT ({identityUnits.length})</p>
                     <ul className="space-y-1.5">
-                      {identity.map((item) => (
-                        <li key={item.identifier_value} className="flex items-center gap-2 text-xs font-semibold text-slate-700">
-                          <input type="checkbox" defaultChecked={false} aria-label={`Tandai identitas ${item.identifier_value}`} className="h-3.5 w-3.5 cursor-pointer accent-[#246C9C]" />
-                          <span className="font-mono">{item.identifier_value}</span>
+                      {identityUnits.map((item: any) => (
+                        <li key={item.id} className="flex flex-col gap-1 border-b border-slate-100 py-1.5 text-xs font-semibold text-slate-700 last:border-0">
+                          {(item.product_unit_identifiers ?? []).map((identifier: UnitIdentifier) => (
+                            <span key={identifier.identifier_type + identifier.identifier_value} className="font-mono">{identifier.identifier_type}: {identifier.identifier_value}</span>
+                          ))}
                         </li>
                       ))}
                     </ul>

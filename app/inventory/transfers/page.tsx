@@ -532,7 +532,7 @@ async function StockTransferContent({
                 variants={activeVariants}
                 warehouses={warehouses}
                 units={units}
-              />       </form>
+              />
             )}
           </section>
 

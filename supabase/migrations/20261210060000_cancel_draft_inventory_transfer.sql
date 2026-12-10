@@ -29,16 +29,20 @@ BEGIN
 
     PERFORM pg_advisory_xact_lock(hashtextextended(p_movement_group_id::text, 0));
 
+    PERFORM id
+    FROM public.inventory_movements
+    WHERE movement_group_id = p_movement_group_id
+    FOR UPDATE;
+
     SELECT
-        max(warehouse_id) FILTER (WHERE movement_type = 'transfer_out'),
-        max(warehouse_id) FILTER (WHERE movement_type = 'transfer_in'),
+        (array_agg(warehouse_id) FILTER (WHERE movement_type = 'transfer_out'))[1],
+        (array_agg(warehouse_id) FILTER (WHERE movement_type = 'transfer_in'))[1],
         count(*) FILTER (WHERE movement_type = 'transfer_out'),
         count(*) FILTER (WHERE movement_type = 'transfer_in'),
         min(status)
     INTO v_source_warehouse, v_destination_warehouse, v_out_count, v_in_count, v_status
     FROM public.inventory_movements
-    WHERE movement_group_id = p_movement_group_id
-    FOR UPDATE;
+    WHERE movement_group_id = p_movement_group_id;
 
     IF v_out_count <> 1 OR v_in_count <> 1 THEN
         RAISE EXCEPTION 'Draft transfer pair is missing or ambiguous.';

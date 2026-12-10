@@ -134,7 +134,7 @@ async function StockTransferDetailPage({ params }: { params: Params }) {
                     <ul className="space-y-1.5">
                       {identity.map((item) => (
                         <li key={item.identifier_value} className="flex items-center gap-2 text-xs font-semibold text-slate-700">
-                          <input type="checkbox" checked={false} disabled aria-label={`Identitas ${item.identifier_value}`} className="h-3.5 w-3.5 accent-[#246C9C]" />
+                          <input type="checkbox" defaultChecked={false} aria-label={`Tandai identitas ${item.identifier_value}`} className="h-3.5 w-3.5 cursor-pointer accent-[#246C9C]" />
                           <span className="font-mono">{item.identifier_value}</span>
                         </li>
                       ))}
@@ -173,7 +173,7 @@ async function StockTransferDetailPage({ params }: { params: Params }) {
                   <input type="hidden" name="movement_group_id" value={id}/>
                   <button type="submit" className="hexa-stock-transfer-process-button hexa-solid-action inline-flex min-h-10 cursor-pointer items-center justify-center rounded-lg px-4 py-2.5 text-sm font-bold">Proses Transfer</button>
                 </form>
-                <form action={cancelInventoryTransferAction} className="hexa-stock-transfer-cancel-form flex min-w-[min(100%,420px)] flex-1 flex-wrap items-end gap-2 rounded-xl border border-red-200 bg-[#FFF5F6] p-3">
+                <form action={cancelInventoryTransferAction} className="hexa-stock-transfer-cancel-form flex w-full max-w-[560px] flex-col items-start gap-2 rounded-lg border border-slate-200 bg-slate-50 p-3">
                   <input type="hidden" name="movement_group_id" value={id}/>
                   <label className="min-w-[220px] flex-1 text-xs font-semibold text-slate-700">Alasan pembatalan wajib
                     <input name="reason" required minLength={3} maxLength={1000} placeholder="Masukkan alasan pembatalan" className="mt-1 min-h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm font-normal text-slate-800 focus:border-[#397FC1] focus:outline-none focus:ring-2 focus:ring-[#397FC1]/20"/>

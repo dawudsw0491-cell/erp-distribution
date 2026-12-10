@@ -40,6 +40,12 @@ export async function createInventoryMovementAction(
   const movementType = getString(formData, "movement_type");
   const quantityRaw = getString(formData, "quantity_delta");
 
+  if (!["adjustment", "status_change"].includes(movementType)) {
+    redirectWithError(
+      "Mutasi manual hanya mendukung penyesuaian stok dan perubahan status unit. Pembelian, penjualan, retur, dan opening balance harus melalui workflow masing-masing."
+    );
+  }
+
   const inventoryStatus =
     getString(formData, "inventory_status") || "available";
 

@@ -18,7 +18,7 @@ export async function createWarehouseAction(
   _prevState: WarehouseActionState,
   formData: FormData
 ): Promise<WarehouseActionState> {
-  const auth = await getAuthorizationContext("master.create");
+  const auth = await getAuthorizationContext("master.manage_status");
 
   if (!auth.user || !auth.authorized) {
     return { error: "Anda tidak memiliki izin membuat warehouse." };

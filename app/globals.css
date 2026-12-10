@@ -5871,8 +5871,8 @@ html body:not(:has(.login-ambient)):has(main.hexa-dashboard-page) .erp-sidebar-f
 
  
 /* GLOBAL SUBMIT BUTTON STANDARD — match the supplied Steel Blue card button. */
-html body:not(:has(.login-ambient)) form button[type="submit"]:not(.hexa-opname-start-button):not(.hexa-opname-cancel-button):not(.hexa-opname-start-button):not(.hexa-opname-cancel-button),
-html body:not(:has(.login-ambient)) form button:not([type]):not(.hexa-opname-start-button):not(.hexa-opname-cancel-button):not(.hexa-opname-start-button):not(.hexa-opname-cancel-button),
+html body:not(:has(.login-ambient)) form button[type="submit"]:not(.hexa-opname-start-button):not(.hexa-opname-cancel-button),
+html body:not(:has(.login-ambient)) form button:not([type]):not(.hexa-opname-start-button):not(.hexa-opname-cancel-button),
 html body:not(:has(.login-ambient)) form input[type="submit"] {
   min-height: 2.35rem !important;
   padding: .55rem 1rem !important;

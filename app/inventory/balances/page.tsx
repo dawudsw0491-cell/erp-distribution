@@ -742,7 +742,7 @@ async function StockBalanceContent({
                               ) : (
                                 <details className="min-w-0 max-w-full text-left">
                                   <summary className="cursor-pointer select-none whitespace-normal break-words text-xs font-semibold leading-5 text-[#0756A5]">
-                                    {row.units?.length ?? 0} unit terdaftar · {row.registeredAvailableUnits} berstatus available · Lihat IMEI
+                                    {row.units?.length ?? 0} identitas tercatat · {row.registeredAvailableUnits} available · Lihat rincian IMEI/Serial
                                   </summary>
                                   {(row.units?.length ?? 0) > 0 ? (
                                     <div className="mt-2 max-h-48 max-w-full overflow-y-auto border-t border-slate-200 pt-2">

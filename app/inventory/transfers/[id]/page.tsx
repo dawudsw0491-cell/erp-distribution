@@ -124,13 +124,26 @@ async function StockTransferDetailPage({ params }: { params: Params }) {
             </div>
             <div className="grid gap-4 py-5 md:grid-cols-2">
               <div className="rounded-lg border border-slate-200 bg-slate-50 p-4">
-                <div className="flex items-center gap-2 text-[#315F83]"><Package size={17}/><h2 className="text-xs font-bold uppercase">Produk yang dipindahkan</h2></div>
+                <div className="flex items-center gap-2 text-[#315F83]"><Package size={17}/><h2 className="text-sm font-extrabold text-left">Produk Yang Dipindahkan</h2></div>
                 <p className="mt-3 text-base font-bold text-slate-900">{product?.product_name ?? "Produk tidak ditemukan"}</p>
                 <p className="mt-1 text-sm text-slate-600">SKU: {variant?.variant_sku ?? product?.sku ?? "-"}</p>
                 {variant?.variant_name && <p className="mt-1 text-xs text-slate-500">Varian: {variant.variant_name}</p>}
+                {identity.length > 0 && (
+                  <div className="mt-3 border-t border-slate-200/80 pt-2">
+                    <p className="mb-2 text-[10px] font-bold uppercase tracking-wide text-slate-500">Identitas IMEI / Serial</p>
+                    <ul className="space-y-1.5">
+                      {identity.map((item) => (
+                        <li key={item.identifier_value} className="flex items-center gap-2 text-xs font-semibold text-slate-700">
+                          <input type="checkbox" checked readOnly aria-label={`Identitas ${item.identifier_value}`} className="h-3.5 w-3.5 accent-[#246C9C]" />
+                          <span className="font-mono">{item.identifier_value}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
               </div>
               <div className="rounded-lg border border-slate-200 bg-slate-50 p-4">
-                <h2 className="text-xs font-bold uppercase text-[#315F83]">Rute perpindahan gudang</h2>
+                <h2 className="text-sm font-extrabold text-left text-[#315F83]">Rute Perpindahan Gudang</h2>
                 <div className="mt-3 grid grid-cols-[1fr_auto_1fr] items-center gap-2">
                   <div><p className="text-[10px] font-semibold text-slate-500">GUDANG ASAL</p><p className="mt-1 text-sm font-bold text-slate-900">{source?.warehouse_name ?? "-"}</p><p className="text-xs text-slate-500">{source?.warehouse_code ?? ""}</p></div>
                   <ArrowRight size={18} className="text-[#397FC1]"/>
@@ -143,20 +156,6 @@ async function StockTransferDetailPage({ params }: { params: Params }) {
               <div><p className="text-xs text-slate-500">Status persediaan</p><div className="mt-1"><StatusBadge status={outbound.inventory_status ?? "-"} label={outbound.inventory_status ?? "-"}/></div></div>
               <div><p className="text-xs text-slate-500">Status transfer</p><div className="mt-1"><StatusBadge status={outbound.status} label={outbound.status === "posted" ? "Selesai" : outbound.status === "cancelled" ? "Dibatalkan" : "Draft"}/></div></div>
               <div><p className="text-xs text-slate-500">Tanggal dibuat</p><p className="mt-1 flex items-center gap-1.5 text-sm font-semibold text-slate-800"><CalendarClock size={14}/>{formatDate(outbound.created_at)}</p></div>
-            </div>
-            <div className="mt-5 border-t border-slate-100 pt-4">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <div><h3 className="text-xs font-bold uppercase tracking-wide text-[#315F83]">Identitas IMEI / Serial</h3><p className="mt-1 text-xs text-slate-500">Identitas unit pada dokumen transfer ini.</p></div>
-                <span className="rounded-md border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-bold text-slate-700">{identity.length} identitas</span>
-              </div>
-              {identity.length ? (
-                <div className="mt-3 overflow-x-auto rounded-lg border border-slate-200">
-                  <table className="w-full text-sm">
-                    <thead><tr className="bg-[#B9D0E7] text-[#173B5E]"><th className="w-1/3 px-3 py-2 text-center">JENIS IDENTITAS</th><th className="px-3 py-2 text-center">NOMOR IMEI / SERIAL</th></tr></thead>
-                    <tbody>{identity.map((item) => <tr key={item.identifier_value} className="border-t border-slate-100"><td className="px-3 py-2 text-center">{item.identifier_type}</td><td className="px-3 py-2 text-center font-mono font-semibold">{item.identifier_value}</td></tr>)}</tbody>
-                  </table>
-                </div>
-              ) : <p className="mt-3 rounded-lg border border-dashed border-slate-200 p-3 text-sm text-slate-500">Tidak ada identitas IMEI/Serial individual pada dokumen ini.</p>}
             </div>
             <div className="mt-4 border-t border-slate-100 pt-4"><p className="text-xs font-semibold text-slate-500">CATATAN TRANSFER</p><p className="mt-1 whitespace-pre-wrap text-sm text-slate-700">{outbound.notes || "Tidak ada catatan."}</p></div>
           </section>

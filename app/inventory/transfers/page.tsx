@@ -282,7 +282,7 @@ async function StockTransferContent({
     if (!product) return [];
     return [{ ...variant, product_name: product.product_name, tracking_type: product.tracking_type }];
   });
-  const activeVariants = variants.filter((variant) => variant.is_active && products.some((product) => product.id === variant.product_id && product.is_active));
+  const activeVariants = variants.filter((variant) => variant.is_active && variant.tracking_type !== "service" && products.some((product) => product.id === variant.product_id && product.is_active && product.product_type !== "service"));
 
   const productMap = new Map(
     products.map((item) => [item.id, item])
@@ -649,7 +649,7 @@ async function StockTransferContent({
                     className="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm"
                   />
                   <p className="mt-1 text-xs text-slate-500">
-                    Untuk produk IMEI, kosongkan unit untuk transfer agregat SKU atau pilih satu unit ber-IMEI (quantity 1). Produk serial selalu wajib memilih unit individual.
+                    Untuk produk IMEI dan serial, pilih seluruh unit individual. Quantity harus sama dengan jumlah unit yang dipilih. Produk quantity menggunakan quantity tanpa memilih unit.
                   </p>
                 </div>
 
@@ -662,13 +662,11 @@ async function StockTransferContent({
                   </label>
                   <select
                     id="transfer-unit"
-                    name="product_unit_id"
-                    defaultValue=""
+                    name="product_unit_ids"
+                    multiple
+                    size={5}
                     className="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm"
                   >
-                    <option value="">
-                      Transfer agregat SKU (tanpa IMEI)
-                    </option>
                     {units.map((unit) => {
                       const identifiers =
                         unit.product_unit_identifiers ?? [];

@@ -27,7 +27,7 @@ export default function DeleteUserButton({
     }
 
     const confirmed = window.confirm(
-      `PERINGATAN!\\n\\nApakah Anda yakin ingin menghapus akun ${userCode} secara permanen?\\n\\nTindakan ini tidak dapat dibatalkan.`
+      `PERINGATAN!\n\nApakah Anda yakin ingin menghapus akun ${userCode} secara permanen?\n\nTindakan ini tidak dapat dibatalkan.`
     );
 
     if (!confirmed) return;

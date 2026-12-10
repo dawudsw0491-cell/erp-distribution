@@ -53,7 +53,7 @@ export default function DeleteUserButton({
         type="button"
         onClick={handleDelete}
         disabled={isPending}
-        className="cursor-pointer rounded-md px-3 py-1.5 text-xs font-bold transition disabled:cursor-not-allowed"
+        className="cursor-pointer rounded-md px-3 py-1.5 text-xs font-bold transition active:scale-[0.97] active:brightness-90 disabled:cursor-not-allowed"
         style={{
           display: "inline-flex",
           alignItems: "center",

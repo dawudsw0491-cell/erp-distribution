@@ -6,6 +6,7 @@ import {
   createSupplierContactAction,
   deleteSupplierContactAction,
   getSupplierContactsAction,
+  setPrimarySupplierContactAction,
   updateSupplierContactAction,
 } from "../contact-actions";
 
@@ -162,6 +163,29 @@ export default function ContactManager({ supplierId }: Props) {
       await loadContacts();
     } catch {
       setError("Terjadi kesalahan saat menyimpan data kontak supplier.");
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  async function handleSetPrimary(contact: SupplierContact) {
+    if (saving || contact.is_primary) return;
+
+    setSaving(true);
+    setError("");
+    setMessage("");
+
+    try {
+      const result = await setPrimarySupplierContactAction(supplierId, contact.id);
+      if (!result.success) {
+        setError(result.message);
+        return;
+      }
+
+      setMessage(result.message);
+      await loadContacts();
+    } catch {
+      setError("Gagal mengubah kontak utama supplier.");
     } finally {
       setSaving(false);
     }
@@ -400,9 +424,11 @@ export default function ContactManager({ supplierId }: Props) {
                 className="transition hover:bg-blue-50/50"
               >
                 <td className="px-3 py-2 text-center align-middle">
-                  <p className="font-semibold text-slate-800">
-                    {contact.contact_name}
-                  </p></td>
+                  <div className="flex flex-wrap items-center justify-center gap-2">
+                    <p className="font-semibold text-slate-800">{contact.contact_name}</p>
+                    {contact.is_primary && <span className="supplier-primary-address-badge px-2 py-1 text-xs font-bold">Kontak Utama</span>}
+                  </div>
+                </td>
 
                 <td className="px-3 py-2 text-slate-700 text-center align-middle">
                   {contact.position || "-"}
@@ -415,7 +441,17 @@ export default function ContactManager({ supplierId }: Props) {
                 <td className="px-3 py-2 text-slate-700 text-center align-middle">
                   {contact.email || "-"}
                 </td><td className="px-3 py-2 text-center align-middle">
-                  <div className="flex flex-wrap gap-2">
+                  <div className="flex flex-wrap justify-center gap-2">
+                    {!contact.is_primary && (
+                      <button
+                        type="button"
+                        disabled={saving}
+                        onClick={() => handleSetPrimary(contact)}
+                        className="rounded-md border border-[#A8DCC5] bg-[#E8F7F0] px-3 py-2 text-xs font-semibold text-[#17643A] hover:bg-[#DDF2E8] disabled:opacity-50"
+                      >
+                        Jadikan Utama
+                      </button>
+                    )}
                     <button
                       type="button"
                       disabled={saving}
@@ -448,9 +484,10 @@ export default function ContactManager({ supplierId }: Props) {
           >
             <div className="flex items-center justify-between gap-3">
               <div>
-                <h4 className="text-base font-semibold text-slate-800">
-                  {contact.contact_name}
-                </h4>
+                <div className="flex flex-wrap items-center gap-2">
+                  <h4 className="text-base font-semibold text-slate-800">{contact.contact_name}</h4>
+                  {contact.is_primary && <span className="supplier-primary-address-badge px-2 py-1 text-xs font-bold">Kontak Utama</span>}
+                </div>
                 {contact.position && (
                   <p className="mt-1 text-xs text-slate-500">
                     {contact.position}
@@ -490,6 +527,16 @@ export default function ContactManager({ supplierId }: Props) {
             </div>
 
             <div className="mt-4 flex flex-wrap gap-2 border-t border-slate-200 pt-4">
+              {!contact.is_primary && (
+                <button
+                  type="button"
+                  disabled={saving}
+                  onClick={() => handleSetPrimary(contact)}
+                  className="rounded-lg border border-[#A8DCC5] bg-[#E8F7F0] px-4 py-2.5 text-xs font-semibold text-[#17643A] disabled:opacity-50"
+                >
+                  Jadikan Utama
+                </button>
+              )}
               <button
                 type="button"
                 disabled={saving}

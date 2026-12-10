@@ -6378,12 +6378,13 @@ html body:not(:has(.login-ambient)) .hexa-stock-transfer-detail-page main form.h
   justify-content: flex-start !important;
 }
 
-/* STOCK TRANSFER LIST — enforce solid white label on Detail action. */
-html body a.hexa-stock-transfer-detail-link,
-html body a.hexa-stock-transfer-detail-link:visited,
-html body a.hexa-stock-transfer-detail-link:hover,
-html body a.hexa-stock-transfer-detail-link:focus,
-html body a.hexa-stock-transfer-detail-link:active {
+/* STOCK TRANSFER LIST — solid white label overrides table-cell text styling. */
+html body:not(:has(.login-ambient)) main table tbody td a.hexa-stock-transfer-detail-link,
+html body:not(:has(.login-ambient)) main table tbody td a.hexa-stock-transfer-detail-link *,
+html body:not(:has(.login-ambient)) main table tbody td a.hexa-stock-transfer-detail-link:visited,
+html body:not(:has(.login-ambient)) main table tbody td a.hexa-stock-transfer-detail-link:hover,
+html body:not(:has(.login-ambient)) main table tbody td a.hexa-stock-transfer-detail-link:focus,
+html body:not(:has(.login-ambient)) main table tbody td a.hexa-stock-transfer-detail-link:active {
   color: #FFFFFF !important;
   -webkit-text-fill-color: #FFFFFF !important;
   font-weight: 800 !important;

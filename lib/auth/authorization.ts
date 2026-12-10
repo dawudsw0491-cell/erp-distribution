@@ -117,3 +117,19 @@ export async function getAuthenticatedContext(): Promise<AuthenticatedContext> {
       : null,
   };
 }
+
+/**
+ * Uses the database's canonical Super Admin check so protected user-management
+ * routes do not depend on stale role codes or duplicate role/profile queries.
+ */
+export async function isCurrentUserSuperAdmin(): Promise<boolean> {
+  const [supabase, authResult] = await Promise.all([
+    getRequestSupabase(),
+    getRequestUser(),
+  ]);
+
+  if (authResult.error || !authResult.user) return false;
+
+  const { data, error } = await supabase.rpc("is_owner");
+  return !error && data === true;
+}

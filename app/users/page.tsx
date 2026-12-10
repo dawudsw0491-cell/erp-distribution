@@ -6,6 +6,7 @@ import { connection } from "next/server";
 import { Suspense } from "react";
 import { createClient } from "@/lib/supabase/server";
 import { getSupabaseAdmin } from "@/lib/supabase/admin";
+import { isCurrentUserSuperAdmin } from "@/lib/auth/authorization";
 import UserStatusButton from "./user-status-button";
 import DeleteUserButton from "./delete-user-button";
 
@@ -30,27 +31,9 @@ async function UsersContent() {
 
   const admin = getSupabaseAdmin();
 
-  // Verifikasi profil Owner aktif.
-  const { data: profile, error: profileError } = await admin
-    .from("user_profiles")
-    .select("id, is_active")
-    .eq("id", user.id)
-    .maybeSingle();
-
-  if (profileError || !profile || !profile.is_active) {
-    redirect("/");
-  }
-
-  // Verifikasi role Owner aktif.
-  const { data: ownerRole, error: roleCheckError } = await admin
-    .from("user_roles")
-    .select("roles!inner(role_code, is_active)")
-    .eq("user_id", user.id)
-    .eq("roles.role_code", "super_admin")
-    .eq("roles.is_active", true)
-    .maybeSingle();
-
-  if (roleCheckError || !ownerRole) redirect("/");
+  // Use the same canonical database authorization as /users/new.
+  const isSuperAdmin = await isCurrentUserSuperAdmin();
+  if (!isSuperAdmin) redirect("/");
 
   // Ambil daftar pengguna.
   const { data: users, error: usersError } = await admin
@@ -246,7 +229,7 @@ async function UsersContent() {
             Riwayat Penghapusan Pengguna
           </h2>
           <p className="text-sm text-gray-500">
-            Riwayat permintaan dan hasil penghapusan akun oleh Owner.
+            Riwayat permintaan dan hasil penghapusan akun oleh Super Admin.
             Maksimal 50 catatan terbaru.
           </p>
         </div>

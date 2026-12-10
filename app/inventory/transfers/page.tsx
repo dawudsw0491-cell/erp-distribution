@@ -313,10 +313,12 @@ async function StockTransferContent({
         outbound.movement_group_id
       );
 
-      const product = productMap.get(outbound.product_id);
       const variant = outbound.product_variant_id
         ? variantMap.get(outbound.product_variant_id)
         : undefined;
+      const product =
+        productMap.get(outbound.product_id) ??
+        (variant ? productMap.get(variant.product_id) : undefined);
 
       const sourceWarehouse = warehouseMap.get(
         outbound.warehouse_id

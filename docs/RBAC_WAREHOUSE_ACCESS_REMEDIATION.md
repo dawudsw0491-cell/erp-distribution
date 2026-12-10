@@ -207,6 +207,7 @@ The following development migrations are applied and their source files are main
   - The actual warehouse status was verified unchanged after rollback.
 - Aggregate IMEI transfer without a unit ID was rejected when the balance was entirely represented by registered IMEI units.
 - Generic negative IMEI adjustment without a unit ID was rejected under the same condition.
+- Generic movement creation rejected a Purchase movement and an individual IMEI adjustment; the legacy product-ID movement RPC is no longer executable by application roles.
 - Both rejection tests ran inside rollback-protected database blocks; no test movement or balance changes were retained.
 - Full no-variance Stock Opname lifecycle on WH-JKY passed in a rollback-only test: create, start, bulk count, submit review, owner approval and post. No session or movement from the test was retained.
 - A temporary IMEI fixture test confirmed that a missing serialized unit blocks Stock Opname review submission. The fixture, identifier and session were rolled back.

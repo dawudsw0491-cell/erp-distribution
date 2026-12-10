@@ -5,6 +5,7 @@ import { notFound, redirect } from "next/navigation";
 import ErpSidebar from "@/components/layout/erp-sidebar";
 import ProductBackButton from "@/app/products/product-back-button";
 import { getAuthorizationContext } from "@/lib/auth/authorization";
+import { getWarehouseMasterContext } from "@/lib/auth/warehouse-authorization";
 
 type PageProps = { params: Promise<{ id: string }> };
 
@@ -13,7 +14,7 @@ export default async function WarehouseDetailPage({ params }: PageProps) {
   const { id } = await params;
   const [auth, updateAuth] = await Promise.all([
     getAuthorizationContext("master.view"),
-    getAuthorizationContext("master.manage_status"),
+    getWarehouseMasterContext(),
   ]);
   if (!auth.user) redirect("/login");
   if (!auth.authorized) redirect("/");

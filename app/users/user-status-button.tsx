@@ -55,7 +55,7 @@ export default function UserStatusButton({
         type="button"
         onClick={handleClick}
         disabled={isPending || (isCurrentUser && isActive)}
-        className="rounded-md px-3 py-1.5 text-xs font-bold transition disabled:cursor-not-allowed"
+        className="cursor-pointer rounded-md px-3 py-1.5 text-xs font-bold transition disabled:cursor-not-allowed"
         style={isActive ? {
           display: "inline-flex",
           alignItems: "center",

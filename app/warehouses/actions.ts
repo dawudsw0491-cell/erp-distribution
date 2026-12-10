@@ -104,7 +104,7 @@ export async function updateWarehouseAction(
   _prevState: WarehouseActionState,
   formData: FormData
 ): Promise<WarehouseActionState> {
-  const auth = await getAuthorizationContext("master.update");
+  const auth = await getAuthorizationContext("master.manage_status");
 
   if (!auth.user || !auth.authorized) {
     return { error: "Anda tidak memiliki izin mengubah warehouse." };

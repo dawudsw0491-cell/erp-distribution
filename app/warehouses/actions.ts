@@ -3,7 +3,7 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { getAuthenticatedContext } from "@/lib/auth/authorization";
+import { getWarehouseMasterContext } from "@/lib/auth/warehouse-authorization";
 
 export type WarehouseActionState = {
   error?: string;
@@ -12,23 +12,6 @@ export type WarehouseActionState = {
 
 function getString(formData: FormData, key: string): string {
   return String(formData.get(key) ?? "").trim();
-}
-
-async function getWarehouseMasterContext() {
-  const context = await getAuthenticatedContext();
-
-  if (!context.user || !context.profile) {
-    return { ...context, authorized: false };
-  }
-
-  const { data, error } = await context.supabase.rpc(
-    "can_manage_warehouse_master"
-  );
-
-  return {
-    ...context,
-    authorized: !error && data === true,
-  };
 }
 
 export async function createWarehouseAction(

@@ -1,6 +1,6 @@
 import { notFound, redirect } from "next/navigation";
 import { connection } from "next/server";
-import { ArrowRight, CalendarClock, Hash, Package } from "lucide-react";
+import { ArrowRight, CalendarClock, Hash } from "lucide-react";
 import ErpSidebar from "@/components/layout/erp-sidebar";
 import ProductBackButton from "@/app/products/product-back-button";
 import StatusBadge from "@/components/ui/status-badge";
@@ -114,7 +114,7 @@ async function StockTransferDetailPage({ params }: { params: Params }) {
             </div>
           </header>
 
-          <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+          <section className="border-0 bg-transparent p-0 shadow-none">
             <div className="flex flex-wrap items-start justify-between gap-4 border-b border-slate-200 pb-4">
               <div>
                 <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Referensi transfer</p>
@@ -123,7 +123,7 @@ async function StockTransferDetailPage({ params }: { params: Params }) {
               <StatusBadge status={outbound.status} label={outbound.status === "posted" ? "Selesai" : outbound.status === "cancelled" ? "Dibatalkan" : "Draft"} />
             </div>
             <div className="grid gap-4 py-5 md:grid-cols-2">
-              <div className="rounded-lg border border-slate-200 bg-slate-50 p-4">
+              <div className="border-0 bg-transparent p-0 shadow-none">
                 <div className="flex items-center gap-2 text-[#315F83]"><Package size={17}/><h2 className="text-sm font-extrabold text-left">Produk Yang Dipindahkan</h2></div>
                 <p className="mt-3 text-base font-bold text-slate-900">{product?.product_name ?? "Produk tidak ditemukan"}</p>
                 <p className="mt-1 text-sm text-slate-600">SKU: {variant?.variant_sku ?? product?.sku ?? "-"}</p>
@@ -134,7 +134,7 @@ async function StockTransferDetailPage({ params }: { params: Params }) {
                     <ul className="space-y-1.5">
                       {identity.map((item) => (
                         <li key={item.identifier_value} className="flex items-center gap-2 text-xs font-semibold text-slate-700">
-                          <input type="checkbox" checked readOnly aria-label={`Identitas ${item.identifier_value}`} className="h-3.5 w-3.5 accent-[#246C9C]" />
+                          <input type="checkbox" checked={false} disabled aria-label={`Identitas ${item.identifier_value}`} className="h-3.5 w-3.5 accent-[#246C9C]" />
                           <span className="font-mono">{item.identifier_value}</span>
                         </li>
                       ))}
@@ -165,7 +165,7 @@ async function StockTransferDetailPage({ params }: { params: Params }) {
           {!consistent && <div className="rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-700">Pasangan movement tidak konsisten. Tindakan proses dan pembatalan dinonaktifkan.</div>}
 
           {canAct && (
-            <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+            <section className="border-0 bg-transparent p-0 shadow-none">
               <h2 className="font-bold text-slate-900">TINDAKAN DRAFT</h2>
               <p className="mt-1 text-sm text-slate-600">Draft belum mengubah saldo persediaan. Proses hanya jika unit benar-benar akan dipindahkan. Jika tidak jadi, batalkan draft dengan alasan; stok tetap berada di gudang asal.</p>
               <div className="mt-4 flex flex-wrap items-start gap-3">

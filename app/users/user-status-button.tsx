@@ -55,9 +55,9 @@ export default function UserStatusButton({
         type="button"
         onClick={handleClick}
         disabled={isPending || (isCurrentUser && isActive)}
-        className={`rounded-md px-3 py-1.5 text-xs font-medium text-white disabled:cursor-not-allowed disabled:opacity-50 ${
+        className={`rounded-md px-3 py-1.5 text-xs font-semibold text-white transition disabled:cursor-not-allowed disabled:opacity-50 ${
           isActive
-            ? "bg-amber-600 hover:bg-amber-700"
+            ? "hexa-user-deactivate-glass"
             : "bg-green-600 hover:bg-green-700"
         }`}
       >

@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import {
   createSupplierBankAccountAction,
+  deleteSupplierBankAccountAction,
   getSupplierBankAccountsAction,
   updateSupplierBankAccountAction,
   setPrimarySupplierBankAccountAction,
@@ -204,6 +205,34 @@ export default function BankAccountManager({ supplierId }: Props) {
       await loadAccounts();
     } catch {
       setError("Gagal mengubah rekening utama supplier.");
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  async function handleDelete(account: BankAccount) {
+    if (saving) return;
+
+    const confirmed = window.confirm(
+      `Hapus rekening ${account.bank_name} atas nama ${account.account_name}?`
+    );
+    if (!confirmed) return;
+
+    setSaving(true);
+    setError("");
+    setMessage("");
+
+    try {
+      const result = await deleteSupplierBankAccountAction(supplierId, account.id);
+      if (!result.success) {
+        setError(result.message);
+        return;
+      }
+
+      setMessage(result.message);
+      await loadAccounts();
+    } catch {
+      setError("Gagal menghapus rekening bank supplier.");
     } finally {
       setSaving(false);
     }
@@ -431,6 +460,7 @@ export default function BankAccountManager({ supplierId }: Props) {
                   <button type="button" disabled={saving} onClick={() => handleSetPrimary(account.id)} className="rounded-lg border border-[#A8DCC5] bg-[#E8F7F0] px-3 py-2 text-xs font-bold text-[#17643A] hover:bg-[#DDF2E8] disabled:opacity-50">Jadikan Utama</button>
                 )}
                 <button type="button" disabled={saving} onClick={() => openEditForm(account)} className="rounded-lg border border-slate-300 px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-50">Edit</button>
+                <button type="button" disabled={saving} onClick={() => handleDelete(account)} className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-xs font-semibold text-red-700 hover:bg-red-100 disabled:opacity-50">Hapus</button>
               </div>
             </article>
           ))}

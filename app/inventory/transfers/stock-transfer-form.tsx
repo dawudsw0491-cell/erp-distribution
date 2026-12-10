@@ -60,12 +60,18 @@ export default function StockTransferForm({
 
   const eligibleUnits = useMemo(() => {
     if (!variantId || !sourceId || !isIdentityTracked) return [];
-    return units.filter(
-      (unit) =>
-        unit.product_variant_id === variantId &&
-        unit.warehouse_id === sourceId &&
-        unit.unit_status === inventoryStatus
-    );
+    return units.filter((unit) => {
+      if (
+        unit.product_variant_id !== variantId ||
+        unit.warehouse_id !== sourceId ||
+        unit.unit_status !== inventoryStatus
+      ) return false;
+
+      const identifiers = unit.product_unit_identifiers ?? [];
+      return selectedVariant?.tracking_type === "imei"
+        ? identifiers.some((item) => item.identifier_type === "IMEI_1" && item.identifier_value.trim() !== "")
+        : identifiers.some((item) => item.identifier_type === "SERIAL_NUMBER" && item.identifier_value.trim() !== "");
+    });
   }, [units, variantId, sourceId, inventoryStatus, isIdentityTracked]);
 
   function changeVariant(value: string) {

@@ -6288,3 +6288,40 @@ html body:not(:has(.login-ambient)) main.hexa-master-data-theme .hexa-master-dat
   text-align: center !important;
   vertical-align: middle !important;
 }
+
+
+/* USER MANAGEMENT > KELOLA — red glass for deactivate and deep navy glass for delete. */
+body:not(:has(.login-ambient)) main .hexa-user-deactivate-glass,
+body:not(:has(.login-ambient)) main .hexa-user-deactivate-glass:hover:not(:disabled),
+body:not(:has(.login-ambient)) main .hexa-user-deactivate-glass:focus-visible {
+  border: 1px solid rgba(251, 113, 133, .78) !important;
+  background: linear-gradient(135deg, rgba(244, 63, 94, .88) 0%, rgba(225, 29, 72, .84) 54%, rgba(190, 18, 60, .88) 100%) !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  font-weight: 700 !important;
+  box-shadow: 0 5px 13px rgba(190, 18, 60, .18), inset 0 1px 0 rgba(255, 255, 255, .24) !important;
+  -webkit-backdrop-filter: blur(10px) saturate(125%) !important;
+  backdrop-filter: blur(10px) saturate(125%) !important;
+}
+body:not(:has(.login-ambient)) main .hexa-user-deactivate-glass:disabled {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  opacity: .5;
+}
+body:not(:has(.login-ambient)) main .hexa-user-delete-glass,
+body:not(:has(.login-ambient)) main .hexa-user-delete-glass:hover:not(:disabled),
+body:not(:has(.login-ambient)) main .hexa-user-delete-glass:focus-visible {
+  border: 1px solid rgba(117, 151, 185, .58) !important;
+  background: linear-gradient(135deg, rgba(11, 49, 91, .94) 0%, rgba(7, 29, 54, .92) 58%, rgba(16, 42, 70, .96) 100%) !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  font-weight: 700 !important;
+  box-shadow: 0 5px 13px rgba(7, 29, 54, .2), inset 0 1px 0 rgba(255, 255, 255, .16) !important;
+  -webkit-backdrop-filter: blur(10px) saturate(120%) !important;
+  backdrop-filter: blur(10px) saturate(120%) !important;
+}
+body:not(:has(.login-ambient)) main .hexa-user-delete-glass:disabled {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  opacity: .5;
+}

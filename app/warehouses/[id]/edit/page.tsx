@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import { connection } from "next/server";
 import { redirect, notFound } from "next/navigation";
 import ErpSidebar from "@/components/layout/erp-sidebar";
-import { getAuthorizationContext } from "@/lib/auth/authorization";
+import { getWarehouseMasterContext } from "@/lib/auth/warehouse-authorization";
 import EditWarehouseForm from "./edit-warehouse-form";
 import ProductBackButton from "@/app/products/product-back-button";
 
@@ -15,7 +15,7 @@ async function EditWarehouseContent({ params }: PageProps) {
   await connection();
 
   const { id } = await params;
-  const auth = await getAuthorizationContext("master.manage_status");
+  const auth = await getWarehouseMasterContext();
 
   if (!auth.user) redirect("/login");
   if (!auth.authorized) redirect("/");

@@ -45,7 +45,7 @@ async function WarehousePageContent({
 
   const [auth, createAuth, statusAuth] = await Promise.all([
     getAuthorizationContext("master.view"),
-    getAuthorizationContext("master.create"),
+    getAuthorizationContext("master.manage_status"),
     getAuthorizationContext("master.manage_status"),
   ]);
 

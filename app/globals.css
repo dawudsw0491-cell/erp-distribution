@@ -6362,3 +6362,15 @@ html body:not(:has(.login-ambient)) .hexa-stock-transfer-detail-page main form.h
   opacity: .58 !important;
   cursor: not-allowed !important;
 }
+
+/* STOCK TRANSFER — keep transferred-product card content left aligned. */
+.hexa-stock-transfer-detail-page .hexa-transfer-product-card,
+.hexa-stock-transfer-detail-page .hexa-transfer-product-card > *,
+.hexa-stock-transfer-detail-page .hexa-transfer-product-card h2,
+.hexa-stock-transfer-detail-page .hexa-transfer-product-card p,
+.hexa-stock-transfer-detail-page .hexa-transfer-product-card li {
+  text-align: left !important;
+}
+.hexa-stock-transfer-detail-page .hexa-transfer-product-card > div:first-child {
+  justify-content: flex-start !important;
+}

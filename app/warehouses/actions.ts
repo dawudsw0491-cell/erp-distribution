@@ -3,7 +3,7 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { getAuthorizationContext } from "@/lib/auth/authorization";
+import { getAuthenticatedContext } from "@/lib/auth/authorization";
 
 export type WarehouseActionState = {
   error?: string;
@@ -14,11 +14,28 @@ function getString(formData: FormData, key: string): string {
   return String(formData.get(key) ?? "").trim();
 }
 
+async function getWarehouseMasterContext() {
+  const context = await getAuthenticatedContext();
+
+  if (!context.user || !context.profile) {
+    return { ...context, authorized: false };
+  }
+
+  const { data, error } = await context.supabase.rpc(
+    "can_manage_warehouse_master"
+  );
+
+  return {
+    ...context,
+    authorized: !error && data === true,
+  };
+}
+
 export async function createWarehouseAction(
   _prevState: WarehouseActionState,
   formData: FormData
 ): Promise<WarehouseActionState> {
-  const auth = await getAuthorizationContext("master.manage_status");
+  const auth = await getWarehouseMasterContext();
 
   if (!auth.user || !auth.authorized) {
     return { error: "Anda tidak memiliki izin membuat warehouse." };
@@ -84,7 +101,7 @@ export async function updateWarehouseStatusAction(
   if (!/^[0-9a-f-]{36}$/i.test(warehouseId) || !["true", "false"].includes(nextStatus)) {
     return { success: false, message: "Data status warehouse tidak valid." };
   }
-  const auth = await getAuthorizationContext("master.manage_status");
+  const auth = await getWarehouseMasterContext();
   if (!auth.user) return { success: false, message: "Sesi login tidak valid." };
   if (!auth.authorized) return { success: false, message: "Anda tidak memiliki izin mengubah status warehouse." };
   const nextActive = nextStatus === "true";
@@ -104,7 +121,7 @@ export async function updateWarehouseAction(
   _prevState: WarehouseActionState,
   formData: FormData
 ): Promise<WarehouseActionState> {
-  const auth = await getAuthorizationContext("master.manage_status");
+  const auth = await getWarehouseMasterContext();
 
   if (!auth.user || !auth.authorized) {
     return { error: "Anda tidak memiliki izin mengubah warehouse." };
@@ -130,7 +147,7 @@ export async function updateWarehouseAction(
     return { error: "Warehouse tidak ditemukan." };
   }
 
-  const { error } = await auth.supabase
+  const { data, error } = await auth.supabase
     .from("warehouses")
     .update({
       warehouse_name: warehouseName,
@@ -141,10 +158,12 @@ export async function updateWarehouseAction(
       contact_person: getString(formData, "contact_person") || null,
       phone: getString(formData, "phone") || null,
     })
-    .eq("id", warehouseId);
+    .eq("id", warehouseId)
+    .select("id")
+    .maybeSingle();
 
-  if (error) {
-    return { error: "Gagal memperbarui data warehouse." };
+  if (error || !data) {
+    return { error: "Gagal memperbarui data warehouse atau akses perubahan ditolak." };
   }
 
   revalidatePath("/warehouses");

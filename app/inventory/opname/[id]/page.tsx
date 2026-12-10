@@ -136,7 +136,8 @@ const SESSION_STATUS_LABELS: Record<string, string> = {
 const ERROR_MESSAGES: Record<string, string> = {
   invalid_id: "ID Stock Opname tidak valid.",
   permission_denied: "Anda tidak memiliki permission Stock Opname.",
-  start_failed: "Gagal memulai Stock Opname.",
+  start_failed: "Gagal memulai Stock Opname. Periksa status gudang dan kondisi sesi.",
+  unit_reconciliation_required: "Stock Opname tidak dapat dimulai: jumlah IMEI yang tercatat di gudang melebihi saldo pada bucket persediaan. Rekonsiliasi identitas unit dan saldo terlebih dahulu.",
   invalid_quantity: "Quantity hasil hitung tidak valid.",
   notes_too_long: "Catatan maksimal 2.000 karakter.",
   count_failed: "Gagal menyimpan hasil hitung quantity.",
@@ -869,7 +870,7 @@ async function StockOpnameDetailContent({
 
                     <button
                       type="submit"
-                      className="rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-700"
+                      className="hexa-opname-start-button rounded-lg border border-sky-300 bg-sky-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-sky-800"
                     >
                       Mulai Stock Opname
                     </button>
@@ -896,7 +897,7 @@ async function StockOpnameDetailContent({
 
                     <button
                       type="submit"
-                      className="rounded-lg border border-red-300 bg-white px-4 py-2 text-sm font-semibold text-red-700 hover:bg-red-50"
+                      className="hexa-opname-cancel-button rounded-lg border border-red-200 bg-red-500/85 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-red-600"
                     >
                       Batalkan
                     </button>

@@ -11,6 +11,7 @@ import { getAuthorizationContext } from "@/lib/auth/authorization";
 
 import { processInventoryTransferAction } from "./actions";
 import StockTransferForm from "./stock-transfer-form";
+import StockTransferDetail from "./stock-transfer-detail";
 
 export const metadata = {
   title: "Stock Transfer | HEXACORE ERP",
@@ -111,6 +112,8 @@ const ERROR_MESSAGES: Record<string, string> = {
   imei_identity_required: "Transfer IMEI agregat ditolak karena stok tersebut sudah direpresentasikan oleh unit terdaftar. Pilih dan transfer unit IMEI individual.",
   invalid_id: "ID transfer tidak valid.",
   post_failed: "Gagal memproses transfer. Periksa stok dan status draft.",
+  cancel_reason_required: "Alasan pembatalan wajib diisi (minimal 3 karakter).",
+  cancel_failed: "Draft transfer gagal dibatalkan. Periksa status draft dan hak akses gudang.",
 };
 
 function numberFormat(value: number) {
@@ -463,6 +466,12 @@ async function StockTransferContent({
             </div>
           )}
 
+          {params.cancelled === "1" && (
+            <div className="rounded-lg border border-amber-200 bg-amber-50 p-4 text-sm text-amber-800">
+              Draft transfer dibatalkan. Stok tetap berada di gudang asal karena draft belum diposting.
+            </div>
+          )}
+
           {params.posted === "1" && (
             <div className="rounded-lg border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-800">
               Transfer berhasil diproses dan saldo persediaan telah
@@ -708,30 +717,25 @@ async function StockTransferContent({
                         </td>
 
                         <td className="px-3 py-2 text-center align-middle">
-                          {transfer.status === "draft" &&
-                          transfer.consistent ? (
-                            <form action={processInventoryTransferAction}>
-                              <input
-                                type="hidden"
-                                name="movement_group_id"
-                                value={transfer.id}
-                              />
-                              <button
-                                type="submit"
-                                className="hexa-stock-transfer-process-action whitespace-nowrap rounded-lg bg-emerald-600 px-3 py-2 text-xs font-semibold text-white hover:bg-emerald-700"
-                              >
-                                Proses Transfer
-                              </button>
-                            </form>
-                          ) : transfer.status === "posted" ? (
-                            <span className="hexa-stock-transfer-process-action inline-flex rounded-md bg-emerald-600 px-3 py-1 text-xs font-semibold text-white">
-                              Selesai
-                            </span>
-                          ) : (
-                            <span className="text-xs text-slate-500">
-                              Tidak tersedia
-                            </span>
-                          )}
+                          <StockTransferDetail
+                            transfer={{
+                              id: transfer.id,
+                              reference: transfer.reference,
+                              productName: transfer.product?.product_name ?? "Produk tidak ditemukan",
+                              sku: transfer.variant?.variant_sku ?? transfer.product?.sku ?? "-",
+                              sourceWarehouse: transfer.sourceWarehouse?.warehouse_name ?? "-",
+                              destinationWarehouse: transfer.destinationWarehouse?.warehouse_name ?? "-",
+                              quantity: transfer.quantity,
+                              inventoryStatus: transfer.inventoryStatus,
+                              status: transfer.status,
+                              createdAt: transfer.createdAt,
+                              notes: transfer.notes,
+                              identity: transfer.productUnitId
+                                ? (unitMap.get(transfer.productUnitId)?.product_unit_identifiers ?? []).map((item) => item.identifier_value).filter(Boolean)
+                                : [],
+                              consistent: transfer.consistent,
+                            }}
+                          />
                         </td>
                       </tr>
                     ))}

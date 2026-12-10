@@ -159,3 +159,82 @@ Initial role helper checks returned:
 - Admin: `can_manage_master=false`, active scope=true, history scope=true.
 
 The helper checks above were run against an active warehouse. The inactive warehouse read-vs-write distinction and actual cross-warehouse posting/rollback still require isolated transaction tests. No warehouse records were intentionally changed. No build, dev server, or deployment was run.
+
+
+## 12. Extended Warehouse, Inventory and Goods Receipt audit — 2026-12-10
+
+**Development project:** `erp-distribution-dev` (`vwxzlvsigxeopibnfuhp`)  
+**Branch:** `fix/warehouse-audit-remediation-20261210`
+
+### 12.1 Changes applied
+
+The following development migrations are applied and their source files are maintained in this branch:
+
+- `20261210015119_harden_warehouse_master_and_stock_opname_internal_rpc`
+  - Warehouse master authorization now requires an active user profile for both Super Admin and Admin 1.
+  - Direct authenticated execution of `reconcile_stock_opname(uuid)` is revoked. The helper remains callable by the trusted service role and is invoked internally by the review workflow.
+- `20261210015248_prevent_imei_aggregate_transfer_from_consuming_tracked_units`
+  - Draft creation and transfer posting both compare the selected inventory bucket against registered IMEI units.
+  - Aggregate IMEI transfer can consume only untagged aggregate quantity.
+- `20261210015349_link_serialized_goods_receipt_units_to_inventory_movements`
+  - Normal Goods Receipt posting now records the generated movement ID on each serialized Goods Receipt unit.
+  - Deterministic existing one-to-one links are backfilled.
+- `20261210015453_prevent_imei_aggregate_outbound_from_consuming_tracked_units`
+  - Generic negative IMEI movements without a unit ID cannot consume stock represented by registered IMEI units.
+- `20261210015524_include_admin_in_warehouse_historical_read_scope`
+  - Historical read scope now includes active Admin as specified by the Warehouse governance contract; operational access remains active-warehouse-only.
+- `20261210015618_block_stock_opname_review_with_unresolved_missing_units`
+  - Review submission is blocked when a required serialized unit is recorded as physically missing. The current unit lifecycle has no explicit missing/lost state, and posting previously skipped serial-unit variances; blocking prevents a false completed reconciliation.
+- `20261210015721_backfill_receipt_unit_links_by_serialized_identifier` and `20261210015729_backfill_sold_receipt_unit_movement_links`
+  - Remaining Goods Receipt unit links are backfilled using the serialized identifier and exact posted movement relationship, including units that are now terminal/sold and therefore have no current warehouse assignment.
+
+### 12.2 Application changes
+
+- `app/warehouses/actions.ts` now asks the database's `can_manage_warehouse_master()` helper for the actual write authorization instead of relying on the broader `master.manage_status` permission.
+- Warehouse edit action now verifies that an UPDATE returned a row; it no longer reports success when RLS silently updates zero rows.
+- Stock Transfer form and server action now expose the `quarantine` status, matching the statuses accepted by the database transfer RPC. The label is no longer presented as historical-only.
+
+### 12.3 Development verification completed
+
+- All 15 audited tables (Warehouse, PO, GR, Inventory, Product Unit, Stock Opname and valuation logs) have RLS enabled.
+- The 13 warehouse-scoped operational tables have the `private.enforce_warehouse_scope()` trigger installed. Warehouse master data has its dedicated status/write guard.
+- Simulated inactive-warehouse transaction test was rolled back:
+  - `has_warehouse_access()` returned false for the inactive warehouse.
+  - `has_warehouse_history_access()` remained true for Super Admin.
+  - Transfer to the inactive warehouse was rejected.
+  - The actual warehouse status was verified unchanged after rollback.
+- Aggregate IMEI transfer without a unit ID was rejected when the balance was entirely represented by registered IMEI units.
+- Generic negative IMEI adjustment without a unit ID was rejected under the same condition.
+- Both rejection tests ran inside rollback-protected database blocks; no test movement or balance changes were retained.
+- Authenticated execution of `reconcile_stock_opname(uuid)` now returns false at the privilege check.
+- Goods Receipt unit-to-movement references: 7 of 7 rows are linked; no broken foreign-key references remain. Two recovered receipt units intentionally point to aggregate purchase movements under the earlier recovery design, which avoids mutating posted movement history.
+- Recomputed posted-movement quantity/status buckets match all current `inventory_balances` rows. No aggregate ledger-vs-balance mismatch was found.
+
+### 12.4 Data integrity issue requiring physical reconciliation
+
+One existing IMEI variant remains inconsistent at unit-location level:
+
+- Warehouse `WH-SOC-002`, variant `HXA-000032-01`: inventory balance is zero while three registered IMEI units remain marked available in that warehouse.
+- Posted history shows aggregate transfers out of that variant without individual `product_unit_id` references. Two later sales were also posted as aggregate movements at the destination warehouse.
+- The quantity ledger and inventory balance agree; the serialized-unit location/status history does not.
+- The exact physical IMEI identities for the two legacy sales cannot be determined from the recorded movement references. No unit records were moved or marked sold automatically because doing so would invent an identity-to-sale mapping.
+
+**Required before data cleanup:** physically verify the three IMEI identities and confirm which units were sold versus which unit remains at the destination. The database logic now prevents this class of aggregate outbound operation from recurring.
+
+### 12.5 Remaining validation and explicit blockers
+
+1. Cross-role RLS tests are still pending. The development project currently has only a Super Admin user assignment; Admin and Admin 1 roles exist and are active but have no assigned test users. Warehouse role is inactive and has no active warehouse assignment. Finance role is inactive. Do not change real role assignments merely to manufacture test coverage.
+2. Stock Opname's missing-unit disposition remains a business-rule gap. Review is now blocked when a serialized unit is missing. A dedicated missing/lost lifecycle state and its accounting/valuation treatment require a separate approved design before enabling automatic posting of missing units.
+3. End-to-end positive tests for quantity-tracked and serial-tracked transfer, Goods Receipt posting, full Stock Opname, and rollback under concurrent requests remain pending isolated test fixtures. Current development data does not provide all required tracking types and controlled test identities.
+4. Frontend runtime/build/lint verification has not been run, following the project instruction not to run build/dev automatically.
+5. No production database or Vercel deployment was changed.
+
+### 12.6 Advisor review
+
+The latest Supabase security advisor reports:
+- Four RLS-enabled tables without policies are unrelated import/reference or administrative tables, not the audited Warehouse/Inventory tables.
+- Two anonymous-executable SECURITY DEFINER findings relate to product barcode/network trigger functions outside this Warehouse remediation.
+- Authenticated SECURITY DEFINER warnings include intended public application RPCs and read-only Warehouse helper functions used by RLS. Direct authenticated execution of the internal Stock Opname reconciliation helper has been removed.
+- Leaked-password protection is a separate Auth configuration warning and was not changed as part of the Warehouse database audit.
+
+The advisor output is not treated as proof that all business RPCs are unsafe; each exposed RPC still requires its own body/permission review. The remaining cross-role and transaction tests above are not marked passed.

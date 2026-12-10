@@ -114,7 +114,7 @@ async function StockTransferDetailPage({ params }: { params: Params }) {
             </div>
           </header>
 
-          <section className="border-0 bg-transparent p-0 shadow-none">
+          <section className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
             <div className="flex flex-wrap items-start justify-between gap-4 border-b border-slate-200 pb-4">
               <div>
                 <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Referensi transfer</p>
@@ -165,7 +165,7 @@ async function StockTransferDetailPage({ params }: { params: Params }) {
           {!consistent && <div className="rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-700">Pasangan movement tidak konsisten. Tindakan proses dan pembatalan dinonaktifkan.</div>}
 
           {canAct && (
-            <section className="border-0 bg-transparent p-0 shadow-none">
+            <section className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
               <h2 className="font-bold text-slate-900">TINDAKAN DRAFT</h2>
               <p className="mt-1 text-sm text-slate-600">Draft belum mengubah saldo persediaan. Proses hanya jika unit benar-benar akan dipindahkan. Jika tidak jadi, batalkan draft dengan alasan; stok tetap berada di gudang asal.</p>
               <div className="mt-4 flex flex-wrap items-start gap-3">

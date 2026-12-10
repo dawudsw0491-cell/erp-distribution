@@ -56,10 +56,10 @@ export async function createInventoryTransferAction(
     "inventory_status"
   );
 
-  const productUnitId = getString(
-    formData,
-    "product_unit_id"
-  );
+  const productUnitIds = formData
+    .getAll("product_unit_ids")
+    .map((value) => String(value).trim())
+    .filter(Boolean);
 
   const notes = getString(formData, "notes");
 
@@ -87,7 +87,10 @@ export async function createInventoryTransferAction(
     redirect("/inventory/transfers?error=invalid_status");
   }
 
-  if (productUnitId && !isValidUUID(productUnitId)) {
+  if (
+    productUnitIds.some((unitId) => !isValidUUID(unitId)) ||
+    new Set(productUnitIds).size !== productUnitIds.length
+  ) {
     redirect("/inventory/transfers?error=invalid_unit");
   }
 
@@ -110,14 +113,14 @@ export async function createInventoryTransferAction(
   }
 
   const { data, error } = await supabase.rpc(
-  "create_inventory_transfer",
-  {
-    p_product_variant_id: productVariantId,
+    "create_inventory_transfer_batch",
+    {
+      p_product_variant_id: productVariantId,
       p_source_warehouse_id: sourceWarehouseId,
       p_destination_warehouse_id: destinationWarehouseId,
       p_quantity: Number(quantity),
       p_inventory_status: inventoryStatus,
-      p_product_unit_id: productUnitId || null,
+      p_product_unit_ids: productUnitIds,
       p_notes: notes || null,
     }
   );

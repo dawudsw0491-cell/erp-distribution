@@ -719,7 +719,7 @@ async function StockTransferContent({
                         <td className="px-3 py-2 text-center align-middle">
                           <Link
                             href={`/inventory/transfers/${transfer.id}`}
-                            className="hexa-stock-transfer-detail-link hexa-solid-action inline-flex min-h-9 cursor-pointer items-center justify-center whitespace-nowrap rounded-lg border border-[#69AEDA] bg-[#246C9C] px-3 py-2 text-xs font-extrabold text-white shadow-sm transition hover:bg-[#2B78A8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#397FC1] focus-visible:ring-offset-2"
+                            className="hexa-stock-transfer-detail-link hexa-solid-action inline-flex min-h-9 cursor-pointer items-center justify-center whitespace-nowrap rounded-lg border border-[#69AEDA] bg-[#246C9C] px-3 py-2 text-xs font-extrabold !text-white shadow-sm transition hover:bg-[#2B78A8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#397FC1] focus-visible:ring-offset-2"
                           >
                             Detail
                           </Link>

@@ -40,7 +40,7 @@ async function WarehousePageContent({
   const params = await searchParams;
   const q = (params.q ?? "").trim();
   const status = params.status ?? "all";
-  const currentPage = Math.max(1, Number(params.page) || 1);
+  const currentPage = Math.min(100000, Math.max(1, Math.floor(Number(params.page) || 1)));
   const pageSize = 10;
 
   const [auth, createAuth, statusAuth] = await Promise.all([
@@ -95,6 +95,14 @@ async function WarehousePageContent({
   const total = count ?? 0;
   const totalPages = Math.max(1, Math.ceil(total / pageSize));
 
+  if (currentPage > totalPages) {
+    const canonicalParams = new URLSearchParams();
+    if (q) canonicalParams.set("q", q);
+    if (status !== "all") canonicalParams.set("status", status);
+    canonicalParams.set("page", String(totalPages));
+    redirect(`/warehouses?${canonicalParams.toString()}`);
+  }
+
   function pageUrl(page: number) {
     const search = new URLSearchParams();
     if (q) search.set("q", q);
@@ -112,7 +120,7 @@ async function WarehousePageContent({
           <div className="mb-7 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
             <div>
               <h1 className="text-2xl font-bold text-slate-900">
-                Master Warehouse
+                MASTER WAREHOUSE
               </h1>
               <p className="mt-1 text-sm text-slate-600">
                 Administrasi lokasi penyimpanan dan status gudang.
@@ -172,8 +180,8 @@ async function WarehousePageContent({
 
           <div className="overflow-hidden rounded-xl border border-slate-200 bg-white">
             <div className="overflow-x-auto">
-              <table className="w-full text-left text-sm">
-                <thead className="bg-slate-50 text-xs uppercase text-slate-500">
+              <table className="hexa-master-data-table w-full text-sm">
+                <thead className="text-xs uppercase">
                   <tr>
                     <th className="px-3 py-2 text-center align-middle">Kode</th>
                     <th className="px-3 py-2 text-center align-middle">Nama Warehouse</th>
@@ -197,7 +205,7 @@ async function WarehousePageContent({
                     </tr>
                   ) : (
                     warehouseList.map((warehouse) => (
-                      <tr key={warehouse.id} className="hover:bg-slate-50">
+                      <tr key={warehouse.id} className="transition-colors hover:bg-[#DCEAF5]">
                         <td className="whitespace-nowrap px-3 py-2 text-center font-semibold text-[#17365D] align-middle">
                           <Link href={`/warehouses/${warehouse.id}`} className="hover:underline">{warehouse.warehouse_code}</Link>
                         </td>

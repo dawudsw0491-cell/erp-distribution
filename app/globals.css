@@ -6290,73 +6290,7 @@ html body:not(:has(.login-ambient)) main.hexa-master-data-theme .hexa-master-dat
 }
 
 
-/* USER MANAGEMENT — single source of truth for Kelola actions and alignment. */
-html body:not(:has(.login-ambient)) main.hexa-users-page table td button.hexa-user-deactivate-glass,
-html body:not(:has(.login-ambient)) main.hexa-users-page table td button.hexa-user-deactivate-glass:hover:not(:disabled),
-html body:not(:has(.login-ambient)) main.hexa-users-page table td button.hexa-user-deactivate-glass:focus,
-html body:not(:has(.login-ambient)) main.hexa-users-page table td button.hexa-user-deactivate-glass:focus-visible,
-html body:not(:has(.login-ambient)) main.hexa-users-page table td button.hexa-user-deactivate-glass:active {
-  -webkit-appearance: none !important;
-  appearance: none !important;
-  display: inline-flex !important;
-  width: auto !important;
-  min-width: 0 !important;
-  min-height: 30px !important;
-  align-items: center !important;
-  justify-content: center !important;
-  padding: 6px 12px !important;
-  border: 1px solid rgba(255, 130, 130, .82) !important;
-  border-radius: 8px !important;
-  background: linear-gradient(135deg, rgba(239, 68, 68, .94) 0%, rgba(220, 38, 38, .92) 55%, rgba(185, 28, 28, .96) 100%) !important;
-  background-color: #DC2626 !important;
-  background-image: linear-gradient(135deg, rgba(239, 68, 68, .94) 0%, rgba(220, 38, 38, .92) 55%, rgba(185, 28, 28, .96) 100%) !important;
-  color: #FFFFFF !important;
-  -webkit-text-fill-color: #FFFFFF !important;
-  font-size: 12px !important;
-  font-weight: 700 !important;
-  line-height: 1.25 !important;
-  text-shadow: none !important;
-  box-shadow: 0 5px 14px rgba(185, 28, 28, .24), inset 0 1px 0 rgba(255,255,255,.24) !important;
-  -webkit-backdrop-filter: blur(12px) saturate(130%) !important;
-  backdrop-filter: blur(12px) saturate(130%) !important;
-}
-html body:not(:has(.login-ambient)) main.hexa-users-page table td button.hexa-user-delete-glass,
-html body:not(:has(.login-ambient)) main.hexa-users-page table td button.hexa-user-delete-glass:hover:not(:disabled),
-html body:not(:has(.login-ambient)) main.hexa-users-page table td button.hexa-user-delete-glass:focus,
-html body:not(:has(.login-ambient)) main.hexa-users-page table td button.hexa-user-delete-glass:focus-visible,
-html body:not(:has(.login-ambient)) main.hexa-users-page table td button.hexa-user-delete-glass:active {
-  -webkit-appearance: none !important;
-  appearance: none !important;
-  display: inline-flex !important;
-  width: auto !important;
-  min-width: 0 !important;
-  min-height: 30px !important;
-  align-items: center !important;
-  justify-content: center !important;
-  padding: 6px 12px !important;
-  border: 1px solid rgba(137, 183, 218, .84) !important;
-  border-radius: 8px !important;
-  background: linear-gradient(135deg, rgba(66, 126, 166, .94) 0%, rgba(49, 95, 131, .92) 55%, rgba(35, 75, 108, .96) 100%) !important;
-  background-color: #315F83 !important;
-  background-image: linear-gradient(135deg, rgba(66, 126, 166, .94) 0%, rgba(49, 95, 131, .92) 55%, rgba(35, 75, 108, .96) 100%) !important;
-  color: #FFFFFF !important;
-  -webkit-text-fill-color: #FFFFFF !important;
-  font-size: 12px !important;
-  font-weight: 700 !important;
-  line-height: 1.25 !important;
-  text-shadow: none !important;
-  box-shadow: 0 5px 14px rgba(35, 75, 108, .24), inset 0 1px 0 rgba(255,255,255,.24) !important;
-  -webkit-backdrop-filter: blur(12px) saturate(130%) !important;
-  backdrop-filter: blur(12px) saturate(130%) !important;
-}
-html body:not(:has(.login-ambient)) main.hexa-users-page table td button.hexa-user-deactivate-glass *,
-html body:not(:has(.login-ambient)) main.hexa-users-page table td button.hexa-user-delete-glass *,
-html body:not(:has(.login-ambient)) main.hexa-users-page table td button.hexa-user-deactivate-glass:disabled,
-html body:not(:has(.login-ambient)) main.hexa-users-page table td button.hexa-user-delete-glass:disabled {
-  color: #FFFFFF !important;
-  -webkit-text-fill-color: #FFFFFF !important;
-  text-shadow: none !important;
-}
+/* USER MANAGEMENT — keep existing two-column action placement and centered table rows. */
 html body:not(:has(.login-ambient)) main.hexa-users-page table td > div.grid.grid-cols-2 {
   display: grid !important;
   grid-template-columns: minmax(112px, 1fr) minmax(72px, .72fr) !important;

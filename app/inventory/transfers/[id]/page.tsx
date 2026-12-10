@@ -103,12 +103,12 @@ async function StockTransferDetailPage({ params }: { params: Params }) {
   const canAct = outbound.status === "draft" && consistent;
 
   return (
-    <div className="flex min-h-screen bg-slate-100 md:h-screen md:min-h-0 md:overflow-hidden">
+    <div className="hexa-stock-transfer-detail-page flex min-h-screen bg-slate-100 md:h-screen md:min-h-0 md:overflow-hidden">
       <ErpSidebar activePath="/inventory" />
       <main className="min-h-0 min-w-0 flex-1 overflow-y-auto bg-slate-100 p-5 md:p-8">
         <div className="mx-auto max-w-5xl space-y-6">
           <header className="space-y-3">
-            <ProductBackButton href="/inventory/transfers" label="Kembali" />
+            <ProductBackButton href="/inventory/transfers" label="Kembali" variant="purchase" />
             <div>
               <h1 className="hexa-page-title text-2xl font-bold text-slate-900">DETAIL STOCK TRANSFER</h1>
               <p className="mt-1 text-sm text-slate-600">Rincian dokumen, identitas unit, dan tindakan perpindahan persediaan.</p>
@@ -145,23 +145,24 @@ async function StockTransferDetailPage({ params }: { params: Params }) {
               <div><p className="text-xs text-slate-500">Status transfer</p><div className="mt-1"><StatusBadge status={outbound.status} label={outbound.status === "posted" ? "Selesai" : outbound.status === "cancelled" ? "Dibatalkan" : "Draft"}/></div></div>
               <div><p className="text-xs text-slate-500">Tanggal dibuat</p><p className="mt-1 flex items-center gap-1.5 text-sm font-semibold text-slate-800"><CalendarClock size={14}/>{formatDate(outbound.created_at)}</p></div>
             </div>
-          </section>
-
-          <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
-              <div><h2 className="font-bold text-slate-900">IDENTITAS IMEI / SERIAL</h2><p className="mt-1 text-xs text-slate-500">Identitas unit yang tercatat pada dokumen transfer.</p></div>
-              <span className="rounded-md border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-bold text-slate-700">{identity.length} identitas</span>
-            </div>
-            {identity.length ? (
-              <div className="mt-3 overflow-x-auto">
-                <table className="w-full text-sm">
-                  <thead><tr className="bg-[#315F83] text-white"><th className="px-3 py-2 text-left">JENIS IDENTITAS</th><th className="px-3 py-2 text-left">NOMOR IMEI / SERIAL</th></tr></thead>
-                  <tbody>{identity.map((item) => <tr key={item.identifier_value} className="border-b border-slate-100"><td className="px-3 py-2">{item.identifier_type}</td><td className="px-3 py-2 font-mono font-semibold">{item.identifier_value}</td></tr>)}</tbody>
-                </table>
+            <div className="mt-5 border-t border-slate-100 pt-4">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div><h3 className="text-xs font-bold uppercase tracking-wide text-[#315F83]">Identitas IMEI / Serial</h3><p className="mt-1 text-xs text-slate-500">Identitas unit pada dokumen transfer ini.</p></div>
+                <span className="rounded-md border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-bold text-slate-700">{identity.length} identitas</span>
               </div>
-            ) : <p className="mt-3 rounded-lg border border-dashed border-slate-200 p-4 text-sm text-slate-500">Tidak ada identitas IMEI/Serial individual pada dokumen ini.</p>}
+              {identity.length ? (
+                <div className="mt-3 overflow-x-auto rounded-lg border border-slate-200">
+                  <table className="w-full text-sm">
+                    <thead><tr className="bg-[#B9D0E7] text-[#173B5E]"><th className="w-1/3 px-3 py-2 text-center">JENIS IDENTITAS</th><th className="px-3 py-2 text-center">NOMOR IMEI / SERIAL</th></tr></thead>
+                    <tbody>{identity.map((item) => <tr key={item.identifier_value} className="border-t border-slate-100"><td className="px-3 py-2 text-center">{item.identifier_type}</td><td className="px-3 py-2 text-center font-mono font-semibold">{item.identifier_value}</td></tr>)}</tbody>
+                  </table>
+                </div>
+              ) : <p className="mt-3 rounded-lg border border-dashed border-slate-200 p-3 text-sm text-slate-500">Tidak ada identitas IMEI/Serial individual pada dokumen ini.</p>}
+            </div>
             <div className="mt-4 border-t border-slate-100 pt-4"><p className="text-xs font-semibold text-slate-500">CATATAN TRANSFER</p><p className="mt-1 whitespace-pre-wrap text-sm text-slate-700">{outbound.notes || "Tidak ada catatan."}</p></div>
           </section>
+
+
 
           {!consistent && <div className="rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-700">Pasangan movement tidak konsisten. Tindakan proses dan pembatalan dinonaktifkan.</div>}
 
@@ -172,14 +173,14 @@ async function StockTransferDetailPage({ params }: { params: Params }) {
               <div className="mt-4 flex flex-wrap items-start gap-3">
                 <form action={processInventoryTransferAction}>
                   <input type="hidden" name="movement_group_id" value={id}/>
-                  <button type="submit" className="hexa-solid-action inline-flex min-h-10 cursor-pointer items-center justify-center rounded-lg bg-[#246C9C] px-4 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-[#2B78A8]">Proses Transfer</button>
+                  <button type="submit" className="hexa-stock-transfer-process-button hexa-solid-action inline-flex min-h-10 cursor-pointer items-center justify-center rounded-lg px-4 py-2.5 text-sm font-bold">Proses Transfer</button>
                 </form>
-                <form action={cancelInventoryTransferAction} className="flex min-w-[min(100%,420px)] flex-1 flex-wrap items-end gap-2">
+                <form action={cancelInventoryTransferAction} className="hexa-stock-transfer-cancel-form flex min-w-[min(100%,420px)] flex-1 flex-wrap items-end gap-2 rounded-xl border border-red-200 bg-[#FFF5F6] p-3">
                   <input type="hidden" name="movement_group_id" value={id}/>
                   <label className="min-w-[220px] flex-1 text-xs font-semibold text-slate-700">Alasan pembatalan wajib
                     <input name="reason" required minLength={3} maxLength={1000} placeholder="Masukkan alasan pembatalan" className="mt-1 min-h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm font-normal text-slate-800 focus:border-[#397FC1] focus:outline-none focus:ring-2 focus:ring-[#397FC1]/20"/>
                   </label>
-                  <button type="submit" className="inline-flex min-h-10 cursor-pointer items-center justify-center rounded-lg border border-red-300 bg-white px-4 py-2.5 text-sm font-bold text-red-700 hover:bg-red-50">Batalkan Draft</button>
+                  <button type="submit" className="hexa-stock-transfer-cancel-button inline-flex min-h-10 cursor-pointer items-center justify-center rounded-lg px-4 py-2.5 text-sm font-bold">Batalkan Draft</button>
                 </form>
               </div>
             </section>

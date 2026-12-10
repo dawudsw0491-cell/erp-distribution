@@ -129,14 +129,18 @@ export async function createInventoryTransferAction(
     console.error("Create Inventory Transfer failed:", error);
     const message = error?.message ?? "";
     const errorCode =
-      message.includes("Jumlah unit IMEI/SN")
+      message.includes("Jumlah unit IMEI/SN") ||
+      message.includes("Quantity transfer identitas")
         ? "invalid_quantity"
         : message.includes("Daftar unit tidak valid") ||
-            message.includes("unit IMEI individual") ||
-            message.includes("IMEI_1 wajib") ||
-            message.includes("SERIAL_NUMBER wajib")
+            message.includes("unit tidak ditemukan") ||
+            message.includes("Unit tidak ditemukan") ||
+            message.includes("IMEI_1") ||
+            message.includes("SERIAL_NUMBER") ||
+            message.includes("Setiap unit")
           ? "invalid_unit"
-          : message.includes("Produk service")
+          : message.includes("Produk service") ||
+              message.includes("Batch identitas hanya")
             ? "service_not_transferable"
             : message.includes("tidak mencukupi") ||
                 message.includes("Saldo status stok")

@@ -151,7 +151,7 @@ Applied to development project `vwxzlvsigxeopibnfuhp`.
 - Rewrote 24 SELECT RLS policies from the active-only helper to the historical-read helper.
 - Warehouse INSERT, UPDATE and DELETE policies now require `can_manage_warehouse_master()`.
 - The shared status guard now treats Admin 1/Super Admin as full Warehouse master managers without broadening permissions on other master-data tables.
-- Warehouse list, create action, detail edit control and update action now use `master.manage_status` authorization so the application UI matches the database rule.
+- Warehouse list, create action, detail edit control, edit route and update action now use `master.manage_status` authorization so the application UI matches the database rule.
 
 Initial role helper checks returned:
 - Super Admin: `can_manage_master=true`, active scope=true, history scope=true.

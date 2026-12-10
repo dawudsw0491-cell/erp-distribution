@@ -437,6 +437,64 @@ async function StockBalanceContent({
     );
   }
 
+  // Untuk produk beridentitas, saldo status dihitung dari unit fisik.
+  // inventory_balances tetap menjadi sumber saldo agregat produk Quantity.
+  const trackedVariantIds = [...new Set(
+    rows
+      .filter((row) => row.product.tracking_type !== "quantity")
+      .map((row) => row.product.id)
+  )];
+  const identityUnitResult = trackedVariantIds.length
+    ? await fetchAllRows<{
+        id: string;
+        product_variant_id: string;
+        warehouse_id: string;
+        unit_code: string;
+        unit_status: string;
+        received_at: string | null;
+        unit_cost: number | null;
+        product_unit_identifiers?: {
+          identifier_type: string;
+          identifier_value: string;
+        }[];
+      }>(
+        supabase
+          .from("product_units")
+          .select(`
+            id, product_variant_id, warehouse_id, unit_code, unit_status,
+            received_at, unit_cost,
+            product_unit_identifiers ( identifier_type, identifier_value )
+          `)
+          .in("product_variant_id", trackedVariantIds)
+          .order("unit_code", { ascending: true })
+      )
+    : { data: [], error: null };
+  if (identityUnitResult.error) {
+    return <StockBalanceError message={identityUnitResult.error.message} />;
+  }
+
+  const identityUnitsByBalance = new Map<string, typeof identityUnitResult.data>();
+  for (const unit of identityUnitResult.data) {
+    const key = `${unit.product_variant_id}:${unit.warehouse_id}`;
+    const current = identityUnitsByBalance.get(key) ?? [];
+    current.push(unit);
+    identityUnitsByBalance.set(key, current);
+  }
+
+  rows = rows.map((row) => {
+    if (row.product.tracking_type === "quantity") return row;
+    const identityUnits = identityUnitsByBalance.get(
+      `${row.product.id}:${row.warehouse.id}`
+    ) ?? [];
+    return {
+      ...row,
+      available: identityUnits.filter((unit) => unit.unit_status === "available").length,
+      reserved: identityUnits.filter((unit) => unit.unit_status === "reserved").length,
+      damaged: identityUnits.filter((unit) => unit.unit_status === "damaged").length,
+      repair: identityUnits.filter((unit) => unit.unit_status === "repair").length,
+    };
+  });
+
   if (statusFilter === "zero") {
     rows = rows.filter((row) => row.available === 0);
   } else if (statusFilter !== "all") {
@@ -481,45 +539,18 @@ async function StockBalanceContent({
     }
   );
 
-  const serializedVariantIds = [...new Set(
-    paginatedRows
-      .filter((row) => row.product.tracking_type !== "quantity")
-      .map((row) => row.product.id)
-  )];
-  const unitResult = serializedVariantIds.length
-    ? await supabase.from("product_units")
-        .select(`
-          id, product_variant_id, warehouse_id, unit_code, unit_status,
-          received_at, unit_cost,
-          product_unit_identifiers ( identifier_type, identifier_value )
-        `)
-        .in("product_variant_id", serializedVariantIds)
-        .order("unit_code", { ascending: true })
-        .limit(5000)
-    : { data: [], error: null };
-  if (unitResult.error) {
-    return <StockBalanceError message={unitResult.error.message} />;
-  }
-  const unitRows = (unitResult.data ?? []) as (UnitDetailRow & {
-    product_variant_id: string; warehouse_id: string;
-  })[];
   const displayRows = paginatedRows.map((row) => {
-    const units = unitRows.filter((unit) =>
-      unit.product_variant_id === row.product.id &&
-      unit.warehouse_id === row.warehouse.id
-    );
+    const units = row.product.tracking_type === "quantity"
+      ? []
+      : identityUnitsByBalance.get(`${row.product.id}:${row.warehouse.id}`) ?? [];
     const registeredAvailableUnits = units.filter(
       (unit) => unit.unit_status === "available"
     ).length;
-    const unitBalanceMismatch =
-      row.product.tracking_type !== "quantity" &&
-      Math.abs(row.available - registeredAvailableUnits) > 0.0001;
 
     return {
       ...row,
       units,
       registeredAvailableUnits,
-      unitBalanceMismatch,
     };
   });
 

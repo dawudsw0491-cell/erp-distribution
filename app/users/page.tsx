@@ -113,7 +113,7 @@ async function UsersContent() {
   }
 
     return (
-    <main className="space-y-8 p-6">
+    <main className="hexa-users-page space-y-8 p-6">
       {/* HEADER */}
       <div className="flex items-center justify-between">
         <div>
@@ -192,7 +192,7 @@ async function UsersContent() {
                     </td>
 
                     <td className="px-3 py-2 text-center align-middle">
-                      <div className="flex flex-wrap items-center gap-2">
+                      <div className="flex flex-wrap items-center justify-center gap-2">
                         <UserStatusButton
                           userId={item.id}
                           isActive={item.is_active}

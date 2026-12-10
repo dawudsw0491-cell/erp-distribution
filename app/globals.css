@@ -6390,3 +6390,63 @@ html body:not(:has(.login-ambient)) main.hexa-users-page table tbody td {
   text-align: center !important;
   vertical-align: middle !important;
 }
+
+
+/* USER MANAGEMENT FINAL OVERRIDE — true red glass, deep navy glass, white labels. */
+html body:not(:has(.login-ambient)) main.hexa-users-page table td button.hexa-user-deactivate-glass,
+html body:not(:has(.login-ambient)) main.hexa-users-page table td button.hexa-user-deactivate-glass:hover:not(:disabled),
+html body:not(:has(.login-ambient)) main.hexa-users-page table td button.hexa-user-deactivate-glass:focus,
+html body:not(:has(.login-ambient)) main.hexa-users-page table td button.hexa-user-deactivate-glass:focus-visible,
+html body:not(:has(.login-ambient)) main.hexa-users-page table td button.hexa-user-deactivate-glass:active {
+  border: 1px solid rgba(255, 115, 115, .82) !important;
+  background: linear-gradient(135deg, rgba(239, 68, 68, .96) 0%, rgba(220, 38, 38, .94) 55%, rgba(185, 28, 28, .96) 100%) !important;
+  background-color: #DC2626 !important;
+  background-image: linear-gradient(135deg, rgba(239, 68, 68, .96) 0%, rgba(220, 38, 38, .94) 55%, rgba(185, 28, 28, .96) 100%) !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  box-shadow: 0 5px 14px rgba(185, 28, 28, .24), inset 0 1px 0 rgba(255,255,255,.24) !important;
+  -webkit-backdrop-filter: blur(12px) saturate(130%) !important;
+  backdrop-filter: blur(12px) saturate(130%) !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-users-page table td button.hexa-user-delete-glass,
+html body:not(:has(.login-ambient)) main.hexa-users-page table td button.hexa-user-delete-glass:hover:not(:disabled),
+html body:not(:has(.login-ambient)) main.hexa-users-page table td button.hexa-user-delete-glass:focus,
+html body:not(:has(.login-ambient)) main.hexa-users-page table td button.hexa-user-delete-glass:focus-visible,
+html body:not(:has(.login-ambient)) main.hexa-users-page table td button.hexa-user-delete-glass:active {
+  border: 1px solid rgba(105, 145, 184, .78) !important;
+  background: linear-gradient(135deg, rgba(11, 49, 91, .98) 0%, rgba(7, 29, 54, .97) 60%, rgba(4, 22, 43, .98) 100%) !important;
+  background-color: #071D36 !important;
+  background-image: linear-gradient(135deg, rgba(11, 49, 91, .98) 0%, rgba(7, 29, 54, .97) 60%, rgba(4, 22, 43, .98) 100%) !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  box-shadow: 0 5px 14px rgba(4, 22, 43, .28), inset 0 1px 0 rgba(255,255,255,.2) !important;
+  -webkit-backdrop-filter: blur(12px) saturate(125%) !important;
+  backdrop-filter: blur(12px) saturate(125%) !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-users-page table td button.hexa-user-deactivate-glass *,
+html body:not(:has(.login-ambient)) main.hexa-users-page table td button.hexa-user-delete-glass *,
+html body:not(:has(.login-ambient)) main.hexa-users-page table td button.hexa-user-deactivate-glass:disabled,
+html body:not(:has(.login-ambient)) main.hexa-users-page table td button.hexa-user-delete-glass:disabled {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-users-page table td > div.grid.grid-cols-2 {
+  display: grid !important;
+  grid-template-columns: minmax(112px, 1fr) minmax(72px, .72fr) !important;
+  align-items: center !important;
+  justify-items: center !important;
+  flex-wrap: nowrap !important;
+  gap: 8px !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-users-page table td > div.grid.grid-cols-2 > div {
+  width: 100% !important;
+  min-width: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-users-page table td > div.grid.grid-cols-2 > div > div {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}

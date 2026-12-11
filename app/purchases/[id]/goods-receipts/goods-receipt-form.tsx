@@ -27,9 +27,6 @@ export type GoodsReceiptFormItem = {
   received_quantity: number;
   draft_quantity: number;
   remaining_quantity: number;
-  unit_cost: number;
-  discount_amount: number;
-  tax_amount: number;
 };
 
 type ItemState = { quantity: string; units: ReceiptUnit[]; };
@@ -147,9 +144,6 @@ export default function GoodsReceiptForm({
         return {
           purchase_order_item_id: item.id,
           quantity_received: Number(state.quantity),
-          unit_cost: item.unit_cost,
-          discount_amount: item.discount_amount,
-          tax_amount: item.tax_amount,
           inventory_status: "available",
           notes: "",
           units,

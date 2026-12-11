@@ -14,7 +14,19 @@ export const instant = false;
 
 type PageProps = {
   params: Promise<{ id: string }>;
+  searchParams: Promise<{ error?: string }>;
 };
+
+function goodsReceiptError(code?: string) {
+  const messages: Record<string, string> = {
+    serialized_identity_incomplete: "Jumlah unit dan identitas IMEI/Serial wajib lengkap sesuai kuantitas penerimaan.",
+    invalid_imei: "IMEI harus valid, 15 digit, dan lolos pemeriksaan checksum.",
+    duplicate_unit_identifier: "IMEI atau Serial Number duplikat pada penerimaan ini.",
+    invalid_item_data: "Item penerimaan tidak valid atau tidak sesuai Purchase Order.",
+    save_failed: "Goods Receipt gagal disimpan. Periksa data dan hak akses.",
+  };
+  return code ? messages[code] ?? "Data Goods Receipt tidak valid." : null;
+}
 
 type PurchaseOrderRow = {
   id: string;
@@ -74,10 +86,12 @@ type GoodsReceiptDraftItem = {
 
 export default async function NewGoodsReceiptPage({
   params,
+  searchParams,
 }: PageProps) {
   await connection();
 
   const { id } = await params;
+  const query = await searchParams;
 
   const { supabase } =
     await getAuthorizationContext("purchasing.view");
@@ -400,6 +414,12 @@ export default async function NewGoodsReceiptPage({
             </div>
           </div>
         </section>
+
+        {goodsReceiptError(query.error) && (
+          <div className="rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-800" role="alert">
+            {goodsReceiptError(query.error)}
+          </div>
+        )}
 
         <GoodsReceiptForm
           purchaseOrderId={purchaseOrder.id}

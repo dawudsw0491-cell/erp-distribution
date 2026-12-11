@@ -34,21 +34,21 @@ type SupplierProduct = {
   id: string;
   supplier_id: string;
   product_id: string;
+  product_variant_id: string | null;
   supplier_product_code: string | null;
   purchase_price: number | string | null;
   minimum_order_quantity: number;
-  lead_time_days: number;
   is_preferred: boolean;
   is_active: boolean;
   notes: string | null;
   products: ProductInfo | null;
+  product_variant: { id: string; variant_sku: string; variant_name: string } | null;
 };
 
 type FormState = {
   supplierProductCode: string;
   purchasePrice: string;
   minimumOrderQuantity: string;
-  leadTimeDays: string;
   notes: string;
 };
 
@@ -56,7 +56,6 @@ const INITIAL_FORM: FormState = {
   supplierProductCode: "",
   purchasePrice: "",
   minimumOrderQuantity: "1",
-  leadTimeDays: "0",
   notes: "",
 };
 
@@ -119,7 +118,7 @@ export default function ProductSupplierManager({
         setRelations((result.data ?? []) as SupplierProduct[]);
       }
     } catch {
-      setErrorMessage("Gagal memuat daftar produk supplier.");
+      setErrorMessage("Gagal memuat daftar pasokan pemasok.");
       setRelations([]);
     } finally {
       setLoading(false);
@@ -188,7 +187,14 @@ export default function ProductSupplierManager({
 
   function openEditForm(item: SupplierProduct) {
     setEditing(item);
-    setSelectedProduct(null);
+    setSelectedProduct(item.product_variant ? {
+      id: item.product_variant.id, product_id: item.product_id,
+      variant_sku: item.product_variant.variant_sku, variant_name: item.product_variant.variant_name,
+      sku: item.product_variant?.variant_sku ?? item.products?.sku ?? "", barcode: item.products?.barcode ?? null,
+      product_name: item.products?.product_name ?? "", product_type: item.products?.product_type ?? "goods",
+      tracking_type: item.products?.tracking_type ?? "quantity", unit: item.products?.unit ?? "Unit",
+      is_active: item.products?.is_active ?? true,
+    } : null);
     setSearchKeyword("");
     setSearchResults([]);
     setSearchError("");
@@ -200,7 +206,6 @@ export default function ProductSupplierManager({
           ? ""
           : String(item.purchase_price),
       minimumOrderQuantity: String(item.minimum_order_quantity),
-      leadTimeDays: String(item.lead_time_days),
       notes: item.notes ?? "",
     });
 
@@ -233,7 +238,7 @@ export default function ProductSupplierManager({
 
   function selectProduct(product: AvailableProduct) {
     const alreadyLinked = relations.some(
-      (item) => item.product_id === product.id
+      (item) => item.id !== editing?.id && item.product_variant_id === product.id
     );
 
     if (alreadyLinked) {
@@ -252,7 +257,7 @@ export default function ProductSupplierManager({
     setMessage("");
     setErrorMessage("");
 
-    if (!editing && !selectedProduct) {
+    if (!selectedProduct) {
       setErrorMessage("Pilih produk terlebih dahulu.");
       return;
     }
@@ -260,8 +265,6 @@ export default function ProductSupplierManager({
     const minimumOrderQuantity = Number(
       form.minimumOrderQuantity
     );
-
-    const leadTimeDays = Number(form.leadTimeDays);
 
     const purchasePrice =
       form.purchasePrice.trim() === ""
@@ -272,21 +275,10 @@ export default function ProductSupplierManager({
       !Number.isFinite(minimumOrderQuantity) ||
       minimumOrderQuantity <= 0
     ) {
-      setErrorMessage("MOQ harus lebih besar dari 0.");
+      setErrorMessage("Minimal Pembelian harus lebih besar dari 0.");
       return;
     }
-
-    if (
-      !Number.isInteger(leadTimeDays) ||
-      leadTimeDays < 0
-    ) {
-      setErrorMessage(
-        "Lead time harus berupa bilangan bulat nonnegatif."
-      );
-      return;
-    }
-
-    if (
+if (
       purchasePrice !== null &&
       (!Number.isFinite(purchasePrice) || purchasePrice < 0)
     ) {
@@ -301,21 +293,20 @@ export default function ProductSupplierManager({
         ? await updateSupplierProductAction({
             relationId: editing.id,
             supplierId,
+            productVariantId: selectedProduct!.id,
             supplierProductCode: form.supplierProductCode,
             purchasePrice,
             minimumOrderQuantity,
-            leadTimeDays,
             isPreferred: editing?.is_preferred ?? false,
             isActive: editing?.is_active ?? true,
             notes: form.notes,
           })
         : await createSupplierProductAction({
             supplierId,
-            productId: selectedProduct!.id,
+            productVariantId: selectedProduct!.id,
             supplierProductCode: form.supplierProductCode,
             purchasePrice,
             minimumOrderQuantity,
-            leadTimeDays,
             isPreferred: false,
             isActive: true,
             notes: form.notes,
@@ -408,20 +399,20 @@ export default function ProductSupplierManager({
             className="hexa-supplier-primary-action hexa-supplier-header-action inline-flex items-center justify-center gap-2 rounded-lg border px-5 py-2.5 text-sm font-semibold transition duration-150 active:scale-[0.97]"
           >
             <span className="hexa-supplier-action-icon text-lg leading-none text-white">+</span>
-            Hubungkan Produk
+            Tambah SKU
           </button>
         )}
       </div>
 
       {loading ? (
         <div className="py-8 text-center text-sm text-slate-500">
-          Memuat daftar produk supplier...
+          Memuat daftar pasokan pemasok...
         </div>
       ) : errorMessage && !relations.length ? (
         <p className="text-sm text-red-600">{errorMessage}</p>
       ) : relations.length === 0 ? (
         <p className="rounded-lg border border-dashed border-slate-300 px-4 py-3 text-center text-sm text-slate-500">
-          Belum ada relasi produk dengan supplier ini.
+          Belum ada relasi SKU dengan pemasok ini.
         </p>
       ) : (
         <div className="overflow-x-auto rounded-lg border border-slate-200">
@@ -431,8 +422,7 @@ export default function ProductSupplierManager({
                 <th className="px-3 py-2 text-center align-middle">SKU</th>
                 <th className="px-3 py-2 text-center align-middle">Nama Produk</th>
                 <th className="px-3 py-2 text-center align-middle">Harga Beli</th>
-                <th className="px-3 py-2 text-center align-middle">MOQ</th>
-                <th className="px-3 py-2 text-center align-middle">Lead Time</th>
+                <th className="px-3 py-2 text-center align-middle">Minimal Pembelian</th>
                 <th className="px-3 py-2 text-center align-middle">Status</th>
                 {canUpdate && (
                   <th className="px-3 py-2 text-center align-middle">Tindakan</th>
@@ -444,13 +434,12 @@ export default function ProductSupplierManager({
               {relations.map((item) => (
                 <tr key={item.id} className="hover:bg-slate-50">
                   <td className="px-3 py-2 font-medium text-slate-700 text-center align-middle">
-                    {item.products?.sku ?? "-"}
+                    {item.product_variant?.variant_sku ?? "Belum dipetakan"}
                   </td>
 
                   <td className="px-3 py-2 text-center align-middle">
-                    <div className="font-medium text-slate-900">
-                      {item.products?.product_name ?? "-"}
-                    </div>
+                    <div className="font-medium text-slate-900">{item.products?.product_name ?? "-"}</div>
+                    {item.product_variant?.variant_name && <div className="mt-1 text-xs text-slate-600">{item.product_variant.variant_name}</div>}
                     <div className="mt-1 text-xs text-slate-500">
                       {item.supplier_product_code ||
                         "Tanpa kode supplier"}
@@ -471,7 +460,7 @@ export default function ProductSupplierManager({
                   </td>
 
                   <td className="px-3 py-2 text-center align-middle">
-                    {item.lead_time_days} hari
+
                   </td>
 
                   <td className="px-3 py-2 text-center align-middle">
@@ -526,9 +515,9 @@ export default function ProductSupplierManager({
           <section className="space-y-4">
             <div className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-200 pb-3">
               <div>
-                <p className="text-xs font-bold uppercase tracking-wide text-[#0756A5]">Pengaturan Supplier</p>
+                <p className="text-xs font-bold uppercase tracking-wide text-[#0756A5]">Pengaturan Pemasok</p>
                 <h2 className="mt-1 text-base font-semibold text-slate-800">
-                  {editing ? "Edit Relasi Produk" : "Hubungkan Produk dengan Supplier"}
+                  {editing ? "Edit Relasi Produk" : "Tambah SKU dengan Supplier"}
                 </h2>
                 <p className="mt-1 text-sm text-slate-500">
                   {editing ? "Perbarui informasi pasokan produk dari supplier ini." : "Pilih produk dan lengkapi informasi pasokan dari supplier ini."}
@@ -544,108 +533,36 @@ export default function ProductSupplierManager({
               </button>
             </div>
 
-              {!editing && (
-                <div>
-                  <label className="mb-2 block text-sm font-medium text-slate-700">
-                    Cari Produk
-                  </label>
-
-                  {selectedProduct ? (
-                    <div className="flex items-center justify-between rounded-lg border border-blue-200 bg-blue-50 p-3">
-                      <div>
-                        <p className="text-sm font-semibold text-slate-900">
-                          {selectedProduct.product_name}
-                        </p>
-                        <p className="text-xs text-slate-600">
-                          {selectedProduct.sku}
-                          {selectedProduct.barcode
-                            ? ` • ${selectedProduct.barcode}`
-                            : ""}
-                        </p>
-                      </div>
-
-                      <button
-                        type="button"
-                        onClick={() => setSelectedProduct(null)}
-                        className="text-xs font-semibold text-blue-700 hover:underline"
-                      >
-                        Ganti
-                      </button>
+              <div>
+                <label className="mb-2 block text-sm font-medium text-slate-700">Pilih SKU</label>
+                {selectedProduct ? (
+                  <div className="flex items-center justify-between rounded-lg border border-blue-200 bg-blue-50 p-3">
+                    <div>
+                      <p className="text-sm font-semibold text-slate-900">{selectedProduct.variant_sku} · {selectedProduct.product_name}</p>
+                      <p className="mt-1 text-xs text-slate-600">{selectedProduct.variant_name}{selectedProduct.barcode ? ` · ${selectedProduct.barcode}` : ""}</p>
                     </div>
-                  ) : (
-                    <>
-                      <input
-                        type="text"
-                        value={searchKeyword}
-                        onChange={(event) =>
-                          setSearchKeyword(event.target.value)
-                        }
-                        placeholder="Masukkan SKU, nama produk, atau barcode..."
-                        className={INPUT_CLASS}
-                      />
-
-                      {shouldSearchProducts && searching && (
-                        <p className="mt-2 text-xs text-slate-500">
-                          Mencari produk...
-                        </p>
-                      )}
-
-                      {shouldSearchProducts && searchError && (
-                        <p
-                          role="alert"
-                          className="mt-2 text-xs text-red-600"
-                        >
-                          {searchError}
-                        </p>
-                      )}
-
-                      {!searching &&
-                        !searchError &&
-                        searchKeyword.trim().length >= 2 &&
-                        searchResults.length === 0 && (
-                          <p className="mt-2 text-xs text-slate-500">
-                            Tidak ada produk aktif yang ditemukan.
-                          </p>
-                        )}
-
-                      {shouldSearchProducts && searchResults.length > 0 && (
-                        <div className="mt-2 max-h-48 overflow-y-auto rounded-lg border border-slate-200">
-                          {searchResults.map((product) => (
-                            <button
-                              key={product.id}
-                              type="button"
-                              onClick={() => selectProduct(product)}
-                              className="block w-full border-b border-slate-100 px-3 py-3 text-left last:border-0 hover:bg-blue-50"
-                            >
-                              <span className="block text-sm font-medium text-slate-900">
-                                {product.product_name}
-                              </span>
-                              <span className="mt-1 block text-xs text-slate-500">
-                                {product.sku}
-                                {product.barcode
-                                  ? ` • ${product.barcode}`
-                                  : ""}
-                              </span>
-                            </button>
-                          ))}
-                        </div>
-                      )}
-                    </>
-                  )}
-                </div>
-              )}
-
-              {editing && (
-                <div className="rounded-lg bg-slate-50 p-3">
-                  <p className="text-xs text-slate-500">Produk</p>
-                  <p className="mt-1 text-sm font-semibold text-slate-900">
-                    {editing.products?.product_name ?? "-"}
-                  </p>
-                  <p className="text-xs text-slate-500">
-                    {editing.products?.sku ?? "-"}
-                  </p>
-                </div>
-              )}
+                    <button type="button" onClick={() => setSelectedProduct(null)} className="text-xs font-semibold text-blue-700 hover:underline">Ganti</button>
+                  </div>
+                ) : (
+                  <>
+                    <input type="text" value={searchKeyword} onChange={(event) => setSearchKeyword(event.target.value)} placeholder="Cari SKU, nama produk, varian, atau barcode..." className={INPUT_CLASS} />
+                    {shouldSearchProducts && searching && <p className="mt-2 text-xs text-slate-500">Mencari SKU...</p>}
+                    {shouldSearchProducts && searchError && <p role="alert" className="mt-2 text-xs text-red-600">{searchError}</p>}
+                    {!searching && !searchError && searchKeyword.trim().length >= 2 && searchResults.length === 0 && <p className="mt-2 text-xs text-slate-500">SKU aktif tidak ditemukan.</p>}
+                    {shouldSearchProducts && searchResults.length > 0 && (
+                      <div className="mt-2 max-h-56 overflow-y-auto rounded-lg border border-slate-200">
+                        {searchResults.map((product) => (
+                          <button key={product.id} type="button" onClick={() => selectProduct(product)} className="block w-full border-b border-slate-100 px-3 py-3 text-left last:border-0 hover:bg-blue-50">
+                            <span className="block text-sm font-semibold text-slate-900">{product.variant_sku} · {product.product_name}</span>
+                            <span className="mt-1 block text-xs text-slate-500">{product.variant_name}{product.barcode ? ` · ${product.barcode}` : ""}</span>
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                  </>
+                )}
+                {editing && !editing.product_variant_id && <p className="mt-2 text-xs text-amber-700">Relasi lama belum memiliki SKU varian. Pilih SKU yang benar untuk memetakannya.</p>}
+              </div>
 
               <div>
                 <label className="mb-1 block text-sm font-medium text-slate-700">
@@ -683,7 +600,7 @@ export default function ProductSupplierManager({
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
                   <label className="mb-1 block text-sm font-medium text-slate-700">
-                    Minimum Order Quantity
+                    Minimal Pembelian
                   </label>
                   <input
                     type="number"
@@ -700,22 +617,7 @@ export default function ProductSupplierManager({
                   />
                 </div>
 
-                <div>
-                  <label className="mb-1 block text-sm font-medium text-slate-700">
-                    Lead Time (hari)
-                  </label>
-                  <input
-                    type="number"
-                    min="0"
-                    step="1"
-                    value={form.leadTimeDays}
-                    onChange={(event) =>
-                      updateForm("leadTimeDays", event.target.value)
-                    }
-                    className={INPUT_CLASS}
-                  />
                 </div>
-              </div>
 
               <div>
                 <label className="mb-1 block text-sm font-medium text-slate-700">
@@ -758,7 +660,7 @@ export default function ProductSupplierManager({
               disabled={saving || (!editing && !selectedProduct)}
               className="hexa-supplier-primary-action rounded-lg border px-5 py-2.5 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50"
             >
-              {saving ? "Menyimpan..." : editing ? "Simpan Perubahan" : "Hubungkan Produk"}
+              {saving ? "Menyimpan..." : editing ? "Simpan Perubahan" : "Tambah SKU"}
             </button>
           </div>
         </form>

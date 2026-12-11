@@ -122,6 +122,7 @@ type SupplierSkuSearchItem = {
   variant_sku: string;
   variant_name: string;
   product_sku: string;
+  barcode: string | null;
   product_name: string;
   tracking_type: string;
   purchasePrice: number | null;
@@ -176,9 +177,9 @@ export async function searchSupplierSkusAction(
       .eq("is_active", true).eq("product_type", "goods")
       .or(`sku.ilike.${pattern},product_name.ilike.${pattern},barcode.ilike.${pattern}`)
       .limit(50),
-    auth.supabase.from("product_variants").select("id, product_id, variant_sku, variant_name")
+    auth.supabase.from("product_variants").select("id, product_id, variant_sku, variant_name, barcode")
       .eq("is_active", true)
-      .or(`variant_sku.ilike.${pattern},variant_name.ilike.${pattern}`)
+      .or(`variant_sku.ilike.${pattern},variant_name.ilike.${pattern},barcode.ilike.${pattern}`)
       .limit(50),
   ]);
 
@@ -204,7 +205,7 @@ export async function searchSupplierSkusAction(
     return { success: false, message: "Gagal mengambil SKU.", data: [] };
   }
 
-  const variantMap = new Map<string, { id: string; product_id: string; variant_sku: string; variant_name: string }>();
+  const variantMap = new Map<string, { id: string; product_id: string; variant_sku: string; variant_name: string; barcode: string | null }>();
   for (const variant of [...(variantsByProduct.data ?? []), ...(variantsBySku.data ?? [])]) {
     variantMap.set(variant.id, variant);
   }
@@ -219,7 +220,7 @@ export async function searchSupplierSkusAction(
       .eq("supplier_id", supplierId).eq("is_active", true)
       .in("product_variant_id", variantIds),
     auth.supabase.from("products")
-      .select("id, sku, product_name, tracking_type")
+      .select("id, sku, barcode, product_name, tracking_type")
       .in("id", parentIds).eq("is_active", true).eq("product_type", "goods"),
   ]);
 
@@ -240,6 +241,7 @@ export async function searchSupplierSkusAction(
       variant_sku: variant.variant_sku,
       variant_name: variant.variant_name,
       product_sku: product.sku,
+      barcode: variant.barcode ?? product.barcode,
       product_name: product.product_name,
       tracking_type: product.tracking_type,
       purchasePrice: catalog.purchase_price === null ? null : Number(catalog.purchase_price),

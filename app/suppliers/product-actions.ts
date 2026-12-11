@@ -12,6 +12,9 @@ export type ProductActionResult = {
 
 export type AvailableProduct = {
   id: string;
+  product_id: string;
+  variant_sku: string;
+  variant_name: string;
   sku: string;
   barcode: string | null;
   product_name: string;
@@ -23,11 +26,10 @@ export type AvailableProduct = {
 
 export type CreateSupplierProductInput = {
   supplierId: string;
-  productId: string;
+  productVariantId: string;
   supplierProductCode?: string | null;
   purchasePrice: number | null;
   minimumOrderQuantity: number;
-  leadTimeDays: number;
   isPreferred: boolean;
   isActive: boolean;
   notes?: string | null;
@@ -36,10 +38,10 @@ export type CreateSupplierProductInput = {
 export type UpdateSupplierProductInput = {
   relationId: string;
   supplierId: string;
+  productVariantId: string;
   supplierProductCode?: string | null;
   purchasePrice: number | null;
   minimumOrderQuantity: number;
-  leadTimeDays: number;
   isPreferred: boolean;
   isActive: boolean;
   notes?: string | null;
@@ -61,7 +63,6 @@ function isValidMappingInput(input: {
   supplierProductCode?: string | null;
   purchasePrice: number | null;
   minimumOrderQuantity: number;
-  leadTimeDays: number;
   isPreferred: boolean;
   isActive: boolean;
   notes?: string | null;
@@ -74,15 +75,7 @@ function isValidMappingInput(input: {
     return false;
   }
 
-  if (
-    typeof input.leadTimeDays !== "number" ||
-    !Number.isInteger(input.leadTimeDays) ||
-    input.leadTimeDays < 0
-  ) {
-    return false;
-  }
-
-  if (
+if (
     input.purchasePrice !== null &&
     (typeof input.purchasePrice !== "number" ||
       !Number.isFinite(input.purchasePrice) ||
@@ -138,92 +131,65 @@ function revalidateSupplierPages(supplierId: string): void {
 }
 
 /**
- * Mencari produk aktif berdasarkan SKU, nama produk, atau barcode.
+ * Mencari SKU aktif berdasarkan SKU varian, SKU induk, nama produk, atau barcode.
  */
-export async function searchAvailableProductsAction(
-  keyword: string
-): Promise<ProductActionResult> {
+export async function searchAvailableProductsAction(keyword: string): Promise<ProductActionResult> {
   const auth = await getAuthorizationContext("suppliers.create");
-
-  if (!auth.user) {
-    return {
-      success: false,
-      message: "Silakan login kembali.",
-    };
-  }
-
-  if (!auth.authorized) {
-    return {
-      success: false,
-      message: "Anda tidak memiliki izin mencari produk supplier.",
-    };
-  }
-
-  if (!(await hasMasterViewPermission(auth.supabase))) {
-    return {
-      success: false,
-      message: "Anda tidak memiliki izin melihat Master Produk.",
-    };
-  }
-
-  if (typeof keyword !== "string") {
-    return {
-      success: false,
-      message: "Kata pencarian tidak valid.",
-    };
-  }
+  if (!auth.user || !auth.authorized) return { success: false, message: "Anda tidak memiliki izin mencari SKU pemasok." };
+  if (!(await hasMasterViewPermission(auth.supabase))) return { success: false, message: "Anda tidak memiliki izin melihat Master Produk." };
+  if (typeof keyword !== "string") return { success: false, message: "Kata pencarian tidak valid." };
 
   const searchKeyword = keyword.trim().slice(0, 80);
-
-  if (searchKeyword.length < 2) {
-    return {
-      success: true,
-      message: "Masukkan minimal 2 karakter untuk mencari produk.",
-      data: [],
-    };
-  }
-
-  // Menghindari karakter khusus yang dapat mengganggu filter PostgREST.
-  const safeKeyword = searchKeyword
-    .replace(/[,%()._*\\]/g, " ")
-    .trim();
-
-  if (safeKeyword.length < 2) {
-    return {
-      success: true,
-      message: "Kata pencarian tidak valid.",
-      data: [],
-    };
-  }
+  if (searchKeyword.length < 2) return { success: true, message: "Masukkan minimal 2 karakter.", data: [] };
+  const safeKeyword = searchKeyword.replace(/[,%()._*\\]/g, " ").trim();
+  if (safeKeyword.length < 2) return { success: true, message: "Kata pencarian tidak valid.", data: [] };
 
   const pattern = `%${safeKeyword}%`;
+  const [productResult, variantResult] = await Promise.all([
+    auth.supabase.from("products").select("id").eq("is_active", true).eq("product_type", "goods")
+      .or(`sku.ilike.${pattern},product_name.ilike.${pattern},barcode.ilike.${pattern}`).limit(50),
+    auth.supabase.from("product_variants").select("id, product_id, variant_sku, variant_name")
+      .eq("is_active", true).ilike("variant_sku", pattern).limit(50),
+  ]);
 
-  const { data, error } = await auth.supabase
-    .from("products")
-    .select(
-      "id, sku, barcode, product_name, product_type, tracking_type, unit, is_active"
-    )
-    .eq("is_active", true)
-    .or(
-      `sku.ilike.${pattern},product_name.ilike.${pattern},barcode.ilike.${pattern}`
-    )
-    .order("product_name", { ascending: true })
-    .limit(50);
-
-  if (error) {
-    console.error("Gagal mencari produk supplier:", error);
-
-    return {
-      success: false,
-      message: "Gagal mencari produk. Silakan coba kembali.",
-    };
+  if (productResult.error || variantResult.error) {
+    console.error("Gagal mencari SKU pemasok:", productResult.error || variantResult.error);
+    return { success: false, message: "Gagal mencari SKU. Silakan coba kembali." };
   }
 
-  return {
-    success: true,
-    message: "Pencarian produk berhasil.",
-    data: (data ?? []) as AvailableProduct[],
-  };
+  const productIds = (productResult.data ?? []).map((row) => row.id);
+  const variantIds = (variantResult.data ?? []).map((row) => row.id);
+  const [byProduct, bySku] = await Promise.all([
+    productIds.length ? auth.supabase.from("product_variants").select("id, product_id, variant_sku, variant_name")
+      .eq("is_active", true).in("product_id", productIds).limit(100) : Promise.resolve({ data: [], error: null }),
+    variantIds.length ? auth.supabase.from("product_variants").select("id, product_id, variant_sku, variant_name")
+      .in("id", variantIds) : Promise.resolve({ data: [], error: null }),
+  ]);
+
+  if (byProduct.error || bySku.error) return { success: false, message: "Gagal mengambil daftar SKU." };
+  const variantMap = new Map<string, { id: string; product_id: string; variant_sku: string; variant_name: string }>();
+  for (const variant of [...(byProduct.data ?? []), ...(bySku.data ?? [])]) variantMap.set(variant.id, variant);
+  const foundVariants = [...variantMap.values()];
+  if (!foundVariants.length) return { success: true, message: "SKU tidak ditemukan.", data: [] };
+
+  const parentIds = [...new Set(foundVariants.map((variant) => variant.product_id))];
+  const { data: products, error: productsError } = await auth.supabase.from("products")
+    .select("id, sku, barcode, product_name, product_type, tracking_type, unit, is_active")
+    .in("id", parentIds).eq("is_active", true).eq("product_type", "goods");
+  if (productsError) return { success: false, message: "Gagal mengambil identitas produk." };
+
+  const productMap = new Map((products ?? []).map((product) => [product.id, product]));
+  const data = foundVariants.flatMap((variant) => {
+    const product = productMap.get(variant.product_id);
+    return product ? [{
+      id: variant.id, product_id: variant.product_id, variant_sku: variant.variant_sku,
+      variant_name: variant.variant_name, sku: product.sku, barcode: product.barcode,
+      product_name: product.product_name, product_type: product.product_type,
+      tracking_type: product.tracking_type, unit: product.unit, is_active: product.is_active,
+    }] : [];
+  }).sort((a, b) => a.variant_sku.localeCompare(b.variant_sku)).slice(0, 50);
+
+  return { success: true, message: "Pencarian SKU berhasil.", data };
 }
 
 /**
@@ -268,10 +234,10 @@ export async function getSupplierProductsAction(
       id,
       supplier_id,
       product_id,
+      product_variant_id,
       supplier_product_code,
       purchase_price,
       minimum_order_quantity,
-      lead_time_days,
       is_preferred,
       is_active,
       notes,
@@ -286,6 +252,11 @@ export async function getSupplierProductsAction(
         tracking_type,
         unit,
         is_active
+      ),
+      product_variant:product_variants!product_suppliers_product_variant_id_fkey (
+        id,
+        variant_sku,
+        variant_name
       )
     `)
     .eq("supplier_id", supplierId)
@@ -316,7 +287,7 @@ export async function createSupplierProductAction(
   if (
     !input ||
     !isValidUUID(input.supplierId) ||
-    !isValidUUID(input.productId)
+    !isValidUUID(input.productVariantId)
   ) {
     return {
       success: false,
@@ -355,14 +326,13 @@ export async function createSupplierProductAction(
   }
 
   const { data, error } = await auth.supabase.rpc(
-    "create_product_supplier",
+    "create_supplier_sku_catalog",
     {
       p_supplier_id: input.supplierId,
-      p_product_id: input.productId,
+      p_product_variant_id: input.productVariantId,
       p_supplier_product_code: input.supplierProductCode?.trim() || null,
       p_purchase_price: input.purchasePrice,
       p_minimum_order_quantity: input.minimumOrderQuantity,
-      p_lead_time_days: input.leadTimeDays,
       p_is_preferred: input.isPreferred,
       p_is_active: input.isActive,
       p_notes: input.notes?.trim() || null,
@@ -436,14 +406,14 @@ export async function updateSupplierProductAction(
   }
 
   const { data, error } = await auth.supabase.rpc(
-    "update_product_supplier",
+    "update_supplier_sku_catalog",
     {
       p_relation_id: input.relationId,
       p_supplier_id: input.supplierId,
+      p_product_variant_id: input.productVariantId,
       p_supplier_product_code: input.supplierProductCode?.trim() || null,
       p_purchase_price: input.purchasePrice,
       p_minimum_order_quantity: input.minimumOrderQuantity,
-      p_lead_time_days: input.leadTimeDays,
       p_is_preferred: input.isPreferred,
       p_is_active: input.isActive,
       p_notes: input.notes?.trim() || null,

@@ -713,7 +713,10 @@ export async function createGoodsReceiptAction(
           redirect(`${returnUrl}?error=serialized_identity_incomplete`);
         }
 
-        const identifier = requiredIdentifiers[0].identifier_value.trim();
+        const identifier = requiredIdentifiers[0]?.identifier_value.trim();
+        if (!identifier) {
+          redirect(`${returnUrl}?error=serialized_identity_incomplete`);
+        }
         if (trackingType === "imei" && !isValidImei(identifier)) {
           redirect(`${returnUrl}?error=invalid_imei`);
         }

@@ -220,6 +220,9 @@ export async function createPurchaseOrderAction(
   }
 
   const variantIds = items.map((item) => item.product_variant_id);
+  if (new Set(variantIds).size !== variantIds.length) {
+    redirect("/purchases/new?error=duplicate_sku");
+  }
   const { data: variantRows, error: variantError } = await supabase
     .from("product_variants")
     .select("id, product_id")

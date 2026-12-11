@@ -134,7 +134,7 @@ function revalidateSupplierPages(supplierId: string): void {
  * Mencari SKU aktif berdasarkan SKU varian, SKU induk, nama produk, atau barcode.
  */
 export async function searchAvailableProductsAction(keyword: string): Promise<ProductActionResult> {
-  const auth = await getAuthorizationContext("suppliers.create");
+  const auth = await getAuthorizationContext("suppliers.view");
   if (!auth.user || !auth.authorized) return { success: false, message: "Anda tidak memiliki izin mencari SKU pemasok." };
   if (!(await hasMasterViewPermission(auth.supabase))) return { success: false, message: "Anda tidak memiliki izin melihat Master Produk." };
   if (typeof keyword !== "string") return { success: false, message: "Kata pencarian tidak valid." };
@@ -291,14 +291,14 @@ export async function createSupplierProductAction(
   ) {
     return {
       success: false,
-      message: "Identitas supplier atau produk tidak valid.",
+      message: "Identitas pemasok atau SKU tidak valid.",
     };
   }
 
   if (!isValidMappingInput(input)) {
     return {
       success: false,
-      message: "Data relasi produk supplier tidak valid.",
+      message: "Data Daftar Pasokan tidak valid.",
     };
   }
 
@@ -314,7 +314,7 @@ export async function createSupplierProductAction(
   if (!auth.authorized) {
     return {
       success: false,
-      message: "Anda tidak memiliki izin menambahkan produk supplier.",
+      message: "Anda tidak memiliki izin menambahkan Daftar Pasokan.",
     };
   }
 
@@ -345,7 +345,7 @@ export async function createSupplierProductAction(
     return {
       success: false,
       message:
-        "Gagal menghubungkan produk dengan supplier. Periksa data dan hak akses Anda.",
+        "Gagal menambahkan SKU ke Daftar Pasokan. Periksa data dan hak akses Anda.",
     };
   }
 
@@ -353,7 +353,7 @@ export async function createSupplierProductAction(
 
   return {
     success: true,
-    message: "Produk berhasil dihubungkan dengan supplier.",
+    message: "SKU berhasil ditambahkan ke Daftar Pasokan.",
     data,
   };
 }
@@ -367,18 +367,19 @@ export async function updateSupplierProductAction(
   if (
     !input ||
     !isValidUUID(input.relationId) ||
-    !isValidUUID(input.supplierId)
+    !isValidUUID(input.supplierId) ||
+    !isValidUUID(input.productVariantId)
   ) {
     return {
       success: false,
-      message: "Identitas relasi atau supplier tidak valid.",
+      message: "Identitas relasi atau pemasok tidak valid.",
     };
   }
 
   if (!isValidMappingInput(input)) {
     return {
       success: false,
-      message: "Data perubahan relasi produk supplier tidak valid.",
+      message: "Data perubahan Daftar Pasokan tidak valid.",
     };
   }
 
@@ -394,7 +395,7 @@ export async function updateSupplierProductAction(
   if (!auth.authorized) {
     return {
       success: false,
-      message: "Anda tidak memiliki izin mengubah produk supplier.",
+      message: "Anda tidak memiliki izin mengubah Daftar Pasokan.",
     };
   }
 
@@ -426,7 +427,7 @@ export async function updateSupplierProductAction(
     return {
       success: false,
       message:
-        "Gagal memperbarui relasi produk supplier. Periksa data dan hak akses Anda.",
+        "Gagal memperbarui Daftar Pasokan. Periksa data dan hak akses Anda.",
     };
   }
 
@@ -434,7 +435,7 @@ export async function updateSupplierProductAction(
 
   return {
     success: true,
-    message: "Relasi produk supplier berhasil diperbarui.",
+    message: "Daftar Pasokan berhasil diperbarui.",
     data,
   };
 }

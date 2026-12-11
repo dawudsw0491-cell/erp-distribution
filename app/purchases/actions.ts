@@ -225,7 +225,7 @@ export async function createPurchaseOrderAction(
   }
   const { data: variantRows, error: variantError } = await supabase
     .from("product_variants")
-    .select("id, product_id")
+    .select("id")
     .in("id", variantIds);
 
   if (variantError || !variantRows || variantRows.length !== new Set(variantIds).size) {
@@ -244,7 +244,7 @@ export async function createPurchaseOrderAction(
     redirect("/purchases/new?error=catalog_validation_failed");
   }
 
-  const catalogByProduct = new Map(
+  const catalogByVariant = new Map(
     (supplierCatalogRows ?? []).map((row) => [row.product_variant_id, Number(row.minimum_order_quantity ?? 1)])
   );
 

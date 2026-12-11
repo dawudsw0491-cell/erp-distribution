@@ -191,10 +191,8 @@ export default function PurchaseOrderForm({ suppliers, warehouses }: Props) {
   }
 
   function addItem() {
-    setItems((current) => {
-      setActiveItemIndex(current.length);
-      return [...current, createEmptyItem()];
-    });
+    setActiveItemIndex(items.length);
+    setItems((current) => [...current, createEmptyItem()]);
     setSearchKeyword("");
     setSearchResults([]);
     setSearchError("");
@@ -310,7 +308,7 @@ export default function PurchaseOrderForm({ suppliers, warehouses }: Props) {
 
             {selectedPemasok && (
               <p className="mt-1 text-xs text-slate-500">
-                Termin pembayaran: {selectedPemasok.payment_term_days} hari
+                Tempo pembayaran: {selectedPemasok.payment_term_days} hari
                 {" · "}
                 Mata uang: {currency}
               </p>
@@ -386,7 +384,7 @@ export default function PurchaseOrderForm({ suppliers, warehouses }: Props) {
         <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
           <div>
             <h2 className="text-lg font-semibold text-slate-900">
-              Item Pesanan Pembelian
+              Daftar Barang
             </h2>
 
             <p className="mt-1 text-sm text-slate-500">
@@ -423,7 +421,7 @@ export default function PurchaseOrderForm({ suppliers, warehouses }: Props) {
               >
                 <div className="mb-4 flex items-center justify-between">
                   <h3 className="font-semibold text-slate-800">
-                    Item {index + 1}
+                    Barang {index + 1}
                   </h3>
 
                   {items.length > 1 && (
@@ -632,7 +630,7 @@ export default function PurchaseOrderForm({ suppliers, warehouses }: Props) {
 
                 <div className="mt-4 flex justify-between border-t border-slate-100 pt-3 text-sm">
                   <span className="text-slate-500">
-                    Total item
+                    Total baris
                   </span>
 
                   <strong className="text-slate-900">
@@ -687,7 +685,7 @@ export default function PurchaseOrderForm({ suppliers, warehouses }: Props) {
           </div>
 
           <div className="flex justify-between border-t border-slate-200 pt-3 text-lg font-bold">
-            <span>Grand Total</span>
+            <span>Total Akhir</span>
             <span className="text-blue-700">
               {formatCurrency(totals.total, currency)}
             </span>

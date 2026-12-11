@@ -4,7 +4,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 
-import { getAuthenticatedContext } from "@/lib/auth/authorization";
+import { getAuthenticatedContext, getAuthorizationContext } from "@/lib/auth/authorization";
 
 type PurchaseOrderItemInput = {
   product_variant_id: string;
@@ -116,6 +116,140 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 /**
  * Create Pesanan Pembelian.
  */
+type SupplierSkuSearchItem = {
+  id: string;
+  product_id: string;
+  variant_sku: string;
+  variant_name: string;
+  product_sku: string;
+  product_name: string;
+  tracking_type: string;
+  purchasePrice: number | null;
+  minimumOrderQuantity: number;
+};
+
+/**
+ * Search only the selected supplier's active SKU catalog.
+ * The page does not preload the full product/variant catalog.
+ */
+export async function searchSupplierSkusAction(
+  supplierId: string,
+  keyword: string
+): Promise<{ success: boolean; message: string; data: SupplierSkuSearchItem[] }> {
+  if (!isValidUUID(supplierId)) {
+    return { success: false, message: "Identitas pemasok tidak valid.", data: [] };
+  }
+
+  const auth = await getAuthorizationContext("purchasing.create");
+  if (!auth.user || !auth.authorized) {
+    return { success: false, message: "Anda tidak memiliki izin membuat Pesanan Pembelian.", data: [] };
+  }
+
+  if (typeof keyword !== "string") {
+    return { success: false, message: "Kata pencarian tidak valid.", data: [] };
+  }
+
+  const searchKeyword = keyword.trim().slice(0, 80);
+  if (searchKeyword.length < 2) {
+    return { success: true, message: "Masukkan minimal 2 karakter.", data: [] };
+  }
+
+  const safeKeyword = searchKeyword.replace(/[,%()._*\\]/g, " ").trim();
+  if (safeKeyword.length < 2) {
+    return { success: false, message: "Kata pencarian tidak valid.", data: [] };
+  }
+
+  const { data: supplier, error: supplierError } = await auth.supabase
+    .from("suppliers")
+    .select("id")
+    .eq("id", supplierId)
+    .eq("is_active", true)
+    .maybeSingle();
+
+  if (supplierError || !supplier) {
+    return { success: false, message: "Pemasok tidak ditemukan atau nonaktif.", data: [] };
+  }
+
+  const pattern = `%${safeKeyword}%`;
+  const [productResult, variantResult] = await Promise.all([
+    auth.supabase.from("products").select("id")
+      .eq("is_active", true).eq("product_type", "goods")
+      .or(`sku.ilike.${pattern},product_name.ilike.${pattern},barcode.ilike.${pattern}`)
+      .limit(50),
+    auth.supabase.from("product_variants").select("id, product_id, variant_sku, variant_name")
+      .eq("is_active", true)
+      .or(`variant_sku.ilike.${pattern},variant_name.ilike.${pattern}`)
+      .limit(50),
+  ]);
+
+  if (productResult.error || variantResult.error) {
+    console.error("Pencarian SKU pemasok gagal:", productResult.error || variantResult.error);
+    return { success: false, message: "Pencarian SKU gagal. Coba kembali.", data: [] };
+  }
+
+  const productIds = (productResult.data ?? []).map((row) => row.id);
+  const directVariantIds = (variantResult.data ?? []).map((row) => row.id);
+  const [variantsByProduct, variantsBySku] = await Promise.all([
+    productIds.length
+      ? auth.supabase.from("product_variants").select("id, product_id, variant_sku, variant_name")
+          .eq("is_active", true).in("product_id", productIds).limit(100)
+      : Promise.resolve({ data: [], error: null }),
+    directVariantIds.length
+      ? auth.supabase.from("product_variants").select("id, product_id, variant_sku, variant_name")
+          .in("id", directVariantIds)
+      : Promise.resolve({ data: [], error: null }),
+  ]);
+
+  if (variantsByProduct.error || variantsBySku.error) {
+    return { success: false, message: "Gagal mengambil SKU.", data: [] };
+  }
+
+  const variantMap = new Map<string, { id: string; product_id: string; variant_sku: string; variant_name: string }>();
+  for (const variant of [...(variantsByProduct.data ?? []), ...(variantsBySku.data ?? [])]) {
+    variantMap.set(variant.id, variant);
+  }
+  const variants = [...variantMap.values()];
+  if (!variants.length) return { success: true, message: "SKU tidak ditemukan.", data: [] };
+
+  const variantIds = variants.map((variant) => variant.id);
+  const parentIds = [...new Set(variants.map((variant) => variant.product_id))];
+  const [catalogResult, productsResult] = await Promise.all([
+    auth.supabase.from("product_suppliers")
+      .select("product_variant_id, purchase_price, minimum_order_quantity")
+      .eq("supplier_id", supplierId).eq("is_active", true)
+      .in("product_variant_id", variantIds),
+    auth.supabase.from("products")
+      .select("id, sku, product_name, tracking_type")
+      .in("id", parentIds).eq("is_active", true).eq("product_type", "goods"),
+  ]);
+
+  if (catalogResult.error || productsResult.error) {
+    console.error("Daftar Pasokan gagal dimuat:", catalogResult.error || productsResult.error);
+    return { success: false, message: "Gagal membaca Daftar Pasokan pemasok.", data: [] };
+  }
+
+  const catalogMap = new Map((catalogResult.data ?? []).map((row) => [row.product_variant_id, row]));
+  const productMap = new Map((productsResult.data ?? []).map((product) => [product.id, product]));
+  const data = variants.flatMap((variant) => {
+    const catalog = catalogMap.get(variant.id);
+    const product = productMap.get(variant.product_id);
+    if (!catalog || !product) return [];
+    return [{
+      id: variant.id,
+      product_id: variant.product_id,
+      variant_sku: variant.variant_sku,
+      variant_name: variant.variant_name,
+      product_sku: product.sku,
+      product_name: product.product_name,
+      tracking_type: product.tracking_type,
+      purchasePrice: catalog.purchase_price === null ? null : Number(catalog.purchase_price),
+      minimumOrderQuantity: Number(catalog.minimum_order_quantity ?? 1),
+    }];
+  }).sort((a, b) => a.variant_sku.localeCompare(b.variant_sku)).slice(0, 50);
+
+  return { success: true, message: "Pencarian SKU berhasil.", data };
+}
+
 export async function createPurchaseOrderAction(
   formData: FormData
 ): Promise<never> {

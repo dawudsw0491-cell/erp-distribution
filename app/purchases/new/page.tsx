@@ -95,18 +95,17 @@ async function PurchaseOrderPageContent({ searchParams }: PurchaseOrderPageProps
       {loadError ? (
         <div className="rounded-xl border border-red-200 bg-white p-6">
           <h2 className="font-semibold text-red-700">
-            Gagal mengambil data master
+            Gagal mengambil data utama
           </h2>
           <p className="mt-2 text-sm text-slate-600">
             Periksa permission dan koneksi database, kemudian coba kembali.
           </p>
         </div>
       ) : suppliers.length === 0 ||
-        warehouses.length === 0 ||
-        variants.length === 0 ? (
+        warehouses.length === 0 ? (
         <div className="rounded-xl border border-amber-200 bg-white p-6">
           <h2 className="font-semibold text-amber-800">
-            Data master belum lengkap
+            Data utama belum lengkap
           </h2>
           <p className="mt-2 text-sm text-slate-600">
             Pastikan tersedia pemasok aktif, gudang aktif, dan

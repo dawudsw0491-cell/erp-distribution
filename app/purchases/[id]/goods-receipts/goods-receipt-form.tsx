@@ -98,7 +98,7 @@ export default function GoodsReceiptForm({
   receiptDate,
 }: Props) {
   const [date, setDate] = useState(receiptDate);
-  const [notes, setNotes] = useState("");
+  const [notes, setCatatan] = useState("");
   const [items, setItems] = useState<ItemState[]>(() =>
     createInitialState(receiptItems)
   );
@@ -370,7 +370,7 @@ export default function GoodsReceiptForm({
 
       <section className="rounded-xl border border-slate-200 bg-white p-5">
         <h2 className="mb-4 font-semibold text-slate-900">
-          Receipt Information
+          Informasi Penerimaan
         </h2>
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -379,7 +379,7 @@ export default function GoodsReceiptForm({
               htmlFor="receipt_date"
               className="mb-1 block text-sm font-medium text-slate-700"
             >
-              Receipt Date
+              Tanggal Penerimaan
             </label>
 
             <input

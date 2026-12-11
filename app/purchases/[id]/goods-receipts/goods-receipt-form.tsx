@@ -5,7 +5,7 @@ import { useMemo, useState } from "react";
 import { createGoodsReceiptAction } from "../../actions";
 import UniversalScanner from "@/components/scanner/universal-scanner";
 
-type TrackingType = "quantity" | "imei" | "serial";
+type PelacakanType = "quantity" | "imei" | "serial";
 
 type ReceiptIdentifier = {
   identifier_type: "IMEI_1" | "SERIAL_NUMBER";
@@ -22,7 +22,7 @@ export type GoodsReceiptFormItem = {
   variant_sku?: string;
   variant_name?: string;
   variant_attributes?: { name: string; value: string }[];
-  tracking_type: TrackingType;
+  tracking_type: PelacakanType;
   ordered_quantity: number;
   received_quantity: number;
   draft_quantity: number;
@@ -457,7 +457,7 @@ export default function GoodsReceiptForm({
                     </p>
                     {product.variant_sku && (
                       <p className="mt-1 text-xs text-slate-500">
-                        SKU Varian: {product.variant_sku}
+                        SKU: {product.variant_sku}
                       </p>
                     )}
                     {product.variant_attributes && product.variant_attributes.length > 0 && (

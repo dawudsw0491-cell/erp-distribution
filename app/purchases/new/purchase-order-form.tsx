@@ -408,8 +408,8 @@ export default function PurchaseOrderForm({
                       required
                       className="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm"
                     >
-                      <option value="">Pilih SKU dari katalog supplier</option>
-                      {availableVariants.map((product) => (
+                      <option value="">Pilih SKU dari Daftar Pasokan</option>
+                      {availableVariants.filter((product) => product.id === item.product_variant_id || !items.some((other, otherIndex) => otherIndex !== index && other.product_variant_id === product.id)).map((product) => (
                         <option
                           key={product.id}
                           value={product.id}
@@ -421,7 +421,7 @@ export default function PurchaseOrderForm({
 
                     {availableVariants.length === 0 && (
                       <p className="mt-1 text-sm font-medium text-amber-700">
-                        Pemasok belum memiliki SKU aktif pada katalog supplier. Tambahkan relasi SKU di detail supplier sebelum membuat Pesanan Pembelian.
+                        Pemasok belum memiliki SKU aktif pada Daftar Pasokan. Tambahkan relasi SKU di detail pemasok sebelum membuat Pesanan Pembelian.
                       </p>
                     )}
 
@@ -429,8 +429,7 @@ export default function PurchaseOrderForm({
                       <p className="mt-1 text-xs text-slate-500">
                         SKU: {selectedProduct.variant_sku}
                         {" · "}
-                        Pelacakan: {selectedProduct.tracking_type}
-                        {" · "}
+                        Pelacakan: {selectedProduct.tracking_type === "imei" ? "IMEI" : selectedProduct.tracking_type === "serial" ? "Nomor Seri" : "Jumlah"}
                       </p>
                     )}
                   </div>

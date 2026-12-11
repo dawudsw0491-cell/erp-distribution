@@ -42,9 +42,9 @@ const PAGE_SIZE = 10;
 
 function purchaseErrorMessage(code: string) {
   const messages: Record<string, string> = {
-    permission_denied: "Akses ditolak. Periksa hak akses Purchasing dan warehouse.",
+    permission_denied: "Akses ditolak. Periksa hak akses Pembelian dan gudang.",
     invalid_id: "Referensi Pesanan Pembelian tidak valid.",
-    invalid_reference: "Pemasok atau warehouse tidak valid.",
+    invalid_reference: "Pemasok atau gudang tidak valid.",
     invalid_order_date: "Tanggal Pesanan Pembelian tidak valid.",
     invalid_shipping_cost: "Biaya pengiriman tidak valid.",
     notes_too_long: "Catatan melebihi batas karakter.",
@@ -52,9 +52,9 @@ function purchaseErrorMessage(code: string) {
     invalid_item_data: "Data rincian pembelian tidak valid.",
     invalid_quantity: "Kuantitas harus lebih besar dari nol.",
     invalid_item_notes: "Catatan item melebihi batas karakter.",
-    supplier_sku_not_linked: "SKU tidak terdaftar pada katalog aktif supplier yang dipilih.",
-    below_supplier_moq: "Kuantitas item berada di bawah minimum order supplier.",
-    catalog_validation_failed: "Katalog supplier gagal divalidasi. Coba kembali.",
+    supplier_sku_not_linked: "SKU belum terdaftar pada Daftar Pasokan pemasok yang dipilih.",
+    below_supplier_moq: "Jumlah pesanan berada di bawah Minimal Pembelian pemasok.",
+    catalog_validation_failed: "Daftar Pasokan gagal divalidasi. Coba kembali.",
     save_failed: "Pesanan Pembelian gagal disimpan. Tidak ada konfirmasi penyimpanan dari server.",
     approve_failed: "Pesanan Pembelian gagal disetujui. Periksa status dokumen dan hak akses.",
     reject_failed: "Pesanan Pembelian gagal ditolak.",
@@ -155,7 +155,7 @@ async function PurchasesContent({
   const params = await searchParams;
 
   const notice = params.created === "1"
-    ? { type: "success", message: "Pesanan Pembelian berhasil disimpan sebagai draft." }
+    ? { type: "success", message: "Pesanan Pembelian berhasil disimpan sebagai draf." }
     : params.approved === "1"
       ? { type: "success", message: "Pesanan Pembelian berhasil disetujui." }
       : params.rejected === "1"

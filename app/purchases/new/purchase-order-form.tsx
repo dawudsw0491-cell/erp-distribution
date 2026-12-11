@@ -714,7 +714,7 @@ export default function PurchaseOrderForm({ suppliers, warehouses }: Props) {
           />
 
           <p className="mt-2 text-xs text-slate-500">
-            Biaya pengiriman langsung diperhitungkan dalam preview Grand Total dan nilai PO saat disimpan.
+            Biaya pengiriman langsung dihitung dalam pratinjau Total Akhir dan nilai Pesanan Pembelian saat disimpan.
           </p>
         </div>
       </section>

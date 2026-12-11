@@ -6,7 +6,7 @@ import { notFound, redirect } from "next/navigation";
 import ErpSidebar from "@/components/layout/erp-sidebar";
 import ProductBackButton from "@/app/products/product-back-button";
 import { getAuthorizationContext } from "@/lib/auth/authorization";
-import { confirmGoodsReceiptAction, recoverKonfirmasiedGoodsReceiptImeiAction } from "../../../actions";
+import { confirmGoodsReceiptAction, recoverPostedGoodsReceiptImeiAction } from "../../../actions";
 
 export const instant = false;
 
@@ -441,7 +441,7 @@ export default async function GoodsReceiptDetailPage({
                         </td>
 
                         <td className="px-3 py-2 text-center align-middle">
-                          {item.inventory_status}
+                          {item.inventory_status === "available" ? "Tersedia" : item.inventory_status === "quarantine" ? "Karantina" : item.inventory_status === "damaged" ? "Rusak" : item.inventory_status === "repair" ? "Perbaikan" : item.inventory_status === "reserved" ? "Dipesan" : item.inventory_status}
                         </td>
                       </tr>
                     );
@@ -502,7 +502,7 @@ export default async function GoodsReceiptDetailPage({
                   item.purchase_order_item?.product_variant?.product?.tracking_type === "imei" &&
                   Number(item.quantity_received) > item.units.length
                 ).map((item) => (
-                  <form key={item.id} action={recoverKonfirmasiedGoodsReceiptImeiAction}
+                  <form key={item.id} action={recoverPostedGoodsReceiptImeiAction}
                     className="grid gap-3 rounded-lg border border-slate-200 p-4 sm:grid-cols-[1fr_260px_auto] sm:items-end">
                     <input type="hidden" name="goods_receipt_item_id" value={item.id} />
                     <input type="hidden" name="goods_receipt_id" value={receipt.id} />
@@ -546,7 +546,7 @@ export default async function GoodsReceiptDetailPage({
                   Konfirmasi Penerimaan
                 </h2>
                 <p className="mt-1 text-sm text-slate-500">
-                  Konfirmasi akan memperbarui saldo dan nilai persediaan.
+                  Konfirmasi akan memperbarui saldo dan nilai stok.
                 </p>
               </div>
 

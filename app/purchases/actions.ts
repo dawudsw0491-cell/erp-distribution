@@ -213,6 +213,46 @@ export async function createPurchaseOrderAction(
     });
   }
 
+  const variantIds = items.map((item) => item.product_variant_id);
+  const { data: variantRows, error: variantError } = await supabase
+    .from("product_variants")
+    .select("id, product_id")
+    .in("id", variantIds);
+
+  if (variantError || !variantRows || variantRows.length !== new Set(variantIds).size) {
+    redirect("/purchases/new?error=invalid_item_data");
+  }
+
+  const productIds = [...new Set(variantRows.map((variant) => variant.product_id))];
+  const { data: supplierCatalogRows, error: catalogError } = await supabase
+    .from("product_suppliers")
+    .select("product_id, minimum_order_quantity, is_active")
+    .eq("supplier_id", supplierId)
+    .eq("is_active", true)
+    .in("product_id", productIds);
+
+  if (catalogError) {
+    console.error("Purchase Order supplier catalog validation failed:", catalogError);
+    redirect("/purchases/new?error=catalog_validation_failed");
+  }
+
+  const catalogByProduct = new Map(
+    (supplierCatalogRows ?? []).map((row) => [row.product_id, Number(row.minimum_order_quantity ?? 1)])
+  );
+
+  for (const item of items) {
+    const variant = variantRows.find((row) => row.id === item.product_variant_id);
+    const minimumOrderQuantity = variant ? catalogByProduct.get(variant.product_id) : undefined;
+
+    if (minimumOrderQuantity === undefined) {
+      redirect("/purchases/new?error=supplier_sku_not_linked");
+    }
+
+    if (Number(item.quantity) < minimumOrderQuantity) {
+      redirect("/purchases/new?error=below_supplier_moq");
+    }
+  }
+
   const { data, error } = await supabase.rpc(
     "create_purchase_order",
     {

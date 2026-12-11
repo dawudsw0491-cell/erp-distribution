@@ -160,9 +160,9 @@ export async function searchAvailableProductsAction(keyword: string): Promise<Pr
   const productIds = (productResult.data ?? []).map((row) => row.id);
   const variantIds = (variantResult.data ?? []).map((row) => row.id);
   const [byProduct, bySku] = await Promise.all([
-    productIds.length ? auth.supabase.from("product_variants").select("id, product_id, variant_sku, variant_name")
+    productIds.length ? auth.supabase.from("product_variants").select("id, product_id, variant_sku, variant_name, barcode")
       .eq("is_active", true).in("product_id", productIds).limit(100) : Promise.resolve({ data: [], error: null }),
-    variantIds.length ? auth.supabase.from("product_variants").select("id, product_id, variant_sku, variant_name")
+    variantIds.length ? auth.supabase.from("product_variants").select("id, product_id, variant_sku, variant_name, barcode")
       .in("id", variantIds) : Promise.resolve({ data: [], error: null }),
   ]);
 

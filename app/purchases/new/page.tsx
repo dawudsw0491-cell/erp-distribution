@@ -62,7 +62,7 @@ async function PurchaseOrderPageContent() {
 
       supabase
         .from("product_suppliers")
-        .select("supplier_id, product_id, is_active"),
+        .select("supplier_id, product_id, is_active, purchase_price, minimum_order_quantity, lead_time_days"),
     ]);
 
   const loadError =
@@ -81,9 +81,14 @@ async function PurchaseOrderPageContent() {
   const productMap = new Map(
     (productResult.data ?? []).map((product) => [product.id, product])
   );
-  const supplierProductIds = (supplierProductResult.data ?? []).reduce<Record<string, { hasMappings: boolean; productIds: string[] }>>((acc, relation) => {
-    const entry = acc[relation.supplier_id] ??= { hasMappings: true, productIds: [] };
-    if (relation.is_active) entry.productIds.push(relation.product_id);
+  const supplierProductCatalog = (supplierProductResult.data ?? []).reduce<Record<string, Record<string, { purchasePrice: number; minimumOrderQuantity: number; leadTimeDays: number }>>>((acc, relation) => {
+    if (!relation.is_active) return acc;
+    const supplierCatalog = acc[relation.supplier_id] ??= {};
+    supplierCatalog[relation.product_id] = {
+      purchasePrice: Number(relation.purchase_price ?? 0),
+      minimumOrderQuantity: Number(relation.minimum_order_quantity ?? 1),
+      leadTimeDays: Number(relation.lead_time_days ?? 0),
+    };
     return acc;
   }, {});
   const variants = (variantResult.data ?? []).flatMap((variant) => {
@@ -140,7 +145,7 @@ async function PurchaseOrderPageContent() {
           suppliers={suppliers}
           warehouses={warehouses}
           variants={variants}
-          supplierProductIds={supplierProductIds}
+          supplierProductCatalog={supplierProductCatalog}
         />
       )}
     </div>

@@ -148,8 +148,8 @@ export async function searchAvailableProductsAction(keyword: string): Promise<Pr
   const [productResult, variantResult] = await Promise.all([
     auth.supabase.from("products").select("id").eq("is_active", true).eq("product_type", "goods")
       .or(`sku.ilike.${pattern},product_name.ilike.${pattern},barcode.ilike.${pattern}`).limit(50),
-    auth.supabase.from("product_variants").select("id, product_id, variant_sku, variant_name")
-      .eq("is_active", true).or(`variant_sku.ilike.${pattern},variant_name.ilike.${pattern}`).limit(50),
+    auth.supabase.from("product_variants").select("id, product_id, variant_sku, variant_name, barcode")
+      .eq("is_active", true).or(`variant_sku.ilike.${pattern},variant_name.ilike.${pattern},barcode.ilike.${pattern}`).limit(50),
   ]);
 
   if (productResult.error || variantResult.error) {
@@ -167,7 +167,7 @@ export async function searchAvailableProductsAction(keyword: string): Promise<Pr
   ]);
 
   if (byProduct.error || bySku.error) return { success: false, message: "Gagal mengambil daftar SKU." };
-  const variantMap = new Map<string, { id: string; product_id: string; variant_sku: string; variant_name: string }>();
+  const variantMap = new Map<string, { id: string; product_id: string; variant_sku: string; variant_name: string; barcode: string | null }>();
   for (const variant of [...(byProduct.data ?? []), ...(bySku.data ?? [])]) variantMap.set(variant.id, variant);
   const foundVariants = [...variantMap.values()];
   if (!foundVariants.length) return { success: true, message: "SKU tidak ditemukan.", data: [] };
@@ -183,7 +183,7 @@ export async function searchAvailableProductsAction(keyword: string): Promise<Pr
     const product = productMap.get(variant.product_id);
     return product ? [{
       id: variant.id, product_id: variant.product_id, variant_sku: variant.variant_sku,
-      variant_name: variant.variant_name, sku: product.sku, barcode: product.barcode,
+      variant_name: variant.variant_name, sku: product.sku, barcode: variant.barcode ?? product.barcode,
       product_name: product.product_name, product_type: product.product_type,
       tracking_type: product.tracking_type, unit: product.unit, is_active: product.is_active,
     }] : [];

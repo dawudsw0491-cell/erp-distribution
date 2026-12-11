@@ -22,6 +22,7 @@ function goodsReceiptError(code?: string) {
     serialized_identity_incomplete: "Jumlah unit dan identitas IMEI/Serial wajib lengkap sesuai kuantitas penerimaan.",
     invalid_imei: "IMEI harus valid, 15 digit, dan lolos pemeriksaan checksum.",
     duplicate_unit_identifier: "IMEI atau Serial Number duplikat pada penerimaan ini.",
+    duplicate_unit_identifier: "IMEI atau Serial Number duplikat pada penerimaan ini.",
     invalid_item_data: "Item penerimaan tidak valid atau tidak sesuai Purchase Order.",
     save_failed: "Goods Receipt gagal disimpan. Periksa data dan hak akses.",
   };

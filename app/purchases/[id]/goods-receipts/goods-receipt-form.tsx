@@ -444,7 +444,7 @@ export default function GoodsReceiptForm({
                 {product.variant_name && (
                   <div className="mt-2">
                     <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
-                      Detail varian PO
+                      Detail SKU
                     </p>
                     <p className="mt-1 text-sm font-semibold text-slate-900">
                       {product.variant_name}

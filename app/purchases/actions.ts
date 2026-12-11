@@ -133,14 +133,14 @@ export async function createPurchaseOrderAction(
     redirect("/purchases?error=permission_denied");
   }
 
-  const pemasokId = getString(formData, "pemasok_id");
+  const supplierId = getString(formData, "supplier_id");
   const warehouseId = getString(formData, "warehouse_id");
   const orderDate = getString(formData, "order_date");
   const notes = getString(formData, "notes");
   const shippingCost = getString(formData, "shipping_cost");
   const rawItems = getString(formData, "items");
 
-  if (!isValidUUID(pemasokId) || !isValidUUID(warehouseId)) {
+  if (!isValidUUID(supplierId) || !isValidUUID(warehouseId)) {
     redirect("/purchases/new?error=invalid_reference");
   }
 
@@ -229,10 +229,10 @@ export async function createPurchaseOrderAction(
     redirect("/purchases/new?error=invalid_item_data");
   }
 
-  const { data: pemasokCatalogRows, error: catalogError } = await supabase
-    .from("product_pemasoks")
+  const { data: supplierCatalogRows, error: catalogError } = await supabase
+    .from("product_suppliers")
     .select("product_variant_id, minimum_order_quantity, is_active")
-    .eq("pemasok_id", pemasokId)
+    .eq("supplier_id", supplierId)
     .eq("is_active", true)
     .in("product_variant_id", variantIds);
 
@@ -242,7 +242,7 @@ export async function createPurchaseOrderAction(
   }
 
   const catalogByProduct = new Map(
-    (pemasokCatalogRows ?? []).map((row) => [row.product_variant_id, Number(row.minimum_order_quantity ?? 1)])
+    (supplierCatalogRows ?? []).map((row) => [row.product_variant_id, Number(row.minimum_order_quantity ?? 1)])
   );
 
   for (const item of items) {
@@ -261,7 +261,7 @@ export async function createPurchaseOrderAction(
   const { data, error } = await supabase.rpc(
     "create_purchase_order",
     {
-      p_pemasok_id: pemasokId,
+      p_supplier_id: supplierId,
       p_warehouse_id: warehouseId,
       p_order_date: orderDate,
       p_expected_date: null,

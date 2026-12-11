@@ -475,7 +475,7 @@ export default function GoodsReceiptForm({
               </div>
 
               <span className="rounded-full bg-blue-50 px-3 py-1 text-xs font-medium text-blue-700">
-                {product.tracking_type.toUpperCase()}
+                {product.tracking_type === "imei" ? "IMEI" : product.tracking_type === "serial" ? "Nomor Seri" : "Jumlah"}
               </span>
             </div>
 
@@ -488,7 +488,7 @@ export default function GoodsReceiptForm({
               </div>
 
               <div>
-                <p className="text-xs text-slate-500">Received</p>
+                <p className="text-xs text-slate-500">Diterima</p>
                 <p className="mt-1 font-semibold">
                   {formatNumber(product.received_quantity)}
                 </p>
@@ -502,7 +502,7 @@ export default function GoodsReceiptForm({
               </div>
 
               <div>
-                <p className="text-xs text-slate-500">Remaining</p>
+                <p className="text-xs text-slate-500">Sisa</p>
                 <p className="mt-1 font-semibold text-blue-700">
                   {formatNumber(product.remaining_quantity)}
                 </p>
@@ -596,7 +596,7 @@ export default function GoodsReceiptForm({
                               serialNumber: event.target.value,
                             })
                           }
-                          placeholder="Masukkan serial number"
+                          placeholder="Masukkan nomor seri"
                           className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
                         />
                       </div>

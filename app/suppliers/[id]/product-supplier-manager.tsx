@@ -100,10 +100,8 @@ export default function ProductSupplierManager({
 
   const [searchKeyword, setSearchKeyword] = useState("");
   const [searchResults, setSearchResults] = useState<AvailableProduct[]>([]);
-  const [selectedProducts, setSelectedProducts] =
-    useState<AvailableProduct[]>([]);
-  const [productForms, setProductForms] =
-    useState<Record<string, FormState>>({});
+  const [selectedProduct, setSelectedProduct] =
+    useState<AvailableProduct | null>(null);
   const [searching, setSearching] = useState(false);
   const [searchError, setSearchError] = useState("");
 
@@ -182,8 +180,7 @@ export default function ProductSupplierManager({
 
   function openCreateForm() {
     setEditing(null);
-    setSelectedProducts([]);
-    setProductForms({});
+    setSelectedProduct(null);
     setSearchKeyword("");
     setSearchResults([]);
     setSearchError("");
@@ -195,8 +192,7 @@ export default function ProductSupplierManager({
 
   function openEditForm(item: SupplierProduct) {
     setEditing(item);
-    setSelectedProducts([]);
-    setProductForms({});
+    setSelectedProduct(null);
     setSearchKeyword("");
     setSearchResults([]);
     setSearchError("");
@@ -224,8 +220,7 @@ export default function ProductSupplierManager({
 
     setFormOpen(false);
     setEditing(null);
-    setSelectedProducts([]);
-    setProductForms({});
+    setSelectedProduct(null);
     setSearchKeyword("");
     setSearchResults([]);
     setSearchError("");
@@ -242,161 +237,123 @@ export default function ProductSupplierManager({
     }));
   }
 
-  function toggleProduct(product: AvailableProduct) {
+  function selectProduct(product: AvailableProduct) {
     const alreadyLinked = relations.some(
       (item) => item.product_id === product.id
     );
 
-    if (alreadyLinked) return;
+    if (alreadyLinked) {
+      setErrorMessage("Produk ini sudah terhubung dengan supplier.");
+      return;
+    }
 
-    setSelectedProducts((previous) => {
-      const exists = previous.some((item) => item.id === product.id);
-      if (exists) {
-        setProductForms((forms) => {
-          const next = { ...forms };
-          delete next[product.id];
-          return next;
-        });
-        return previous.filter((item) => item.id !== product.id);
-      }
-
-      setProductForms((forms) => ({
-        ...forms,
-        [product.id]: { ...INITIAL_FORM },
-      }));
-      return [...previous, product];
-    });
+    setSelectedProduct(product);
+    setSearchKeyword("");
+    setSearchResults([]);
+    setSearchError("");
     setErrorMessage("");
-  }
-
-  function updateProductForm(
-    productId: string,
-    key: keyof FormState,
-    value: FormState[keyof FormState]
-  ) {
-    setProductForms((previous) => ({
-      ...previous,
-      [productId]: {
-        ...(previous[productId] ?? INITIAL_FORM),
-        [key]: value,
-      },
-    }));
   }
 
   async function handleSave() {
     setMessage("");
     setErrorMessage("");
 
-    if (!editing && selectedProducts.length === 0) {
-      setErrorMessage("Pilih minimal satu produk.");
+    if (!editing && !selectedProduct) {
+      setErrorMessage("Pilih produk terlebih dahulu.");
       return;
     }
 
-    const targets = editing
-      ? [{ product: null as AvailableProduct | null, values: form }]
-      : selectedProducts.map((product) => ({
-          product,
-          values: productForms[product.id] ?? INITIAL_FORM,
-        }));
+    if (form.isPreferred && !canUpdate) {
+      setErrorMessage(
+        "Anda tidak memiliki izin mengatur Preferred Supplier."
+      );
+      return;
+    }
 
-    for (const target of targets) {
-      const values = target.values;
-      if (values.isPreferred && !canUpdate) {
-        setErrorMessage("Anda tidak memiliki izin mengatur Preferred Supplier.");
-        return;
-      }
+    const minimumOrderQuantity = Number(
+      form.minimumOrderQuantity
+    );
 
-      const moq = Number(values.minimumOrderQuantity);
-      const lead = Number(values.leadTimeDays);
-      const price = values.purchasePrice.trim() === ""
+    const leadTimeDays = Number(form.leadTimeDays);
+
+    const purchasePrice =
+      form.purchasePrice.trim() === ""
         ? null
-        : Number(values.purchasePrice);
+        : Number(form.purchasePrice);
 
-      if (!Number.isFinite(moq) || moq <= 0) {
-        setErrorMessage(`MOQ produk ${target.product?.sku ?? editing?.products?.sku ?? ""} harus lebih besar dari 0.`);
-        return;
-      }
-      if (!Number.isInteger(lead) || lead < 0) {
-        setErrorMessage(`Lead time produk ${target.product?.sku ?? editing?.products?.sku ?? ""} harus bilangan bulat nonnegatif.`);
-        return;
-      }
-      if (price !== null && (!Number.isFinite(price) || price < 0)) {
-        setErrorMessage(`Harga beli produk ${target.product?.sku ?? editing?.products?.sku ?? ""} tidak boleh negatif.`);
-        return;
-      }
-      if (values.isPreferred && !values.isActive) {
-        setErrorMessage(`Relasi produk ${target.product?.sku ?? editing?.products?.sku ?? ""} yang nonaktif tidak dapat menjadi Preferred Supplier.`);
-        return;
-      }
+    if (
+      !Number.isFinite(minimumOrderQuantity) ||
+      minimumOrderQuantity <= 0
+    ) {
+      setErrorMessage("MOQ harus lebih besar dari 0.");
+      return;
+    }
+
+    if (
+      !Number.isInteger(leadTimeDays) ||
+      leadTimeDays < 0
+    ) {
+      setErrorMessage(
+        "Lead time harus berupa bilangan bulat nonnegatif."
+      );
+      return;
+    }
+
+    if (
+      purchasePrice !== null &&
+      (!Number.isFinite(purchasePrice) || purchasePrice < 0)
+    ) {
+      setErrorMessage("Harga beli tidak boleh negatif.");
+      return;
+    }
+
+    if (form.isPreferred && !form.isActive) {
+      setErrorMessage(
+        "Relasi nonaktif tidak dapat menjadi Preferred Supplier."
+      );
+      return;
     }
 
     setSaving(true);
+
     try {
-      if (editing) {
-        const result = await updateSupplierProductAction({
-          relationId: editing.id,
-          supplierId,
-          supplierProductCode: form.supplierProductCode,
-          purchasePrice: form.purchasePrice.trim() === "" ? null : Number(form.purchasePrice),
-          minimumOrderQuantity: Number(form.minimumOrderQuantity),
-          leadTimeDays: Number(form.leadTimeDays),
-          isPreferred: form.isPreferred,
-          isActive: form.isActive,
-          notes: form.notes,
-        });
-        if (!result.success) {
-          setErrorMessage(result.message);
-          return;
-        }
-        setMessage(result.message);
-        setFormOpen(false);
-        setEditing(null);
-        setForm(INITIAL_FORM);
-        await loadRelations();
+      const result = editing
+        ? await updateSupplierProductAction({
+            relationId: editing.id,
+            supplierId,
+            supplierProductCode: form.supplierProductCode,
+            purchasePrice,
+            minimumOrderQuantity,
+            leadTimeDays,
+            isPreferred: form.isPreferred,
+            isActive: form.isActive,
+            notes: form.notes,
+          })
+        : await createSupplierProductAction({
+            supplierId,
+            productId: selectedProduct!.id,
+            supplierProductCode: form.supplierProductCode,
+            purchasePrice,
+            minimumOrderQuantity,
+            leadTimeDays,
+            isPreferred: form.isPreferred,
+            isActive: form.isActive,
+            notes: form.notes,
+          });
+
+      if (!result.success) {
+        setErrorMessage(result.message);
         return;
       }
 
-      const succeeded: string[] = [];
-      const failed: string[] = [];
-
-      for (const product of selectedProducts) {
-        const values = productForms[product.id] ?? INITIAL_FORM;
-        const result = await createSupplierProductAction({
-          supplierId,
-          productId: product.id,
-          supplierProductCode: values.supplierProductCode,
-          purchasePrice: values.purchasePrice.trim() === "" ? null : Number(values.purchasePrice),
-          minimumOrderQuantity: Number(values.minimumOrderQuantity),
-          leadTimeDays: Number(values.leadTimeDays),
-          isPreferred: values.isPreferred,
-          isActive: values.isActive,
-          notes: values.notes,
-        });
-
-        if (result.success) succeeded.push(product.sku);
-        else failed.push(`${product.sku}: ${result.message}`);
-      }
-
-      if (succeeded.length > 0) {
-        setMessage(`${succeeded.length} produk berhasil dihubungkan: ${succeeded.join(", ")}.`);
-      }
-      if (failed.length > 0) {
-        setErrorMessage(`${failed.length} produk gagal disimpan:\n${failed.join("\n")}`);
-        const failedIds = selectedProducts
-          .filter((product) => failed.some((item) => item.startsWith(`${product.sku}:`)))
-          .map((product) => product.id);
-        setSelectedProducts((previous) => previous.filter((product) => failedIds.includes(product.id)));
-        setProductForms((previous) => Object.fromEntries(
-          Object.entries(previous).filter(([id]) => failedIds.includes(id))
-        ));
-      } else {
-        setFormOpen(false);
-        setSelectedProducts([]);
-        setProductForms({});
-        setSearchKeyword("");
-        setSearchResults([]);
-        setSearchError("");
-      }
+      setMessage(result.message);
+      setFormOpen(false);
+      setEditing(null);
+      setSelectedProduct(null);
+      setSearchKeyword("");
+      setSearchResults([]);
+      setSearchError("");
+      setForm(INITIAL_FORM);
 
       await loadRelations();
     } catch {
@@ -618,23 +575,87 @@ export default function ProductSupplierManager({
                     Cari Produk
                   </label>
 
-                  {selectedProducts.length > 0 && (
-                    <div className="mb-3 space-y-2">
-                      <p className="text-xs font-semibold text-slate-600">
-                        {selectedProducts.length} produk dipilih
-                      </p>
-                      {selectedProducts.map((product) => (
-                        <div key={product.id} className="flex items-center justify-between rounded-lg border border-blue-200 bg-blue-50 p-3">
-                          <div>
-                            <p className="text-sm font-semibold text-slate-900">{product.product_name}</p>
-                            <p className="text-xs text-slate-600">{product.sku}{product.barcode ? ` • ${product.barcode}` : ""}</p>
-                          </div>
-                          <button type="button" onClick={() => toggleProduct(product)} className="text-xs font-semibold text-red-700 hover:underline">
-                            Hapus pilihan
-                          </button>
-                        </div>
-                      ))}
+                  {selectedProduct ? (
+                    <div className="flex items-center justify-between rounded-lg border border-blue-200 bg-blue-50 p-3">
+                      <div>
+                        <p className="text-sm font-semibold text-slate-900">
+                          {selectedProduct.product_name}
+                        </p>
+                        <p className="text-xs text-slate-600">
+                          {selectedProduct.sku}
+                          {selectedProduct.barcode
+                            ? ` • ${selectedProduct.barcode}`
+                            : ""}
+                        </p>
+                      </div>
+
+                      <button
+                        type="button"
+                        onClick={() => setSelectedProduct(null)}
+                        className="text-xs font-semibold text-blue-700 hover:underline"
+                      >
+                        Ganti
+                      </button>
                     </div>
+                  ) : (
+                    <>
+                      <input
+                        type="text"
+                        value={searchKeyword}
+                        onChange={(event) =>
+                          setSearchKeyword(event.target.value)
+                        }
+                        placeholder="Masukkan SKU, nama produk, atau barcode..."
+                        className={INPUT_CLASS}
+                      />
+
+                      {shouldSearchProducts && searching && (
+                        <p className="mt-2 text-xs text-slate-500">
+                          Mencari produk...
+                        </p>
+                      )}
+
+                      {shouldSearchProducts && searchError && (
+                        <p
+                          role="alert"
+                          className="mt-2 text-xs text-red-600"
+                        >
+                          {searchError}
+                        </p>
+                      )}
+
+                      {!searching &&
+                        !searchError &&
+                        searchKeyword.trim().length >= 2 &&
+                        searchResults.length === 0 && (
+                          <p className="mt-2 text-xs text-slate-500">
+                            Tidak ada produk aktif yang ditemukan.
+                          </p>
+                        )}
+
+                      {shouldSearchProducts && searchResults.length > 0 && (
+                        <div className="mt-2 max-h-48 overflow-y-auto rounded-lg border border-slate-200">
+                          {searchResults.map((product) => (
+                            <button
+                              key={product.id}
+                              type="button"
+                              onClick={() => selectProduct(product)}
+                              className="block w-full border-b border-slate-100 px-3 py-3 text-left last:border-0 hover:bg-blue-50"
+                            >
+                              <span className="block text-sm font-medium text-slate-900">
+                                {product.product_name}
+                              </span>
+                              <span className="mt-1 block text-xs text-slate-500">
+                                {product.sku}
+                                {product.barcode
+                                  ? ` • ${product.barcode}`
+                                  : ""}
+                              </span>
+                            </button>
+                          ))}
+                        </div>
+                      )}
+                    </>
                   )}
                 </div>
               )}
@@ -651,88 +672,141 @@ export default function ProductSupplierManager({
                 </div>
               )}
 
-              {editing ? (
-                <div className="space-y-4">
-                  <div>
-                    <label className="mb-1 block text-sm font-medium text-slate-700">Kode Produk Supplier</label>
-                    <input type="text" maxLength={100} value={form.supplierProductCode} onChange={(event) => updateForm("supplierProductCode", event.target.value)} className={INPUT_CLASS} placeholder="Opsional" />
-                  </div>
-                  <div>
-                    <label className="mb-1 block text-sm font-medium text-slate-700">Harga Beli ({currencyCode})</label>
-                    <input type="number" min="0" step="any" value={form.purchasePrice} onChange={(event) => updateForm("purchasePrice", event.target.value)} className={INPUT_CLASS} placeholder="Kosongkan jika belum ditentukan" />
-                  </div>
-                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                    <div>
-                      <label className="mb-1 block text-sm font-medium text-slate-700">Minimum Order Quantity</label>
-                      <input type="number" min="0.000001" step="any" value={form.minimumOrderQuantity} onChange={(event) => updateForm("minimumOrderQuantity", event.target.value)} className={INPUT_CLASS} />
-                    </div>
-                    <div>
-                      <label className="mb-1 block text-sm font-medium text-slate-700">Lead Time (hari)</label>
-                      <input type="number" min="0" step="1" value={form.leadTimeDays} onChange={(event) => updateForm("leadTimeDays", event.target.value)} className={INPUT_CLASS} />
-                    </div>
-                  </div>
-                  <div>
-                    <label className="mb-1 block text-sm font-medium text-slate-700">Catatan</label>
-                    <textarea rows={3} maxLength={2000} value={form.notes} onChange={(event) => updateForm("notes", event.target.value)} className={INPUT_CLASS} placeholder="Catatan tambahan..." />
-                  </div>
-                  <div className="hexa-supplier-option-card space-y-3 rounded-lg border border-slate-200 p-3">
-                    <label className="flex items-start gap-3">
-                      <input type="checkbox" checked={form.isActive} onChange={(event) => { const active = event.target.checked; updateForm("isActive", active); if (!active) updateForm("isPreferred", false); }} className="mt-1 h-4 w-4 rounded border-slate-300 text-blue-600" />
-                      <span><span className="block text-sm font-medium text-slate-800">Relasi Aktif</span><span className="text-xs text-slate-500">Relasi nonaktif tidak dapat menjadi Preferred Supplier.</span></span>
-                    </label>
-                    <label className="flex items-start gap-3">
-                      <input type="checkbox" checked={form.isPreferred} disabled={!form.isActive || !canUpdate} onChange={(event) => updateForm("isPreferred", event.target.checked)} className="mt-1 h-4 w-4 rounded border-slate-300 text-blue-600 disabled:opacity-40" />
-                      <span><span className="block text-sm font-medium text-slate-800">Preferred Supplier</span><span className="text-xs text-slate-500">Menetapkan supplier ini sebagai supplier utama produk. Preferred sebelumnya akan dialihkan secara otomatis.{!canUpdate && " Anda tidak memiliki izin untuk mengubah pengaturan ini."}</span></span>
-                    </label>
-                  </div>
+              <div>
+                <label className="mb-1 block text-sm font-medium text-slate-700">
+                  Kode Produk Supplier
+                </label>
+                <input
+                  type="text"
+                  maxLength={100}
+                  value={form.supplierProductCode}
+                  onChange={(event) =>
+                    updateForm("supplierProductCode", event.target.value)
+                  }
+                  className={INPUT_CLASS}
+                  placeholder="Opsional"
+                />
+              </div>
+
+              <div>
+                <label className="mb-1 block text-sm font-medium text-slate-700">
+                  Harga Beli ({currencyCode})
+                </label>
+                <input
+                  type="number"
+                  min="0"
+                  step="any"
+                  value={form.purchasePrice}
+                  onChange={(event) =>
+                    updateForm("purchasePrice", event.target.value)
+                  }
+                  className={INPUT_CLASS}
+                  placeholder="Kosongkan jika belum ditentukan"
+                />
+              </div>
+
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div>
+                  <label className="mb-1 block text-sm font-medium text-slate-700">
+                    Minimum Order Quantity
+                  </label>
+                  <input
+                    type="number"
+                    min="0.000001"
+                    step="any"
+                    value={form.minimumOrderQuantity}
+                    onChange={(event) =>
+                      updateForm(
+                        "minimumOrderQuantity",
+                        event.target.value
+                      )
+                    }
+                    className={INPUT_CLASS}
+                  />
                 </div>
-              ) : (
-                <div className="space-y-4">
-                  {selectedProducts.map((product) => {
-                    const values = productForms[product.id] ?? INITIAL_FORM;
-                    return (
-                      <section key={product.id} className="space-y-4 rounded-lg border border-slate-200 bg-white/70 p-4">
-                        <div className="border-b border-slate-200 pb-2">
-                          <p className="text-sm font-bold text-slate-900">{product.product_name}</p>
-                          <p className="text-xs text-slate-500">{product.sku}</p>
-                        </div>
-                        <div>
-                          <label className="mb-1 block text-sm font-medium text-slate-700">Kode Produk Supplier</label>
-                          <input type="text" maxLength={100} value={values.supplierProductCode} onChange={(event) => updateProductForm(product.id, "supplierProductCode", event.target.value)} className={INPUT_CLASS} placeholder="Opsional" />
-                        </div>
-                        <div>
-                          <label className="mb-1 block text-sm font-medium text-slate-700">Harga Beli ({currencyCode})</label>
-                          <input type="number" min="0" step="any" value={values.purchasePrice} onChange={(event) => updateProductForm(product.id, "purchasePrice", event.target.value)} className={INPUT_CLASS} placeholder="Kosongkan jika belum ditentukan" />
-                        </div>
-                        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                          <div>
-                            <label className="mb-1 block text-sm font-medium text-slate-700">Minimum Order Quantity</label>
-                            <input type="number" min="0.000001" step="any" value={values.minimumOrderQuantity} onChange={(event) => updateProductForm(product.id, "minimumOrderQuantity", event.target.value)} className={INPUT_CLASS} />
-                          </div>
-                          <div>
-                            <label className="mb-1 block text-sm font-medium text-slate-700">Lead Time (hari)</label>
-                            <input type="number" min="0" step="1" value={values.leadTimeDays} onChange={(event) => updateProductForm(product.id, "leadTimeDays", event.target.value)} className={INPUT_CLASS} />
-                          </div>
-                        </div>
-                        <div>
-                          <label className="mb-1 block text-sm font-medium text-slate-700">Catatan</label>
-                          <textarea rows={2} maxLength={2000} value={values.notes} onChange={(event) => updateProductForm(product.id, "notes", event.target.value)} className={INPUT_CLASS} placeholder="Catatan tambahan..." />
-                        </div>
-                        <div className="hexa-supplier-option-card space-y-3 rounded-lg border border-slate-200 p-3">
-                          <label className="flex items-start gap-3">
-                            <input type="checkbox" checked={values.isActive} onChange={(event) => { const active = event.target.checked; updateProductForm(product.id, "isActive", active); if (!active) updateProductForm(product.id, "isPreferred", false); }} className="mt-1 h-4 w-4 rounded border-slate-300 text-blue-600" />
-                            <span><span className="block text-sm font-medium text-slate-800">Relasi Aktif</span><span className="text-xs text-slate-500">Relasi nonaktif tidak dapat menjadi Preferred Supplier.</span></span>
-                          </label>
-                          <label className="flex items-start gap-3">
-                            <input type="checkbox" checked={values.isPreferred} disabled={!values.isActive || !canUpdate} onChange={(event) => updateProductForm(product.id, "isPreferred", event.target.checked)} className="mt-1 h-4 w-4 rounded border-slate-300 text-blue-600 disabled:opacity-40" />
-                            <span><span className="block text-sm font-medium text-slate-800">Preferred Supplier</span><span className="text-xs text-slate-500">Menetapkan supplier ini sebagai supplier utama produk. Preferred sebelumnya akan dialihkan secara otomatis.{!canUpdate && " Anda tidak memiliki izin untuk mengubah pengaturan ini."}</span></span>
-                          </label>
-                        </div>
-                      </section>
-                    );
-                  })}
+
+                <div>
+                  <label className="mb-1 block text-sm font-medium text-slate-700">
+                    Lead Time (hari)
+                  </label>
+                  <input
+                    type="number"
+                    min="0"
+                    step="1"
+                    value={form.leadTimeDays}
+                    onChange={(event) =>
+                      updateForm("leadTimeDays", event.target.value)
+                    }
+                    className={INPUT_CLASS}
+                  />
                 </div>
-              )}
+              </div>
+
+              <div>
+                <label className="mb-1 block text-sm font-medium text-slate-700">
+                  Catatan
+                </label>
+                <textarea
+                  rows={3}
+                  maxLength={2000}
+                  value={form.notes}
+                  onChange={(event) =>
+                    updateForm("notes", event.target.value)
+                  }
+                  className={INPUT_CLASS}
+                  placeholder="Catatan tambahan..."
+                />
+              </div>
+
+              <div className="hexa-supplier-option-card space-y-3 rounded-lg border border-slate-200 p-3">
+                <label className="flex items-start gap-3">
+                  <input
+                    type="checkbox"
+                    checked={form.isActive}
+                    onChange={(event) => {
+                      const active = event.target.checked;
+
+                      updateForm("isActive", active);
+
+                      if (!active) {
+                        updateForm("isPreferred", false);
+                      }
+                    }}
+                    className="mt-1 h-4 w-4 rounded border-slate-300 text-blue-600"
+                  />
+                  <span>
+                    <span className="block text-sm font-medium text-slate-800">
+                      Relasi Aktif
+                    </span>
+                    <span className="text-xs text-slate-500">
+                      Relasi nonaktif tidak dapat menjadi Preferred Supplier.
+                    </span>
+                  </span>
+                </label>
+
+                <label className="flex items-start gap-3">
+                  <input
+                    type="checkbox"
+                    checked={form.isPreferred}
+                    disabled={!form.isActive || !canUpdate}
+                    onChange={(event) =>
+                      updateForm("isPreferred", event.target.checked)
+                    }
+                    className="mt-1 h-4 w-4 rounded border-slate-300 text-blue-600 disabled:opacity-40"
+                  />
+                  <span>
+                    <span className="block text-sm font-medium text-slate-800">
+                      Preferred Supplier
+                    </span>
+                    <span className="text-xs text-slate-500">
+                      Menetapkan supplier ini sebagai supplier utama produk.
+                      Preferred sebelumnya akan dialihkan secara otomatis.
+                      {!canUpdate &&
+                        " Anda tidak memiliki izin untuk mengubah pengaturan ini."}
+                    </span>
+                  </span>
+                </label>
+              </div>
 
               {errorMessage && (
                 <div
@@ -754,7 +828,7 @@ export default function ProductSupplierManager({
             </button>
             <button
               type="submit"
-              disabled={saving || (!editing && selectedProducts.length === 0)}
+              disabled={saving || (!editing && !selectedProduct)}
               className="hexa-supplier-primary-action rounded-lg border px-5 py-2.5 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50"
             >
               {saving ? "Menyimpan..." : editing ? "Simpan Perubahan" : "Hubungkan Produk"}

@@ -311,7 +311,7 @@ export default function GoodsReceiptForm({
           product.tracking_type === "serial" &&
           !unit.serialNumber.trim()
         ) {
-          return `Serial Number unit ${unitIndex + 1} pada ${product.product_name} wajib diisi.`;
+          return `Nomor Seri unit ${unitIndex + 1} pada ${product.product_name} wajib diisi.`;
         }
 
         const unitCode =
@@ -322,7 +322,7 @@ export default function GoodsReceiptForm({
         const normalizedCode = unitCode.toUpperCase();
 
         if (seenIdentifiers.has(normalizedCode)) {
-          return `Unit Code duplikat pada ${product.product_name}.`;
+          return `Kode Unit duplikat pada ${product.product_name}.`;
         }
 
         seenIdentifiers.add(normalizedCode);
@@ -481,7 +481,7 @@ export default function GoodsReceiptForm({
 
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
               <div>
-                <p className="text-xs text-slate-500">Ordered</p>
+                <p className="text-xs text-slate-500">Dipesan</p>
                 <p className="mt-1 font-semibold">
                   {formatNumber(product.ordered_quantity)}
                 </p>
@@ -495,7 +495,7 @@ export default function GoodsReceiptForm({
               </div>
 
               <div>
-                <p className="text-xs text-slate-500">Draft Reserved</p>
+                <p className="text-xs text-slate-500">Sudah dalam Draf</p>
                 <p className="mt-1 font-semibold">
                   {formatNumber(product.draft_quantity)}
                 </p>
@@ -512,7 +512,7 @@ export default function GoodsReceiptForm({
             {product.tracking_type === "quantity" ? (
               <div>
                 <label htmlFor={`quantity-${product.id}`} className="mb-1 block text-sm font-medium text-slate-700">
-                  Quantity Received
+                  Jumlah Diterima
                 </label>
                 <input id={`quantity-${product.id}`} type="number" min="0" max={product.remaining_quantity} step="0.001" value={state.quantity} onChange={(event) => updateQuantity(index, event.target.value)} className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
               </div>
@@ -525,7 +525,7 @@ export default function GoodsReceiptForm({
                 <div className="space-y-2 border-t border-slate-200 pt-2">
                   <div className="flex items-center justify-between">
                     <h4 className="text-sm font-semibold text-slate-900">
-                      IMEI Unit
+                      Unit IMEI
                     </h4>
 
                     <span className="text-xs text-slate-500">
@@ -585,7 +585,7 @@ export default function GoodsReceiptForm({
                           htmlFor={`serial-${product.id}-${unitIndex}`}
                           className="mb-1 block text-xs font-medium text-slate-600"
                         >
-                          Serial Number *
+                          Nomor Seri *
                         </label>
                         <input
                           id={`serial-${product.id}-${unitIndex}`}
@@ -613,14 +613,14 @@ export default function GoodsReceiptForm({
           href={`/purchases/${purchaseOrderId}`}
           className="rounded-lg border border-slate-300 bg-white px-5 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50"
         >
-          Cancel
+          Batal
         </a>
 
         <button
           type="submit"
           className="rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-700 active:scale-[.97]"
         >
-          Create Goods Receipt Draft
+          Simpan Draf Penerimaan Barang
         </button>
       </div>
     </form>

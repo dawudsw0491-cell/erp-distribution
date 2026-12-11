@@ -16,8 +16,23 @@ export const metadata = {
   description: "Membuat pesanan pembelian baru",
 };
 
-async function PurchaseOrderPageContent() {
+type PurchaseOrderPageProps = {
+  searchParams: Promise<{ error?: string }>;
+};
+
+function purchaseFormError(code?: string) {
+  const messages: Record<string, string> = {
+    supplier_sku_not_linked: "SKU tidak terdaftar pada katalog aktif supplier yang dipilih.",
+    below_supplier_moq: "Kuantitas item berada di bawah minimum order supplier.",
+    catalog_validation_failed: "Katalog supplier gagal divalidasi. Coba kembali.",
+    save_failed: "Purchase Order gagal disimpan. Periksa data dan hak akses.",
+  };
+  return code ? messages[code] ?? "Data Purchase Order tidak valid." : null;
+}
+
+async function PurchaseOrderPageContent({ searchParams }: PurchaseOrderPageProps) {
   await connection();
+  const query = await searchParams;
 
   const {
     supabase,
@@ -119,6 +134,12 @@ async function PurchaseOrderPageContent() {
         </p>
       </div>
 
+      {purchaseFormError(query.error) && (
+        <div className="rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-800" role="alert">
+          {purchaseFormError(query.error)}
+        </div>
+      )}
+
       {loadError ? (
         <div className="rounded-xl border border-red-200 bg-white p-6">
           <h2 className="font-semibold text-red-700">
@@ -179,14 +200,14 @@ function PurchaseOrderLoading() {
   );
 }
 
-export default function NewPurchasePage() {
+export default function NewPurchasePage({ searchParams }: PurchaseOrderPageProps) {
   return (
     <div className="flex min-h-screen flex-col md:flex-row">
       <ErpSidebar activePath="/purchases" />
 
       <main className="hexa-purchases-theme min-w-0 flex-1 bg-slate-100 p-5 md:p-8">
         <Suspense fallback={<PurchaseOrderLoading />}>
-          <PurchaseOrderPageContent />
+          <PurchaseOrderPageContent searchParams={searchParams} />
         </Suspense>
       </main>
     </div>

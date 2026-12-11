@@ -90,6 +90,21 @@ function isValidAmount(
   return Number.isFinite(number) && number >= 0;
 }
 
+function isValidImei(value: string): boolean {
+  if (!/^\\d{15}$/.test(value)) return false;
+
+  let sum = 0;
+  for (let index = 0; index < value.length; index++) {
+    let digit = Number(value[index]);
+    if (index % 2 === 1) {
+      digit *= 2;
+      if (digit > 9) digit -= 9;
+    }
+    sum += digit;
+  }
+  return sum % 10 === 0;
+}
+
 function isRecord(value: unknown): value is Record<string, unknown> {
   return (
     typeof value === "object" &&
@@ -662,6 +677,54 @@ export async function createGoodsReceiptAction(
     redirect(
       `/purchases/${purchaseOrderId}?error=permission_denied`
     );
+  }
+
+  const poItemIds = items.map((item) => item.purchase_order_item_id);
+  const { data: poItemRows, error: poItemError } = await supabase
+    .from("purchase_order_items")
+    .select("id, product_variant:product_variants!purchase_order_items_product_variant_id_fkey(product:products(tracking_type))")
+    .eq("purchase_order_id", purchaseOrderId)
+    .in("id", [...new Set(poItemIds)]);
+
+  if (poItemError || !poItemRows || poItemRows.length !== new Set(poItemIds).size) {
+    redirect(`${returnUrl}?error=invalid_item_data`);
+  }
+
+  const seenSerializedIdentifiers = new Set<string>();
+
+  for (const item of items) {
+    const poItem = poItemRows.find((row) => row.id === item.purchase_order_item_id) as
+      | { id: string; product_variant: { product: { tracking_type: string } | null } | null }
+      | undefined;
+    const trackingType = poItem?.product_variant?.product?.tracking_type;
+    const quantity = Number(item.quantity_received);
+    const units = item.units ?? [];
+
+    if (trackingType === "imei" || trackingType === "serial") {
+      if (!Number.isInteger(quantity) || units.length !== quantity) {
+        redirect(`${returnUrl}?error=serialized_identity_incomplete`);
+      }
+
+      for (const unit of units) {
+        const requiredType = trackingType === "imei" ? "IMEI_1" : "SERIAL_NUMBER";
+        const requiredIdentifiers = unit.identifiers.filter((identifier) => identifier.identifier_type === requiredType);
+
+        if (requiredIdentifiers.length !== 1) {
+          redirect(`${returnUrl}?error=serialized_identity_incomplete`);
+        }
+
+        const identifier = requiredIdentifiers[0].identifier_value.trim();
+        if (trackingType === "imei" && !isValidImei(identifier)) {
+          redirect(`${returnUrl}?error=invalid_imei`);
+        }
+
+        const normalized = identifier.toUpperCase();
+        if (seenSerializedIdentifiers.has(normalized)) {
+          redirect(`${returnUrl}?error=duplicate_unit_identifier`);
+        }
+        seenSerializedIdentifiers.add(normalized);
+      }
+    }
   }
 
   const { data, error } = await supabase.rpc(

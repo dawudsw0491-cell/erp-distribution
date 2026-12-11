@@ -167,7 +167,7 @@ export default async function NewGoodsReceiptPage({
   const { data: itemData, error: itemError } = await supabase
     .from("purchase_order_items")
     .select(
-      "id, product_id, product_variant_id, quantity, received_quantity, unit_cost, discount_amount, tax_amount"
+      "id, product_id, product_variant_id, quantity, received_quantity"
     )
     .eq("purchase_order_id", id)
     .order("created_at", { ascending: true });

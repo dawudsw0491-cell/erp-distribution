@@ -190,7 +190,7 @@ export default function ProductSupplierManager({
     setSelectedProduct(item.product_variant ? {
       id: item.product_variant.id, product_id: item.product_id,
       variant_sku: item.product_variant.variant_sku, variant_name: item.product_variant.variant_name,
-      sku: item.product_variant?.variant_sku ?? item.products?.sku ?? "", barcode: item.products?.barcode ?? null,
+      sku: item.products?.sku ?? "", barcode: item.products?.barcode ?? null,
       product_name: item.products?.product_name ?? "", product_type: item.products?.product_type ?? "goods",
       tracking_type: item.products?.tracking_type ?? "quantity", unit: item.products?.unit ?? "Unit",
       is_active: item.products?.is_active ?? true,
@@ -242,7 +242,7 @@ export default function ProductSupplierManager({
     );
 
     if (alreadyLinked) {
-      setErrorMessage("Produk ini sudah terhubung dengan supplier.");
+      setErrorMessage("SKU ini sudah terhubung dengan pemasok.");
       return;
     }
 
@@ -258,7 +258,7 @@ export default function ProductSupplierManager({
     setErrorMessage("");
 
     if (!selectedProduct) {
-      setErrorMessage("Pilih produk terlebih dahulu.");
+      setErrorMessage("Pilih SKU terlebih dahulu.");
       return;
     }
 
@@ -336,7 +336,7 @@ if (
 
   async function handleDelete(item: SupplierProduct) {
     const confirmed = window.confirm(
-      `Hapus relasi produk ${item.products?.sku ?? ""} dengan supplier ini?`
+      `Hapus SKU ${item.product_variant?.variant_sku ?? "belum dipetakan"} dari pemasok ini?`
     );
 
     if (!confirmed) return;
@@ -388,7 +388,7 @@ if (
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <p className="text-sm text-slate-500">
-            Daftar produk yang dapat dipasok oleh supplier ini.
+            Daftar SKU yang dapat dipasok oleh pemasok ini.
           </p>
         </div>
 
@@ -442,7 +442,7 @@ if (
                     {item.product_variant?.variant_name && <div className="mt-1 text-xs text-slate-600">{item.product_variant.variant_name}</div>}
                     <div className="mt-1 text-xs text-slate-500">
                       {item.supplier_product_code ||
-                        "Tanpa kode supplier"}
+                        "Tanpa kode pemasok"}
                     </div>
                   </td>
 
@@ -517,10 +517,10 @@ if (
               <div>
                 <p className="text-xs font-bold uppercase tracking-wide text-[#0756A5]">Pengaturan Pemasok</p>
                 <h2 className="mt-1 text-base font-semibold text-slate-800">
-                  {editing ? "Edit Relasi Produk" : "Tambah SKU dengan Supplier"}
+                  {editing ? "Edit Daftar Pasokan" : "Tambah SKU"}
                 </h2>
                 <p className="mt-1 text-sm text-slate-500">
-                  {editing ? "Perbarui informasi pasokan produk dari supplier ini." : "Pilih produk dan lengkapi informasi pasokan dari supplier ini."}
+                  {editing ? "Perbarui informasi pasokan SKU dari pemasok ini." : "Pilih SKU dan lengkapi informasi pasokannya."}
                 </p>
               </div>
               <button
@@ -561,12 +561,12 @@ if (
                     )}
                   </>
                 )}
-                {editing && !editing.product_variant_id && <p className="mt-2 text-xs text-amber-700">Relasi lama belum memiliki SKU varian. Pilih SKU yang benar untuk memetakannya.</p>}
+                {editing && !editing.product_variant_id && <p className="mt-2 text-xs text-amber-700">Data pasokan lama belum memiliki SKU varian. Pilih SKU yang benar untuk memetakannya.</p>}
               </div>
 
               <div>
                 <label className="mb-1 block text-sm font-medium text-slate-700">
-                  Kode Produk Supplier
+                  Kode Produk Pemasok
                 </label>
                 <input
                   type="text"

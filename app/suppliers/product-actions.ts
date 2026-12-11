@@ -149,7 +149,7 @@ export async function searchAvailableProductsAction(keyword: string): Promise<Pr
     auth.supabase.from("products").select("id").eq("is_active", true).eq("product_type", "goods")
       .or(`sku.ilike.${pattern},product_name.ilike.${pattern},barcode.ilike.${pattern}`).limit(50),
     auth.supabase.from("product_variants").select("id, product_id, variant_sku, variant_name")
-      .eq("is_active", true).ilike("variant_sku", pattern).limit(50),
+      .eq("is_active", true).or(`variant_sku.ilike.${pattern},variant_name.ilike.${pattern}`).limit(50),
   ]);
 
   if (productResult.error || variantResult.error) {
@@ -201,7 +201,7 @@ export async function getSupplierProductsAction(
   if (!isValidUUID(supplierId)) {
     return {
       success: false,
-      message: "Identitas supplier tidak valid.",
+      message: "Identitas pemasok tidak valid.",
     };
   }
 
@@ -217,7 +217,7 @@ export async function getSupplierProductsAction(
   if (!auth.authorized) {
     return {
       success: false,
-      message: "Anda tidak memiliki izin melihat data supplier.",
+      message: "Anda tidak memiliki izin melihat data pemasok.",
     };
   }
 
@@ -263,17 +263,17 @@ export async function getSupplierProductsAction(
     .order("created_at", { ascending: false });
 
   if (error) {
-    console.error("Gagal mengambil produk supplier:", error);
+    console.error("Gagal mengambil pasokan pemasok:", error);
 
     return {
       success: false,
-      message: "Gagal mengambil daftar produk supplier.",
+      message: "Gagal mengambil Daftar Pasokan.",
     };
   }
 
   return {
     success: true,
-    message: "Daftar produk supplier berhasil diambil.",
+    message: "Daftar Pasokan berhasil dimuat.",
     data,
   };
 }

@@ -426,6 +426,7 @@ export default function PurchaseOrderForm({
                       required
                       className="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm"
                     >
+                      <option value="">Pilih SKU dari katalog supplier</option>
                       {availableVariants.map((product) => (
                         <option
                           key={product.id}
@@ -635,6 +636,13 @@ export default function PurchaseOrderForm({
             </span>
           </div>
 
+          <div className="flex justify-between">
+            <span className="text-slate-600">Biaya Pengiriman</span>
+            <span>
+              {formatCurrency(totals.shipping, currency)}
+            </span>
+          </div>
+
           <div className="flex justify-between border-t border-slate-200 pt-3 text-lg font-bold">
             <span>Grand Total</span>
             <span className="text-blue-700">
@@ -664,7 +672,7 @@ export default function PurchaseOrderForm({
           />
 
           <p className="mt-2 text-xs text-slate-500">
-            Biaya pengiriman akan ditambahkan ke Grand Total saat disimpan.
+            Biaya pengiriman langsung diperhitungkan dalam preview Grand Total dan nilai PO saat disimpan.
           </p>
         </div>
       </section>

@@ -49,7 +49,6 @@ type FormState = {
   purchasePrice: string;
   minimumOrderQuantity: string;
   leadTimeDays: string;
-  isActive: boolean;
   notes: string;
 };
 
@@ -58,7 +57,6 @@ const INITIAL_FORM: FormState = {
   purchasePrice: "",
   minimumOrderQuantity: "1",
   leadTimeDays: "0",
-  isActive: true,
   notes: "",
 };
 
@@ -203,7 +201,6 @@ export default function ProductSupplierManager({
           : String(item.purchase_price),
       minimumOrderQuantity: String(item.minimum_order_quantity),
       leadTimeDays: String(item.lead_time_days),
-      isActive: item.is_active,
       notes: item.notes ?? "",
     });
 
@@ -309,7 +306,7 @@ export default function ProductSupplierManager({
             minimumOrderQuantity,
             leadTimeDays,
             isPreferred: editing?.is_preferred ?? false,
-            isActive: form.isActive,
+            isActive: editing?.is_active ?? true,
             notes: form.notes,
           })
         : await createSupplierProductAction({
@@ -320,7 +317,7 @@ export default function ProductSupplierManager({
             minimumOrderQuantity,
             leadTimeDays,
             isPreferred: false,
-            isActive: form.isActive,
+            isActive: true,
             notes: form.notes,
           });
 
@@ -736,27 +733,7 @@ export default function ProductSupplierManager({
                 />
               </div>
 
-              <div className="hexa-supplier-option-card space-y-3 rounded-lg border border-slate-200 p-3">
-                <label className="flex items-start gap-3">
-                  <input
-                    type="checkbox"
-                    checked={form.isActive}
-                    onChange={(event) => {
-                      const active = event.target.checked;
 
-                      updateForm("isActive", active);
-
-                    }}
-                    className="mt-1 h-4 w-4 rounded border-slate-300 text-blue-600"
-                  />
-                  <span>
-                    <span className="block text-sm font-medium text-slate-800">
-                      Relasi Aktif
-                    </span>
-                  </span>
-                </label>
-
-              </div>
 
               {errorMessage && (
                 <div

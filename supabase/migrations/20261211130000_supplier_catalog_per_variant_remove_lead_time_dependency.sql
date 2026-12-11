@@ -356,6 +356,11 @@ REVOKE ALL ON FUNCTION public.create_product_supplier(uuid, uuid, text, numeric,
 REVOKE ALL ON FUNCTION public.update_product_supplier(uuid, uuid, text, numeric, numeric, integer, boolean, boolean, text)
   FROM PUBLIC, anon, authenticated;
 
+REVOKE ALL ON FUNCTION public.create_supplier_sku_catalog(uuid, uuid, text, numeric, numeric, boolean, boolean, text)
+  FROM PUBLIC, anon, authenticated;
+REVOKE ALL ON FUNCTION public.update_supplier_sku_catalog(uuid, uuid, uuid, text, numeric, numeric, boolean, boolean, text)
+  FROM PUBLIC, anon, authenticated;
+
 GRANT EXECUTE ON FUNCTION public.create_supplier_sku_catalog(uuid, uuid, text, numeric, numeric, boolean, boolean, text)
   TO authenticated;
 GRANT EXECUTE ON FUNCTION public.update_supplier_sku_catalog(uuid, uuid, uuid, text, numeric, numeric, boolean, boolean, text)

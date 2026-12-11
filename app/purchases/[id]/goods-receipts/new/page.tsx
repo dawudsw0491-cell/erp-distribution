@@ -52,9 +52,6 @@ type PurchaseOrderItemRow = {
   product_variant_id: string | null;
   quantity: number;
   received_quantity: number;
-  unit_cost: number;
-  discount_amount: number;
-  tax_amount: number;
 };
 
 type ProductRow = {
@@ -356,9 +353,6 @@ export default async function NewGoodsReceiptPage({
         received_quantity: receivedQuantity,
         draf_quantity: drafQuantity,
         remaining_quantity: remainingQuantity,
-        unit_cost: Number(item.unit_cost),
-        discount_amount: Number(item.discount_amount),
-        tax_amount: Number(item.tax_amount),
       };
     })
     .filter((item) => item.remaining_quantity > 0);

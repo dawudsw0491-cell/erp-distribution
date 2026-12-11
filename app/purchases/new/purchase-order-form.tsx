@@ -7,7 +7,7 @@ import { useFormStatus } from "react-dom";
 
 import { createPurchaseOrderAction } from "../actions";
 
-type Supplier = {
+type Pemasok = {
   id: string;
   supplier_code: string;
   supplier_name: string;
@@ -15,7 +15,7 @@ type Supplier = {
   payment_term_days: number;
 };
 
-type Warehouse = {
+type Gudang = {
   id: string;
   warehouse_code: string;
   warehouse_name: string;
@@ -39,10 +39,9 @@ type PurchaseItem = {
   notes: string;
 };
 
-type SupplierProductTerms = {
+type PemasokProductTerms = {
   purchasePrice: number;
   minimumOrderQuantity: number;
-  leadTimeDays: number;
 };
 
 function PurchaseSubmitButton({ disabled }: { disabled: boolean }) {
@@ -55,16 +54,16 @@ function PurchaseSubmitButton({ disabled }: { disabled: boolean }) {
       aria-disabled={disabled || pending}
       className="rounded-lg bg-blue-600 px-6 py-3 text-sm font-semibold text-white hover:bg-blue-700 active:scale-[.97] disabled:cursor-not-allowed disabled:opacity-50"
     >
-      {pending ? "Menyimpan Purchase Order..." : "Simpan sebagai Draft"}
+      {pending ? "Menyimpan Pesanan Pembelian..." : "Simpan sebagai Draf"}
     </button>
   );
 }
 
 type Props = {
-  suppliers: Supplier[];
-  warehouses: Warehouse[];
+  suppliers: Pemasok[];
+  warehouses: Gudang[];
   variants: ProductVariant[];
-  supplierProductCatalog: Record<string, Record<string, SupplierProductTerms>>;
+  supplierProductCatalog: Record<string, Record<string, PemasokProductTerms>>;
 };
 
 function createEmptyItem(productVariantId: string, unitCost = 0): PurchaseItem {
@@ -96,10 +95,10 @@ export default function PurchaseOrderForm({
   variants,
   supplierProductCatalog,
 }: Props) {
-  const initialSupplierId = suppliers[0]?.id ?? "";
-  const initialCatalog = supplierProductCatalog[initialSupplierId] ?? {};
-  const initialVariants = variants.filter((variant) => Boolean(initialCatalog[variant.product_id]));
-  const [supplierId, setSupplierId] = useState(initialSupplierId);
+  const initialPemasokId = suppliers[0]?.id ?? "";
+  const initialCatalog = supplierProductCatalog[initialPemasokId] ?? {};
+  const initialVariants = variants.filter((variant) => Boolean(initialCatalog[variant.id]));
+  const [supplierId, setPemasokId] = useState(initialPemasokId);
 
   const [orderDate, setOrderDate] = useState(() => {
     const today = new Date();
@@ -111,17 +110,17 @@ export default function PurchaseOrderForm({
   });
 
   const [items, setItems] = useState<PurchaseItem[]>([
-    createEmptyItem(initialVariants[0]?.id ?? "", initialCatalog[initialVariants[0]?.product_id ?? ""]?.purchasePrice ?? 0),
+    createEmptyItem(initialVariants[0]?.id ?? "", initialCatalog[initialVariants[0]?.id ?? ""]?.purchasePrice ?? 0),
   ]);
   const [shippingCost, setShippingCost] = useState("0");
 
-  const selectedSupplier = suppliers.find(
+  const selectedPemasok = suppliers.find(
     (supplier) => supplier.id === supplierId
   );
 
-  const currency = selectedSupplier?.currency_code || "IDR";
+  const currency = selectedPemasok?.currency_code || "IDR";
   const supplierCatalog = supplierProductCatalog[supplierId] ?? {};
-  const availableVariants = variants.filter((variant) => Boolean(supplierCatalog[variant.product_id]));
+  const availableVariants = variants.filter((variant) => Boolean(supplierCatalog[variant.id]));
 
   const totals = useMemo(() => {
     const subtotal = items.reduce((sum, item) => {
@@ -171,7 +170,7 @@ export default function PurchaseOrderForm({
     const firstVariant = availableVariants[0];
     setItems((current) => [
       ...current,
-      createEmptyItem(firstVariant?.id ?? "", supplierCatalog[firstVariant?.product_id ?? ""]?.purchasePrice ?? 0),
+      createEmptyItem(firstVariant?.id ?? "", supplierCatalog[firstVariant?.id ?? ""]?.purchasePrice ?? 0),
     ]);
   }
 
@@ -192,7 +191,7 @@ export default function PurchaseOrderForm({
       !availableVariants.some((variant) => variant.id === item.product_variant_id) ||
       !Number.isFinite(quantity) ||
       quantity <= 0 ||
-      quantity < (supplierCatalog[availableVariants.find((variant) => variant.id === item.product_variant_id)?.product_id ?? ""]?.minimumOrderQuantity ?? 1) ||
+      quantity < (supplierCatalog[item.product_variant_id]?.minimumOrderQuantity ?? 1) ||
       !Number.isFinite(unitCost) ||
       unitCost < 0 ||
       !Number.isFinite(discount) ||
@@ -210,7 +209,7 @@ export default function PurchaseOrderForm({
       {/* Informasi PO */}
       <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
         <h2 className="text-lg font-semibold text-slate-900">
-          Informasi Purchase Order
+          Informasi Pesanan Pembelian
         </h2>
 
         <div className="mt-5 grid grid-cols-1 gap-5 md:grid-cols-2">
@@ -219,7 +218,7 @@ export default function PurchaseOrderForm({
               htmlFor="supplier_id"
               className="mb-2 block text-sm font-medium text-slate-700"
             >
-              Supplier <span className="text-red-600">*</span>
+              Pemasok <span className="text-red-600">*</span>
             </label>
 
             <select
@@ -227,9 +226,9 @@ export default function PurchaseOrderForm({
               name="supplier_id"
               value={supplierId}
               onChange={(event) => {
-                const nextSupplierId = event.target.value;
-                setSupplierId(nextSupplierId);
-                const nextCatalog = supplierProductCatalog[nextSupplierId] ?? {};
+                const nextPemasokId = event.target.value;
+                setPemasokId(nextPemasokId);
+                const nextCatalog = supplierProductCatalog[nextPemasokId] ?? {};
                 const nextAvailable = variants.filter((variant) => Boolean(nextCatalog[variant.product_id]));
                 setItems((current) => current.map((item) => {
                   const nextVariant = nextAvailable.find((variant) => variant.id === item.product_variant_id) ?? nextAvailable[0];
@@ -250,9 +249,9 @@ export default function PurchaseOrderForm({
               ))}
             </select>
 
-            {selectedSupplier && (
+            {selectedPemasok && (
               <p className="mt-1 text-xs text-slate-500">
-                Termin pembayaran: {selectedSupplier.payment_term_days} hari
+                Termin pembayaran: {selectedPemasok.payment_term_days} hari
                 {" · "}
                 Mata uang: {currency}
               </p>
@@ -264,7 +263,7 @@ export default function PurchaseOrderForm({
               htmlFor="warehouse_id"
               className="mb-2 block text-sm font-medium text-slate-700"
             >
-              Warehouse Tujuan <span className="text-red-600">*</span>
+              Gudang Tujuan <span className="text-red-600">*</span>
             </label>
 
             <select
@@ -303,23 +302,6 @@ export default function PurchaseOrderForm({
             />
           </div>
 
-          <div>
-            <label
-              htmlFor="expected_date"
-              className="mb-2 block text-sm font-medium text-slate-700"
-            >
-              Estimasi Kedatangan
-            </label>
-
-            <input
-              id="expected_date"
-              name="expected_date"
-              type="date"
-              min={orderDate || undefined}
-              className="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm"
-            />
-          </div>
-
           <div className="md:col-span-2">
             <label
               htmlFor="notes"
@@ -333,7 +315,7 @@ export default function PurchaseOrderForm({
               name="notes"
               rows={3}
               maxLength={2000}
-              placeholder="Catatan tambahan untuk Purchase Order..."
+              placeholder="Catatan tambahan untuk Pesanan Pembelian..."
               className="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm"
             />
           </div>
@@ -345,11 +327,11 @@ export default function PurchaseOrderForm({
         <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
           <div>
             <h2 className="text-lg font-semibold text-slate-900">
-              Item Purchase Order
+              Item Pesanan Pembelian
             </h2>
 
             <p className="mt-1 text-sm text-slate-500">
-              Pilih SKU Variant dari Product Master.
+              Pilih SKU Varian dari Product Master.
             </p>
           </div>
 
@@ -418,7 +400,7 @@ export default function PurchaseOrderForm({
                             ? {
                                 ...currentItem,
                                 product_variant_id: event.target.value,
-                                unit_cost: String(supplierCatalog[nextVariant?.product_id ?? ""]?.purchasePrice ?? 0),
+                                unit_cost: String(supplierCatalog[nextVariant?.id ?? ""]?.purchasePrice ?? 0),
                               }
                             : currentItem
                         ));
@@ -439,7 +421,7 @@ export default function PurchaseOrderForm({
 
                     {availableVariants.length === 0 && (
                       <p className="mt-1 text-sm font-medium text-amber-700">
-                        Supplier belum memiliki SKU aktif pada katalog supplier. Tambahkan relasi SKU di detail supplier sebelum membuat Purchase Order.
+                        Pemasok belum memiliki SKU aktif pada katalog supplier. Tambahkan relasi SKU di detail supplier sebelum membuat Pesanan Pembelian.
                       </p>
                     )}
 
@@ -447,9 +429,8 @@ export default function PurchaseOrderForm({
                       <p className="mt-1 text-xs text-slate-500">
                         SKU: {selectedProduct.variant_sku}
                         {" · "}
-                        Tracking: {selectedProduct.tracking_type}
+                        Pelacakan: {selectedProduct.tracking_type}
                         {" · "}
-                        Lead time: {supplierCatalog[selectedProduct.product_id]?.leadTimeDays ?? 0} hari
                       </p>
                     )}
                   </div>
@@ -459,7 +440,7 @@ export default function PurchaseOrderForm({
                       htmlFor={`quantity-${index}`}
                       className="mb-2 block text-sm font-medium text-slate-700"
                     >
-                      Kuantitas
+                      Jumlah
                     </label>
 
                     <input
@@ -480,7 +461,7 @@ export default function PurchaseOrderForm({
                     />
                     {selectedProduct && (
                       <p className="mt-1 text-xs text-slate-500">
-                        Minimum order: {supplierCatalog[selectedProduct.product_id]?.minimumOrderQuantity ?? 1}
+                        Minimal Pembelian: {supplierCatalog[selectedProduct.id]?.minimumOrderQuantity ?? 1}
                       </p>
                     )}
                   </div>

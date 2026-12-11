@@ -108,8 +108,7 @@ async function PurchaseOrderPageContent({ searchParams }: PurchaseOrderPageProps
             Data utama belum lengkap
           </h2>
           <p className="mt-2 text-sm text-slate-600">
-            Pastikan tersedia pemasok aktif, gudang aktif, dan
-            produk barang aktif sebelum membuat Pesanan Pembelian.
+            Pastikan tersedia pemasok dan gudang aktif. SKU akan dicari dari Daftar Pasokan pemasok.
           </p>
         </div>
       ) : (

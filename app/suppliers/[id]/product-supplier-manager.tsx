@@ -102,7 +102,7 @@ export default function ProductSupplierManager({
 
   const [form, setForm] = useState<FormState>(INITIAL_FORM);
   const shouldSearchProducts =
-    formOpen && !editing && searchKeyword.trim().length >= 2;
+    formOpen && !selectedProduct && searchKeyword.trim().length >= 2;
 
   const loadRelations = useCallback(async () => {
     setLoading(true);

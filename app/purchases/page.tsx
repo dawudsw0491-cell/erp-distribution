@@ -55,6 +55,9 @@ function purchaseErrorMessage(code: string) {
     invalid_item_data: "Data rincian pembelian tidak valid.",
     invalid_quantity: "Kuantitas harus lebih besar dari nol.",
     invalid_item_notes: "Catatan item melebihi batas karakter.",
+    supplier_sku_not_linked: "SKU tidak terdaftar pada katalog aktif supplier yang dipilih.",
+    below_supplier_moq: "Kuantitas item berada di bawah minimum order supplier.",
+    catalog_validation_failed: "Katalog supplier gagal divalidasi. Coba kembali.",
     save_failed: "Purchase Order gagal disimpan. Tidak ada konfirmasi penyimpanan dari server.",
     approve_failed: "Purchase Order gagal disetujui. Periksa status dokumen dan hak akses.",
     reject_failed: "Purchase Order gagal ditolak.",
@@ -90,7 +93,7 @@ function statusLabel(status: string) {
     partially_received: "Diterima Sebagian",
     received: "Selesai Diterima",
     cancelled: "Dibatalkan",
-    rejected: "Dibatalkan",
+    rejected: "Ditolak",
   };
 
   return labels[status] ?? "Status tidak dikenali";
@@ -177,9 +180,10 @@ async function PurchasesContent({
     "partially_received",
     "received",
     "cancelled",
+    "rejected",
   ];
 
-  const requestedStatus = params.status === "rejected" ? "cancelled" : params.status ?? "";
+  const requestedStatus = params.status ?? "";
   const status = allowedStatuses.includes(requestedStatus)
     ? requestedStatus
     : "";

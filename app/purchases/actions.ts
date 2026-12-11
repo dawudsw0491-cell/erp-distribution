@@ -383,7 +383,7 @@ export async function createPurchaseOrderAction(
   );
 
   for (const item of items) {
-    const minimumOrderQuantity = catalogByProduct.get(item.product_variant_id);
+    const minimumOrderQuantity = catalogByVariant.get(item.product_variant_id);
 
     if (minimumOrderQuantity === undefined) {
       redirect("/purchases/new?error=supplier_sku_not_linked");

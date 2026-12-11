@@ -40,7 +40,7 @@ type PurchaseItem = {
 };
 
 type PemasokProductTerms = {
-  purchasePrice: number;
+  purchasePrice: number | null;
   minimumOrderQuantity: number;
 };
 
@@ -66,11 +66,11 @@ type Props = {
   supplierProductCatalog: Record<string, Record<string, PemasokProductTerms>>;
 };
 
-function createEmptyItem(productVariantId: string, unitCost = 0): PurchaseItem {
+function createEmptyItem(productVariantId: string, unitCost: number | null = null): PurchaseItem {
   return {
     product_variant_id: productVariantId,
     quantity: "1",
-    unit_cost: String(unitCost),
+    unit_cost: unitCost === null ? "" : String(unitCost),
     discount_amount: "0",
     tax_amount: "0",
     notes: "",
@@ -110,7 +110,7 @@ export default function PurchaseOrderForm({
   });
 
   const [items, setItems] = useState<PurchaseItem[]>([
-    createEmptyItem(initialVariants[0]?.id ?? "", initialCatalog[initialVariants[0]?.id ?? ""]?.purchasePrice ?? 0),
+    createEmptyItem(initialVariants[0]?.id ?? "", initialCatalog[initialVariants[0]?.id ?? ""]?.purchasePrice ?? null),
   ]);
   const [shippingCost, setShippingCost] = useState("0");
 
@@ -170,7 +170,7 @@ export default function PurchaseOrderForm({
     const firstVariant = availableVariants[0];
     setItems((current) => [
       ...current,
-      createEmptyItem(firstVariant?.id ?? "", supplierCatalog[firstVariant?.id ?? ""]?.purchasePrice ?? 0),
+      createEmptyItem(firstVariant?.id ?? "", supplierCatalog[firstVariant?.id ?? ""]?.purchasePrice ?? null),
     ]);
   }
 
@@ -235,7 +235,7 @@ export default function PurchaseOrderForm({
                   return {
                     ...item,
                     product_variant_id: nextVariant?.id ?? "",
-                    unit_cost: String(nextCatalog[nextVariant?.id ?? ""]?.purchasePrice ?? 0),
+                    unit_cost: String(nextCatalog[nextVariant?.id ?? ""]?.purchasePrice ?? ""),
                   };
                 }));
               }}
@@ -400,7 +400,7 @@ export default function PurchaseOrderForm({
                             ? {
                                 ...currentItem,
                                 product_variant_id: event.target.value,
-                                unit_cost: String(supplierCatalog[nextVariant?.id ?? ""]?.purchasePrice ?? 0),
+                                unit_cost: String(supplierCatalog[nextVariant?.id ?? ""]?.purchasePrice ?? ""),
                               }
                             : currentItem
                         ));
@@ -489,6 +489,9 @@ export default function PurchaseOrderForm({
                       }
                       className="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm"
                     />
+                    {selectedProduct && supplierCatalog[selectedProduct.id]?.purchasePrice === null && (
+                      <p className="mt-1 text-xs text-amber-700">Harga referensi belum tersedia. Masukkan harga sesuai kesepakatan dengan pemasok.</p>
+                    )}
                   </div>
 
                   <div>

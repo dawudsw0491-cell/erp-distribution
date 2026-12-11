@@ -42,7 +42,7 @@ type SupplierProduct = {
   is_active: boolean;
   notes: string | null;
   products: ProductInfo | null;
-  product_variant: { id: string; variant_sku: string; variant_name: string } | null;
+  product_variant: { id: string; variant_sku: string; variant_name: string; barcode: string | null } | null;
 };
 
 type FormState = {
@@ -190,7 +190,7 @@ export default function ProductSupplierManager({
     setSelectedProduct(item.product_variant ? {
       id: item.product_variant.id, product_id: item.product_id,
       variant_sku: item.product_variant.variant_sku, variant_name: item.product_variant.variant_name,
-      sku: item.products?.sku ?? "", barcode: item.products?.barcode ?? null,
+      sku: item.products?.sku ?? "", barcode: item.product_variant.barcode ?? item.products?.barcode ?? null,
       product_name: item.products?.product_name ?? "", product_type: item.products?.product_type ?? "goods",
       tracking_type: item.products?.tracking_type ?? "quantity", unit: item.products?.unit ?? "Unit",
       is_active: item.products?.is_active ?? true,

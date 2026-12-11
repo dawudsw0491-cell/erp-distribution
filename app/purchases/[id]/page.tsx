@@ -335,7 +335,7 @@ export default async function PurchaseOrderDetailPage({
     0
   );
 
-  const canCreateGoodsReceipt =
+  const canBuatGoodsReceipt =
     ["approved", "partially_received"].includes(order.status) &&
     order.items.some(
       (item) =>
@@ -368,12 +368,12 @@ export default async function PurchaseOrderDetailPage({
               </div>
 
               <p className="mt-1 text-sm text-slate-500">
-                Nomor PO: {order.po_number}
+                Nomor Pesanan: {order.po_number}
               </p>
             </div>
 
             <div className="flex flex-wrap items-center gap-3">
-              {canCreateGoodsReceipt && (
+              {canBuatGoodsReceipt && (
                 <a
                   href={`/purchases/${order.id}/goods-receipts/new`}
                   className="hexa-master-product-primary-action inline-flex items-center justify-center rounded-lg border border-[#071D36] bg-[#071D36] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#0B315B] active:scale-[0.96] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
@@ -509,7 +509,7 @@ export default async function PurchaseOrderDetailPage({
             </section>
           )}
 
-          {/* Cancel Pesanan Pembelian */}
+          {/* Batalkan Pesanan Pembelian */}
           {canCancelPurchaseOrder && (
             <section className="rounded-xl border border-red-200 bg-white p-4 shadow-sm sm:p-6">
               <h2 className="text-lg font-semibold text-red-700">
@@ -570,12 +570,12 @@ export default async function PurchaseOrderDetailPage({
             <div className="grid gap-x-10 md:grid-cols-2">
               <div>
                 <DetailRow
-                  label="Nomor PO"
+                  label="Nomor Pesanan"
                   value={order.po_number}
                 />
 
                 <DetailRow
-                  label="Tanggal PO"
+                  label="Tanggal Pesan"
                   value={formatDate(order.order_date)}
                 />
               </div>
@@ -660,7 +660,7 @@ export default async function PurchaseOrderDetailPage({
                           {item.product?.product_name || "-"}
                         </p>
                         <p className="mt-1 text-xs text-slate-500">
-                          SKU Varian: {item.variant?.variant_sku ?? (item.product?.sku ? `${item.product.sku} · Data lama tanpa varian` : "Varian tidak dikenali")}
+                          SKU: {item.variant?.variant_sku ?? (item.product?.sku ? `${item.product.sku} · Data lama tanpa varian` : "Varian tidak dikenali")}
                         </p>
                         {item.variant?.variant_name && (
                           <p className="mt-1 text-sm font-medium text-slate-700">

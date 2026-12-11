@@ -23,9 +23,9 @@ function goodsReceiptError(code?: string) {
     invalid_imei: "IMEI harus valid, 15 digit, dan lolos pemeriksaan checksum.",
     duplicate_unit_identifier: "IMEI atau Serial Number duplikat pada penerimaan ini.",
     invalid_item_data: "Item penerimaan tidak valid atau tidak sesuai Purchase Order.",
-    save_failed: "Goods Receipt gagal disimpan. Periksa data dan hak akses.",
+    save_failed: "Penerimaan Barang gagal disimpan. Periksa data dan hak akses.",
   };
-  return code ? messages[code] ?? "Data Goods Receipt tidak valid." : null;
+  return code ? messages[code] ?? "Data Penerimaan Barang tidak valid." : null;
 }
 
 type PurchaseOrderRow = {
@@ -67,13 +67,13 @@ type VariantAttributeRow = {
   product_attribute_values: { value_name: string } | null;
 };
 
-type SupplierRow = {
+type PemasokRow = {
   id: string;
   supplier_code: string;
   supplier_name: string;
 };
 
-type WarehouseRow = {
+type GudangRow = {
   id: string;
   warehouse_code: string;
   warehouse_name: string;
@@ -105,7 +105,7 @@ export default async function NewGoodsReceiptPage({
 
   if (poError) {
     throw new Error(
-      `Gagal mengambil Purchase Order: ${poError.message}`
+      `Gagal mengambil Pesanan Pembelian: ${poError.message}`
     );
   }
 
@@ -123,7 +123,7 @@ export default async function NewGoodsReceiptPage({
     redirect(`/purchases/${id}`);
   }
 
-  // Supplier dan warehouse
+  // Pemasok dan warehouse
   const [
     { data: supplierData, error: supplierError },
     { data: warehouseData, error: warehouseError },
@@ -153,8 +153,8 @@ export default async function NewGoodsReceiptPage({
     );
   }
 
-  const supplier = supplierData as SupplierRow | null;
-  const warehouse = warehouseData as WarehouseRow | null;
+  const supplier = supplierData as PemasokRow | null;
+  const warehouse = warehouseData as GudangRow | null;
 
   // Item Purchase Order
   const { data: itemData, error: itemError } = await supabase
@@ -183,7 +183,7 @@ export default async function NewGoodsReceiptPage({
 
   if (draftReceiptError) {
     throw new Error(
-      `Gagal mengambil draft Goods Receipt: ${draftReceiptError.message}`
+      `Gagal mengambil draf Penerimaan Barang: ${draftReceiptError.message}`
     );
   }
 
@@ -201,7 +201,7 @@ export default async function NewGoodsReceiptPage({
 
     if (error) {
       throw new Error(
-        `Gagal mengambil item draft Goods Receipt: ${error.message}`
+        `Gagal mengambil item draf Penerimaan Barang: ${error.message}`
       );
     }
 
@@ -327,7 +327,7 @@ export default async function NewGoodsReceiptPage({
 
       return {
         id: item.id,
-        product_name: product?.product_name ?? "Unknown Product",
+        product_name: product?.product_name ?? "Produk tidak dikenal",
         product_sku: product?.sku ?? "-",
         product_model: product?.model_id
           ? modelMap.get(product.model_id)?.model_name
@@ -366,22 +366,22 @@ export default async function NewGoodsReceiptPage({
       <main className="hexa-purchases-theme min-w-0 flex-1 space-y-6 p-6">
         <div>
           <div className="hexa-submodule-title-row">
-            <ProductBackButton href={`/purchases/${id}`} label="Kembali ke Purchase Order" variant="purchase" />
+            <ProductBackButton href={`/purchases/${id}`} label="Kembali ke Pesanan Pembelian" variant="purchase" />
             <h1 className="hexa-primary-title hexa-page-title text-2xl font-bold text-slate-900">
-              Buat Goods Receipt
+              Buat Penerimaan Barang
             </h1>
           </div>
           <p className="mt-1 text-sm text-slate-500">
             Catat barang yang benar-benar diterima dari supplier.
           </p>
           <p className="mt-1 text-xs font-medium text-slate-500">
-            Purchase Order: {purchaseOrder.po_number}
+            Pesanan: {purchaseOrder.po_number}
           </p>
         </div>
 
         <section className="rounded-xl border border-slate-200 bg-white p-5">
           <h2 className="mb-4 font-semibold text-slate-900">
-            Purchase Order Information
+            Informasi Pesanan
           </h2>
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -393,21 +393,21 @@ export default async function NewGoodsReceiptPage({
             </div>
 
             <div>
-              <p className="text-xs text-slate-500">Supplier</p>
+              <p className="text-xs text-slate-500">Pemasok</p>
               <p className="mt-1 font-medium">
                 {supplier?.supplier_name ?? "-"}
               </p>
             </div>
 
             <div>
-              <p className="text-xs text-slate-500">Warehouse</p>
+              <p className="text-xs text-slate-500">Gudang</p>
               <p className="mt-1 font-medium">
                 {warehouse?.warehouse_name ?? "-"}
               </p>
             </div>
 
             <div>
-              <p className="text-xs text-slate-500">PO Status</p>
+              <p className="text-xs text-slate-500">Status Pesanan</p>
               <p className="mt-1 font-medium capitalize">
                 {purchaseOrder.status.replaceAll("_", " ")}
               </p>

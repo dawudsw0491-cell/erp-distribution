@@ -10,7 +10,7 @@ import ErpSidebar from "@/components/layout/erp-sidebar";
 import { getAuthorizationContext } from "@/lib/auth/authorization";
 
 export const metadata = {
-  title: "Purchase Order | HEXACORE ERP",
+  title: "Pesanan Pembelian | HEXACORE ERP",
   description: "Pengelolaan pesanan pembelian",
 };
 
@@ -18,7 +18,6 @@ type PurchaseOrderRow = {
   id: string;
   po_number: string;
   order_date: string;
-  expected_date: string | null;
   status: string;
   grand_total: number | string | null;
   supplier: { supplier_name: string | null; supplier_code: string | null }[] | null;
@@ -44,11 +43,9 @@ const PAGE_SIZE = 10;
 function purchaseErrorMessage(code: string) {
   const messages: Record<string, string> = {
     permission_denied: "Akses ditolak. Periksa hak akses Purchasing dan warehouse.",
-    invalid_id: "Referensi Purchase Order tidak valid.",
-    invalid_reference: "Supplier atau warehouse tidak valid.",
-    invalid_order_date: "Tanggal Purchase Order tidak valid.",
-    invalid_expected_date: "Tanggal estimasi penerimaan tidak valid.",
-    invalid_date_range: "Tanggal estimasi tidak boleh lebih awal dari tanggal pesanan.",
+    invalid_id: "Referensi Pesanan Pembelian tidak valid.",
+    invalid_reference: "Pemasok atau warehouse tidak valid.",
+    invalid_order_date: "Tanggal Pesanan Pembelian tidak valid.",
     invalid_shipping_cost: "Biaya pengiriman tidak valid.",
     notes_too_long: "Catatan melebihi batas karakter.",
     invalid_items: "Rincian produk belum valid. Periksa kembali item pembelian.",
@@ -58,13 +55,13 @@ function purchaseErrorMessage(code: string) {
     supplier_sku_not_linked: "SKU tidak terdaftar pada katalog aktif supplier yang dipilih.",
     below_supplier_moq: "Kuantitas item berada di bawah minimum order supplier.",
     catalog_validation_failed: "Katalog supplier gagal divalidasi. Coba kembali.",
-    save_failed: "Purchase Order gagal disimpan. Tidak ada konfirmasi penyimpanan dari server.",
-    approve_failed: "Purchase Order gagal disetujui. Periksa status dokumen dan hak akses.",
-    reject_failed: "Purchase Order gagal ditolak.",
-    cancel_failed: "Purchase Order gagal dibatalkan.",
+    save_failed: "Pesanan Pembelian gagal disimpan. Tidak ada konfirmasi penyimpanan dari server.",
+    approve_failed: "Pesanan Pembelian gagal disetujui. Periksa status dokumen dan hak akses.",
+    reject_failed: "Pesanan Pembelian gagal ditolak.",
+    cancel_failed: "Pesanan Pembelian gagal dibatalkan.",
     post_failed: "Penerimaan barang gagal diproses. Periksa stok, unit, dan status dokumen.",
   };
-  return messages[code] ?? "Permintaan Purchase Order gagal diproses. Periksa data dan hak akses.";
+  return messages[code] ?? "Permintaan Pesanan Pembelian gagal diproses. Periksa data dan hak akses.";
 }
 
 function formatCurrency(value: number | null) {
@@ -87,7 +84,7 @@ function formatDate(value: string) {
 
 function statusLabel(status: string) {
   const labels: Record<string, string> = {
-    draft: "Draft",
+    draft: "Draf",
     submitted: "Diajukan",
     approved: "Disetujui",
     partially_received: "Diterima Sebagian",
@@ -140,7 +137,7 @@ async function PurchasesContent({
             </h1>
 
             <p className="mt-3 text-sm text-slate-600">
-              Anda tidak memiliki permission untuk melihat Purchase Order.
+              Anda tidak memiliki permission untuk melihat Pesanan Pembelian.
             </p>
 
             <Link
@@ -158,13 +155,13 @@ async function PurchasesContent({
   const params = await searchParams;
 
   const notice = params.created === "1"
-    ? { type: "success", message: "Purchase Order berhasil disimpan sebagai draft." }
+    ? { type: "success", message: "Pesanan Pembelian berhasil disimpan sebagai draft." }
     : params.approved === "1"
-      ? { type: "success", message: "Purchase Order berhasil disetujui." }
+      ? { type: "success", message: "Pesanan Pembelian berhasil disetujui." }
       : params.rejected === "1"
-        ? { type: "success", message: "Purchase Order berhasil ditolak." }
+        ? { type: "success", message: "Pesanan Pembelian berhasil ditolak." }
         : params.cancelled === "1"
-          ? { type: "success", message: "Purchase Order berhasil dibatalkan." }
+          ? { type: "success", message: "Pesanan Pembelian berhasil dibatalkan." }
           : params.receipt_posted === "1"
             ? { type: "success", message: "Penerimaan barang berhasil dikonfirmasi dan saldo persediaan diperbarui." }
             : params.error
@@ -202,7 +199,6 @@ async function PurchasesContent({
         id,
         po_number,
         order_date,
-        expected_date,
         status,
         grand_total,
         created_at,
@@ -261,7 +257,7 @@ async function PurchasesContent({
         <main className="hexa-purchases-theme flex-1 bg-slate-100 p-6">
           <div className="rounded-xl border border-red-200 bg-white p-6">
             <h1 className="font-bold text-red-700">
-              Gagal Memuat Statistik Purchase Order
+              Gagal Memuat Statistik Pesanan Pembelian
             </h1>
             <p className="mt-2 text-sm text-slate-600">
               Periksa koneksi database dan hak akses.
@@ -281,7 +277,7 @@ async function PurchasesContent({
   } = await query.range(offset, offset + PAGE_SIZE - 1);
 
   if (error) {
-    console.error("Purchase Order query error:", error);
+    console.error("Pesanan Pembelian query error:", error);
 
     return (
       <div className="min-h-screen bg-slate-100 md:flex md:h-screen md:min-h-0 md:overflow-hidden">
@@ -289,10 +285,10 @@ async function PurchasesContent({
         <main className="hexa-purchases-theme flex-1 bg-slate-100 p-6">
           <div className="rounded-xl border border-red-200 bg-white p-6">
             <h1 className="font-bold text-red-700">
-              Gagal Memuat Purchase Order
+              Gagal Memuat Pesanan Pembelian
             </h1>
             <p className="mt-2 text-sm text-slate-600">
-              Data Purchase Order tidak dapat diambil.
+              Data Pesanan Pembelian tidak dapat diambil.
             </p>
           </div>
         </main>
@@ -324,7 +320,7 @@ async function PurchasesContent({
           <header className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
             <div>
               <h1 className="hexa-primary-title text-2xl font-bold text-slate-900">
-                Purchase Order
+                Pesanan Pembelian
               </h1>
               <p className="mt-1 text-sm text-slate-600">
                 Pencatatan dan pemantauan pesanan pembelian serta penerimaan barang dari pemasok.
@@ -335,7 +331,7 @@ async function PurchasesContent({
               href="/purchases/new"
               className="hexa-po-create-action inline-flex items-center justify-center rounded-lg border border-[#071D36] bg-[#071D36] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#102B4C] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
             >
-              + Buat Purchase Order
+              + Buat Pesanan Pembelian
             </Link>
           </header>
 
@@ -348,12 +344,12 @@ async function PurchasesContent({
           <section id="purchase-summary-cards" className="grid grid-cols-1 gap-4 bg-transparent p-0 sm:grid-cols-2 lg:grid-cols-4">
             {[
               {
-                label: "Total Purchase Order",
+                label: "Total Pesanan Pembelian",
                 value: totalResult.count ?? 0,
                 color: "text-slate-900",
               },
               {
-                label: "Draft",
+                label: "Draf",
                 value: draftResult.count ?? 0,
                 color: "text-slate-700",
               },
@@ -385,8 +381,8 @@ async function PurchasesContent({
           <RealtimeFilterBar
             key={[keyword, status].join("|")}
             initialKeyword={keyword}
-            searchLabel="Nomor Purchase Order"
-            searchPlaceholder="Cari nomor PO..."
+            searchLabel="Nomor Pesanan Pembelian"
+            searchPlaceholder="Cari nomor pesanan..."
             hideSearchLabel
             hideResetButton
             filters={[
@@ -408,30 +404,30 @@ async function PurchasesContent({
           <section className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
             <div className="border-b border-slate-200 px-5 py-4">
               <h2 className="font-semibold text-slate-900">
-                Daftar Purchase Order
+                Daftar Pesanan Pembelian
               </h2>
               <p className="mt-1 text-sm text-slate-600">
                 Menampilkan {filteredTotal === 0 ? 0 : offset + 1}
                 {" - "}
                 {Math.min(offset + PAGE_SIZE, filteredTotal)}
                 {" dari "}
-                {filteredTotal} Purchase Order.
+                {filteredTotal} Pesanan Pembelian.
               </p>
             </div>
 
             {filteredTotal === 0 ? (
               <div className="px-5 py-16 text-center">
                 <p className="font-semibold text-slate-800">
-                  Belum ada Purchase Order
+                  Belum ada Pesanan Pembelian
                 </p>
                 <p className="mt-2 text-sm text-slate-600">
-                  Buat Purchase Order pertama untuk memulai proses pembelian.
+                  Buat Pesanan Pembelian pertama untuk memulai proses pembelian.
                 </p>
                 <Link
                   href="/purchases/new"
                   className="hexa-po-create-action mt-4 inline-flex items-center justify-center rounded-lg border border-[#071D36] bg-[#071D36] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#102B4C]"
                 >
-                  + Buat Purchase Order
+                  + Buat Pesanan Pembelian
                 </Link>
               </div>
             ) : (
@@ -441,10 +437,9 @@ async function PurchasesContent({
                     <thead className="bg-slate-50 text-center text-slate-700">
                       <tr>
                         <th className="whitespace-nowrap px-3 py-2 text-center align-middle">Nomor PO</th>
-                        <th className="whitespace-nowrap px-3 py-2 text-center align-middle">Supplier</th>
-                        <th className="whitespace-nowrap px-3 py-2 text-center align-middle">Warehouse</th>
+                        <th className="whitespace-nowrap px-3 py-2 text-center align-middle">Pemasok</th>
+                        <th className="whitespace-nowrap px-3 py-2 text-center align-middle">Gudang</th>
                         <th className="whitespace-nowrap px-3 py-2 text-center align-middle">Tanggal</th>
-                        <th className="whitespace-nowrap px-3 py-2 text-center align-middle">Estimasi</th>
                         <th className="whitespace-nowrap px-3 py-2 text-center align-middle">Total</th>
                         <th className="whitespace-nowrap px-3 py-2 text-center align-middle">Status</th>
                       </tr>
@@ -472,12 +467,6 @@ async function PurchasesContent({
 
                           <td className="whitespace-nowrap px-3 py-2 text-center text-slate-700 align-middle">
                             {formatDate(order.order_date)}
-                          </td>
-
-                          <td className="whitespace-nowrap px-3 py-2 text-slate-700 text-center align-middle">
-                            {order.expected_date
-                              ? formatDate(order.expected_date)
-                              : "-"}
                           </td>
 
                           <td className="whitespace-nowrap px-3 py-2 text-center font-medium text-slate-800 align-middle">
@@ -543,7 +532,7 @@ export default function PurchasesPage({
       fallback={
         <main className="hexa-purchases-theme flex min-h-screen items-center justify-center bg-slate-100">
           <p className="text-sm text-slate-600">
-            Memuat Purchase Order...
+            Memuat Pesanan Pembelian...
           </p>
         </main>
       }

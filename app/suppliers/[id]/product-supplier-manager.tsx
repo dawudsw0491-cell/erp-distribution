@@ -399,9 +399,6 @@ export default function ProductSupplierManager({
       }
 
       await loadRelations();
-      if (failed.length > 0) {
-        setErrorMessage(`${failed.length} produk gagal disimpan:\n${failed.join("\n")}`);
-      }
     } catch {
       setErrorMessage("Terjadi kesalahan saat menyimpan relasi produk.");
     } finally {

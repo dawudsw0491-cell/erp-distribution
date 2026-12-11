@@ -246,7 +246,6 @@ export async function createPurchaseOrderAction(
   );
 
   for (const item of items) {
-    const variant = variantRows.find((row) => row.id === item.product_variant_id);
     const minimumOrderQuantity = catalogByProduct.get(item.product_variant_id);
 
     if (minimumOrderQuantity === undefined) {

@@ -22,10 +22,11 @@ type PurchaseOrderPageProps = {
 
 function purchaseFormError(code?: string) {
   const messages: Record<string, string> = {
-    supplier_sku_not_linked: "SKU tidak terdaftar pada katalog aktif pemasok yang dipilih.",
+    supplier_sku_not_linked: "SKU belum terdaftar pada Daftar Pasokan pemasok yang dipilih.",
     below_supplier_moq: "Kuantitas item berada di bawah Minimal Pembelian pemasok.",
     catalog_validation_failed: "Katalog pemasok gagal divalidasi. Coba kembali.",
     save_failed: "Pesanan Pembelian gagal disimpan. Periksa data dan hak akses.",
+    duplicate_sku: "SKU yang sama tidak boleh dimasukkan lebih dari satu kali. Gabungkan jumlahnya dalam satu baris.",
   };
   return code ? messages[code] ?? "Data Pesanan Pembelian tidak valid." : null;
 }

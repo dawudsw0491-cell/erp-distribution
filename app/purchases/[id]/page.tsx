@@ -449,7 +449,7 @@ export default async function PurchaseOrderDetailPage({
               <p className="mt-1 text-sm text-slate-500">
                 Pesanan Pembelian ini menunggu keputusan akhir.
                 Pilih Setujui untuk melanjutkan proses pembelian
-                atau Batalkan untuk menghentikan Pesanan Pembelian ini.
+                atau Tolak untuk menghentikan proses Pesanan Pembelian ini.
               </p>
 
               <div className="mt-5 flex flex-wrap items-end gap-4">
@@ -502,7 +502,7 @@ export default async function PurchaseOrderDetailPage({
                     type="submit"
                     className="hexa-po-cancel-action group flex w-fit items-center justify-center rounded-lg border border-red-200/50 bg-gradient-to-br from-red-500/90 via-red-600/85 to-red-800/90 px-4 py-3 text-center text-sm font-bold !text-white shadow-[inset_0_1px_0_rgba(255,255,255,.28),0_5px_14px_rgba(127,29,29,.22)] backdrop-blur-md transition duration-150 hover:from-red-500 hover:via-red-600 hover:to-red-800 active:translate-y-px active:scale-[.99] active:shadow-inner disabled:cursor-not-allowed disabled:opacity-50"
                   >
-                    Batalkan Pesanan Pembelian
+                    Tolak Pesanan Pembelian
                   </button>
                 </form>
               </div>

@@ -114,7 +114,7 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 }
 
 /**
- * Create Purchase Order.
+ * Create Pesanan Pembelian.
  */
 export async function createPurchaseOrderAction(
   formData: FormData
@@ -133,28 +133,19 @@ export async function createPurchaseOrderAction(
     redirect("/purchases?error=permission_denied");
   }
 
-  const supplierId = getString(formData, "supplier_id");
+  const pemasokId = getString(formData, "pemasok_id");
   const warehouseId = getString(formData, "warehouse_id");
   const orderDate = getString(formData, "order_date");
-  const expectedDate = getString(formData, "expected_date");
   const notes = getString(formData, "notes");
   const shippingCost = getString(formData, "shipping_cost");
   const rawItems = getString(formData, "items");
 
-  if (!isValidUUID(supplierId) || !isValidUUID(warehouseId)) {
+  if (!isValidUUID(pemasokId) || !isValidUUID(warehouseId)) {
     redirect("/purchases/new?error=invalid_reference");
   }
 
   if (!isValidDate(orderDate)) {
     redirect("/purchases/new?error=invalid_order_date");
-  }
-
-  if (expectedDate && !isValidDate(expectedDate)) {
-    redirect("/purchases/new?error=invalid_expected_date");
-  }
-
-  if (expectedDate && expectedDate < orderDate) {
-    redirect("/purchases/new?error=invalid_date_range");
   }
 
   if (!isValidAmount(shippingCost, 2)) {
@@ -238,26 +229,25 @@ export async function createPurchaseOrderAction(
     redirect("/purchases/new?error=invalid_item_data");
   }
 
-  const productIds = [...new Set(variantRows.map((variant) => variant.product_id))];
-  const { data: supplierCatalogRows, error: catalogError } = await supabase
-    .from("product_suppliers")
-    .select("product_id, minimum_order_quantity, is_active")
-    .eq("supplier_id", supplierId)
+  const { data: pemasokCatalogRows, error: catalogError } = await supabase
+    .from("product_pemasoks")
+    .select("product_variant_id, minimum_order_quantity, is_active")
+    .eq("pemasok_id", pemasokId)
     .eq("is_active", true)
-    .in("product_id", productIds);
+    .in("product_variant_id", variantIds);
 
   if (catalogError) {
-    console.error("Purchase Order supplier catalog validation failed:", catalogError);
+    console.error("Pesanan Pembelian pemasok catalog validation failed:", catalogError);
     redirect("/purchases/new?error=catalog_validation_failed");
   }
 
   const catalogByProduct = new Map(
-    (supplierCatalogRows ?? []).map((row) => [row.product_id, Number(row.minimum_order_quantity ?? 1)])
+    (pemasokCatalogRows ?? []).map((row) => [row.product_variant_id, Number(row.minimum_order_quantity ?? 1)])
   );
 
   for (const item of items) {
     const variant = variantRows.find((row) => row.id === item.product_variant_id);
-    const minimumOrderQuantity = variant ? catalogByProduct.get(variant.product_id) : undefined;
+    const minimumOrderQuantity = catalogByProduct.get(item.product_variant_id);
 
     if (minimumOrderQuantity === undefined) {
       redirect("/purchases/new?error=supplier_sku_not_linked");
@@ -271,10 +261,10 @@ export async function createPurchaseOrderAction(
   const { data, error } = await supabase.rpc(
     "create_purchase_order",
     {
-      p_supplier_id: supplierId,
+      p_pemasok_id: pemasokId,
       p_warehouse_id: warehouseId,
       p_order_date: orderDate,
-      p_expected_date: expectedDate || null,
+      p_expected_date: null,
       p_notes: notes || null,
       p_items: items,
       p_shipping_cost: shippingCost,
@@ -282,7 +272,7 @@ export async function createPurchaseOrderAction(
   );
 
   if (error || !data) {
-    console.error("Create Purchase Order failed:", error);
+    console.error("Create Pesanan Pembelian failed:", error);
     redirect("/purchases/new?error=save_failed");
   }
 
@@ -292,7 +282,7 @@ export async function createPurchaseOrderAction(
 }
 
 /**
- * Approve Purchase Order.
+ * Approve Pesanan Pembelian.
  */
 export async function approvePurchaseOrderAction(
   formData: FormData
@@ -328,7 +318,7 @@ export async function approvePurchaseOrderAction(
   );
 
   if (error || !data) {
-    console.error("Approve Purchase Order failed:", error);
+    console.error("Approve Pesanan Pembelian failed:", error);
 
     redirect(`/purchases/${purchaseOrderId}?error=approve_failed`);
   }
@@ -340,7 +330,7 @@ export async function approvePurchaseOrderAction(
 }
 
 /**
- * Reject Purchase Order.
+ * Reject Pesanan Pembelian.
  */
 export async function rejectPurchaseOrderAction(
   formData: FormData
@@ -391,7 +381,7 @@ export async function rejectPurchaseOrderAction(
   );
 
   if (error || !data) {
-    console.error("Reject Purchase Order failed:", error);
+    console.error("Reject Pesanan Pembelian failed:", error);
 
     redirect(`/purchases/${purchaseOrderId}?error=reject_failed`);
   }
@@ -403,7 +393,7 @@ export async function rejectPurchaseOrderAction(
 }
 
 /**
- * Cancel Purchase Order.
+ * Cancel Pesanan Pembelian.
  *
  * Hanya PO approved yang dapat dibatalkan.
  * Pemeriksaan status, Goods Receipt, permission,
@@ -460,7 +450,7 @@ export async function cancelPurchaseOrderAction(
   );
 
   if (error) {
-    console.error("Cancel Purchase Order failed:", error);
+    console.error("Cancel Pesanan Pembelian failed:", error);
 
     redirect(
       `/purchases/${purchaseOrderId}?error=cancel_failed`

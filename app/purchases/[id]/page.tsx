@@ -94,7 +94,7 @@ const statusLabels: Record<string, string> = {
   draft: "Draft",
   submitted: "Diajukan",
   approved: "Disetujui",
-  rejected: "Dibatalkan",
+  rejected: "Ditolak",
   partially_received: "Diterima Sebagian",
   received: "Selesai Diterima",
   cancelled: "Dibatalkan",
@@ -487,7 +487,7 @@ export default async function PurchaseOrderDetailPage({
                     htmlFor="rejection_reason"
                     className="w-full text-sm font-medium text-slate-700"
                   >
-                    Alasan Pembatalan
+                    Alasan Penolakan
                   </label>
 
                   <textarea
@@ -901,13 +901,13 @@ export default async function PurchaseOrderDetailPage({
             />
 
             <DetailRow
-              label="Dibatalkan"
+              label="Ditolak"
               value={formatDateTime(order.rejected_at)}
             />
 
             {order.status === "rejected" && (
               <DetailRow
-                label="Alasan Pembatalan"
+                label="Alasan Penolakan"
                 value={
                   <span className="whitespace-pre-wrap text-red-700">
                     {order.rejection_reason || "-"}

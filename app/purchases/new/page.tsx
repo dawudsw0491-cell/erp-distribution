@@ -48,45 +48,20 @@ async function PurchaseOrderPageContent({ searchParams }: PurchaseOrderPageProps
     redirect("/purchases?error=permission_denied");
   }
 
-  const [supplierResult, warehouseResult, productResult, variantResult, supplierProductResult] =
-    await Promise.all([
-      supabase
-        .from("suppliers")
-        .select(
-          "id, supplier_code, supplier_name, currency_code, payment_term_days"
-        )
-        .eq("is_active", true)
-        .order("supplier_name"),
+  const [supplierResult, warehouseResult] = await Promise.all([
+    supabase
+      .from("suppliers")
+      .select("id, supplier_code, supplier_name, currency_code, payment_term_days")
+      .eq("is_active", true)
+      .order("supplier_name"),
+    supabase
+      .from("warehouses")
+      .select("id, warehouse_code, warehouse_name")
+      .eq("is_active", true)
+      .order("warehouse_name"),
+  ]);
 
-      supabase
-        .from("warehouses")
-        .select("id, warehouse_code, warehouse_name")
-        .eq("is_active", true)
-        .order("warehouse_name"),
-
-      supabase
-        .from("products")
-        .select("id, product_name, product_type, tracking_type")
-        .eq("is_active", true)
-        .eq("product_type", "goods"),
-
-      supabase
-        .from("product_variants")
-        .select("id, product_id, variant_sku, variant_name")
-        .eq("is_active", true)
-        .order("variant_sku"),
-
-      supabase
-        .from("product_suppliers")
-        .select("supplier_id, product_variant_id, is_active, purchase_price, minimum_order_quantity"),
-    ]);
-
-  const loadError =
-    supplierResult.error ||
-    warehouseResult.error ||
-    productResult.error ||
-    variantResult.error ||
-    supplierProductResult.error;
+  const loadError = supplierResult.error || warehouseResult.error;
 
   if (loadError) {
     console.error("Pesanan Pembelian master data error:", loadError);
@@ -94,30 +69,7 @@ async function PurchaseOrderPageContent({ searchParams }: PurchaseOrderPageProps
 
   const suppliers = supplierResult.data ?? [];
   const warehouses = warehouseResult.data ?? [];
-  const productMap = new Map(
-    (productResult.data ?? []).map((product) => [product.id, product])
-  );
-  const supplierProductCatalog = (supplierProductResult.data ?? []).reduce<Record<string, Record<string, { purchasePrice: number | null; minimumOrderQuantity: number }>>>((acc, relation) => {
-    if (!relation.is_active || !relation.product_variant_id) return acc;
-    const supplierCatalog = acc[relation.supplier_id] ??= {};
-    supplierCatalog[relation.product_variant_id] = {
-      purchasePrice: relation.purchase_price === null ? null : Number(relation.purchase_price),
-      minimumOrderQuantity: Number(relation.minimum_order_quantity ?? 1),
-    };
-    return acc;
-  }, {});
-  const variants = (variantResult.data ?? []).flatMap((variant) => {
-    const product = productMap.get(variant.product_id);
-    if (!product) return [];
-    return [{
-      id: variant.id,
-      variant_sku: variant.variant_sku,
-      variant_name: variant.variant_name,
-      product_id: variant.product_id,
-      product_name: product.product_name,
-      tracking_type: product.tracking_type,
-    }];
-  });
+
 
   return (
     <div className="mx-auto max-w-6xl space-y-6">
@@ -165,8 +117,6 @@ async function PurchaseOrderPageContent({ searchParams }: PurchaseOrderPageProps
         <PurchaseOrderForm
           suppliers={suppliers}
           warehouses={warehouses}
-          variants={variants}
-          supplierProductCatalog={supplierProductCatalog}
         />
       )}
     </div>

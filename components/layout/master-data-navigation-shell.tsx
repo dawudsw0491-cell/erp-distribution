@@ -23,9 +23,9 @@ export default function MasterDataNavigationShell({
   if (isStandalonePath(pathname)) return <>{children}</>;
 
   return (
-    <div className="flex min-h-screen w-full bg-slate-100">
+    <div className="flex h-dvh min-h-0 w-full overflow-hidden bg-slate-100">
       <ErpSidebar persistent />
-      <div className="relative min-w-0 flex-1"><BackLinkStyler />{children}</div>
+      <div className="relative h-full min-h-0 min-w-0 flex-1 overflow-y-auto overscroll-y-contain"><BackLinkStyler />{children}</div>
     </div>
   );
 }

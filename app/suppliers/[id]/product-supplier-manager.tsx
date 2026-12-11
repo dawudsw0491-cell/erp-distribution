@@ -49,7 +49,6 @@ type FormState = {
   purchasePrice: string;
   minimumOrderQuantity: string;
   leadTimeDays: string;
-  isPreferred: boolean;
   isActive: boolean;
   notes: string;
 };
@@ -59,7 +58,6 @@ const INITIAL_FORM: FormState = {
   purchasePrice: "",
   minimumOrderQuantity: "1",
   leadTimeDays: "0",
-  isPreferred: false,
   isActive: true,
   notes: "",
 };
@@ -205,7 +203,6 @@ export default function ProductSupplierManager({
           : String(item.purchase_price),
       minimumOrderQuantity: String(item.minimum_order_quantity),
       leadTimeDays: String(item.lead_time_days),
-      isPreferred: item.is_preferred,
       isActive: item.is_active,
       notes: item.notes ?? "",
     });
@@ -263,13 +260,6 @@ export default function ProductSupplierManager({
       return;
     }
 
-    if (form.isPreferred && !canUpdate) {
-      setErrorMessage(
-        "Anda tidak memiliki izin mengatur Preferred Supplier."
-      );
-      return;
-    }
-
     const minimumOrderQuantity = Number(
       form.minimumOrderQuantity
     );
@@ -307,13 +297,6 @@ export default function ProductSupplierManager({
       return;
     }
 
-    if (form.isPreferred && !form.isActive) {
-      setErrorMessage(
-        "Relasi nonaktif tidak dapat menjadi Preferred Supplier."
-      );
-      return;
-    }
-
     setSaving(true);
 
     try {
@@ -325,7 +308,7 @@ export default function ProductSupplierManager({
             purchasePrice,
             minimumOrderQuantity,
             leadTimeDays,
-            isPreferred: form.isPreferred,
+            isPreferred: editing?.is_preferred ?? false,
             isActive: form.isActive,
             notes: form.notes,
           })
@@ -336,7 +319,7 @@ export default function ProductSupplierManager({
             purchasePrice,
             minimumOrderQuantity,
             leadTimeDays,
-            isPreferred: form.isPreferred,
+            isPreferred: false,
             isActive: form.isActive,
             notes: form.notes,
           });
@@ -502,11 +485,6 @@ export default function ProductSupplierManager({
                         {item.is_active ? "Aktif" : "Nonaktif"}
                       </span>
 
-                      {item.is_preferred && (
-                        <span className="supplier-status-neutral px-2 py-1 text-xs font-bold">
-                          Preferred
-                        </span>
-                      )}
                     </div>
                   </td>
 
@@ -768,9 +746,6 @@ export default function ProductSupplierManager({
 
                       updateForm("isActive", active);
 
-                      if (!active) {
-                        updateForm("isPreferred", false);
-                      }
                     }}
                     className="mt-1 h-4 w-4 rounded border-slate-300 text-blue-600"
                   />
@@ -778,34 +753,9 @@ export default function ProductSupplierManager({
                     <span className="block text-sm font-medium text-slate-800">
                       Relasi Aktif
                     </span>
-                    <span className="text-xs text-slate-500">
-                      Relasi nonaktif tidak dapat menjadi Preferred Supplier.
-                    </span>
                   </span>
                 </label>
 
-                <label className="flex items-start gap-3">
-                  <input
-                    type="checkbox"
-                    checked={form.isPreferred}
-                    disabled={!form.isActive || !canUpdate}
-                    onChange={(event) =>
-                      updateForm("isPreferred", event.target.checked)
-                    }
-                    className="mt-1 h-4 w-4 rounded border-slate-300 text-blue-600 disabled:opacity-40"
-                  />
-                  <span>
-                    <span className="block text-sm font-medium text-slate-800">
-                      Preferred Supplier
-                    </span>
-                    <span className="text-xs text-slate-500">
-                      Menetapkan supplier ini sebagai supplier utama produk.
-                      Preferred sebelumnya akan dialihkan secara otomatis.
-                      {!canUpdate &&
-                        " Anda tidak memiliki izin untuk mengubah pengaturan ini."}
-                    </span>
-                  </span>
-                </label>
               </div>
 
               {errorMessage && (

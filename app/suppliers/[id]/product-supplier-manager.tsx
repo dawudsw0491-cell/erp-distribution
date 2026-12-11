@@ -95,7 +95,7 @@ export default function ProductSupplierManager({
   const [message, setMessage] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
 
-  const [modalOpen, setModalOpen] = useState(false);
+  const [formOpen, setModalOpen] = useState(false);
   const [editing, setEditing] = useState<SupplierProduct | null>(null);
 
   const [searchKeyword, setSearchKeyword] = useState("");
@@ -107,7 +107,7 @@ export default function ProductSupplierManager({
 
   const [form, setForm] = useState<FormState>(INITIAL_FORM);
   const shouldSearchProducts =
-    modalOpen && !editing && searchKeyword.trim().length >= 2;
+    formOpen && !editing && searchKeyword.trim().length >= 2;
 
   const loadRelations = useCallback(async () => {
     setLoading(true);
@@ -215,7 +215,7 @@ export default function ProductSupplierManager({
     setModalOpen(true);
   }
 
-  function closeModal() {
+  function closeForm() {
     if (saving) return;
 
     setModalOpen(false);
@@ -405,7 +405,7 @@ export default function ProductSupplierManager({
         </div>
       )}
 
-      {errorMessage && !modalOpen && (
+      {errorMessage && !formOpen && (
         <div
           role="alert"
           className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700"
@@ -540,51 +540,35 @@ export default function ProductSupplierManager({
         </div>
       )}
 
-      {modalOpen && (
-        <div
-          className="fixed inset-0 z-[120] flex items-center justify-center bg-[#06172B]/65 p-4"
-          role="presentation"
-          onMouseDown={(event) => {
-            if (event.target === event.currentTarget) closeModal();
+      {formOpen && (
+        <form
+          onSubmit={(event) => {
+            event.preventDefault();
+            void handleSave();
           }}
+          className="supplier-inner-glass space-y-6 rounded-xl border p-5 md:p-6"
         >
-          <section
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="product-supplier-title"
-            className="hexa-activity-dialog flex max-h-[85vh] w-full max-w-2xl flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-2xl"
-          >
-            <div className="hexa-activity-dialog-header flex items-start justify-between gap-4 px-5 py-4 text-white">
+          <section className="space-y-4">
+            <div className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-200 pb-3">
               <div>
-                <p
-                  style={{ color: "#FFFFFF", WebkitTextFillColor: "#FFFFFF" }}
-                  className="text-[11px] font-bold uppercase tracking-wide !text-white"
-                >
-                  Pengaturan Supplier
-                </p>
-                <h2
-                  id="product-supplier-title"
-                  style={{ color: "#FFFFFF", WebkitTextFillColor: "#FFFFFF" }}
-                  className="mt-1 text-base font-extrabold !text-white"
-                >
-                  {editing
-                    ? "Edit Relasi Produk"
-                    : "Hubungkan Produk dengan Supplier"}
+                <p className="text-xs font-bold uppercase tracking-wide text-[#0756A5]">Pengaturan Supplier</p>
+                <h2 className="mt-1 text-base font-semibold text-slate-800">
+                  {editing ? "Edit Relasi Produk" : "Hubungkan Produk dengan Supplier"}
                 </h2>
+                <p className="mt-1 text-sm text-slate-500">
+                  {editing ? "Perbarui informasi pasokan produk dari supplier ini." : "Pilih produk dan lengkapi informasi pasokan dari supplier ini."}
+                </p>
               </div>
               <button
                 type="button"
-                onClick={closeModal}
+                onClick={closeForm}
                 disabled={saving}
-                aria-label="Tutup"
-                style={{ color: "#FFFFFF", WebkitTextFillColor: "#FFFFFF" }}
-                className="rounded-md p-1.5 !text-white hover:bg-white/10 disabled:opacity-50"
+                className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-50"
               >
-                ×
+                Batal
               </button>
             </div>
 
-            <div className="max-h-[calc(85vh-140px)] flex-1 space-y-4 overflow-y-auto p-5">
               {!editing && (
                 <div>
                   <label className="mb-2 block text-sm font-medium text-slate-700">
@@ -832,33 +816,26 @@ export default function ProductSupplierManager({
                   {errorMessage}
                 </div>
               )}
-            </div>
-
-            <div className="flex justify-end gap-2 border-t border-slate-200 bg-slate-50 px-5 py-3">
-              <button
-                type="button"
-                onClick={closeModal}
-                disabled={saving}
-                className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-100 disabled:opacity-50"
-              >
-                Batal
-              </button>
-              <button
-                type="button"
-                onClick={handleSave}
-                disabled={saving || (!editing && !selectedProduct)}
-                className="hexa-solid-action rounded-lg bg-[#0756A5] px-4 py-2 text-sm font-semibold !text-white hover:bg-[#064784] disabled:cursor-not-allowed disabled:opacity-50"
-              >
-                {saving
-                  ? "Menyimpan..."
-                  : editing
-                    ? "Simpan Perubahan"
-                    : "Hubungkan Produk"}
-              </button>
-            </div>
           </section>
-        </div>
-      )}
+          <div className="flex flex-col-reverse gap-3 border-t border-slate-200 pt-5 sm:flex-row sm:justify-end">
+            <button
+              type="button"
+              onClick={closeForm}
+              disabled={saving}
+              className="rounded-lg border border-slate-300 px-5 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              Batal
+            </button>
+            <button
+              type="submit"
+              disabled={saving || (!editing && !selectedProduct)}
+              className="hexa-supplier-primary-action rounded-lg border px-5 py-2.5 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              {saving ? "Menyimpan..." : editing ? "Simpan Perubahan" : "Hubungkan Produk"}
+            </button>
+          </div>
+        </form>
+      )}}
     </div>
   );
 }

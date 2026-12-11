@@ -22,8 +22,8 @@ type PurchaseOrderPageProps = {
 
 function purchaseFormError(code?: string) {
   const messages: Record<string, string> = {
-    pemasok_sku_not_linked: "SKU tidak terdaftar pada katalog aktif pemasok yang dipilih.",
-    below_pemasok_moq: "Kuantitas item berada di bawah minimum order pemasok.",
+    supplier_sku_not_linked: "SKU tidak terdaftar pada katalog aktif pemasok yang dipilih.",
+    below_supplier_moq: "Kuantitas item berada di bawah minimum order pemasok.",
     catalog_validation_failed: "Katalog pemasok gagal divalidasi. Coba kembali.",
     save_failed: "Pesanan Pembelian gagal disimpan. Periksa data dan hak akses.",
   };
@@ -47,18 +47,18 @@ async function PurchaseOrderPageContent({ searchParams }: PurchaseOrderPageProps
     redirect("/purchases?error=permission_denied");
   }
 
-  const [pemasokResult, gudangResult, productResult, variantResult, pemasokProductResult] =
+  const [supplierResult, warehouseResult, productResult, variantResult, supplierProductResult] =
     await Promise.all([
       supabase
-        .from("pemasoks")
+        .from("suppliers")
         .select(
-          "id, pemasok_code, pemasok_name, currency_code, payment_term_days"
+          "id, supplier_code, supplier_name, currency_code, payment_term_days"
         )
         .eq("is_active", true)
-        .order("pemasok_name"),
+        .order("supplier_name"),
 
       supabase
-        .from("gudangs")
+        .from("warehouses")
         .select("id, gudang_code, gudang_name")
         .eq("is_active", true)
         .order("gudang_name"),
@@ -76,30 +76,30 @@ async function PurchaseOrderPageContent({ searchParams }: PurchaseOrderPageProps
         .order("variant_sku"),
 
       supabase
-        .from("product_pemasoks")
-        .select("pemasok_id, product_variant_id, is_active, purchase_price, minimum_order_quantity"),
+        .from("product_suppliers")
+        .select("supplier_id, product_variant_id, is_active, purchase_price, minimum_order_quantity"),
     ]);
 
   const loadError =
-    pemasokResult.error ||
-    gudangResult.error ||
+    supplierResult.error ||
+    warehouseResult.error ||
     productResult.error ||
     variantResult.error ||
-    pemasokProductResult.error;
+    supplierProductResult.error;
 
   if (loadError) {
     console.error("Pesanan Pembelian master data error:", loadError);
   }
 
-  const pemasoks = pemasokResult.data ?? [];
-  const gudangs = gudangResult.data ?? [];
+  const suppliers = supplierResult.data ?? [];
+  const warehouses = warehouseResult.data ?? [];
   const productMap = new Map(
     (productResult.data ?? []).map((product) => [product.id, product])
   );
-  const pemasokProductCatalog = (pemasokProductResult.data ?? []).reduce<Record<string, Record<string, { purchasePrice: number; minimumOrderQuantity: number }>>>((acc, relation) => {
+  const supplierProductCatalog = (supplierProductResult.data ?? []).reduce<Record<string, Record<string, { purchasePrice: number; minimumOrderQuantity: number }>>>((acc, relation) => {
     if (!relation.is_active || !relation.product_variant_id) return acc;
-    const pemasokCatalog = acc[relation.pemasok_id] ??= {};
-    pemasokCatalog[relation.product_variant_id] = {
+    const supplierCatalog = acc[relation.supplier_id] ??= {};
+    supplierCatalog[relation.product_variant_id] = {
       purchasePrice: Number(relation.purchase_price ?? 0),
       minimumOrderQuantity: Number(relation.minimum_order_quantity ?? 1),
     };
@@ -148,8 +148,8 @@ async function PurchaseOrderPageContent({ searchParams }: PurchaseOrderPageProps
             Periksa permission dan koneksi database, kemudian coba kembali.
           </p>
         </div>
-      ) : pemasoks.length === 0 ||
-        gudangs.length === 0 ||
+      ) : suppliers.length === 0 ||
+        warehouses.length === 0 ||
         variants.length === 0 ? (
         <div className="rounded-xl border border-amber-200 bg-white p-6">
           <h2 className="font-semibold text-amber-800">
@@ -162,10 +162,10 @@ async function PurchaseOrderPageContent({ searchParams }: PurchaseOrderPageProps
         </div>
       ) : (
         <PurchaseOrderForm
-          pemasoks={pemasoks}
-          gudangs={gudangs}
+          suppliers={suppliers}
+          warehouses={warehouses}
           variants={variants}
-          pemasokProductCatalog={pemasokProductCatalog}
+          supplierProductCatalog={supplierProductCatalog}
         />
       )}
     </div>

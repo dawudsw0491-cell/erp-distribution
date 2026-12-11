@@ -97,11 +97,11 @@ async function PurchaseOrderPageContent({ searchParams }: PurchaseOrderPageProps
   const productMap = new Map(
     (productResult.data ?? []).map((product) => [product.id, product])
   );
-  const supplierProductCatalog = (supplierProductResult.data ?? []).reduce<Record<string, Record<string, { purchasePrice: number; minimumOrderQuantity: number }>>>((acc, relation) => {
+  const supplierProductCatalog = (supplierProductResult.data ?? []).reduce<Record<string, Record<string, { purchasePrice: number | null; minimumOrderQuantity: number }>>>((acc, relation) => {
     if (!relation.is_active || !relation.product_variant_id) return acc;
     const supplierCatalog = acc[relation.supplier_id] ??= {};
     supplierCatalog[relation.product_variant_id] = {
-      purchasePrice: Number(relation.purchase_price ?? 0),
+      purchasePrice: relation.purchase_price === null ? null : Number(relation.purchase_price),
       minimumOrderQuantity: Number(relation.minimum_order_quantity ?? 1),
     };
     return acc;

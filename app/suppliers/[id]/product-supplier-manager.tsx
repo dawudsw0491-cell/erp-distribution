@@ -858,7 +858,7 @@ export default function ProductSupplierManager({
             </div>
           </section>
         </div>
-      )}}
+      )}
     </div>
   );
 }

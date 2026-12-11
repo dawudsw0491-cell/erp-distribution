@@ -179,7 +179,7 @@ export default async function NewGoodsReceiptPage({
       .from("goods_receipts")
       .select("id")
       .eq("purchase_order_id", id)
-      .eq("status", "draf");
+      .eq("status", "draft");
 
   if (drafReceiptError) {
     throw new Error(

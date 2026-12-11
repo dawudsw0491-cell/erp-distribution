@@ -440,7 +440,7 @@ export default function ProductSupplierManager({
       ) : errorMessage && !relations.length ? (
         <p className="text-sm text-red-600">{errorMessage}</p>
       ) : relations.length === 0 ? (
-        <p className="rounded-lg border border-dashed border-slate-300 px-4 py-8 text-center text-sm text-slate-500">
+        <p className="rounded-lg border border-dashed border-slate-300 px-4 py-3 text-center text-sm text-slate-500">
           Belum ada relasi produk dengan supplier ini.
         </p>
       ) : (

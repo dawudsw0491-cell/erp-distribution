@@ -397,7 +397,7 @@ export default function ContactManager({ supplierId }: Props) {
       </p>
     </div>
   ) : contacts.length === 0 ? (
-    <div className="px-5 py-6 text-center">
+    <div className="px-4 py-3 text-center">
       <p className="text-sm text-slate-500">
         Belum ada data kontak supplier. Gunakan tombol Tambah Kontak
         untuk mendaftarkan PIC supplier.

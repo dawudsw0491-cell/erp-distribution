@@ -249,24 +249,23 @@ export default function ProductSupplierManager({
 
     if (alreadyLinked) return;
 
-    const exists = selectedProducts.some((item) => item.id === product.id);
-    if (exists) {
-      setSelectedProducts((previous) =>
-        previous.filter((item) => item.id !== product.id)
-      );
-      setProductForms((previous) => {
-        const next = { ...previous };
-        delete next[product.id];
-        return next;
-      });
-      return;
-    }
+    setSelectedProducts((previous) => {
+      const exists = previous.some((item) => item.id === product.id);
+      if (exists) {
+        setProductForms((forms) => {
+          const next = { ...forms };
+          delete next[product.id];
+          return next;
+        });
+        return previous.filter((item) => item.id !== product.id);
+      }
 
-    setSelectedProducts((previous) => [...previous, product]);
-    setProductForms((previous) => ({
-      ...previous,
-      [product.id]: { ...INITIAL_FORM },
-    }));
+      setProductForms((forms) => ({
+        ...forms,
+        [product.id]: { ...INITIAL_FORM },
+      }));
+      return [...previous, product];
+    });
     setErrorMessage("");
   }
 

@@ -6,7 +6,7 @@ import { notFound, redirect } from "next/navigation";
 import ErpSidebar from "@/components/layout/erp-sidebar";
 import ProductBackButton from "@/app/products/product-back-button";
 import { getAuthorizationContext } from "@/lib/auth/authorization";
-import { confirmGoodsReceiptAction, recoverPostedGoodsReceiptImeiAction } from "../../../actions";
+import { confirmGoodsReceiptAction, recoverKonfirmasiedGoodsReceiptImeiAction } from "../../../actions";
 
 export const instant = false;
 
@@ -100,7 +100,7 @@ function formatDateTime(value: string | null): string {
   return value ? new Date(value).toLocaleString("id-ID") : "-";
 }
 
-function formatQuantity(value: number): string {
+function formatJumlah(value: number): string {
   return new Intl.NumberFormat("id-ID", {
     maximumFractionDigits: 3,
   }).format(Number(value) || 0);
@@ -231,7 +231,7 @@ export default async function GoodsReceiptDetailPage({
     item.variant_attributes = variantId ? attributesByVariant.get(variantId) ?? [] : [];
   }
 
-  const totalQuantity = receipt.items.reduce(
+  const totalJumlah = receipt.items.reduce(
     (sum, item) => sum + Number(item.quantity_received || 0),
     0
   );
@@ -355,9 +355,9 @@ export default async function GoodsReceiptDetailPage({
 
           <section className="grid gap-4 sm:grid-cols-2">
             <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-              <p className="text-sm text-slate-500">Total Quantity Diterima</p>
+              <p className="text-sm text-slate-500">Total Jumlah Diterima</p>
               <p className="mt-2 text-2xl font-bold text-slate-900">
-                {formatQuantity(totalQuantity)}
+                {formatJumlah(totalJumlah)}
               </p>
             </div>
 
@@ -383,7 +383,7 @@ export default async function GoodsReceiptDetailPage({
                 <thead className="bg-slate-50 text-xs font-semibold uppercase tracking-wide text-slate-600">
                   <tr>
                     <th className="px-3 py-2 text-center align-middle">Produk</th>
-                    <th className="px-3 py-2 text-center align-middle">Quantity</th>
+                    <th className="px-3 py-2 text-center align-middle">Jumlah</th>
                     <th className="px-3 py-2 text-center align-middle">Harga Satuan</th>
                     <th className="px-3 py-2 text-center align-middle">Diskon</th>
                     <th className="px-3 py-2 text-center align-middle">Pajak</th>
@@ -406,7 +406,7 @@ export default async function GoodsReceiptDetailPage({
                             SKU Produk: {product?.sku || "-"}
                           </p>
                           <p className="mt-1 text-xs font-medium text-blue-700">
-                            SKU Varian: {item.purchase_order_item?.product_variant?.variant_sku || "Varian tidak terhubung"}
+                            SKU: {item.purchase_order_item?.product_variant?.variant_sku || "Varian belum terhubung"}
                           </p>
                           {item.purchase_order_item?.product_variant?.variant_name && (
                             <p className="mt-1 text-sm font-semibold text-slate-800">
@@ -425,7 +425,7 @@ export default async function GoodsReceiptDetailPage({
                         </td>
 
                         <td className="whitespace-nowrap px-3 py-2 align-middle tabular-nums text-center">
-                          {formatQuantity(item.quantity_received)}
+                          {formatJumlah(item.quantity_received)}
                         </td>
 
                         <td className="px-3 py-2 text-center tabular-nums align-middle">
@@ -470,7 +470,7 @@ export default async function GoodsReceiptDetailPage({
                   <div key={item.id} className="space-y-3 p-5">
                     <div>
                       <p className="font-semibold text-slate-900">{item.purchase_order_item?.product?.product_name || "Produk"}</p>
-                      <p className="text-xs text-slate-500">SKU Varian: {item.purchase_order_item?.product_variant?.variant_sku || "-"}</p>
+                      <p className="text-xs text-slate-500">SKU: {item.purchase_order_item?.product_variant?.variant_sku || "-"}</p>
                       {item.purchase_order_item?.product_variant?.variant_name && <p className="text-sm font-medium text-slate-700">{item.purchase_order_item.product_variant.variant_name}</p>}
                       {item.variant_attributes?.length ? <div className="mt-2 flex flex-wrap gap-1.5">{item.variant_attributes.map((attribute) => <span key={attribute.name} className="rounded-md bg-blue-50 px-2 py-1 text-xs text-blue-800">{attribute.name}: {attribute.value}</span>)}</div> : null}
                     </div>
@@ -502,7 +502,7 @@ export default async function GoodsReceiptDetailPage({
                   item.purchase_order_item?.product_variant?.product?.tracking_type === "imei" &&
                   Number(item.quantity_received) > item.units.length
                 ).map((item) => (
-                  <form key={item.id} action={recoverPostedGoodsReceiptImeiAction}
+                  <form key={item.id} action={recoverKonfirmasiedGoodsReceiptImeiAction}
                     className="grid gap-3 rounded-lg border border-slate-200 p-4 sm:grid-cols-[1fr_260px_auto] sm:items-end">
                     <input type="hidden" name="goods_receipt_item_id" value={item.id} />
                     <input type="hidden" name="goods_receipt_id" value={receipt.id} />
@@ -510,7 +510,7 @@ export default async function GoodsReceiptDetailPage({
                     <div>
                       <p className="text-sm font-semibold text-slate-900">{item.purchase_order_item?.product?.product_name || "Produk IMEI"}</p>
                       <p className="mt-1 text-xs text-slate-500">
-                        Unit terdaftar: {item.units.length} / {formatQuantity(item.quantity_received)}
+                        Unit terdaftar: {item.units.length} / {formatJumlah(item.quantity_received)}
                       </p>
                     </div>
                     <label className="block">

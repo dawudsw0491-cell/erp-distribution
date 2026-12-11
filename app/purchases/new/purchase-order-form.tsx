@@ -192,6 +192,7 @@ export default function PurchaseOrderForm({
       !Number.isFinite(quantity) ||
       quantity <= 0 ||
       quantity < (supplierCatalog[item.product_variant_id]?.minimumOrderQuantity ?? 1) ||
+      item.unit_cost.trim() === "" ||
       !Number.isFinite(unitCost) ||
       unitCost < 0 ||
       !Number.isFinite(discount) ||

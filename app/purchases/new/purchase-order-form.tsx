@@ -39,6 +39,12 @@ type PurchaseItem = {
   notes: string;
 };
 
+type SupplierProductTerms = {
+  purchasePrice: number;
+  minimumOrderQuantity: number;
+  leadTimeDays: number;
+};
+
 function PurchaseSubmitButton({ disabled }: { disabled: boolean }) {
   const { pending } = useFormStatus();
 
@@ -58,14 +64,14 @@ type Props = {
   suppliers: Supplier[];
   warehouses: Warehouse[];
   variants: ProductVariant[];
-  supplierProductIds: Record<string, { hasMappings: boolean; productIds: string[] }>;
+  supplierProductCatalog: Record<string, Record<string, SupplierProductTerms>>;
 };
 
-function createEmptyItem(productVariantId: string): PurchaseItem {
+function createEmptyItem(productVariantId: string, unitCost = 0): PurchaseItem {
   return {
     product_variant_id: productVariantId,
     quantity: "1",
-    unit_cost: "0",
+    unit_cost: String(unitCost),
     discount_amount: "0",
     tax_amount: "0",
     notes: "",
@@ -88,13 +94,11 @@ export default function PurchaseOrderForm({
   suppliers,
   warehouses,
   variants,
-  supplierProductIds,
+  supplierProductCatalog,
 }: Props) {
   const initialSupplierId = suppliers[0]?.id ?? "";
-  const initialMapping = supplierProductIds[initialSupplierId];
-  const initialVariants = initialMapping?.hasMappings
-    ? variants.filter((variant) => initialMapping.productIds.includes(variant.product_id))
-    : variants;
+  const initialCatalog = supplierProductCatalog[initialSupplierId] ?? {};
+  const initialVariants = variants.filter((variant) => Boolean(initialCatalog[variant.product_id]));
   const [supplierId, setSupplierId] = useState(initialSupplierId);
 
   const [orderDate, setOrderDate] = useState(() => {
@@ -107,18 +111,17 @@ export default function PurchaseOrderForm({
   });
 
   const [items, setItems] = useState<PurchaseItem[]>([
-    createEmptyItem(initialVariants[0]?.id ?? ""),
+    createEmptyItem(initialVariants[0]?.id ?? "", initialCatalog[initialVariants[0]?.product_id ?? ""]?.purchasePrice ?? 0),
   ]);
+  const [shippingCost, setShippingCost] = useState("0");
 
   const selectedSupplier = suppliers.find(
     (supplier) => supplier.id === supplierId
   );
 
   const currency = selectedSupplier?.currency_code || "IDR";
-  const supplierMapping = supplierProductIds[supplierId];
-  const availableVariants = supplierMapping?.hasMappings
-    ? variants.filter((variant) => supplierMapping.productIds.includes(variant.product_id))
-    : variants;
+  const supplierCatalog = supplierProductCatalog[supplierId] ?? {};
+  const availableVariants = variants.filter((variant) => Boolean(supplierCatalog[variant.product_id]));
 
   const totals = useMemo(() => {
     const subtotal = items.reduce((sum, item) => {
@@ -145,9 +148,10 @@ export default function PurchaseOrderForm({
       subtotal,
       discount,
       tax,
-      total: subtotal - discount + tax,
+      shipping: Number(shippingCost || 0),
+      total: subtotal - discount + tax + Number(shippingCost || 0),
     };
-  }, [items]);
+  }, [items, shippingCost]);
 
   function updateItem(
     index: number,
@@ -164,9 +168,10 @@ export default function PurchaseOrderForm({
   }
 
   function addItem() {
+    const firstVariant = availableVariants[0];
     setItems((current) => [
       ...current,
-      createEmptyItem(availableVariants[0]?.id ?? ""),
+      createEmptyItem(firstVariant?.id ?? "", supplierCatalog[firstVariant?.product_id ?? ""]?.purchasePrice ?? 0),
     ]);
   }
 
@@ -187,6 +192,7 @@ export default function PurchaseOrderForm({
       !availableVariants.some((variant) => variant.id === item.product_variant_id) ||
       !Number.isFinite(quantity) ||
       quantity <= 0 ||
+      quantity < (supplierCatalog[availableVariants.find((variant) => variant.id === item.product_variant_id)?.product_id ?? ""]?.minimumOrderQuantity ?? 1) ||
       !Number.isFinite(unitCost) ||
       unitCost < 0 ||
       !Number.isFinite(discount) ||
@@ -223,16 +229,16 @@ export default function PurchaseOrderForm({
               onChange={(event) => {
                 const nextSupplierId = event.target.value;
                 setSupplierId(nextSupplierId);
-                const nextMapping = supplierProductIds[nextSupplierId];
-                const nextAvailable = nextMapping?.hasMappings
-                  ? variants.filter((variant) => nextMapping.productIds.includes(variant.product_id))
-                  : variants;
-                setItems((current) => current.map((item) => ({
-                  ...item,
-                  product_variant_id: nextAvailable.some((variant) => variant.id === item.product_variant_id)
-                    ? item.product_variant_id
-                    : nextAvailable[0]?.id ?? "",
-                })));
+                const nextCatalog = supplierProductCatalog[nextSupplierId] ?? {};
+                const nextAvailable = variants.filter((variant) => Boolean(nextCatalog[variant.product_id]));
+                setItems((current) => current.map((item) => {
+                  const nextVariant = nextAvailable.find((variant) => variant.id === item.product_variant_id) ?? nextAvailable[0];
+                  return {
+                    ...item,
+                    product_variant_id: nextVariant?.id ?? "",
+                    unit_cost: String(nextCatalog[nextVariant?.product_id ?? ""]?.purchasePrice ?? 0),
+                  };
+                }));
               }}
               required
               className="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm"
@@ -350,7 +356,8 @@ export default function PurchaseOrderForm({
           <button
             type="button"
             onClick={addItem}
-            className="rounded-lg border border-blue-600 px-4 py-2 text-sm font-semibold text-blue-700 hover:bg-blue-50 active:scale-[.97]"
+            disabled={availableVariants.length === 0}
+            className="rounded-lg border border-blue-600 px-4 py-2 text-sm font-semibold text-blue-700 hover:bg-blue-50 active:scale-[.97] disabled:cursor-not-allowed disabled:opacity-50"
           >
             + Tambah Item
           </button>
@@ -404,13 +411,18 @@ export default function PurchaseOrderForm({
                     <select
                       id={`product-${index}`}
                       value={item.product_variant_id}
-                      onChange={(event) =>
-                        updateItem(
-                          index,
-                          "product_variant_id",
-                          event.target.value
-                        )
-                      }
+                      onChange={(event) => {
+                        const nextVariant = availableVariants.find((variant) => variant.id === event.target.value);
+                        setItems((current) => current.map((currentItem, itemIndex) =>
+                          itemIndex === index
+                            ? {
+                                ...currentItem,
+                                product_variant_id: event.target.value,
+                                unit_cost: String(supplierCatalog[nextVariant?.product_id ?? ""]?.purchasePrice ?? 0),
+                              }
+                            : currentItem
+                        ));
+                      }}
                       required
                       className="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm"
                     >
@@ -424,9 +436,9 @@ export default function PurchaseOrderForm({
                       ))}
                     </select>
 
-                    {availableVariants.length === 0 && supplierMapping?.hasMappings && (
+                    {availableVariants.length === 0 && (
                       <p className="mt-1 text-sm font-medium text-amber-700">
-                        Supplier belum memiliki produk aktif yang terhubung. Tambahkan relasi produk pada detail supplier sebelum membuat Purchase Order.
+                        Supplier belum memiliki SKU aktif pada katalog supplier. Tambahkan relasi SKU di detail supplier sebelum membuat Purchase Order.
                       </p>
                     )}
 
@@ -435,6 +447,8 @@ export default function PurchaseOrderForm({
                         SKU: {selectedProduct.variant_sku}
                         {" · "}
                         Tracking: {selectedProduct.tracking_type}
+                        {" · "}
+                        Lead time: {supplierCatalog[selectedProduct.product_id]?.leadTimeDays ?? 0} hari
                       </p>
                     )}
                   </div>
@@ -463,6 +477,11 @@ export default function PurchaseOrderForm({
                       }
                       className="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm"
                     />
+                    {selectedProduct && (
+                      <p className="mt-1 text-xs text-slate-500">
+                        Minimum order: {supplierCatalog[selectedProduct.product_id]?.minimumOrderQuantity ?? 1}
+                      </p>
+                    )}
                   </div>
 
                   <div>
@@ -638,7 +657,8 @@ export default function PurchaseOrderForm({
             type="number"
             min="0"
             step="0.01"
-            defaultValue="0"
+            value={shippingCost}
+            onChange={(event) => setShippingCost(event.target.value)}
             required
             className="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm md:max-w-sm"
           />
@@ -658,7 +678,7 @@ export default function PurchaseOrderForm({
           Batal
         </Link>
 
-        <PurchaseSubmitButton disabled={items.length === 0 || hasInvalidItems} />
+        <PurchaseSubmitButton disabled={items.length === 0 || availableVariants.length === 0 || hasInvalidItems} />
       </div>
     </form>
   );

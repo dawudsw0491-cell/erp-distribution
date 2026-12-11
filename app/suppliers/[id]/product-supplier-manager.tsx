@@ -620,48 +620,6 @@ export default function ProductSupplierManager({
                   <label className="mb-2 block text-sm font-medium text-slate-700">
                     Cari Produk
                   </label>
-                  <input
-                    type="text"
-                    value={searchKeyword}
-                    onChange={(event) => setSearchKeyword(event.target.value)}
-                    placeholder="Masukkan SKU, nama produk, atau barcode..."
-                    className={INPUT_CLASS}
-                  />
-
-                  {shouldSearchProducts && searching && (
-                    <p className="mt-2 text-xs text-slate-500">Mencari produk...</p>
-                  )}
-                  {shouldSearchProducts && searchError && (
-                    <p role="alert" className="mt-2 text-xs text-red-600">{searchError}</p>
-                  )}
-                  {!searching && !searchError && searchKeyword.trim().length >= 2 && searchResults.length === 0 && (
-                    <p className="mt-2 text-xs text-slate-500">Tidak ada produk aktif yang ditemukan.</p>
-                  )}
-                  {shouldSearchProducts && searchResults.length > 0 && (
-                    <div className="mt-2 max-h-48 overflow-y-auto rounded-lg border border-slate-200">
-                      {searchResults
-                        .filter((product) => !relations.some((item) => item.product_id === product.id))
-                        .map((product) => (
-                          <button
-                            key={product.id}
-                            type="button"
-                            onClick={() => toggleProduct(product)}
-                            className="flex w-full items-center gap-3 border-b border-slate-100 px-3 py-3 text-left last:border-0 hover:bg-blue-50"
-                          >
-                            <input
-                              type="checkbox"
-                              readOnly
-                              checked={selectedProducts.some((item) => item.id === product.id)}
-                              className="h-4 w-4 rounded border-slate-300 text-blue-600"
-                            />
-                            <span>
-                              <span className="block text-sm font-medium text-slate-900">{product.product_name}</span>
-                              <span className="mt-1 block text-xs text-slate-500">{product.sku}{product.barcode ? ` • ${product.barcode}` : ""}</span>
-                            </span>
-                          </button>
-                        ))}
-                    </div>
-                  )}
 
                   {selectedProducts.length > 0 && (
                     <div className="mb-3 space-y-2">

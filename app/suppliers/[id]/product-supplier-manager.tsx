@@ -466,9 +466,9 @@ if (
                   <td className="px-3 py-2 text-center align-middle">
                     <div className="flex flex-col items-start gap-1">
                       <span
-                        className={item.is_active ? "supplier-status-complete px-2 py-1 text-xs font-bold" : "supplier-status-neutral px-2 py-1 text-xs font-bold"}
+                        className={!item.product_variant_id ? "supplier-status-warning px-2 py-1 text-xs font-bold" : item.is_active ? "supplier-status-complete px-2 py-1 text-xs font-bold" : "supplier-status-neutral px-2 py-1 text-xs font-bold"}
                       >
-                        {item.is_active ? "Aktif" : "Nonaktif"}
+                        {!item.product_variant_id ? "Perlu Dipetakan" : item.is_active ? "Aktif" : "Nonaktif"}
                       </span>
 
                     </div>

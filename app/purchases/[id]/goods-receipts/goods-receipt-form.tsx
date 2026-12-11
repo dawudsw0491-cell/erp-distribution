@@ -283,10 +283,9 @@ export default function GoodsReceiptForm({
       if (product.tracking_type === "quantity") continue;
 
       if (
-        product.tracking_type === "serial" &&
         state.units.length !== quantity
       ) {
-        return `Jumlah unit ${product.product_name} tidak sesuai kuantitas.`;
+        return `Jumlah identitas unit ${product.product_name} harus sama dengan kuantitas penerimaan.`;
       }
 
       const seenIdentifiers = new Set<string>();
@@ -299,7 +298,9 @@ export default function GoodsReceiptForm({
         const unit = state.units[unitIndex];
 
         if (product.tracking_type === "imei") {
-          if (!unit.imei1.trim()) continue;
+          if (!unit.imei1.trim()) {
+            return `IMEI unit ${unitIndex + 1} pada ${product.product_name} wajib diisi.`;
+          }
 
           if (!isValidImei(unit.imei1.trim())) {
             return `IMEI unit ${unitIndex + 1} pada ${product.product_name} harus 15 digit dan valid.`;

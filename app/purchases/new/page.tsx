@@ -12,7 +12,7 @@ import PurchaseOrderForm from "./purchase-order-form";
 import ProductBackButton from "@/app/products/product-back-button";
 
 export const metadata = {
-  title: "Buat Purchase Order | HEXACORE ERP",
+  title: "Buat Pesanan Pembelian | HEXACORE ERP",
   description: "Membuat pesanan pembelian baru",
 };
 
@@ -22,12 +22,12 @@ type PurchaseOrderPageProps = {
 
 function purchaseFormError(code?: string) {
   const messages: Record<string, string> = {
-    supplier_sku_not_linked: "SKU tidak terdaftar pada katalog aktif supplier yang dipilih.",
-    below_supplier_moq: "Kuantitas item berada di bawah minimum order supplier.",
-    catalog_validation_failed: "Katalog supplier gagal divalidasi. Coba kembali.",
-    save_failed: "Purchase Order gagal disimpan. Periksa data dan hak akses.",
+    pemasok_sku_not_linked: "SKU tidak terdaftar pada katalog aktif pemasok yang dipilih.",
+    below_pemasok_moq: "Kuantitas item berada di bawah minimum order pemasok.",
+    catalog_validation_failed: "Katalog pemasok gagal divalidasi. Coba kembali.",
+    save_failed: "Pesanan Pembelian gagal disimpan. Periksa data dan hak akses.",
   };
-  return code ? messages[code] ?? "Data Purchase Order tidak valid." : null;
+  return code ? messages[code] ?? "Data Pesanan Pembelian tidak valid." : null;
 }
 
 async function PurchaseOrderPageContent({ searchParams }: PurchaseOrderPageProps) {
@@ -47,21 +47,21 @@ async function PurchaseOrderPageContent({ searchParams }: PurchaseOrderPageProps
     redirect("/purchases?error=permission_denied");
   }
 
-  const [supplierResult, warehouseResult, productResult, variantResult, supplierProductResult] =
+  const [pemasokResult, gudangResult, productResult, variantResult, pemasokProductResult] =
     await Promise.all([
       supabase
-        .from("suppliers")
+        .from("pemasoks")
         .select(
-          "id, supplier_code, supplier_name, currency_code, payment_term_days"
+          "id, pemasok_code, pemasok_name, currency_code, payment_term_days"
         )
         .eq("is_active", true)
-        .order("supplier_name"),
+        .order("pemasok_name"),
 
       supabase
-        .from("warehouses")
-        .select("id, warehouse_code, warehouse_name")
+        .from("gudangs")
+        .select("id, gudang_code, gudang_name")
         .eq("is_active", true)
-        .order("warehouse_name"),
+        .order("gudang_name"),
 
       supabase
         .from("products")
@@ -76,33 +76,32 @@ async function PurchaseOrderPageContent({ searchParams }: PurchaseOrderPageProps
         .order("variant_sku"),
 
       supabase
-        .from("product_suppliers")
-        .select("supplier_id, product_id, is_active, purchase_price, minimum_order_quantity, lead_time_days"),
+        .from("product_pemasoks")
+        .select("pemasok_id, product_variant_id, is_active, purchase_price, minimum_order_quantity"),
     ]);
 
   const loadError =
-    supplierResult.error ||
-    warehouseResult.error ||
+    pemasokResult.error ||
+    gudangResult.error ||
     productResult.error ||
     variantResult.error ||
-    supplierProductResult.error;
+    pemasokProductResult.error;
 
   if (loadError) {
-    console.error("Purchase Order master data error:", loadError);
+    console.error("Pesanan Pembelian master data error:", loadError);
   }
 
-  const suppliers = supplierResult.data ?? [];
-  const warehouses = warehouseResult.data ?? [];
+  const pemasoks = pemasokResult.data ?? [];
+  const gudangs = gudangResult.data ?? [];
   const productMap = new Map(
     (productResult.data ?? []).map((product) => [product.id, product])
   );
-  const supplierProductCatalog = (supplierProductResult.data ?? []).reduce<Record<string, Record<string, { purchasePrice: number; minimumOrderQuantity: number; leadTimeDays: number }>>>((acc, relation) => {
-    if (!relation.is_active) return acc;
-    const supplierCatalog = acc[relation.supplier_id] ??= {};
-    supplierCatalog[relation.product_id] = {
+  const pemasokProductCatalog = (pemasokProductResult.data ?? []).reduce<Record<string, Record<string, { purchasePrice: number; minimumOrderQuantity: number }>>>((acc, relation) => {
+    if (!relation.is_active || !relation.product_variant_id) return acc;
+    const pemasokCatalog = acc[relation.pemasok_id] ??= {};
+    pemasokCatalog[relation.product_variant_id] = {
       purchasePrice: Number(relation.purchase_price ?? 0),
       minimumOrderQuantity: Number(relation.minimum_order_quantity ?? 1),
-      leadTimeDays: Number(relation.lead_time_days ?? 0),
     };
     return acc;
   }, {});
@@ -123,14 +122,14 @@ async function PurchaseOrderPageContent({ searchParams }: PurchaseOrderPageProps
     <div className="mx-auto max-w-6xl space-y-6">
       <div>
         <div className="hexa-submodule-title-row">
-          <ProductBackButton href="/purchases" label="Kembali ke Purchase Order" variant="purchase" />
+          <ProductBackButton href="/purchases" label="Kembali ke Pesanan Pembelian" variant="purchase" />
           <h1 className="hexa-primary-title hexa-page-title text-2xl font-bold text-slate-900">
-            Buat Purchase Order
+            Buat Pesanan Pembelian
           </h1>
         </div>
 
         <p className="mt-1 text-sm text-slate-600">
-          Masukkan informasi supplier dan daftar produk yang akan dibeli.
+          Masukkan informasi pemasok dan daftar produk yang akan dibeli.
         </p>
       </div>
 
@@ -149,24 +148,24 @@ async function PurchaseOrderPageContent({ searchParams }: PurchaseOrderPageProps
             Periksa permission dan koneksi database, kemudian coba kembali.
           </p>
         </div>
-      ) : suppliers.length === 0 ||
-        warehouses.length === 0 ||
+      ) : pemasoks.length === 0 ||
+        gudangs.length === 0 ||
         variants.length === 0 ? (
         <div className="rounded-xl border border-amber-200 bg-white p-6">
           <h2 className="font-semibold text-amber-800">
             Data master belum lengkap
           </h2>
           <p className="mt-2 text-sm text-slate-600">
-            Pastikan tersedia supplier aktif, warehouse aktif, dan
-            produk barang aktif sebelum membuat Purchase Order.
+            Pastikan tersedia pemasok aktif, gudang aktif, dan
+            produk barang aktif sebelum membuat Pesanan Pembelian.
           </p>
         </div>
       ) : (
         <PurchaseOrderForm
-          suppliers={suppliers}
-          warehouses={warehouses}
+          pemasoks={pemasoks}
+          gudangs={gudangs}
           variants={variants}
-          supplierProductCatalog={supplierProductCatalog}
+          pemasokProductCatalog={pemasokProductCatalog}
         />
       )}
     </div>
@@ -178,10 +177,10 @@ function PurchaseOrderLoading() {
     <div className="mx-auto max-w-6xl space-y-6" role="status" aria-live="polite">
       <header className="space-y-2">
         <div className="hexa-submodule-title-row">
-          <ProductBackButton href="/purchases" label="Kembali ke Purchase Order" variant="purchase" />
-          <h1 className="hexa-primary-title hexa-page-title text-2xl font-bold text-slate-900">Buat Purchase Order</h1>
+          <ProductBackButton href="/purchases" label="Kembali ke Pesanan Pembelian" variant="purchase" />
+          <h1 className="hexa-primary-title hexa-page-title text-2xl font-bold text-slate-900">Buat Pesanan Pembelian</h1>
         </div>
-        <p className="text-sm text-slate-600">Masukkan informasi supplier dan daftar produk yang akan dibeli.</p>
+        <p className="text-sm text-slate-600">Masukkan informasi pemasok dan daftar produk yang akan dibeli.</p>
       </header>
       <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
         <p className="text-sm font-medium text-slate-600">Memuat data master...</p>

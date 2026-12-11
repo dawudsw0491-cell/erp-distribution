@@ -23,7 +23,7 @@ type PurchaseOrderPageProps = {
 function purchaseFormError(code?: string) {
   const messages: Record<string, string> = {
     supplier_sku_not_linked: "SKU tidak terdaftar pada katalog aktif pemasok yang dipilih.",
-    below_supplier_moq: "Kuantitas item berada di bawah minimum order pemasok.",
+    below_supplier_moq: "Kuantitas item berada di bawah Minimal Pembelian pemasok.",
     catalog_validation_failed: "Katalog pemasok gagal divalidasi. Coba kembali.",
     save_failed: "Pesanan Pembelian gagal disimpan. Periksa data dan hak akses.",
   };
@@ -59,9 +59,9 @@ async function PurchaseOrderPageContent({ searchParams }: PurchaseOrderPageProps
 
       supabase
         .from("warehouses")
-        .select("id, gudang_code, gudang_name")
+        .select("id, warehouse_code, warehouse_name")
         .eq("is_active", true)
-        .order("gudang_name"),
+        .order("warehouse_name"),
 
       supabase
         .from("products")

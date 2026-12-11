@@ -95,7 +95,7 @@ export default function ProductSupplierManager({
   const [message, setMessage] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
 
-  const [formOpen, setModalOpen] = useState(false);
+  const [formOpen, setFormOpen] = useState(false);
   const [editing, setEditing] = useState<SupplierProduct | null>(null);
 
   const [searchKeyword, setSearchKeyword] = useState("");
@@ -187,7 +187,7 @@ export default function ProductSupplierManager({
     setForm(INITIAL_FORM);
     setMessage("");
     setErrorMessage("");
-    setModalOpen(true);
+    setFormOpen(true);
   }
 
   function openEditForm(item: SupplierProduct) {
@@ -212,13 +212,13 @@ export default function ProductSupplierManager({
 
     setMessage("");
     setErrorMessage("");
-    setModalOpen(true);
+    setFormOpen(true);
   }
 
   function closeForm() {
     if (saving) return;
 
-    setModalOpen(false);
+    setFormOpen(false);
     setEditing(null);
     setSelectedProduct(null);
     setSearchKeyword("");
@@ -347,7 +347,7 @@ export default function ProductSupplierManager({
       }
 
       setMessage(result.message);
-      setModalOpen(false);
+      setFormOpen(false);
       setEditing(null);
       setSelectedProduct(null);
       setSearchKeyword("");
@@ -835,7 +835,7 @@ export default function ProductSupplierManager({
             </button>
           </div>
         </form>
-      )}}
+      )}
     </div>
   );
 }

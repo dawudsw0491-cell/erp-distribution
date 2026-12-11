@@ -192,11 +192,11 @@ export async function searchSupplierSkusAction(
   const directVariantIds = (variantResult.data ?? []).map((row) => row.id);
   const [variantsByProduct, variantsBySku] = await Promise.all([
     productIds.length
-      ? auth.supabase.from("product_variants").select("id, product_id, variant_sku, variant_name")
+      ? auth.supabase.from("product_variants").select("id, product_id, variant_sku, variant_name, barcode")
           .eq("is_active", true).in("product_id", productIds).limit(100)
       : Promise.resolve({ data: [], error: null }),
     directVariantIds.length
-      ? auth.supabase.from("product_variants").select("id, product_id, variant_sku, variant_name")
+      ? auth.supabase.from("product_variants").select("id, product_id, variant_sku, variant_name, barcode")
           .in("id", directVariantIds)
       : Promise.resolve({ data: [], error: null }),
   ]);

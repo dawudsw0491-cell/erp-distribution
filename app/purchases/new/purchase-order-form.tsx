@@ -229,13 +229,13 @@ export default function PurchaseOrderForm({
                 const nextPemasokId = event.target.value;
                 setPemasokId(nextPemasokId);
                 const nextCatalog = supplierProductCatalog[nextPemasokId] ?? {};
-                const nextAvailable = variants.filter((variant) => Boolean(nextCatalog[variant.product_id]));
+                const nextAvailable = variants.filter((variant) => Boolean(nextCatalog[variant.id]));
                 setItems((current) => current.map((item) => {
                   const nextVariant = nextAvailable.find((variant) => variant.id === item.product_variant_id) ?? nextAvailable[0];
                   return {
                     ...item,
                     product_variant_id: nextVariant?.id ?? "",
-                    unit_cost: String(nextCatalog[nextVariant?.product_id ?? ""]?.purchasePrice ?? 0),
+                    unit_cost: String(nextCatalog[nextVariant?.id ?? ""]?.purchasePrice ?? 0),
                   };
                 }));
               }}
@@ -286,7 +286,7 @@ export default function PurchaseOrderForm({
               htmlFor="order_date"
               className="mb-2 block text-sm font-medium text-slate-700"
             >
-              Tanggal PO <span className="text-red-600">*</span>
+              Tanggal Pesan <span className="text-red-600">*</span>
             </label>
 
             <input
@@ -331,7 +331,7 @@ export default function PurchaseOrderForm({
             </h2>
 
             <p className="mt-1 text-sm text-slate-500">
-              Pilih SKU Varian dari Product Master.
+              Pilih SKU Varian dari Master Produk.
             </p>
           </div>
 

@@ -397,7 +397,7 @@ export default function PurchaseOrderForm({ suppliers, warehouses }: Props) {
             onClick={addItem}
             className="rounded-lg border border-blue-600 px-4 py-2 text-sm font-semibold text-blue-700 hover:bg-blue-50 active:scale-[.97] disabled:cursor-not-allowed disabled:opacity-50"
           >
-            + Tambah Item
+            + Tambah Barang
           </button>
         </div>
 
@@ -607,7 +607,7 @@ export default function PurchaseOrderForm({ suppliers, warehouses }: Props) {
                       htmlFor={`item-notes-${index}`}
                       className="mb-2 block text-sm font-medium text-slate-700"
                     >
-                      Catatan Item
+                      Catatan Barang
                     </label>
 
                     <input

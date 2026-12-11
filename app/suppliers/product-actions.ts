@@ -256,7 +256,8 @@ export async function getSupplierProductsAction(
       product_variant:product_variants!product_suppliers_product_variant_id_fkey (
         id,
         variant_sku,
-        variant_name
+        variant_name,
+        barcode
       )
     `)
     .eq("supplier_id", supplierId)

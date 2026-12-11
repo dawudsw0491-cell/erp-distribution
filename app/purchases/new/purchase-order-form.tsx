@@ -2,10 +2,10 @@
 
 import Link from "next/link";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useFormStatus } from "react-dom";
 
-import { createPurchaseOrderAction } from "../actions";
+import { createPurchaseOrderAction, searchSupplierSkusAction } from "../actions";
 
 type Pemasok = {
   id: string;
@@ -21,13 +21,16 @@ type Gudang = {
   warehouse_name: string;
 };
 
-type ProductVariant = {
+type SupplierSku = {
   id: string;
   product_id: string;
   variant_sku: string;
   variant_name: string;
+  product_sku: string;
   product_name: string;
   tracking_type: string;
+  purchasePrice: number | null;
+  minimumOrderQuantity: number;
 };
 
 type PurchaseItem = {
@@ -37,11 +40,6 @@ type PurchaseItem = {
   discount_amount: string;
   tax_amount: string;
   notes: string;
-};
-
-type PemasokProductTerms = {
-  purchasePrice: number | null;
-  minimumOrderQuantity: number;
 };
 
 function PurchaseSubmitButton({ disabled }: { disabled: boolean }) {
@@ -62,15 +60,13 @@ function PurchaseSubmitButton({ disabled }: { disabled: boolean }) {
 type Props = {
   suppliers: Pemasok[];
   warehouses: Gudang[];
-  variants: ProductVariant[];
-  supplierProductCatalog: Record<string, Record<string, PemasokProductTerms>>;
 };
 
-function createEmptyItem(productVariantId: string, unitCost: number | null = null): PurchaseItem {
+function createEmptyItem(): PurchaseItem {
   return {
-    product_variant_id: productVariantId,
+    product_variant_id: "",
     quantity: "1",
-    unit_cost: unitCost === null ? "" : String(unitCost),
+    unit_cost: "",
     discount_amount: "0",
     tax_amount: "0",
     notes: "",
@@ -89,15 +85,8 @@ function formatCurrency(value: number, currency: string) {
   }
 }
 
-export default function PurchaseOrderForm({
-  suppliers,
-  warehouses,
-  variants,
-  supplierProductCatalog,
-}: Props) {
+export default function PurchaseOrderForm({ suppliers, warehouses }: Props) {
   const initialPemasokId = suppliers[0]?.id ?? "";
-  const initialCatalog = supplierProductCatalog[initialPemasokId] ?? {};
-  const initialVariants = variants.filter((variant) => Boolean(initialCatalog[variant.id]));
   const [supplierId, setPemasokId] = useState(initialPemasokId);
 
   const [orderDate, setOrderDate] = useState(() => {
@@ -109,9 +98,7 @@ export default function PurchaseOrderForm({
     ].join("-");
   });
 
-  const [items, setItems] = useState<PurchaseItem[]>([
-    createEmptyItem(initialVariants[0]?.id ?? "", initialCatalog[initialVariants[0]?.id ?? ""]?.purchasePrice ?? null),
-  ]);
+  const [items, setItems] = useState<PurchaseItem[]>([createEmptyItem()]);
   const [shippingCost, setShippingCost] = useState("0");
 
   const selectedPemasok = suppliers.find(
@@ -119,8 +106,45 @@ export default function PurchaseOrderForm({
   );
 
   const currency = selectedPemasok?.currency_code || "IDR";
-  const supplierCatalog = supplierProductCatalog[supplierId] ?? {};
-  const availableVariants = variants.filter((variant) => Boolean(supplierCatalog[variant.id]));
+  const [selectedSkus, setSelectedSkus] = useState<Record<string, SupplierSku>>({});
+  const [activeItemIndex, setActiveItemIndex] = useState<number | null>(0);
+  const [searchKeyword, setSearchKeyword] = useState("");
+  const [searchResults, setSearchResults] = useState<SupplierSku[]>([]);
+  const [searching, setSearching] = useState(false);
+  const [searchError, setSearchError] = useState("");
+
+  useEffect(() => {
+    const keyword = searchKeyword.trim();
+    if (!supplierId || activeItemIndex === null || keyword.length < 2) {
+      setSearchResults([]);
+      setSearching(false);
+      setSearchError("");
+      return;
+    }
+
+    let active = true;
+    const timeout = window.setTimeout(async () => {
+      setSearching(true);
+      try {
+        const result = await searchSupplierSkusAction(supplierId, keyword);
+        if (!active) return;
+        setSearchResults((result.data ?? []) as SupplierSku[]);
+        setSearchError(result.success ? "" : result.message);
+      } catch (error) {
+        if (!active) return;
+        console.error("Pencarian SKU pemasok gagal:", error);
+        setSearchResults([]);
+        setSearchError("Pencarian SKU gagal. Coba kembali.");
+      } finally {
+        if (active) setSearching(false);
+      }
+    }, 300);
+
+    return () => {
+      active = false;
+      window.clearTimeout(timeout);
+    };
+  }, [supplierId, activeItemIndex, searchKeyword]);
 
   const totals = useMemo(() => {
     const subtotal = items.reduce((sum, item) => {
@@ -167,17 +191,63 @@ export default function PurchaseOrderForm({
   }
 
   function addItem() {
-    const firstVariant = availableVariants[0];
-    setItems((current) => [
-      ...current,
-      createEmptyItem(firstVariant?.id ?? "", supplierCatalog[firstVariant?.id ?? ""]?.purchasePrice ?? null),
-    ]);
+    setItems((current) => {
+      setActiveItemIndex(current.length);
+      return [...current, createEmptyItem()];
+    });
+    setSearchKeyword("");
+    setSearchResults([]);
+    setSearchError("");
   }
 
   function removeItem(index: number) {
-    setItems((current) =>
-      current.filter((_, itemIndex) => itemIndex !== index)
-    );
+    setItems((current) => current.filter((_, itemIndex) => itemIndex !== index));
+    setSelectedSkus((current) => {
+      const next = { ...current };
+      const removedSku = items[index]?.product_variant_id;
+      if (removedSku) delete next[removedSku];
+      return next;
+    });
+    setActiveItemIndex((current) => current === null ? null : current === index ? null : current > index ? current - 1 : current);
+    setSearchKeyword("");
+    setSearchResults([]);
+  }
+
+  function chooseSku(index: number, sku: SupplierSku) {
+    setItems((current) => current.map((item, itemIndex) => itemIndex === index
+      ? { ...item, product_variant_id: sku.id, unit_cost: sku.purchasePrice === null ? "" : String(sku.purchasePrice) }
+      : item));
+    setSelectedSkus((current) => ({ ...current, [sku.id]: sku }));
+    setActiveItemIndex(null);
+    setSearchKeyword("");
+    setSearchResults([]);
+    setSearchError("");
+  }
+
+  function changeSku(index: number) {
+    const skuId = items[index]?.product_variant_id;
+    setSelectedSkus((current) => {
+      const next = { ...current };
+      if (skuId) delete next[skuId];
+      return next;
+    });
+    setItems((current) => current.map((item, itemIndex) => itemIndex === index
+      ? { ...item, product_variant_id: "", unit_cost: "" }
+      : item));
+    setActiveItemIndex(index);
+    setSearchKeyword("");
+    setSearchResults([]);
+    setSearchError("");
+  }
+
+  function changeSupplier(nextSupplierId: string) {
+    setPemasokId(nextSupplierId);
+    setItems([createEmptyItem()]);
+    setSelectedSkus({});
+    setActiveItemIndex(0);
+    setSearchKeyword("");
+    setSearchResults([]);
+    setSearchError("");
   }
 
   const hasInvalidItems = items.some((item) => {
@@ -185,13 +255,14 @@ export default function PurchaseOrderForm({
     const unitCost = Number(item.unit_cost);
     const discount = Number(item.discount_amount);
     const tax = Number(item.tax_amount);
+    const selectedSku = selectedSkus[item.product_variant_id];
 
     return (
       !item.product_variant_id ||
-      !availableVariants.some((variant) => variant.id === item.product_variant_id) ||
+      !selectedSku ||
       !Number.isFinite(quantity) ||
       quantity <= 0 ||
-      quantity < (supplierCatalog[item.product_variant_id]?.minimumOrderQuantity ?? 1) ||
+      quantity < (selectedSku?.minimumOrderQuantity ?? 1) ||
       item.unit_cost.trim() === "" ||
       !Number.isFinite(unitCost) ||
       unitCost < 0 ||
@@ -226,20 +297,7 @@ export default function PurchaseOrderForm({
               id="supplier_id"
               name="supplier_id"
               value={supplierId}
-              onChange={(event) => {
-                const nextPemasokId = event.target.value;
-                setPemasokId(nextPemasokId);
-                const nextCatalog = supplierProductCatalog[nextPemasokId] ?? {};
-                const nextAvailable = variants.filter((variant) => Boolean(nextCatalog[variant.id]));
-                setItems((current) => current.map((item) => {
-                  const nextVariant = nextAvailable.find((variant) => variant.id === item.product_variant_id) ?? nextAvailable[0];
-                  return {
-                    ...item,
-                    product_variant_id: nextVariant?.id ?? "",
-                    unit_cost: String(nextCatalog[nextVariant?.id ?? ""]?.purchasePrice ?? ""),
-                  };
-                }));
-              }}
+              onChange={(event) => changeSupplier(event.target.value)}
               required
               className="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm"
             >
@@ -332,14 +390,13 @@ export default function PurchaseOrderForm({
             </h2>
 
             <p className="mt-1 text-sm text-slate-500">
-              Pilih SKU Varian dari Master Produk.
+              Cari SKU berdasarkan kode, nama produk, varian, atau barcode.
             </p>
           </div>
 
           <button
             type="button"
             onClick={addItem}
-            disabled={availableVariants.length === 0}
             className="rounded-lg border border-blue-600 px-4 py-2 text-sm font-semibold text-blue-700 hover:bg-blue-50 active:scale-[.97] disabled:cursor-not-allowed disabled:opacity-50"
           >
             + Tambah Item
@@ -348,9 +405,7 @@ export default function PurchaseOrderForm({
 
         <div className="mt-5 space-y-5">
           {items.map((item, index) => {
-            const selectedProduct = availableVariants.find(
-              (product) => product.id === item.product_variant_id
-            );
+            const selectedProduct = selectedSkus[item.product_variant_id] ?? null;
 
             const gross =
               Number(item.quantity || 0) *
@@ -384,54 +439,58 @@ export default function PurchaseOrderForm({
 
                 <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                   <div className="md:col-span-2">
-                    <label
-                      htmlFor={`product-${index}`}
-                      className="mb-2 block text-sm font-medium text-slate-700"
-                    >
-                      Produk <span className="text-red-600">*</span>
+                    <label htmlFor={`product-${index}`} className="mb-2 block text-sm font-medium text-slate-700">
+                      Pilih SKU <span className="text-red-600">*</span>
                     </label>
 
-                    <select
-                      id={`product-${index}`}
-                      value={item.product_variant_id}
-                      onChange={(event) => {
-                        const nextVariant = availableVariants.find((variant) => variant.id === event.target.value);
-                        setItems((current) => current.map((currentItem, itemIndex) =>
-                          itemIndex === index
-                            ? {
-                                ...currentItem,
-                                product_variant_id: event.target.value,
-                                unit_cost: String(supplierCatalog[nextVariant?.id ?? ""]?.purchasePrice ?? ""),
-                              }
-                            : currentItem
-                        ));
-                      }}
-                      required
-                      className="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm"
-                    >
-                      <option value="">Pilih SKU dari Daftar Pasokan</option>
-                      {availableVariants.filter((product) => product.id === item.product_variant_id || !items.some((other, otherIndex) => otherIndex !== index && other.product_variant_id === product.id)).map((product) => (
-                        <option
-                          key={product.id}
-                          value={product.id}
-                        >
-                          {product.variant_sku} - {product.product_name} ({product.variant_name})
-                        </option>
-                      ))}
-                    </select>
-
-                    {availableVariants.length === 0 && (
-                      <p className="mt-1 text-sm font-medium text-amber-700">
-                        Pemasok belum memiliki SKU aktif pada Daftar Pasokan. Tambahkan relasi SKU di detail pemasok sebelum membuat Pesanan Pembelian.
-                      </p>
-                    )}
-
-                    {selectedProduct && (
-                      <p className="mt-1 text-xs text-slate-500">
-                        SKU: {selectedProduct.variant_sku}
-                        {" · "}
-                        Pelacakan: {selectedProduct.tracking_type === "imei" ? "IMEI" : selectedProduct.tracking_type === "serial" ? "Nomor Seri" : "Jumlah"}
-                      </p>
+                    {selectedProduct ? (
+                      <div className="flex items-center justify-between rounded-lg border border-blue-200 bg-blue-50 p-3">
+                        <div>
+                          <p className="text-sm font-semibold text-slate-900">{selectedProduct.variant_sku} · {selectedProduct.product_name}</p>
+                          <p className="mt-1 text-xs text-slate-600">{selectedProduct.variant_name} · Pelacakan: {selectedProduct.tracking_type === "imei" ? "IMEI" : selectedProduct.tracking_type === "serial" ? "Nomor Seri" : "Jumlah"}</p>
+                          <p className="mt-1 text-xs text-slate-600">Minimal Pembelian: {selectedProduct.minimumOrderQuantity}</p>
+                        </div>
+                        <button type="button" onClick={() => changeSku(index)} className="text-xs font-semibold text-blue-700 hover:underline">Ganti SKU</button>
+                      </div>
+                    ) : (
+                      <>
+                        <input
+                          id={`product-${index}`}
+                          type="text"
+                          value={activeItemIndex === index ? searchKeyword : ""}
+                          onFocus={() => {
+                            setActiveItemIndex(index);
+                            setSearchKeyword("");
+                            setSearchResults([]);
+                            setSearchError("");
+                          }}
+                          onChange={(event) => {
+                            setActiveItemIndex(index);
+                            setSearchKeyword(event.target.value);
+                          }}
+                          placeholder="Cari SKU, nama produk, varian, atau barcode..."
+                          required={!item.product_variant_id}
+                          className="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm"
+                        />
+                        {activeItemIndex === index && searching && <p className="mt-2 text-xs text-slate-500">Mencari SKU pemasok...</p>}
+                        {activeItemIndex === index && searchError && <p role="alert" className="mt-2 text-xs text-red-600">{searchError}</p>}
+                        {activeItemIndex === index && !searching && !searchError && searchKeyword.trim().length >= 2 && searchResults.length === 0 && (
+                          <p className="mt-2 text-xs text-slate-500">SKU tidak ditemukan pada Daftar Pasokan pemasok ini.</p>
+                        )}
+                        {activeItemIndex === index && searchResults.length > 0 && (
+                          <div className="mt-2 max-h-56 overflow-y-auto rounded-lg border border-slate-200">
+                            {searchResults
+                              .filter((sku) => !items.some((other, otherIndex) => otherIndex !== index && other.product_variant_id === sku.id))
+                              .map((sku) => (
+                                <button key={sku.id} type="button" onClick={() => chooseSku(index, sku)} className="block w-full border-b border-slate-100 px-3 py-3 text-left last:border-0 hover:bg-blue-50">
+                                  <span className="block text-sm font-semibold text-slate-900">{sku.variant_sku} · {sku.product_name}</span>
+                                  <span className="mt-1 block text-xs text-slate-500">{sku.variant_name}{sku.product_sku ? ` · SKU induk: ${sku.product_sku}` : ""}</span>
+                                  {sku.purchasePrice === null && <span className="mt-1 block text-xs text-amber-700">Harga referensi belum tersedia</span>}
+                                </button>
+                              ))}
+                          </div>
+                        )}
+                      </>
                     )}
                   </div>
 
@@ -461,7 +520,7 @@ export default function PurchaseOrderForm({
                     />
                     {selectedProduct && (
                       <p className="mt-1 text-xs text-slate-500">
-                        Minimal Pembelian: {supplierCatalog[selectedProduct.id]?.minimumOrderQuantity ?? 1}
+                        Minimal Pembelian: {selectedProduct.minimumOrderQuantity}
                       </p>
                     )}
                   </div>
@@ -490,7 +549,7 @@ export default function PurchaseOrderForm({
                       }
                       className="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm"
                     />
-                    {selectedProduct && supplierCatalog[selectedProduct.id]?.purchasePrice === null && (
+                    {selectedProduct && selectedProduct.purchasePrice === null && (
                       <p className="mt-1 text-xs text-amber-700">Harga referensi belum tersedia. Masukkan harga sesuai kesepakatan dengan pemasok.</p>
                     )}
                   </div>
@@ -670,7 +729,7 @@ export default function PurchaseOrderForm({
           Batal
         </Link>
 
-        <PurchaseSubmitButton disabled={items.length === 0 || availableVariants.length === 0 || hasInvalidItems} />
+        <PurchaseSubmitButton disabled={items.length === 0 || hasInvalidItems} />
       </div>
     </form>
   );

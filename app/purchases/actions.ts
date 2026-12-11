@@ -91,7 +91,7 @@ function isValidAmount(
 }
 
 function isValidImei(value: string): boolean {
-  if (!/^\\d{15}$/.test(value)) return false;
+  if (!/^\d{15}$/.test(value)) return false;
 
   let sum = 0;
   for (let index = 0; index < value.length; index++) {

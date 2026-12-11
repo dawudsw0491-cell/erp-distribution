@@ -28,6 +28,16 @@ function goodsReceiptError(code?: string) {
   return code ? messages[code] ?? "Data Penerimaan Barang tidak valid." : null;
 }
 
+const purchaseOrderStatusLabels: Record<string, string> = {
+  draft: "Draf",
+  submitted: "Diajukan",
+  approved: "Disetujui",
+  rejected: "Ditolak",
+  partially_received: "Diterima Sebagian",
+  received: "Selesai Diterima",
+  cancelled: "Dibatalkan",
+};
+
 type PurchaseOrderRow = {
   id: string;
   po_number: string;
@@ -386,7 +396,7 @@ export default async function NewGoodsReceiptPage({
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <div>
-              <p className="text-xs text-slate-500">PO Number</p>
+              <p className="text-xs text-slate-500">Nomor Pesanan</p>
               <p className="mt-1 font-medium">
                 {purchaseOrder.po_number}
               </p>
@@ -409,7 +419,7 @@ export default async function NewGoodsReceiptPage({
             <div>
               <p className="text-xs text-slate-500">Status Pesanan</p>
               <p className="mt-1 font-medium capitalize">
-                {purchaseOrder.status.replaceAll("_", " ")}
+                {purchaseOrderStatusLabels[purchaseOrder.status] ?? "Tidak diketahui"}
               </p>
             </div>
           </div>

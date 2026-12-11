@@ -35,7 +35,6 @@ type PurchaseOrderDetail = {
   id: string;
   po_number: string;
   order_date: string;
-  expected_date: string | null;
   status: string;
   currency: string;
   subtotal: number;
@@ -91,7 +90,7 @@ type GoodsReceiptSummary = {
 };
 
 const statusLabels: Record<string, string> = {
-  draft: "Draft",
+  draft: "Draf",
   submitted: "Diajukan",
   approved: "Disetujui",
   rejected: "Ditolak",
@@ -130,7 +129,7 @@ function formatDateTime(value: string | null): string {
   return new Date(value).toLocaleString("id-ID");
 }
 
-function formatQuantity(value: number): string {
+function formatJumlah(value: number): string {
   return new Intl.NumberFormat("id-ID", {
     minimumFractionDigits: 0,
     maximumFractionDigits: 3,
@@ -178,7 +177,7 @@ export default async function PurchaseOrderDetailPage({
     redirect("/purchases?error=permission_denied");
   }
 
-  // Periksa hak akses untuk perubahan Purchase Order.
+  // Periksa hak akses untuk perubahan Pesanan Pembelian.
   const {
     authorized: canUpdatePurchaseOrder,
   } = await getAuthorizationContext("purchasing.update");
@@ -189,7 +188,6 @@ export default async function PurchaseOrderDetailPage({
       id,
       po_number,
       order_date,
-      expected_date,
       status,
       currency,
       subtotal,
@@ -237,7 +235,7 @@ export default async function PurchaseOrderDetailPage({
     .maybeSingle();
 
   if (error) {
-    console.error("Purchase Order detail query failed:", error);
+    console.error("Pesanan Pembelian detail query failed:", error);
     redirect("/purchases?error=load_failed");
   }
 
@@ -268,7 +266,7 @@ export default async function PurchaseOrderDetailPage({
   }
   const currency = order.currency || "IDR";
 
-  // Riwayat Goods Receipt: pencarian dan status diterapkan pada server.
+  // Riwayat Penerimaan Barang: pencarian dan status diterapkan pada server.
   const receiptKeyword = (query.q ?? "").trim().slice(0, 100);
   const allowedReceiptStatuses = ["draft", "posted", "cancelled"] as const;
   const receiptStatus = allowedReceiptStatuses.includes(
@@ -313,7 +311,7 @@ export default async function PurchaseOrderDetailPage({
     receiptListResult.error || receiptExistenceResult.error;
 
   if (receiptError) {
-    console.error("Goods Receipt history query failed:", receiptError);
+    console.error("Penerimaan Barang history query failed:", receiptError);
   }
 
   const goodsReceipts =
@@ -365,7 +363,7 @@ export default async function PurchaseOrderDetailPage({
               <div className="hexa-submodule-title-row">
                 <ProductBackButton href="/purchases" label="Kembali ke Pembelian" variant="purchase" />
                 <h1 className="hexa-primary-title hexa-page-title text-2xl font-bold text-slate-900">
-                  Detail Purchase Order
+                  Detail Pesanan Pembelian
                 </h1>
               </div>
 
@@ -380,7 +378,7 @@ export default async function PurchaseOrderDetailPage({
                   href={`/purchases/${order.id}/goods-receipts/new`}
                   className="hexa-master-product-primary-action inline-flex items-center justify-center rounded-lg border border-[#071D36] bg-[#071D36] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#0B315B] active:scale-[0.96] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
                 >
-                  + Buat Goods Receipt
+                  + Buat Penerimaan Barang
                 </a>
               )}
 
@@ -391,38 +389,38 @@ export default async function PurchaseOrderDetailPage({
           {/* Notifikasi */}
           {query.created === "1" && (
             <div className="rounded-lg border border-green-200 bg-green-50 p-4 text-sm text-green-800">
-              Purchase Order berhasil dibuat dan menunggu keputusan Approval.
+              Pesanan Pembelian berhasil dibuat dan menunggu keputusan Approval.
             </div>
           )}
 
           {query.approved === "1" && (
             <div className="rounded-lg border border-green-200 bg-green-50 p-4 text-sm text-green-800">
-              Purchase Order berhasil disetujui.
+              Pesanan Pembelian berhasil disetujui.
             </div>
           )}
 
           {query.rejected === "1" && (
             <div className="rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-800">
-              Purchase Order berhasil ditolak.
+              Pesanan Pembelian berhasil ditolak.
             </div>
           )}
 
           {query.cancelled === "1" && (
             <div className="rounded-lg border border-green-200 bg-green-50 p-4 text-sm text-green-800">
-              Purchase Order berhasil dibatalkan.
+              Pesanan Pembelian berhasil dibatalkan.
             </div>
           )}
 
           {query.error && (
             <div className="rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-800">
               {query.error === "approve_failed" &&
-                "Approval Purchase Order gagal diproses."}
+                "Approval Pesanan Pembelian gagal diproses."}
 
               {query.error === "reject_failed" &&
-                "Pembatalan Purchase Order gagal diproses."}
+                "Pembatalan Pesanan Pembelian gagal diproses."}
 
               {query.error === "cancel_failed" &&
-                "Pembatalan Purchase Order gagal diproses."}
+                "Pembatalan Pesanan Pembelian gagal diproses."}
 
               {query.error === "invalid_rejection_reason" &&
                 "Alasan penolakan wajib diisi dan maksimal 1.000 karakter."}
@@ -437,7 +435,7 @@ export default async function PurchaseOrderDetailPage({
                 "invalid_rejection_reason",
                 "permission_denied",
               ].includes(query.error) &&
-                "Terjadi kesalahan saat memproses Purchase Order."}
+                "Terjadi kesalahan saat memproses Pesanan Pembelian."}
             </div>
           )}
 
@@ -445,13 +443,13 @@ export default async function PurchaseOrderDetailPage({
           {order.status === "draft" && (
             <section className="rounded-xl border border-blue-200 bg-white p-4 shadow-sm sm:p-6">
               <h2 className="text-lg font-semibold text-slate-900">
-                Keputusan Purchase Order
+                Keputusan Pesanan Pembelian
               </h2>
 
               <p className="mt-1 text-sm text-slate-500">
-                Purchase Order ini menunggu keputusan akhir.
+                Pesanan Pembelian ini menunggu keputusan akhir.
                 Pilih Approve untuk melanjutkan proses pembelian
-                atau Batalkan untuk menghentikan Purchase Order ini.
+                atau Batalkan untuk menghentikan Pesanan Pembelian ini.
               </p>
 
               <div className="mt-5 flex flex-wrap items-end gap-4">
@@ -469,7 +467,7 @@ export default async function PurchaseOrderDetailPage({
                     type="submit"
                     className="hexa-po-approve-action w-auto min-w-[140px] rounded-md bg-green-600 px-3 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-green-700 active:scale-[.97]"
                   >
-                    Approve Purchase Order
+                    Approve Pesanan Pembelian
                   </button>
                 </form>
 
@@ -496,7 +494,7 @@ export default async function PurchaseOrderDetailPage({
                     required
                     maxLength={1000}
                     rows={1}
-                    placeholder="Tuliskan alasan pembatalan Purchase Order..."
+                    placeholder="Tuliskan alasan pembatalan Pesanan Pembelian..."
                     className="min-h-10 w-full max-w-[640px] resize rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-800 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
                   />
 
@@ -504,22 +502,22 @@ export default async function PurchaseOrderDetailPage({
                     type="submit"
                     className="hexa-po-cancel-action group flex w-fit items-center justify-center rounded-lg border border-red-200/50 bg-gradient-to-br from-red-500/90 via-red-600/85 to-red-800/90 px-4 py-3 text-center text-sm font-bold !text-white shadow-[inset_0_1px_0_rgba(255,255,255,.28),0_5px_14px_rgba(127,29,29,.22)] backdrop-blur-md transition duration-150 hover:from-red-500 hover:via-red-600 hover:to-red-800 active:translate-y-px active:scale-[.99] active:shadow-inner disabled:cursor-not-allowed disabled:opacity-50"
                   >
-                    Batalkan Purchase Order
+                    Batalkan Pesanan Pembelian
                   </button>
                 </form>
               </div>
             </section>
           )}
 
-          {/* Cancel Purchase Order */}
+          {/* Cancel Pesanan Pembelian */}
           {canCancelPurchaseOrder && (
             <section className="rounded-xl border border-red-200 bg-white p-4 shadow-sm sm:p-6">
               <h2 className="text-lg font-semibold text-red-700">
-                Pembatalan Purchase Order
+                Pembatalan Pesanan Pembelian
               </h2>
 
               <p className="mt-1 text-sm text-slate-500">
-                Purchase Order ini belum memiliki Goods Receipt
+                Pesanan Pembelian ini belum memiliki Penerimaan Barang
                 dan masih dapat dibatalkan. Pembatalan akan mengubah
                 status PO menjadi Dibatalkan.
               </p>
@@ -548,7 +546,7 @@ export default async function PurchaseOrderDetailPage({
                     required
                     maxLength={1000}
                     rows={2}
-                    placeholder="Tuliskan alasan pembatalan Purchase Order..."
+                    placeholder="Tuliskan alasan pembatalan Pesanan Pembelian..."
                     className="w-full resize-y rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-800 outline-none focus:border-red-500 focus:ring-2 focus:ring-red-100"
                   />
                 </div>
@@ -557,7 +555,7 @@ export default async function PurchaseOrderDetailPage({
                   type="submit"
                   className="hexa-po-cancel-action group flex w-fit items-center justify-center rounded-lg border border-red-200/50 bg-gradient-to-br from-red-500/90 via-red-600/85 to-red-800/90 px-4 py-3 text-center text-sm font-bold !text-white shadow-[inset_0_1px_0_rgba(255,255,255,.28),0_5px_14px_rgba(127,29,29,.22)] backdrop-blur-md transition duration-150 hover:from-red-500 hover:via-red-600 hover:to-red-800 active:translate-y-px active:scale-[.99] active:shadow-inner disabled:cursor-not-allowed disabled:opacity-50"
                 >
-                  Batalkan Purchase Order
+                  Batalkan Pesanan Pembelian
                 </button>
               </form>
             </section>
@@ -566,7 +564,7 @@ export default async function PurchaseOrderDetailPage({
           {/* Informasi Utama */}
           <section className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
             <h2 className="mb-4 text-lg font-semibold text-slate-900">
-              Informasi Purchase Order
+              Informasi Pesanan Pembelian
             </h2>
 
             <div className="grid gap-x-10 md:grid-cols-2">
@@ -580,16 +578,11 @@ export default async function PurchaseOrderDetailPage({
                   label="Tanggal PO"
                   value={formatDate(order.order_date)}
                 />
-
-                <DetailRow
-                  label="Tanggal Estimasi"
-                  value={formatDate(order.expected_date)}
-                />
               </div>
 
               <div>
                 <DetailRow
-                  label="Supplier"
+                  label="Pemasok"
                   value={
                     order.supplier
                       ? `${order.supplier.supplier_code} - ${order.supplier.supplier_name}`
@@ -615,28 +608,28 @@ export default async function PurchaseOrderDetailPage({
           </section>
 
           {/* Ringkasan Penerimaan */}
-          <section id="purchase-receipt-metric-cards" className="grid grid-cols-1 gap-4 sm:grid-cols-3" aria-label="Ringkasan penerimaan Purchase Order">
+          <section id="purchase-receipt-metric-cards" className="grid grid-cols-1 gap-4 sm:grid-cols-3" aria-label="Ringkasan penerimaan Pesanan Pembelian">
             <div className="hexa-po-receipt-metric-card rounded-xl border border-[#071D36] bg-[#071D36] p-5 shadow-sm">
               <p className="hexa-po-metric-label text-sm font-medium text-white">Total Dipesan</p>
-              <p className="hexa-po-metric-value mt-2 text-2xl font-bold text-white">{formatQuantity(totalOrdered)}</p>
+              <p className="hexa-po-metric-value mt-2 text-2xl font-bold text-white">{formatJumlah(totalOrdered)}</p>
             </div>
 
             <div className="hexa-po-receipt-metric-card rounded-xl border border-[#071D36] bg-[#071D36] p-5 shadow-sm">
               <p className="hexa-po-metric-label text-sm font-medium text-white">Total Diterima</p>
-              <p className="hexa-po-metric-value mt-2 text-2xl font-bold text-white">{formatQuantity(totalReceived)}</p>
+              <p className="hexa-po-metric-value mt-2 text-2xl font-bold text-white">{formatJumlah(totalReceived)}</p>
             </div>
 
             <div className="hexa-po-receipt-metric-card rounded-xl border border-[#071D36] bg-[#071D36] p-5 shadow-sm">
               <p className="hexa-po-metric-label text-sm font-medium text-white">Sisa Belum Diterima</p>
-              <p className="hexa-po-metric-value mt-2 text-2xl font-bold text-white">{formatQuantity(totalRemaining)}</p>
+              <p className="hexa-po-metric-value mt-2 text-2xl font-bold text-white">{formatJumlah(totalRemaining)}</p>
             </div>
           </section>
 
-          {/* Daftar Item Purchase Order */}
+          {/* Daftar Item Pesanan Pembelian */}
           <section className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
             <div className="border-b border-slate-200 p-4 sm:p-6">
               <h2 className="text-lg font-semibold text-slate-900">
-                Item Purchase Order
+                Item Pesanan Pembelian
               </h2>
 
               <p className="mt-1 text-sm text-slate-500">
@@ -649,7 +642,7 @@ export default async function PurchaseOrderDetailPage({
                 <thead className="bg-slate-50 text-xs font-semibold uppercase tracking-wide text-slate-600">
                   <tr>
                     <th className="px-3 py-2 text-center align-middle">Produk</th>
-                    <th className="px-3 py-2 text-center align-middle">Qty</th>
+                    <th className="px-3 py-2 text-center align-middle">Jumlah</th>
                     <th className="px-3 py-2 text-center align-middle">Diterima</th>
                     <th className="px-3 py-2 text-center align-middle">Sisa</th>
                     <th className="px-3 py-2 text-center align-middle">Harga Satuan</th>
@@ -667,7 +660,7 @@ export default async function PurchaseOrderDetailPage({
                           {item.product?.product_name || "-"}
                         </p>
                         <p className="mt-1 text-xs text-slate-500">
-                          SKU Variant: {item.variant?.variant_sku ?? (item.product?.sku ? `${item.product.sku} · Legacy tanpa Variant` : "Variant tidak teridentifikasi")}
+                          SKU Varian: {item.variant?.variant_sku ?? (item.product?.sku ? `${item.product.sku} · Data lama tanpa varian` : "Varian tidak dikenali")}
                         </p>
                         {item.variant?.variant_name && (
                           <p className="mt-1 text-sm font-medium text-slate-700">
@@ -686,15 +679,15 @@ export default async function PurchaseOrderDetailPage({
                       </td>
 
                       <td className="whitespace-nowrap px-3 py-2 text-center align-middle tabular-nums">
-                        {formatQuantity(item.quantity)}
+                        {formatJumlah(item.quantity)}
                       </td>
 
                       <td className="whitespace-nowrap px-3 py-2 text-center align-middle tabular-nums">
-                        {formatQuantity(item.received_quantity)}
+                        {formatJumlah(item.received_quantity)}
                       </td>
 
                       <td className="whitespace-nowrap px-3 py-2 text-center align-middle font-medium tabular-nums text-amber-700">
-                        {formatQuantity(
+                        {formatJumlah(
                           Math.max(
                             Number(item.quantity) -
                               Number(item.received_quantity),
@@ -727,7 +720,7 @@ export default async function PurchaseOrderDetailPage({
                         colSpan={8}
                         className="px-4 py-10 text-center text-slate-500 align-middle"
                       >
-                        Belum ada item Purchase Order.
+                        Belum ada item Pesanan Pembelian.
                       </td>
                     </tr>
                   )}
@@ -736,15 +729,15 @@ export default async function PurchaseOrderDetailPage({
             </div>
           </section>
 
-          {/* Riwayat Goods Receipt */}
+          {/* Riwayat Penerimaan Barang */}
           <section className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
             <div className="border-b border-slate-200 p-4 sm:p-6">
               <h2 className="text-lg font-semibold text-slate-900">
-                Riwayat Goods Receipt
+                Riwayat Penerimaan Barang
               </h2>
 
               <p className="mt-1 text-sm text-slate-500">
-                Daftar penerimaan barang berdasarkan Purchase Order ini.
+                Daftar penerimaan barang berdasarkan Pesanan Pembelian ini.
               </p>
             </div>
 
@@ -752,18 +745,18 @@ export default async function PurchaseOrderDetailPage({
               <RealtimeFilterBar
                 key={[receiptKeyword, receiptStatus].join("|")}
                 initialKeyword={receiptKeyword}
-                searchLabel="Nomor Goods Receipt"
+                searchLabel="Nomor Penerimaan Barang"
                 searchPlaceholder="Cari nomor GR..."
                 hideSearchLabel
                 hideResetButton
                 filters={[
                   {
                     param: "gr_status",
-                    label: "Status Goods Receipt",
+                    label: "Status Penerimaan Barang",
                     initialValue: receiptStatus,
                     options: [
                       { value: "", label: "Semua Status" },
-                      { value: "draft", label: "Draft" },
+                      { value: "draft", label: "Draf" },
                       { value: "posted", label: "Diterima" },
                       { value: "cancelled", label: "Dibatalkan" },
                     ],
@@ -774,14 +767,14 @@ export default async function PurchaseOrderDetailPage({
 
             {receiptError ? (
               <div className="p-5 text-sm text-red-600">
-                Riwayat Goods Receipt gagal dimuat.
+                Riwayat Penerimaan Barang gagal dimuat.
               </div>
             ) : goodsReceipts.length === 0 ? (
               <div className="p-8 text-center">
                 <p className="font-medium text-slate-700">
                   {hasAnyGoodsReceipt
-                    ? "Goods Receipt tidak ditemukan"
-                    : "Belum ada Goods Receipt."}
+                    ? "Penerimaan Barang tidak ditemukan"
+                    : "Belum ada Penerimaan Barang."}
                 </p>
 
                 <p className="mt-1 text-sm text-slate-500">
@@ -822,7 +815,7 @@ export default async function PurchaseOrderDetailPage({
                         </td>
 
                         <td className="px-3 py-2 text-center align-middle">
-                          <StatusBadge status={receipt.status} label={receipt.status === "posted" ? "Diterima" : receipt.status === "cancelled" ? "Dibatalkan" : "Draft"} />
+                          <StatusBadge status={receipt.status} label={receipt.status === "posted" ? "Diterima" : receipt.status === "cancelled" ? "Dibatalkan" : "Draf"} />
                         </td>
 
                         <td className="px-3 py-2 text-slate-600 text-center align-middle">
@@ -876,7 +869,7 @@ export default async function PurchaseOrderDetailPage({
           {/* Catatan */}
           <section className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
             <h2 className="mb-3 text-lg font-semibold text-slate-900">
-              Catatan Purchase Order
+              Catatan Pesanan Pembelian
             </h2>
 
             <p className="whitespace-pre-wrap text-sm leading-6 text-slate-600">

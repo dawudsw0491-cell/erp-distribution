@@ -21,8 +21,8 @@ function goodsReceiptError(code?: string) {
   const messages: Record<string, string> = {
     serialized_identity_incomplete: "Jumlah unit dan identitas IMEI/Serial wajib lengkap sesuai kuantitas penerimaan.",
     invalid_imei: "IMEI harus valid, 15 digit, dan lolos pemeriksaan checksum.",
-    duplicate_unit_identifier: "IMEI atau Serial Number duplikat pada penerimaan ini.",
-    invalid_item_data: "Item penerimaan tidak valid atau tidak sesuai Purchase Order.",
+    duplicate_unit_identifier: "IMEI atau Nomor Seri tercatat lebih dari sekali pada penerimaan ini.",
+    invalid_item_data: "Item penerimaan tidak valid atau tidak sesuai Pesanan Pembelian.",
     save_failed: "Penerimaan Barang gagal disimpan. Periksa data dan hak akses.",
   };
   return code ? messages[code] ?? "Data Penerimaan Barang tidak valid." : null;
@@ -96,7 +96,7 @@ export default async function NewGoodsReceiptPage({
   const { supabase } =
     await getAuthorizationContext("purchasing.view");
 
-  // Purchase Order
+  // Pesanan Pembelian
   const { data: poData, error: poError } = await supabase
     .from("purchase_orders")
     .select("id, po_number, supplier_id, warehouse_id, status")
@@ -123,10 +123,10 @@ export default async function NewGoodsReceiptPage({
     redirect(`/purchases/${id}`);
   }
 
-  // Pemasok dan warehouse
+  // Pemasok dan gudang
   const [
-    { data: supplierData, error: supplierError },
-    { data: warehouseData, error: warehouseError },
+    { data: pemasokData, error: pemasokError },
+    { data: gudangData, error: gudangError },
   ] = await Promise.all([
     supabase
       .from("suppliers")
@@ -141,22 +141,22 @@ export default async function NewGoodsReceiptPage({
       .maybeSingle(),
   ]);
 
-  if (supplierError) {
+  if (pemasokError) {
     throw new Error(
-      `Gagal mengambil supplier: ${supplierError.message}`
+      `Gagal mengambil pemasok: ${pemasokError.message}`
     );
   }
 
-  if (warehouseError) {
+  if (gudangError) {
     throw new Error(
-      `Gagal mengambil warehouse: ${warehouseError.message}`
+      `Gagal mengambil gudang: ${gudangError.message}`
     );
   }
 
-  const supplier = supplierData as PemasokRow | null;
-  const warehouse = warehouseData as GudangRow | null;
+  const pemasok = pemasokData as PemasokRow | null;
+  const gudang = gudangData as GudangRow | null;
 
-  // Item Purchase Order
+  // Item Pesanan Pembelian
   const { data: itemData, error: itemError } = await supabase
     .from("purchase_order_items")
     .select(
@@ -173,31 +173,31 @@ export default async function NewGoodsReceiptPage({
 
   const poItems = (itemData ?? []) as PurchaseOrderItemRow[];
 
-  // Draft Goods Receipt aktif untuk PO ini
-  const { data: draftReceiptData, error: draftReceiptError } =
+  // Draft Penerimaan Barang aktif untuk PO ini
+  const { data: drafReceiptData, error: drafReceiptError } =
     await supabase
       .from("goods_receipts")
       .select("id")
       .eq("purchase_order_id", id)
-      .eq("status", "draft");
+      .eq("status", "draf");
 
-  if (draftReceiptError) {
+  if (drafReceiptError) {
     throw new Error(
-      `Gagal mengambil draf Penerimaan Barang: ${draftReceiptError.message}`
+      `Gagal mengambil draf Penerimaan Barang: ${drafReceiptError.message}`
     );
   }
 
-  const draftReceiptIds = (draftReceiptData ?? []).map(
+  const drafReceiptIds = (drafReceiptData ?? []).map(
     (receipt: { id: string }) => receipt.id
   );
 
-  let draftItems: GoodsReceiptDraftItem[] = [];
+  let drafItems: GoodsReceiptDraftItem[] = [];
 
-  if (draftReceiptIds.length > 0) {
+  if (drafReceiptIds.length > 0) {
     const { data, error } = await supabase
       .from("goods_receipt_items")
       .select("purchase_order_item_id, quantity_received")
-      .in("goods_receipt_id", draftReceiptIds);
+      .in("goods_receipt_id", drafReceiptIds);
 
     if (error) {
       throw new Error(
@@ -205,23 +205,23 @@ export default async function NewGoodsReceiptPage({
       );
     }
 
-    draftItems = (data ?? []) as GoodsReceiptDraftItem[];
+    drafItems = (data ?? []) as GoodsReceiptDraftItem[];
   }
 
-  // Akumulasi kuantitas yang sudah ada di draft GR
-  const draftQuantityMap = new Map<string, number>();
+  // Akumulasi kuantitas yang sudah ada di draf GR
+  const drafQuantityMap = new Map<string, number>();
 
-  for (const draftItem of draftItems) {
+  for (const drafItem of drafItems) {
     const previous =
-      draftQuantityMap.get(draftItem.purchase_order_item_id) ?? 0;
+      drafQuantityMap.get(drafItem.purchase_order_item_id) ?? 0;
 
-    draftQuantityMap.set(
-      draftItem.purchase_order_item_id,
-      previous + Number(draftItem.quantity_received)
+    drafQuantityMap.set(
+      drafItem.purchase_order_item_id,
+      previous + Number(drafItem.quantity_received)
     );
   }
 
-  // Ambil produk langsung dari Product Master
+  // Ambil produk langsung dari Master Produk
   const productIds = [
     ...new Set(poItems.map((item) => item.product_id)),
   ];
@@ -303,19 +303,19 @@ export default async function NewGoodsReceiptPage({
     variantAttributesMap.set(row.product_variant_id, current);
   }
 
-  // Bentuk data untuk komponen Goods Receipt Form
+  // Bentuk data untuk komponen Penerimaan Barang Form
   const receiptItems: GoodsReceiptFormItem[] = poItems
     .map((item) => {
       const product = productMap.get(item.product_id) ?? null;
 
       const orderedQuantity = Number(item.quantity);
       const receivedQuantity = Number(item.received_quantity);
-      const draftQuantity =
-        draftQuantityMap.get(item.id) ?? 0;
+      const drafQuantity =
+        drafQuantityMap.get(item.id) ?? 0;
 
       const remainingQuantity = Math.max(
         0,
-        orderedQuantity - receivedQuantity - draftQuantity
+        orderedQuantity - receivedQuantity - drafQuantity
       );
 
       const trackingType: GoodsReceiptFormItem["tracking_type"] =
@@ -344,7 +344,7 @@ export default async function NewGoodsReceiptPage({
         tracking_type: trackingType,
         ordered_quantity: orderedQuantity,
         received_quantity: receivedQuantity,
-        draft_quantity: draftQuantity,
+        draf_quantity: drafQuantity,
         remaining_quantity: remainingQuantity,
         unit_cost: Number(item.unit_cost),
         discount_amount: Number(item.discount_amount),
@@ -372,7 +372,7 @@ export default async function NewGoodsReceiptPage({
             </h1>
           </div>
           <p className="mt-1 text-sm text-slate-500">
-            Catat barang yang benar-benar diterima dari supplier.
+            Catat barang yang benar-benar diterima dari pemasok.
           </p>
           <p className="mt-1 text-xs font-medium text-slate-500">
             Pesanan: {purchaseOrder.po_number}
@@ -395,14 +395,14 @@ export default async function NewGoodsReceiptPage({
             <div>
               <p className="text-xs text-slate-500">Pemasok</p>
               <p className="mt-1 font-medium">
-                {supplier?.supplier_name ?? "-"}
+                {pemasok?.supplier_name ?? "-"}
               </p>
             </div>
 
             <div>
               <p className="text-xs text-slate-500">Gudang</p>
               <p className="mt-1 font-medium">
-                {warehouse?.warehouse_name ?? "-"}
+                {gudang?.warehouse_name ?? "-"}
               </p>
             </div>
 

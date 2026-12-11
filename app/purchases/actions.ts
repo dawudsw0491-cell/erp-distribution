@@ -28,9 +28,6 @@ type GoodsReceiptUnitInput = {
 type GoodsReceiptItemInput = {
   purchase_order_item_id: string;
   quantity_received: string | number;
-  unit_cost: string | number;
-  discount_amount?: string | number;
-  tax_amount?: string | number;
   inventory_status:
     | "available"
     | "reserved"
@@ -665,17 +662,11 @@ export async function createGoodsReceiptAction(
 
     const purchaseOrderItemId = item.purchase_order_item_id;
     const quantity = item.quantity_received;
-    const unitCost = item.unit_cost;
-    const discountAmount = item.discount_amount ?? "0";
-    const taxAmount = item.tax_amount ?? "0";
 
     if (
       typeof purchaseOrderItemId !== "string" ||
       !isValidUUID(purchaseOrderItemId) ||
-      !isValidAmount(quantity, 3) ||
-      !isValidAmount(unitCost, 2) ||
-      !isValidAmount(discountAmount, 2) ||
-      !isValidAmount(taxAmount, 2)
+      !isValidAmount(quantity, 3)
     ) {
       redirect(`${returnUrl}?error=invalid_item_data`);
     }
@@ -781,9 +772,6 @@ export async function createGoodsReceiptAction(
     items.push({
       purchase_order_item_id: purchaseOrderItemId,
       quantity_received: String(quantity),
-      unit_cost: String(unitCost),
-      discount_amount: String(discountAmount),
-      tax_amount: String(taxAmount),
       inventory_status:
         inventoryStatus as GoodsReceiptItemInput["inventory_status"],
       notes: itemNotes,

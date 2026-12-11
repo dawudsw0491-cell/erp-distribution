@@ -27,6 +27,7 @@ type SupplierSku = {
   variant_sku: string;
   variant_name: string;
   product_sku: string;
+  barcode: string | null;
   product_name: string;
   tracking_type: string;
   purchasePrice: number | null;
@@ -482,7 +483,7 @@ export default function PurchaseOrderForm({ suppliers, warehouses }: Props) {
                               .map((sku) => (
                                 <button key={sku.id} type="button" onClick={() => chooseSku(index, sku)} className="block w-full border-b border-slate-100 px-3 py-3 text-left last:border-0 hover:bg-blue-50">
                                   <span className="block text-sm font-semibold text-slate-900">{sku.variant_sku} · {sku.product_name}</span>
-                                  <span className="mt-1 block text-xs text-slate-500">{sku.variant_name}{sku.product_sku ? ` · SKU induk: ${sku.product_sku}` : ""}</span>
+                                  <span className="mt-1 block text-xs text-slate-500">{sku.variant_name}{sku.product_sku ? ` · SKU induk: ${sku.product_sku}` : ""}{sku.barcode ? ` · Barcode: ${sku.barcode}` : ""}</span>
                                   {sku.purchasePrice === null && <span className="mt-1 block text-xs text-amber-700">Harga referensi belum tersedia</span>}
                                 </button>
                               ))}

@@ -389,7 +389,7 @@ export default async function PurchaseOrderDetailPage({
           {/* Notifikasi */}
           {query.created === "1" && (
             <div className="rounded-lg border border-green-200 bg-green-50 p-4 text-sm text-green-800">
-              Pesanan Pembelian berhasil dibuat dan menunggu keputusan Approval.
+              Pesanan Pembelian berhasil dibuat dan menunggu persetujuan.
             </div>
           )}
 
@@ -414,10 +414,10 @@ export default async function PurchaseOrderDetailPage({
           {query.error && (
             <div className="rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-800">
               {query.error === "approve_failed" &&
-                "Approval Pesanan Pembelian gagal diproses."}
+                "Persetujuan Pesanan Pembelian gagal diproses."}
 
               {query.error === "reject_failed" &&
-                "Pembatalan Pesanan Pembelian gagal diproses."}
+                "Penolakan Pesanan Pembelian gagal diproses."}
 
               {query.error === "cancel_failed" &&
                 "Pembatalan Pesanan Pembelian gagal diproses."}
@@ -448,7 +448,7 @@ export default async function PurchaseOrderDetailPage({
 
               <p className="mt-1 text-sm text-slate-500">
                 Pesanan Pembelian ini menunggu keputusan akhir.
-                Pilih Approve untuk melanjutkan proses pembelian
+                Pilih Setujui untuk melanjutkan proses pembelian
                 atau Batalkan untuk menghentikan Pesanan Pembelian ini.
               </p>
 
@@ -467,7 +467,7 @@ export default async function PurchaseOrderDetailPage({
                     type="submit"
                     className="hexa-po-approve-action w-auto min-w-[140px] rounded-md bg-green-600 px-3 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-green-700 active:scale-[.97]"
                   >
-                    Approve Pesanan Pembelian
+                    Setujui Pesanan Pembelian
                   </button>
                 </form>
 
@@ -494,7 +494,7 @@ export default async function PurchaseOrderDetailPage({
                     required
                     maxLength={1000}
                     rows={1}
-                    placeholder="Tuliskan alasan pembatalan Pesanan Pembelian..."
+                    placeholder="Tuliskan alasan penolakan Pesanan Pembelian..."
                     className="min-h-10 w-full max-w-[640px] resize rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-800 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
                   />
 

@@ -107,7 +107,7 @@ function formatQuantity(value: number): string {
 }
 
 const statusLabels: Record<string, string> = {
-  draft: "Draft",
+  draft: "Draf",
   posted: "Diterima",
   cancelled: "Dibatalkan",
 };
@@ -193,7 +193,7 @@ export default async function GoodsReceiptDetailPage({
     .maybeSingle();
 
   if (error) {
-    console.error("Goods Receipt detail query failed:", error);
+    console.error("Penerimaan Barang detail query failed:", error);
     redirect(`/purchases/${id}?error=load_failed`);
   }
 
@@ -204,7 +204,7 @@ export default async function GoodsReceiptDetailPage({
     .from("goods_receipt_items")
     .select("id, purchase_order_item:purchase_order_items!goods_receipt_items_purchase_order_item_id_fkey(product_variant_id)")
     .eq("goods_receipt_id", receiptId);
-  if (itemVariantIdsResult.error) throw new Error(`Gagal mengambil varian Goods Receipt: ${itemVariantIdsResult.error.message}`);
+  if (itemVariantIdsResult.error) throw new Error(`Gagal mengambil varian Penerimaan Barang: ${itemVariantIdsResult.error.message}`);
   const variantIdByItem = new Map<string, string>();
   for (const row of (itemVariantIdsResult.data ?? []) as unknown as { id: string; purchase_order_item: { product_variant_id: string | null } | null }[]) {
     if (row.purchase_order_item?.product_variant_id) variantIdByItem.set(row.id, row.purchase_order_item.product_variant_id);
@@ -255,9 +255,9 @@ export default async function GoodsReceiptDetailPage({
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <div className="hexa-submodule-title-row">
-                <ProductBackButton href={`/purchases/${id}`} label="Kembali ke Purchase Order" variant="purchase" />
+                <ProductBackButton href={`/purchases/${id}`} label="Kembali ke Pesanan Pembelian" variant="purchase" />
                 <h1 className="hexa-primary-title hexa-page-title text-2xl font-bold text-slate-900">
-                  Detail Goods Receipt
+                  Detail Penerimaan Barang
                 </h1>
               </div>
 
@@ -271,7 +271,7 @@ export default async function GoodsReceiptDetailPage({
 
           {query.created === "1" && (
             <div className="rounded-lg border border-green-200 bg-green-50 p-4 text-sm text-green-800">
-              Goods Receipt berhasil dibuat sebagai draft.
+              Penerimaan Barang berhasil dibuat sebagai draf.
             </div>
           )}
 
@@ -295,7 +295,7 @@ export default async function GoodsReceiptDetailPage({
                   ? "Pemulihan IMEI gagal. Pastikan IMEI benar, belum digunakan unit lain, dan item memenuhi syarat pemulihan."
                   : query.error === "invalid_imei"
                     ? "IMEI harus terdiri dari 15 digit."
-                    : "Terjadi kesalahan saat memuat atau memproses Goods Receipt."}
+                    : "Terjadi kesalahan saat memuat atau memproses Penerimaan Barang."}
             </div>
           )}
 
@@ -306,14 +306,14 @@ export default async function GoodsReceiptDetailPage({
 
             <div className="grid gap-4 md:grid-cols-2">
               <div>
-                <p className="text-sm text-slate-500">Nomor Goods Receipt</p>
+                <p className="text-sm text-slate-500">Nomor Penerimaan</p>
                 <p className="mt-1 font-semibold text-slate-900">
                   {receipt.receipt_number}
                 </p>
               </div>
 
               <div>
-                <p className="text-sm text-slate-500">Purchase Order</p>
+                <p className="text-sm text-slate-500">Pesanan Pembelian</p>
                 <p className="mt-1 font-semibold text-slate-900">
                   {receipt.purchase_order?.po_number || "-"}
                 </p>
@@ -327,7 +327,7 @@ export default async function GoodsReceiptDetailPage({
               </div>
 
               <div>
-                <p className="text-sm text-slate-500">Supplier</p>
+                <p className="text-sm text-slate-500">Pemasok</p>
                 <p className="mt-1 font-medium text-slate-800">
                   {receipt.supplier
                     ? `${receipt.supplier.supplier_code} - ${receipt.supplier.supplier_name}`
@@ -374,7 +374,7 @@ export default async function GoodsReceiptDetailPage({
           <section className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
             <div className="border-b border-slate-200 p-5">
               <h2 className="text-lg font-semibold text-slate-900">
-                Item Goods Receipt
+                Item Penerimaan Barang
               </h2>
             </div>
 
@@ -387,7 +387,7 @@ export default async function GoodsReceiptDetailPage({
                     <th className="px-3 py-2 text-center align-middle">Harga Satuan</th>
                     <th className="px-3 py-2 text-center align-middle">Diskon</th>
                     <th className="px-3 py-2 text-center align-middle">Pajak</th>
-                    <th className="px-3 py-2 text-center align-middle">Status Inventory</th>
+                    <th className="px-3 py-2 text-center align-middle">Status Stok</th>
                   </tr>
                 </thead>
 
@@ -462,7 +462,7 @@ export default async function GoodsReceiptDetailPage({
           {receipt.items.some((item) => item.units.length > 0) && (
             <section className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
               <div className="border-b border-slate-200 p-5">
-                <h2 className="text-lg font-semibold text-slate-900">Identitas Unit per Varian</h2>
+                <h2 className="text-lg font-semibold text-slate-900">Identitas Unit per SKU</h2>
                 <p className="mt-1 text-sm text-slate-500">Setiap IMEI ditampilkan bersama produk, SKU, dan warna dari baris PO asal.</p>
               </div>
               <div className="divide-y divide-slate-100">
@@ -495,7 +495,7 @@ export default async function GoodsReceiptDetailPage({
             <section className="rounded-xl border border-amber-200 bg-white p-5 shadow-sm">
               <h2 className="font-semibold text-slate-900">Pemulihan Identitas IMEI</h2>
               <p className="mt-1 text-sm text-slate-600">
-                Gunakan hanya IMEI asli dari unit fisik yang diterima. Pemulihan ini melengkapi identitas unit pada Goods Receipt yang sudah diposting dan menautkannya ke movement stok yang ada, tanpa menambah kuantitas persediaan.
+                Gunakan hanya IMEI asli dari unit fisik yang diterima. Pemulihan ini melengkapi identitas unit pada Penerimaan Barang yang sudah dikonfirmasi dan menautkannya ke pergerakan stok yang ada, tanpa menambah kuantitas persediaan.
               </p>
               <div className="mt-4 space-y-3">
                 {receipt.items.filter((item) =>

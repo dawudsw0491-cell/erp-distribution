@@ -16,7 +16,6 @@ type BrandOption = {
 type ModelOption = {
   id: string;
   brand_id: string;
-  model_name: string;
   model_code: string;
 };
 
@@ -203,7 +202,7 @@ export default function EditProductForm({
             <option value="">Tanpa Model</option>
             {models.filter((item) => item.brand_id === brandId).map((item) => (
               <option key={item.id} value={item.id}>
-                {item.model_name} ({item.model_code})
+                {item.model_code}
               </option>
             ))}
           </select>

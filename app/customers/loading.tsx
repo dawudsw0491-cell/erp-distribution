@@ -1,5 +1,5 @@
-import MasterDataLoading from "@/components/layout/master-data-loading";
+import CustomerLoading from "./customer-loading";
 
 export default function Loading() {
-  return <MasterDataLoading label="Master Pelanggan" />;
+  return <CustomerLoading label="Master Pelanggan" />;
 }

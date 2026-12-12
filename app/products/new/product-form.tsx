@@ -6,7 +6,7 @@ import { useMemo, useState } from "react";
 import { useFormStatus } from "react-dom";
 import { createBrand, createProduct, createProductModelInline } from "../actions";
 import { MAIN_PRODUCT_CATEGORIES } from "@/lib/master-data/categories";
-import { recommendProductCategory, type ProductCategoryOption } from "@/lib/master-data/product-classification";
+import type { ProductCategoryOption } from "@/lib/master-data/product-classification";
 
 type CategoryOption = ProductCategoryOption;
 
@@ -60,7 +60,7 @@ function BrandSelector({
 }: {
   brands: BrandOption[];
   value: string;
-  onChange: (value: string, name: string) => void;
+  onChange: (value: string) => void;
 }) {
   const [items, setItems] = useState(brands);
   const [isManual, setIsManual] = useState(false);
@@ -99,7 +99,7 @@ function BrandSelector({
         ].sort((a, b) => a.brand_name.localeCompare(b.brand_name));
       });
 
-      onChange(result.id, result.name);
+      onChange(result.id);
       setIsManual(false);
       setManualName("");
     } catch (error) {
@@ -130,7 +130,7 @@ function BrandSelector({
 
           setIsManual(false);
           setError("");
-          onChange(selected?.id ?? "", selected?.brand_name ?? "");
+          onChange(selected?.id ?? "");
         }}
       >
         <option value="">Pilih Brand</option>
@@ -334,7 +334,6 @@ export default function ProductForm({
 }) {
   const [productName, setProductName] = useState("");
   const [brandId, setBrandId] = useState("");
-  const [brandName, setBrandName] = useState("");
   const [modelId, setModelId] = useState("");
   const [condition, setCondition] = useState("BARU");
   const [productType, setProductType] = useState("goods");
@@ -358,25 +357,6 @@ export default function ProductForm({
       ),
     [categories]
   );
-
-  const recommendation = useMemo(
-    () =>
-      productType === "goods"
-        ? recommendProductCategory(
-            productName,
-            brandName,
-            condition,
-            categories
-          )
-        : null,
-    [productName, brandName, condition, categories, productType]
-  );
-
-  function applyRecommendation() {
-    if (!recommendation) return;
-
-    setCategoryId(recommendation.categoryId);
-  }
 
   return (
     <form action={createProduct} className="space-y-6">
@@ -418,9 +398,8 @@ export default function ProductForm({
           <BrandSelector
             brands={brands}
             value={brandId}
-            onChange={(id, name) => {
+            onChange={(id) => {
               setBrandId(id);
-              setBrandName(name);
               setModelId("");
             }}
           />
@@ -492,31 +471,6 @@ export default function ProductForm({
                 </select>
               </div>
 
-              <div className="md:col-span-2">
-                {recommendation ? (
-                  <div className="rounded-lg border border-blue-200 bg-blue-50 p-4">
-                    <p className="text-sm font-semibold text-blue-900">
-                      Rekomendasi Klasifikasi Produk
-                    </p>
-
-                    <p className="mt-2 text-sm text-slate-700">
-                      {recommendation.categoryName}
-                    </p>
-
-                    <button
-                      type="button"
-                      onClick={applyRecommendation}
-                      className="hexa-master-product-primary-action mt-3 rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium hover:bg-blue-700" style={{ color: "#FFFFFF", WebkitTextFillColor: "#FFFFFF" }}
-                    >
-                      Gunakan Rekomendasi
-                    </button>
-                  </div>
-                ) : (
-                  <p className="text-xs text-slate-500">
-                    Kategori utama mengidentifikasi jenis perangkat. Kondisi BARU atau SECOND dicatat terpisah sebagai identitas kondisi unit.
-                  </p>
-                )}
-              </div>
 
               <div>
                 <label className={labelClass}>Metode Tracking</label>

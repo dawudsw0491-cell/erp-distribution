@@ -216,7 +216,6 @@ export async function createBrand(
 export async function createProductModelInline(input: {
   brandId: string;
   modelCode: string;
-  modelName: string;
 }): Promise<CreateMasterResult> {
   const auth = await getAuthorizationContext("master.create");
 
@@ -229,16 +228,15 @@ export async function createProductModelInline(input: {
 
   const brandId = input.brandId.trim();
   const modelCode = normalizeMasterName(input.modelCode);
-  const modelName = normalizeMasterName(input.modelName);
 
   if (!UUID_REGEX.test(brandId)) {
     return { success: false, error: "Brand wajib dipilih terlebih dahulu." };
   }
-  if (!modelCode || !modelName) {
-    return { success: false, error: "Kode dan nama Product Model wajib diisi." };
+  if (!modelCode) {
+    return { success: false, error: "Kode Model wajib diisi." };
   }
-  if (modelCode.length > 50 || modelName.length > 150 || !/^[A-Z0-9_-]+$/.test(modelCode)) {
-    return { success: false, error: "Format kode atau nama Product Model tidak valid." };
+  if (modelCode.length > 50 || !/^[A-Z0-9_/-]+$/.test(modelCode)) {
+    return { success: false, error: "Format Kode Model tidak valid." };
   }
 
   const { data: brand, error: brandError } = await auth.supabase
@@ -254,7 +252,7 @@ export async function createProductModelInline(input: {
 
   const { data: existingCode, error: codeError } = await auth.supabase
     .from("product_models")
-    .select("id")
+    .select("id, model_code, is_active")
     .eq("brand_id", brandId)
     .ilike("model_code", modelCode)
     .maybeSingle();
@@ -264,30 +262,24 @@ export async function createProductModelInline(input: {
     return { success: false, error: "Gagal memeriksa kode Product Model." };
   }
   if (existingCode) {
-    return { success: false, error: "Kode Product Model sudah digunakan pada Brand ini." };
+    if (!existingCode.is_active) {
+      return { success: false, error: "Kode Model sudah terdaftar tetapi tidak aktif." };
+    }
+    return {
+      success: true,
+      id: existingCode.id,
+      name: existingCode.model_code,
+      existing: true,
+    };
   }
 
-  const { data: existingName, error: nameError } = await auth.supabase
-    .from("product_models")
-    .select("id")
-    .eq("brand_id", brandId)
-    .ilike("model_name", modelName)
-    .maybeSingle();
-
-  if (nameError) {
-    console.error("Product Model name lookup failed:", nameError);
-    return { success: false, error: "Gagal memeriksa nama Product Model." };
-  }
-  if (existingName) {
-    return { success: false, error: "Nama Product Model sudah digunakan pada Brand ini." };
-  }
 
   const { data, error } = await auth.supabase
     .from("product_models")
     .insert({
       brand_id: brandId,
       model_code: modelCode,
-      model_name: modelName,
+      model_name: modelCode,
       is_active: true,
     })
     .select("id")
@@ -300,7 +292,7 @@ export async function createProductModelInline(input: {
 
   revalidatePath("/products");
   revalidatePath("/products/new");
-  return { success: true, id: data.id, name: modelName };
+  return { success: true, id: data.id, name: modelCode };
 }
 
 /* =========================================================

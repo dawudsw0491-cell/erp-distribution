@@ -6450,7 +6450,7 @@ html body:not(:has(.login-ambient)) main a.hexa-back-solid svg {
 
 /* GLOBAL SINGLE-SURFACE STANDARD — one container per form/table group. */
 /* Forms with their own section cards become one padded outer form surface. */
-html body:not(:has(.login-ambient)) main form:has(> section[class*="rounded-"][class*="border"]) {
+html body:not(:has(.login-ambient)) main form:has(> :is(section,div)[class*="rounded-"][class*="border"][class*="bg-white"]) {
   box-sizing: border-box !important;
   width: 100% !important;
   padding: clamp(16px, 2vw, 24px) !important;
@@ -6461,7 +6461,7 @@ html body:not(:has(.login-ambient)) main form:has(> section[class*="rounded-"][c
   background-image: none !important;
   box-shadow: 0 3px 12px rgba(20, 55, 82, .045) !important;
 }
-html body:not(:has(.login-ambient)) main form:has(> section[class*="rounded-"][class*="border"]) > section[class*="rounded-"][class*="border"] {
+html body:not(:has(.login-ambient)) main form:has(> :is(section,div)[class*="rounded-"][class*="border"][class*="bg-white"]) > :is(section,div)[class*="rounded-"][class*="border"][class*="bg-white"] {
   margin: 0 !important;
   padding: 0 !important;
   border: 0 !important;
@@ -6476,8 +6476,8 @@ html body:not(:has(.login-ambient)) main form:has(> section[class*="rounded-"][c
 }
 /* When a page already supplies the outer white shell around a form,
    keep that shell and flatten only the inner section panels. */
-html body:not(:has(.login-ambient)) main :is(div,section,article)[class*="rounded-"][class*="bg-white"]:has(> form) > form > section[class*="rounded-"][class*="border"],
-html body:not(:has(.login-ambient)) main :is(div,section,article)[class*="rounded-"][class*="bg-white"] form section[class*="rounded-"][class*="border"] {
+html body:not(:has(.login-ambient)) main :is(div,section,article)[class*="rounded-"][class*="bg-white"]:has(> form) > form > :is(section,div)[class*="rounded-"][class*="border"][class*="bg-white"],
+html body:not(:has(.login-ambient)) main :is(div,section,article)[class*="rounded-"][class*="bg-white"] form :is(section,div)[class*="rounded-"][class*="border"][class*="bg-white"] {
   padding: 0 !important;
   border: 0 !important;
   border-color: transparent !important;
@@ -6525,11 +6525,11 @@ html body:not(:has(.login-ambient)) main table {
   box-shadow: none !important;
 }
 /* Keep readable inset for content within the single outer form surface. */
-html body:not(:has(.login-ambient)) main form:has(> section[class*="rounded-"][class*="border"]) > section > :is(h1,h2,h3,h4,p,div,ul,ol) {
+html body:not(:has(.login-ambient)) main form:has(> :is(section,div)[class*="rounded-"][class*="border"][class*="bg-white"]) > :is(section,div) > :is(h1,h2,h3,h4,p,div,ul,ol) {
   min-width: 0;
 }
 @media (max-width: 639px) {
-  html body:not(:has(.login-ambient)) main form:has(> section[class*="rounded-"][class*="border"]) {
+  html body:not(:has(.login-ambient)) main form:has(> :is(section,div)[class*="rounded-"][class*="border"][class*="bg-white"]) {
     padding: 16px !important;
     border-radius: 12px !important;
   }

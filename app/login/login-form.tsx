@@ -20,12 +20,14 @@ export default function LoginForm() {
     }
 
     setIsLoading(true);
+    window.dispatchEvent(new Event("hexa:navigation-start"));
 
     try {
       const result = await loginWithUserId(identifier, pin);
 
       if (!result.success) {
         setErrorMessage(result.message || "Login gagal.");
+        window.dispatchEvent(new Event("hexa:navigation-end"));
         return;
       }
 
@@ -34,6 +36,7 @@ export default function LoginForm() {
       window.location.replace("/");
     } catch {
       setErrorMessage("Terjadi kesalahan koneksi. Silakan coba kembali.");
+      window.dispatchEvent(new Event("hexa:navigation-end"));
     } finally {
       setIsLoading(false);
     }

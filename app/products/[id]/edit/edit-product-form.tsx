@@ -4,7 +4,7 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { updateProduct } from "../../actions";
-import { recommendProductCategory, type ProductCategoryOption } from "@/lib/master-data/product-classification";
+import type { ProductCategoryOption } from "@/lib/master-data/product-classification";
 
 type CategoryOption = ProductCategoryOption;
 
@@ -70,9 +70,6 @@ export default function EditProductForm({
   const [categoryId, setCategoryId] = useState(
     product.category_id ?? ""
   );
-  const selectedBrandName =
-    brands.find((item) => item.id === brandId)?.brand_name ?? "";
-
   const mainCategories = useMemo(
     () =>
       categories.filter(
@@ -83,31 +80,6 @@ export default function EditProductForm({
       ),
     [categories]
   );
-
-  const recommendation = useMemo(
-    () =>
-      productType === "goods"
-        ? recommendProductCategory(
-            productName,
-            selectedBrandName,
-            condition,
-            categories
-          )
-        : null,
-    [
-      productName,
-      selectedBrandName,
-      condition,
-      categories,
-      productType,
-    ]
-  );
-
-  function applyRecommendation() {
-    if (!recommendation) return;
-
-    setCategoryId(recommendation.categoryId);
-  }
 
   return (
     <form action={updateProduct} className="w-full min-w-0 space-y-6">
@@ -291,34 +263,6 @@ export default function EditProductForm({
               </select>
             </div>
 
-            {/* Category Recommendation */}
-            <div className="min-w-0 md:col-span-2">
-              {recommendation ? (
-                <div className="rounded-lg border border-blue-200 bg-blue-50 p-4">
-                  <p className="text-sm font-semibold text-blue-900">
-                    Rekomendasi Klasifikasi Produk
-                  </p>
-
-                  <p className="mt-2 text-sm text-slate-700">
-                    {recommendation.categoryName}
-                  </p>
-
-                  <button
-                    type="button"
-                    onClick={applyRecommendation}
-                    className="hexa-master-product-primary-action mt-3 rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium hover:bg-blue-700" style={{ color: "#FFFFFF", WebkitTextFillColor: "#FFFFFF" }}
-                  >
-                    Gunakan Rekomendasi
-                  </button>
-                </div>
-              ) : (
-                <p className="text-xs text-slate-500">
-                  Isi nama produk dan kondisi untuk memperoleh
-                  rekomendasi klasifikasi berdasarkan master kategori
-                  yang tersedia.
-                </p>
-              )}
-            </div>
           </>
         )}
 

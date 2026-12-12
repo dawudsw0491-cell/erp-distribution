@@ -22,9 +22,7 @@ type PurchaseOrderPageProps = {
 
 function purchaseFormError(code?: string) {
   const messages: Record<string, string> = {
-    supplier_sku_not_linked: "SKU belum terdaftar pada Daftar Pasokan pemasok yang dipilih.",
     below_supplier_moq: "Jumlah pesanan berada di bawah Minimal Pembelian pemasok.",
-    catalog_validation_failed: "Daftar Pasokan pemasok gagal diperiksa. Coba kembali.",
     save_failed: "Pesanan Pembelian gagal disimpan. Periksa data dan hak akses.",
     duplicate_sku: "SKU yang sama tidak boleh dimasukkan lebih dari satu kali. Gabungkan jumlahnya dalam satu baris.",
   };
@@ -108,7 +106,7 @@ async function PurchaseOrderPageContent({ searchParams }: PurchaseOrderPageProps
             Data utama belum lengkap
           </h2>
           <p className="mt-2 text-sm text-slate-600">
-            Pastikan tersedia pemasok dan gudang aktif. SKU akan dicari dari Daftar Pasokan pemasok.
+            Pastikan tersedia pemasok dan gudang aktif. SKU akan dicari dari seluruh Master Product aktif.
           </p>
         </div>
       ) : (

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { connection } from "next/server";
 import { getAuthorizationContext } from "@/lib/auth/authorization";
-import MasterDataLoading from "@/components/layout/master-data-loading";
+import CustomerLoading from "./customer-loading";
 import StatusSwitch from "@/app/products/status-switch";
 import { updateCustomerStatusAction } from "./actions";
 import CustomerSearchForm from "./customer-search-form";
@@ -380,12 +380,12 @@ export default function CustomersPage({
   searchParams: SearchParams;
 }) {
   return (
-    <main className="min-h-screen min-w-0 flex-1 bg-gray-50 hexa-master-data-theme">
-      <div className="mx-auto max-w-7xl p-6 lg:p-8">
-        <Suspense fallback={<MasterDataLoading label="Master Pelanggan" />}>
+    <main className="hexa-customer-module min-h-dvh min-w-0 w-full flex-1 hexa-master-data-theme">
+      <Suspense fallback={<CustomerLoading label="Master Pelanggan" />}>
+        <div className="w-full px-4 py-6 sm:px-6 lg:px-8">
           <CustomerContent searchParams={searchParams} />
-        </Suspense>
-      </div>
+        </div>
+      </Suspense>
     </main>
   );
 }

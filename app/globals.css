@@ -6447,3 +6447,90 @@ html body:not(:has(.login-ambient)) main a.hexa-back-solid svg {
   color: #FFFFFF !important;
   stroke: #FFFFFF !important;
 }
+
+/* GLOBAL SINGLE-SURFACE STANDARD — one container per form/table group. */
+/* Forms with their own section cards become one padded outer form surface. */
+html body:not(:has(.login-ambient)) main form:has(> section[class*="rounded-"][class*="border"]) {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  padding: clamp(16px, 2vw, 24px) !important;
+  border: 1px solid #DCE7EF !important;
+  border-radius: 14px !important;
+  background: #FFFFFF !important;
+  background-color: #FFFFFF !important;
+  background-image: none !important;
+  box-shadow: 0 3px 12px rgba(20, 55, 82, .045) !important;
+}
+html body:not(:has(.login-ambient)) main form:has(> section[class*="rounded-"][class*="border"]) > section[class*="rounded-"][class*="border"] {
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-color: transparent !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+/* When a page already supplies the outer white shell around a form,
+   keep that shell and flatten only the inner section panels. */
+html body:not(:has(.login-ambient)) main :is(div,section,article)[class*="rounded-"][class*="bg-white"]:has(> form) > form > section[class*="rounded-"][class*="border"],
+html body:not(:has(.login-ambient)) main :is(div,section,article)[class*="rounded-"][class*="bg-white"] form section[class*="rounded-"][class*="border"] {
+  padding: 0 !important;
+  border: 0 !important;
+  border-color: transparent !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+/* Nested white panels in detail/edit/new views are content groups, not cards. */
+html body:not(:has(.login-ambient)) main :is(div,section,article)[class*="rounded-"][class*="bg-white"] :is(div,section,article)[class*="rounded-"][class*="bg-white"]:not([class*="stat-card"]):not(.purchase-summary-card):not(.hexa-po-receipt-metric-card):not(.hexa-stock-balance-metric-card):not(.hexa-stock-transfer-metric-card):not(.hexa-stock-opname-metric-card):not(.hexa-variant-spec-card):not([class*="dashboard-kpi-card"]):not([class*="dashboard-panel"]):not([class*="dashboard-bottom-card"]):not([class*="dashboard-uniform-table-card"]) {
+  border: 0 !important;
+  border-color: transparent !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  padding: 0 !important;
+}
+/* A table stays inside its outer section/card; scroll wrappers are transparent. */
+html body:not(:has(.login-ambient)) main :is(section,div,article)[class*="rounded-"][class*="border"]:has(> div > table) > div:has(> table),
+html body:not(:has(.login-ambient)) main :is(section,div,article)[class*="rounded-"][class*="bg-white"]:has(> div > table) > div:has(> table),
+html body:not(:has(.login-ambient)) main :is(section,div,article)[class*="rounded-"][class*="border"] > div.overflow-x-auto:has(> table),
+html body:not(:has(.login-ambient)) main :is(section,div,article)[class*="rounded-"][class*="bg-white"] > div.overflow-x-auto:has(> table) {
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-color: transparent !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+/* Table surfaces never get a second rounded/background layer. */
+html body:not(:has(.login-ambient)) main table {
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+/* Keep readable inset for content within the single outer form surface. */
+html body:not(:has(.login-ambient)) main form:has(> section[class*="rounded-"][class*="border"]) > section > :is(h1,h2,h3,h4,p,div,ul,ol) {
+  min-width: 0;
+}
+@media (max-width: 639px) {
+  html body:not(:has(.login-ambient)) main form:has(> section[class*="rounded-"][class*="border"]) {
+    padding: 16px !important;
+    border-radius: 12px !important;
+  }
+}

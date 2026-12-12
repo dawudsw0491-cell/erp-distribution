@@ -468,10 +468,10 @@ export default function PurchaseOrderForm({ suppliers, warehouses }: Props) {
                           required={!item.product_variant_id}
                           className="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm"
                         />
-                        {activeItemIndex === index && searching && <p className="mt-2 text-xs text-slate-500">Mencari SKU pemasok...</p>}
+                        {activeItemIndex === index && searching && <p className="mt-2 text-xs text-slate-500">Mencari SKU Master Product...</p>}
                         {activeItemIndex === index && searchError && <p role="alert" className="mt-2 text-xs text-red-600">{searchError}</p>}
                         {activeItemIndex === index && !searching && !searchError && searchKeyword.trim().length >= 2 && searchResults.length === 0 && (
-                          <p className="mt-2 text-xs text-slate-500">SKU tidak ditemukan pada Daftar Pasokan pemasok ini.</p>
+                          <p className="mt-2 text-xs text-slate-500">SKU aktif tidak ditemukan pada Master Product.</p>
                         )}
                         {activeItemIndex === index && searchResults.length > 0 && (
                           <div className="mt-2 max-h-56 overflow-y-auto rounded-lg border border-slate-200">

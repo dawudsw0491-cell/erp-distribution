@@ -701,25 +701,39 @@ async function StockBalanceContent({
                             className="align-top hover:bg-blue-50/40"
                           >
                             <td className="px-3 py-2 align-top text-center align-middle">
-                              <div className="flex flex-col items-center gap-1.5">
+                              <div className="flex flex-col items-center gap-1">
                                 <p className="w-full whitespace-normal break-words text-center font-semibold leading-5 text-slate-900">
                                   {row.product.product_name}
                                 </p>
 
                                 {row.product.variant_name && (
-                                  <div className="flex max-w-full flex-wrap items-center justify-center gap-1">
-                                    {row.product.variant_name
-                                      .split("/")
-                                      .map((attribute) => attribute.trim())
-                                      .filter(Boolean)
-                                      .map((attribute, index) => (
+                                  <div className="flex max-w-full flex-wrap items-center justify-center gap-0.5">
+                                    {(() => {
+                                      const attributes = row.product.variant_name
+                                        .split("/")
+                                        .map((attribute) => attribute.trim())
+                                        .filter(Boolean);
+                                      const network = attributes[0] ?? "";
+                                      const storage = attributes[2] ?? "";
+                                      const hasMobileNetwork =
+                                        /^\d+\s*G$/i.test(network) &&
+                                        /^\d+\s*GB$/i.test(storage);
+                                      const compactAttributes = hasMobileNetwork
+                                        ? [
+                                            `${network.replace(/\s*G$/i, "")}/${storage.replace(/\s+/g, "")}`,
+                                            ...attributes.filter((_, index) => index !== 0 && index !== 2),
+                                          ]
+                                        : attributes;
+
+                                      return compactAttributes.map((attribute, index) => (
                                         <span
                                           key={index}
-                                          className="inline-flex max-w-full whitespace-normal break-words rounded-md border border-blue-200 bg-blue-50 px-2 py-0.5 text-[11px] font-medium leading-4 text-blue-800"
+                                          className="inline-flex max-w-full whitespace-normal break-words rounded border border-blue-200 bg-blue-50 px-1.5 py-0 text-[10px] font-medium leading-3.5 text-blue-800"
                                         >
                                           {attribute}
                                         </span>
-                                      ))}
+                                      ));
+                                    })()}
                                   </div>
                                 )}
 

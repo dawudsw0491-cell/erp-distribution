@@ -23,7 +23,7 @@ export default function CustomerSearchForm({
       const nextUrl = `/customers${search ? `?${search}` : ""}`;
       const currentUrl = `${window.location.pathname}${window.location.search}`;
       if (nextUrl !== currentUrl) {
-        window.dispatchEvent(new Event("hexa:customer-navigation-start"));
+        window.dispatchEvent(new Event("hexa:navigation-start"));
         router.replace(nextUrl, { scroll: false });
       }
     }, 350);

@@ -4,7 +4,6 @@ import { notFound, redirect } from "next/navigation";
 import { connection } from "next/server";
 import ErpSidebar from "@/components/layout/erp-sidebar";
 import { getAuthorizationContext } from "@/lib/auth/authorization";
-import VariantStatusButton from "./variant-status-button";
 import StatusSwitch from "../../../status-switch";
 import ProductBackButton from "../../../product-back-button";
 
@@ -177,12 +176,6 @@ export default async function ProductVariantDetailPage({ params, searchParams }:
     >
       Edit Variant
     </Link>
-
-    <VariantStatusButton
-      productId={id}
-      variantId={variantId}
-      isActive={variant.is_active}
-    />
   </div>
 )}
             </div>

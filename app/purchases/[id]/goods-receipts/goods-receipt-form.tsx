@@ -562,40 +562,48 @@ export default function GoodsReceiptForm({
                     </>
                   )}
 
-                  {product.tracking_type === "imei" ? (
+                  <div className="space-y-2">
                     <p className="text-xs text-slate-500">
-                      IMEI tercatat: {state.units.filter((unit) => unit.imei1.trim()).length} / {state.units.length} unit. Scan berulang atau ketik nomor pada kolom scanner yang sama.
+                      {product.tracking_type === "imei"
+                        ? `IMEI tercatat: ${state.units.filter((unit) => unit.imei1.trim()).length} / ${state.units.length} unit. Scanner mengisi slot kosong berikutnya.`
+                        : `Nomor seri tercatat: ${state.units.filter((unit) => unit.serialNumber.trim()).length} / ${state.units.length} unit.`}
                     </p>
-                  ) : (
-                    state.units.map((unit, unitIndex) => (
+                    {state.units.map((unit, unitIndex) => (
                       <div
                         key={`${product.id}-${unitIndex}`}
-                        className="rounded-lg border border-slate-200 bg-slate-50 p-4"
+                        className="grid gap-2 rounded-lg border border-slate-200 bg-slate-50 p-3 sm:grid-cols-[88px_minmax(0,1fr)] sm:items-center"
                       >
-                        <p className="mb-2 text-sm font-semibold text-slate-800">
+                        <p className="text-xs font-semibold text-slate-600">
                           Unit {unitIndex + 1}
                         </p>
-                        <label
-                          htmlFor={`serial-${product.id}-${unitIndex}`}
-                          className="mb-1 block text-xs font-medium text-slate-600"
-                        >
-                          Nomor Seri *
-                        </label>
-                        <input
-                          id={`serial-${product.id}-${unitIndex}`}
-                          value={unit.serialNumber}
-                          maxLength={255}
-                          onChange={(event) =>
-                            updateUnit(index, unitIndex, {
-                              serialNumber: event.target.value,
-                            })
-                          }
-                          placeholder="Masukkan nomor seri"
-                          className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
-                        />
+                        <div>
+                          <label
+                            htmlFor={`identity-${product.id}-${unitIndex}`}
+                            className="mb-1 block text-xs font-medium text-slate-600"
+                          >
+                            {product.tracking_type === "imei" ? "IMEI *" : "Nomor Seri *"}
+                          </label>
+                          <input
+                            id={`identity-${product.id}-${unitIndex}`}
+                            value={product.tracking_type === "imei" ? unit.imei1 : unit.serialNumber}
+                            maxLength={product.tracking_type === "imei" ? 15 : 255}
+                            inputMode={product.tracking_type === "imei" ? "numeric" : "text"}
+                            onChange={(event) =>
+                              updateUnit(
+                                index,
+                                unitIndex,
+                                product.tracking_type === "imei"
+                                  ? { imei1: event.target.value.replace(/\D/g, "").slice(0, 15) }
+                                  : { serialNumber: event.target.value }
+                              )
+                            }
+                            placeholder={product.tracking_type === "imei" ? "Masukkan IMEI unit" : "Masukkan nomor seri"}
+                            className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
+                          />
+                        </div>
                       </div>
-                    ))
-                  )}
+                    ))}
+                  </div>
                 </div>
               )}
           </section>

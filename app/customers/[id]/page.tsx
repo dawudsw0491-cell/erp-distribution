@@ -4,8 +4,8 @@ import { connection } from "next/server";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { getAuthorizationContext } from "@/lib/auth/authorization";
-import ErpSidebar from "@/components/layout/erp-sidebar";
 import ProductBackButton from "@/app/products/product-back-button";
+import CustomerLoading from "../customer-loading";
 
 export const metadata = {
   title: "Detail Pelanggan | HEXACORE ERP",
@@ -104,11 +104,8 @@ async function CustomerDetailContent({
     : null;
 
   return (
-    <div className="flex min-h-screen bg-gray-50 md:h-screen md:min-h-0 md:overflow-hidden">
-      <ErpSidebar activePath="/customers" />
-
-      <main className="min-w-0 flex-1 md:h-screen md:overflow-y-auto hexa-master-data-theme">
-        <div className="mx-auto w-full max-w-6xl p-4 sm:p-6 lg:p-8">
+    <main className="hexa-customer-module min-h-dvh min-w-0 w-full flex-1 hexa-master-data-theme">
+      <div className="w-full px-4 py-6 sm:px-6 lg:px-8">
           {successMessage && (
             <div className="mb-5 rounded-lg border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-700">
               {successMessage}
@@ -238,9 +235,8 @@ async function CustomerDetailContent({
           </section>
 
 
-        </div>
-      </main>
-    </div>
+      </div>
+    </main>
   );
 }
 
@@ -251,9 +247,7 @@ export default function CustomerDetailPage({
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-gray-50 p-6">
-          Memuat data pelanggan...
-        </div>
+        <CustomerLoading label="Detail pelanggan" />
       }
     >
       <CustomerDetailContent

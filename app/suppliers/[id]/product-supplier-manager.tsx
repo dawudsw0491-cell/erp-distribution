@@ -37,7 +37,9 @@ type SupplierProduct = {
   product_variant_id: string | null;
   supplier_product_code: string | null;
   purchase_price: number | string | null;
-  minimum_order_quantity: number;
+  purchased_quantity: number;
+  total_purchase_value: number;
+  latest_purchase_price: number | null;
   is_preferred: boolean;
   is_active: boolean;
   notes: string | null;
@@ -48,14 +50,12 @@ type SupplierProduct = {
 type FormState = {
   supplierProductCode: string;
   purchasePrice: string;
-  minimumOrderQuantity: string;
   notes: string;
 };
 
 const INITIAL_FORM: FormState = {
   supplierProductCode: "",
   purchasePrice: "",
-  minimumOrderQuantity: "1",
   notes: "",
 };
 
@@ -205,7 +205,6 @@ export default function ProductSupplierManager({
         item.purchase_price === null
           ? ""
           : String(item.purchase_price),
-      minimumOrderQuantity: String(item.minimum_order_quantity),
       notes: item.notes ?? "",
     });
 
@@ -262,22 +261,11 @@ export default function ProductSupplierManager({
       return;
     }
 
-    const minimumOrderQuantity = Number(
-      form.minimumOrderQuantity
-    );
-
     const purchasePrice =
       form.purchasePrice.trim() === ""
         ? null
         : Number(form.purchasePrice);
 
-    if (
-      !Number.isFinite(minimumOrderQuantity) ||
-      minimumOrderQuantity <= 0
-    ) {
-      setErrorMessage("Minimal Pembelian harus lebih besar dari 0.");
-      return;
-    }
 if (
       purchasePrice !== null &&
       (!Number.isFinite(purchasePrice) || purchasePrice < 0)
@@ -296,7 +284,7 @@ if (
             productVariantId: selectedProduct!.id,
             supplierProductCode: form.supplierProductCode,
             purchasePrice,
-            minimumOrderQuantity,
+            minimumOrderQuantity: 1,
             isPreferred: editing?.is_preferred ?? false,
             isActive: editing?.is_active ?? true,
             notes: form.notes,
@@ -306,7 +294,7 @@ if (
             productVariantId: selectedProduct!.id,
             supplierProductCode: form.supplierProductCode,
             purchasePrice,
-            minimumOrderQuantity,
+            minimumOrderQuantity: 1,
             isPreferred: false,
             isActive: true,
             notes: form.notes,
@@ -416,13 +404,14 @@ if (
         </p>
       ) : (
         <div className="overflow-x-auto rounded-lg border border-slate-200">
-          <table className="w-full min-w-[850px] text-left text-sm">
+          <table className="w-full min-w-[1050px] text-left text-sm">
             <thead className="bg-[#EAF2FA] text-[#173B5E]">
               <tr>
                 <th className="px-3 py-2 text-center align-middle">SKU</th>
                 <th className="px-3 py-2 text-center align-middle">Nama Produk</th>
-                <th className="px-3 py-2 text-center align-middle">Harga Beli</th>
-                <th className="px-3 py-2 text-center align-middle">Minimal Pembelian</th>
+                <th className="px-3 py-2 text-center align-middle">Harga Beli Terakhir / Unit</th>
+                <th className="px-3 py-2 text-center align-middle">Qty Pembelian</th>
+                <th className="px-3 py-2 text-center align-middle">Total Value Pembelian</th>
                 <th className="px-3 py-2 text-center align-middle">Status</th>
                 {canUpdate && (
                   <th className="px-3 py-2 text-center align-middle">Tindakan</th>
@@ -447,16 +436,15 @@ if (
                   </td>
 
                   <td className="px-3 py-2 whitespace-nowrap text-center align-middle">
-                    {formatCurrency(
-                      item.purchase_price === null
-                        ? null
-                        : Number(item.purchase_price),
-                      currencyCode
-                    )}
+                    {formatCurrency(item.latest_purchase_price, currencyCode)}
                   </td>
 
-                  <td className="px-3 py-2 text-center align-middle">
-                    {item.minimum_order_quantity}
+                  <td className="px-3 py-2 whitespace-nowrap text-center align-middle">
+                    {Number(item.purchased_quantity ?? 0).toLocaleString("id-ID")}
+                  </td>
+
+                  <td className="px-3 py-2 whitespace-nowrap text-center align-middle">
+                    {formatCurrency(Number(item.total_purchase_value ?? 0), currencyCode)}
                   </td>
 
                   <td className="px-3 py-2 text-center align-middle">
@@ -593,27 +581,6 @@ if (
                 />
               </div>
 
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                <div>
-                  <label className="mb-1 block text-sm font-medium text-slate-700">
-                    Minimal Pembelian
-                  </label>
-                  <input
-                    type="number"
-                    min="0.000001"
-                    step="any"
-                    value={form.minimumOrderQuantity}
-                    onChange={(event) =>
-                      updateForm(
-                        "minimumOrderQuantity",
-                        event.target.value
-                      )
-                    }
-                    className={INPUT_CLASS}
-                  />
-                </div>
-
-                </div>
 
               <div>
                 <label className="mb-1 block text-sm font-medium text-slate-700">

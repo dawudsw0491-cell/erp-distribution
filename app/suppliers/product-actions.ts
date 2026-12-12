@@ -272,10 +272,89 @@ export async function getSupplierProductsAction(
     };
   }
 
+  const { data: receiptRows, error: receiptError } = await auth.supabase
+    .from("goods_receipt_items")
+    .select(`
+      quantity_received,
+      unit_cost,
+      line_total,
+      goods_receipt:goods_receipts!inner (
+        supplier_id,
+        status,
+        posted_at
+      ),
+      purchase_order_item:purchase_order_items!inner (
+        product_variant_id
+      )
+    `)
+    .eq("goods_receipt.supplier_id", supplierId)
+    .eq("goods_receipt.status", "posted");
+
+  if (receiptError) {
+    console.error("Gagal mengambil riwayat penerimaan pemasok:", receiptError);
+    return {
+      success: false,
+      message: "Gagal mengambil riwayat pembelian pemasok.",
+    };
+  }
+
+  type ReceiptRow = {
+    quantity_received: number | string | null;
+    unit_cost: number | string | null;
+    line_total: number | string | null;
+    goods_receipt: { supplier_id: string; status: string; posted_at: string | null } | { supplier_id: string; status: string; posted_at: string | null }[];
+    purchase_order_item: { product_variant_id: string | null } | { product_variant_id: string | null }[];
+  };
+
+  const purchaseTotals = new Map<string, {
+    quantity: number;
+    value: number;
+    latestPrice: number | null;
+    latestPostedAt: string | null;
+  }>();
+
+  for (const rawRow of (receiptRows ?? []) as ReceiptRow[]) {
+    const receipt = Array.isArray(rawRow.goods_receipt) ? rawRow.goods_receipt[0] : rawRow.goods_receipt;
+    const poItem = Array.isArray(rawRow.purchase_order_item) ? rawRow.purchase_order_item[0] : rawRow.purchase_order_item;
+    const variantId = poItem?.product_variant_id;
+    if (!receipt || receipt.status !== "posted" || !variantId) continue;
+
+    const current = purchaseTotals.get(variantId) ?? {
+      quantity: 0,
+      value: 0,
+      latestPrice: null,
+      latestPostedAt: null,
+    };
+    current.quantity += Number(rawRow.quantity_received ?? 0);
+    current.value += Number(rawRow.line_total ?? 0);
+
+    const postedAt = receipt.posted_at;
+    if (
+      postedAt &&
+      (!current.latestPostedAt || new Date(postedAt).getTime() > new Date(current.latestPostedAt).getTime())
+    ) {
+      current.latestPostedAt = postedAt;
+      current.latestPrice = rawRow.unit_cost === null ? null : Number(rawRow.unit_cost);
+    }
+    purchaseTotals.set(variantId, current);
+  }
+
+  const enrichedData = (data ?? []).map((item) => {
+    const totals = item.product_variant_id
+      ? purchaseTotals.get(item.product_variant_id)
+      : undefined;
+    return {
+      ...item,
+      purchased_quantity: totals?.quantity ?? 0,
+      total_purchase_value: totals?.value ?? 0,
+      latest_purchase_price: totals?.latestPrice ?? null,
+    };
+  });
+
   return {
     success: true,
     message: "Daftar Pasokan berhasil dimuat.",
-    data,
+    data: enrichedData,
   };
 }
 

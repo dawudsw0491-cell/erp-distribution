@@ -6,6 +6,7 @@ import "./globals.css";
 import MasterDataNavigationShell from "@/components/layout/master-data-navigation-shell";
 import MasterDataLoading from "@/components/layout/master-data-loading";
 import ActionFeedback from "@/components/feedback/action-feedback";
+import NavigationProgress from "@/components/layout/navigation-progress";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -40,6 +41,9 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} ${roboto.variable} min-h-full antialiased`}
     >
       <body className="min-h-screen w-full">
+        <Suspense fallback={null}>
+          <NavigationProgress />
+        </Suspense>
         <Suspense fallback={null}>
           <ActionFeedback />
         </Suspense>

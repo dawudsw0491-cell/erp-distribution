@@ -33,7 +33,6 @@ const STATUS_LABELS: Record<string, string> = {
   available: "Available",
   reserved: "Reserved",
   damaged: "Damaged",
-  repair: "Repair",
   quarantine: "Quarantine",
 };
 

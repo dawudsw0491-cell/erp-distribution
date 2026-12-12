@@ -790,16 +790,16 @@ async function StockBalanceContent({
                               )}
                             </td>
 
-                            <td className="whitespace-nowrap px-3 py-2 text-center align-top font-semibold tabular-nums text-slate-900 align-middle">
+                            <td className={`whitespace-nowrap px-3 py-2 text-center align-top tabular-nums text-slate-900 align-middle ${row.available > 0 ? "font-semibold" : "font-normal"}`}>
                               {numberFormat(row.available)}
                             </td>
-                            <td className="whitespace-nowrap px-3 py-2 text-center align-top tabular-nums align-middle">
+                            <td className={`whitespace-nowrap px-3 py-2 text-center align-top tabular-nums text-slate-900 align-middle ${row.reserved > 0 ? "font-semibold" : "font-normal"}`}>
                               {numberFormat(row.reserved)}
                             </td>
-                            <td className="whitespace-nowrap px-3 py-2 text-center align-top tabular-nums align-middle">
+                            <td className={`whitespace-nowrap px-3 py-2 text-center align-top tabular-nums text-slate-900 align-middle ${row.damaged > 0 ? "font-semibold" : "font-normal"}`}>
                               {numberFormat(row.damaged)}
                             </td>
-                            <td className="whitespace-nowrap px-3 py-2 text-center align-top tabular-nums align-middle">
+                            <td className={`whitespace-nowrap px-3 py-2 text-center align-top tabular-nums text-slate-900 align-middle ${row.repair > 0 ? "font-semibold" : "font-normal"}`}>
                               {numberFormat(row.repair)}
                             </td>
                             <td className="whitespace-nowrap px-3 py-2 text-center align-top tabular-nums align-middle">

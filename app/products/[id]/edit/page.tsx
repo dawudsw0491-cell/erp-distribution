@@ -114,9 +114,9 @@ export default async function EditProductPage({
 
     auth.supabase
       .from("product_models")
-      .select("id, brand_id, model_name, model_code")
+      .select("id, brand_id, model_code")
       .eq("is_active", true)
-      .order("model_name", { ascending: true }),
+      .order("model_code", { ascending: true }),
   ]);
 
   if (categoryError) {

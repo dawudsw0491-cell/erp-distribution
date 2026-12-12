@@ -34,23 +34,30 @@ export default function CustomerNavigationProgress() {
       const link = event.target.closest<HTMLAnchorElement>("a[href]");
       if (!link || link.target === "_blank" || link.hasAttribute("download")) return;
       const destination = new URL(link.href, window.location.href);
-      if (destination.origin !== window.location.origin || !destination.pathname.startsWith("/customers")) return;
+      const isCustomerRoute = (path: string) => path === "/customers" || path.startsWith("/customers/");
+      if (destination.origin !== window.location.origin || (!isCustomerRoute(pathname) && !isCustomerRoute(destination.pathname))) return;
       const current = `${pathname}${window.location.search}`;
       const next = `${destination.pathname}${destination.search}`;
       if (current !== next) startProgress();
     }
 
     function handleSubmit(event: SubmitEvent) {
-      if (event.target instanceof HTMLFormElement) startProgress();
+      if (event.target instanceof HTMLFormElement && (pathname === "/customers" || pathname.startsWith("/customers/"))) startProgress();
+    }
+
+    function handleExplicitStart() {
+      if (pathname === "/customers" || pathname.startsWith("/customers/")) startProgress();
     }
 
     document.addEventListener("click", handleClick, true);
     document.addEventListener("submit", handleSubmit, true);
     window.addEventListener("popstate", startProgress);
+    window.addEventListener("hexa:customer-navigation-start", handleExplicitStart);
     return () => {
       document.removeEventListener("click", handleClick, true);
       document.removeEventListener("submit", handleSubmit, true);
       window.removeEventListener("popstate", startProgress);
+      window.removeEventListener("hexa:customer-navigation-start", handleExplicitStart);
       if (timerRef.current) clearTimeout(timerRef.current);
     };
   }, [pathname]);

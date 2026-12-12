@@ -6,7 +6,6 @@ import "./globals.css";
 import MasterDataNavigationShell from "@/components/layout/master-data-navigation-shell";
 import MasterDataLoading from "@/components/layout/master-data-loading";
 import ActionFeedback from "@/components/feedback/action-feedback";
-import BackLinkStyler from "@/components/layout/back-link-styler";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -41,13 +40,14 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} ${roboto.variable} min-h-full antialiased`}
     >
       <body className="min-h-screen w-full">
-        <Suspense fallback={<MasterDataLoading />}>
-          <>
-            <ActionFeedback />
-            <BackLinkStyler />
-            <MasterDataNavigationShell>{children}</MasterDataNavigationShell>
-          </>
+        <Suspense fallback={null}>
+          <ActionFeedback />
         </Suspense>
+        <MasterDataNavigationShell>
+          <Suspense fallback={<MasterDataLoading />}>
+            {children}
+          </Suspense>
+        </MasterDataNavigationShell>
       </body>
     </html>
   );

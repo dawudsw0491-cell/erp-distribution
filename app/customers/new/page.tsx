@@ -4,10 +4,10 @@ import { connection } from "next/server";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 
-import ErpSidebar from "@/components/layout/erp-sidebar";
 import { getAuthorizationContext } from "@/lib/auth/authorization";
 import CustomerForm from "./customer-form";
 import ProductBackButton from "@/app/products/product-back-button";
+import CustomerLoading from "../customer-loading";
 
 export const metadata = {
   title: "Tambah Pelanggan | HEXACORE ERP",
@@ -30,11 +30,9 @@ async function NewCustomerContent({
 
   if (!auth.profile || !auth.authorized) {
     return (
-      <div className="flex min-h-screen flex-col bg-gray-50 md:flex-row">
-        <ErpSidebar activePath="/customers" />
-
-        <main className="min-w-0 flex-1 p-6 hexa-master-data-theme">
-          <div className="mx-auto max-w-4xl rounded-xl border border-red-200 bg-white p-6">
+      <main className="hexa-customer-module min-h-dvh w-full hexa-master-data-theme">
+        <div className="w-full px-4 py-6 sm:px-6 lg:px-8">
+          <div className="max-w-4xl rounded-xl border border-red-200 bg-white p-6">
             <h1 className="text-xl font-bold text-red-700">
               Akses Ditolak
             </h1>
@@ -51,8 +49,8 @@ async function NewCustomerContent({
               Kembali ke Daftar Pelanggan
             </Link>
           </div>
-        </main>
-      </div>
+        </div>
+      </main>
     );
   }
 
@@ -78,11 +76,8 @@ async function NewCustomerContent({
     : null;
 
   return (
-    <div className="flex min-h-screen flex-col bg-gray-50 md:flex-row">
-      <ErpSidebar activePath="/customers" />
-
-      <main className="min-w-0 flex-1 hexa-master-data-theme">
-        <div className="mx-auto max-w-5xl p-6 lg:p-8">
+    <main className="hexa-customer-module min-h-dvh w-full hexa-master-data-theme">
+      <div className="w-full px-4 py-6 sm:px-6 lg:px-8">
           <div className="mb-6">
             <div className="flex items-center gap-2">
               <ProductBackButton href="/customers" label="Kembali ke daftar pelanggan" variant="purchase" />
@@ -101,12 +96,11 @@ async function NewCustomerContent({
             </div>
           )}
 
-          <div className="rounded-xl border border-gray-200 bg-white p-5 shadow-sm md:p-8">
+          <div className="w-full">
             <CustomerForm />
           </div>
-        </div>
-      </main>
-    </div>
+      </div>
+    </main>
   );
 }
 
@@ -118,11 +112,7 @@ export default function NewCustomerPage({
   return (
     <Suspense
       fallback={
-        <main className="flex min-h-screen items-center justify-center bg-gray-50 hexa-master-data-theme">
-          <p className="text-sm text-gray-500">
-            Memuat halaman tambah pelanggan...
-          </p>
-        </main>
+        <CustomerLoading label="Form pelanggan" />
       }
     >
       <NewCustomerContent searchParams={searchParams} />

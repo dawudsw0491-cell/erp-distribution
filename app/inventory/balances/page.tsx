@@ -29,6 +29,8 @@ type BalanceRow = {
   reserved_quantity: number;
   quarantine_quantity: number;
   damaged_quantity: number;
+  repair_quantity: number;
+  on_hand_quantity: number;
   inventory_value: number;
   average_unit_cost: number;
 };
@@ -53,6 +55,8 @@ type WarehouseRow = {
 
 type UnitDetailRow = {
   id: string;
+  product_variant_id: string;
+  warehouse_id: string;
   unit_code: string;
   unit_status: string;
   received_at: string | null;
@@ -67,6 +71,7 @@ type StockStatus =
   | "all"
   | "available"
   | "reserved"
+  | "quarantine"
   | "damaged"
   | "zero";
 
@@ -75,11 +80,29 @@ type StockDisplayRow = {
   warehouse: WarehouseRow;
   available: number;
   reserved: number;
+  quarantine: number;
   damaged: number;
+  repair: number;
+  onHand: number;
   value: number;
   averageCost: number;
   minimumStock: number;
   units?: UnitDetailRow[];
+};
+
+type StockTableRow = {
+  key: string;
+  product: ProductRow;
+  warehouse: WarehouseRow;
+  identifier: string | null;
+  identityMissing: boolean;
+  status: string;
+  quantity: number;
+  averageCost: number;
+  value: number;
+  minimumStock: number;
+  availableAtSku: number;
+  balanceMismatch: boolean;
 };
 
 const PAGE_SIZE = 10;
@@ -89,11 +112,12 @@ const STATUS_COLUMNS: Record<
   Exclude<StockStatus, "all" | "zero">,
   keyof Pick<
     StockDisplayRow,
-    "available" | "reserved" | "damaged"
+    "available" | "reserved" | "quarantine" | "damaged"
   >
 > = {
   available: "available",
   reserved: "reserved",
+  quarantine: "quarantine",
   damaged: "damaged",
 };
 
@@ -257,6 +281,7 @@ async function StockBalanceContent({
     "all",
     "available",
     "reserved",
+    "quarantine",
     "damaged",
     "zero",
   ];
@@ -305,6 +330,8 @@ async function StockBalanceContent({
             reserved_quantity,
             quarantine_quantity,
             damaged_quantity,
+            repair_quantity,
+            on_hand_quantity,
             inventory_value,
             average_unit_cost
           `)
@@ -410,7 +437,10 @@ async function StockBalanceContent({
       warehouse,
       available: Number(balance.available_quantity ?? 0),
       reserved: Number(balance.reserved_quantity ?? 0),
+      quarantine: Number(balance.quarantine_quantity ?? 0),
       damaged: Number(balance.damaged_quantity ?? 0),
+      repair: Number(balance.repair_quantity ?? 0),
+      onHand: Number(balance.on_hand_quantity ?? 0),
       value: Number(balance.inventory_value ?? 0),
       averageCost: Number(balance.average_unit_cost ?? 0),
       minimumStock: Number(product.minimum_stock ?? 0),
@@ -467,26 +497,14 @@ async function StockBalanceContent({
     return <StockBalanceError message={identityUnitResult.error.message} />;
   }
 
-  const identityUnitsByBalance = new Map<string, typeof identityUnitResult.data>();
+  const identityUnitsByBalance = new Map<string, UnitDetailRow[]>();
   for (const unit of identityUnitResult.data) {
+    if (!unit.warehouse_id) continue;
     const key = `${unit.product_variant_id}:${unit.warehouse_id}`;
     const current = identityUnitsByBalance.get(key) ?? [];
     current.push(unit);
     identityUnitsByBalance.set(key, current);
   }
-
-  rows = rows.map((row) => {
-    if (row.product.tracking_type === "quantity") return row;
-    const identityUnits = identityUnitsByBalance.get(
-      `${row.product.id}:${row.warehouse.id}`
-    ) ?? [];
-    return {
-      ...row,
-      available: identityUnits.filter((unit) => unit.unit_status === "available").length,
-      reserved: identityUnits.filter((unit) => unit.unit_status === "reserved").length,
-      damaged: identityUnits.filter((unit) => unit.unit_status === "damaged").length,
-    };
-  });
 
   if (statusFilter === "zero") {
     rows = rows.filter((row) => row.available === 0);
@@ -495,7 +513,156 @@ async function StockBalanceContent({
     rows = rows.filter((row) => row[column] > 0);
   }
 
-  const totalRows = rows.length;
+  const statusDefinitions = [
+    { key: "available", label: "Available" },
+    { key: "reserved", label: "Reserved" },
+    { key: "quarantine", label: "Quarantine" },
+    { key: "damaged", label: "Damaged" },
+    { key: "repair", label: "Status lama" },
+  ] as const;
+
+  const statusLabel = (status: string) =>
+    statusDefinitions.find((item) => item.key === status)?.label ??
+    status.replaceAll("_", " ");
+
+  const tableRows: StockTableRow[] = rows.flatMap((row) => {
+    const balanceKey = `${row.product.id}:${row.warehouse.id}`;
+    const units = row.product.tracking_type === "quantity"
+      ? []
+      : identityUnitsByBalance.get(balanceKey) ?? [];
+    const displayRows: StockTableRow[] = [];
+    const valuePerUnit = row.onHand > 0
+      ? row.value / row.onHand
+      : row.averageCost;
+
+    if (row.product.tracking_type === "quantity") {
+      for (const status of statusDefinitions) {
+        const quantity = row[status.key];
+        if (quantity <= 0) continue;
+        if (statusFilter !== "all" && statusFilter !== "zero" && statusFilter !== status.key) continue;
+        displayRows.push({
+          key: `${balanceKey}:${status.key}:quantity`,
+          product: row.product,
+          warehouse: row.warehouse,
+          identifier: null,
+          identityMissing: false,
+          status: status.key,
+          quantity,
+          averageCost: row.averageCost,
+          value: valuePerUnit * quantity,
+          minimumStock: row.minimumStock,
+          availableAtSku: row.available,
+          balanceMismatch: false,
+        });
+      }
+
+      if (statusFilter === "zero" && displayRows.length === 0 && row.available === 0) {
+        displayRows.push({
+          key: `${balanceKey}:zero:quantity`,
+          product: row.product,
+          warehouse: row.warehouse,
+          identifier: null,
+          identityMissing: false,
+          status: "zero",
+          quantity: 0,
+          averageCost: row.averageCost,
+          value: 0,
+          minimumStock: row.minimumStock,
+          availableAtSku: row.available,
+          balanceMismatch: false,
+        });
+      }
+      return displayRows;
+    }
+
+    const activeUnits = units.filter((unit) =>
+      statusDefinitions.some((status) => status.key === unit.unit_status)
+    );
+    const unitCountByStatus = new Map<string, number>();
+    for (const unit of activeUnits) {
+      unitCountByStatus.set(unit.unit_status, (unitCountByStatus.get(unit.unit_status) ?? 0) + 1);
+    }
+
+    const expectedByStatus: Record<string, number> = {
+      available: row.available,
+      reserved: row.reserved,
+      quarantine: row.quarantine,
+      damaged: row.damaged,
+      repair: row.repair,
+    };
+
+    for (const unit of activeUnits) {
+      const status = unit.unit_status;
+      if (statusFilter !== "all" && statusFilter !== "zero" && statusFilter !== status) continue;
+      const identifiers = (unit.product_unit_identifiers ?? [])
+        .slice()
+        .sort((a, b) => {
+          const order = (value: string) =>
+            value === "IMEI_1" ? 0 : value === "IMEI_2" ? 1 : value === "SERIAL_NUMBER" ? 2 : 3;
+          return order(a.identifier_type) - order(b.identifier_type);
+        })
+        .map((identifier) => identifier.identifier_value.trim())
+        .filter(Boolean);
+      displayRows.push({
+        key: `${balanceKey}:unit:${unit.id}`,
+        product: row.product,
+        warehouse: row.warehouse,
+        identifier: identifiers.join(" / ") || unit.unit_code,
+        identityMissing: false,
+        status,
+        quantity: 1,
+        averageCost: row.averageCost,
+        value: valuePerUnit,
+        minimumStock: row.minimumStock,
+        availableAtSku: row.available,
+        balanceMismatch: (unitCountByStatus.get(status) ?? 0) > (expectedByStatus[status] ?? 0),
+      });
+    }
+
+    // Keep legacy aggregate stock visible without fabricating an IMEI/SN.
+    for (const status of statusDefinitions) {
+      const expected = expectedByStatus[status.key] ?? 0;
+      const identified = unitCountByStatus.get(status.key) ?? 0;
+      const missing = Math.max(0, expected - identified);
+      if (missing <= 0) continue;
+      if (statusFilter !== "all" && statusFilter !== "zero" && statusFilter !== status.key) continue;
+      displayRows.push({
+        key: `${balanceKey}:unidentified:${status.key}`,
+        product: row.product,
+        warehouse: row.warehouse,
+        identifier: null,
+        identityMissing: true,
+        status: status.key,
+        quantity: missing,
+        averageCost: row.averageCost,
+        value: valuePerUnit * missing,
+        minimumStock: row.minimumStock,
+        availableAtSku: row.available,
+        balanceMismatch: false,
+      });
+    }
+
+    if (statusFilter === "zero" && displayRows.length === 0 && row.available === 0) {
+      displayRows.push({
+        key: `${balanceKey}:zero:tracked`,
+        product: row.product,
+        warehouse: row.warehouse,
+        identifier: null,
+        identityMissing: true,
+        status: "zero",
+        quantity: 0,
+        averageCost: row.averageCost,
+        value: 0,
+        minimumStock: row.minimumStock,
+        availableAtSku: row.available,
+        balanceMismatch: false,
+      });
+    }
+
+    return displayRows;
+  });
+
+  const totalRows = tableRows.length;
   const totalPages = Math.ceil(totalRows / PAGE_SIZE);
 
   const currentPage = Math.min(
@@ -517,7 +684,7 @@ async function StockBalanceContent({
   }
 
   const offset = (currentPage - 1) * PAGE_SIZE;
-  const paginatedRows = rows.slice(offset, offset + PAGE_SIZE);
+  const displayRows = tableRows.slice(offset, offset + PAGE_SIZE);
 
   const totals = rows.reduce(
     (result, row) => ({
@@ -532,19 +699,6 @@ async function StockBalanceContent({
     }
   );
 
-  const displayRows = paginatedRows.map((row) => {
-    const units = row.product.tracking_type === "quantity"
-      ? []
-      : identityUnitsByBalance.get(`${row.product.id}:${row.warehouse.id}`) ?? [];
-    const availableUnits = units.filter(
-      (unit) => unit.unit_status === "available"
-    );
-
-    return {
-      ...row,
-      units: availableUnits,
-    };
-  });
 
   return (
     <div className="flex min-h-screen bg-slate-100 md:h-screen md:min-h-0 md:overflow-hidden">
@@ -570,7 +724,7 @@ async function StockBalanceContent({
             <div className="hexa-stock-balance-metric-card rounded-xl border p-5 shadow-sm">
               <p className="hexa-stock-balance-metric-label text-sm font-medium">Total Baris</p>
               <p className="hexa-stock-balance-metric-value mt-2 text-2xl font-bold">{numberFormat(totalRows)}</p>
-              <p className="hexa-stock-balance-metric-description mt-1 text-xs">Kombinasi produk dan gudang</p>
+              <p className="hexa-stock-balance-metric-description mt-1 text-xs">Rincian unit IMEI/Serial dan SKU jumlah</p>
             </div>
             <div className="hexa-stock-balance-metric-card rounded-xl border p-5 shadow-sm">
               <p className="hexa-stock-balance-metric-label text-sm font-medium">Available</p>
@@ -617,6 +771,7 @@ async function StockBalanceContent({
                   { value: "", label: "Semua Status" },
                   { value: "available", label: "Available" },
                   { value: "reserved", label: "Reserved" },
+                  { value: "quarantine", label: "Quarantine" },
                   { value: "damaged", label: "Damaged" },
                   { value: "zero", label: "Stok Kosong" },
                 ],
@@ -646,93 +801,78 @@ async function StockBalanceContent({
                 </h3>
 
                 <p className="mt-2 text-sm text-slate-500">
-                  Tidak ada record saldo persediaan yang sesuai dengan filter.
+                  Tidak ada unit IMEI/Serial atau saldo SKU yang sesuai dengan filter.
                 </p>
               </div>
             ) : (
               <>
                 <div className="overflow-x-auto">
-                  <table className="w-full min-w-[1355px] table-fixed text-sm">
+                  <table className="w-full min-w-[1450px] table-fixed text-sm">
                     <colgroup>
-                      <col style={{ width: "300px" }} />
-                      <col style={{ width: "190px" }} />
-                      <col style={{ width: "190px" }} />
-                      <col style={{ width: "280px" }} />
-                      <col style={{ width: "105px" }} />
-                      <col style={{ width: "105px" }} />
-                      <col style={{ width: "105px" }} />
-                      <col style={{ width: "150px" }} />
+                      <col style={{ width: "270px" }} />
+                      <col style={{ width: "170px" }} />
+                      <col style={{ width: "180px" }} />
+                      <col style={{ width: "270px" }} />
+                      <col style={{ width: "160px" }} />
+                      <col style={{ width: "75px" }} />
+                      <col style={{ width: "155px" }} />
                       <col style={{ width: "170px" }} />
                     </colgroup>
-
                     <thead className="bg-slate-50 text-slate-700">
                       <tr>
                         <th className="px-3 py-2 text-center font-semibold align-middle">Produk</th>
                         <th className="px-3 py-2 text-center font-semibold align-middle">Kode SKU</th>
                         <th className="px-3 py-2 text-center font-semibold align-middle">Gudang</th>
                         <th className="px-3 py-2 text-center font-semibold align-middle">IMEI / Serial</th>
-                        <th className="whitespace-nowrap px-3 py-2 text-center font-semibold align-middle">Available</th>
-                        <th className="whitespace-nowrap px-3 py-2 text-center font-semibold align-middle">Reserved</th>
-                        <th className="whitespace-nowrap px-3 py-2 text-center font-semibold align-middle">Damaged</th>
-                        <th className="whitespace-nowrap px-3 py-2 text-center font-semibold align-middle">Harga Modal / Unit</th>
-                        <th className="whitespace-nowrap px-3 py-2 text-center font-semibold align-middle">Total Value</th>
+                        <th className="px-3 py-2 text-center font-semibold align-middle">Status</th>
+                        <th className="px-3 py-2 text-center font-semibold align-middle">Qty</th>
+                        <th className="px-3 py-2 text-center font-semibold align-middle">Harga Modal / Unit</th>
+                        <th className="px-3 py-2 text-center font-semibold align-middle">Total Value</th>
                       </tr>
                     </thead>
-
                     <tbody className="divide-y divide-slate-100">
                       {displayRows.map((row) => {
                         const belowMinimum =
-                          row.minimumStock > 0 &&
-                          row.available < row.minimumStock;
-
+                          row.minimumStock > 0 && row.availableAtSku < row.minimumStock;
+                        const statusClass = row.identityMissing
+                          ? "border-amber-200 bg-amber-50 text-amber-800"
+                          : row.status === "available"
+                            ? "border-emerald-200 bg-emerald-50 text-emerald-800"
+                            : row.status === "reserved"
+                              ? "border-blue-200 bg-blue-50 text-blue-800"
+                              : row.status === "quarantine"
+                                ? "border-amber-200 bg-amber-50 text-amber-800"
+                                : row.status === "damaged"
+                                  ? "border-rose-200 bg-rose-50 text-rose-800"
+                                  : "border-slate-200 bg-slate-100 text-slate-700";
                         return (
-                          <tr
-                            key={`${row.product.id}:${row.warehouse.id}`}
-                            className="align-top hover:bg-blue-50/40"
-                          >
-                            <td className="px-3 py-2 align-top text-center align-middle">
+                          <tr key={row.key} className="align-middle hover:bg-blue-50/40">
+                            <td className="px-3 py-2 text-center align-middle">
                               <div className="flex flex-col items-center gap-1">
                                 <p className="w-full whitespace-normal break-words text-center font-semibold leading-5 text-slate-900">
                                   {row.product.product_name}
                                 </p>
-
                                 {row.product.variant_name && (
                                   <div className="flex max-w-full flex-wrap items-center justify-center gap-0.5">
-                                    {(() => {
-                                      const attributes = row.product.variant_name
-                                        .split("/")
-                                        .map((attribute) => attribute.trim())
-                                        .filter(Boolean);
-                                      const network = attributes[0] ?? "";
-                                      const storage = attributes[2] ?? "";
-                                      const hasMobileNetwork =
-                                        /^\d+\s*G$/i.test(network) &&
-                                        /^\d+\s*GB$/i.test(storage);
-                                      const compactAttributes = hasMobileNetwork
-                                        ? [
-                                            `${network.replace(/\s*G$/i, "")}/${storage.replace(/\s+/g, "")}`,
-                                            ...attributes.filter((_, index) => index !== 0 && index !== 2),
-                                          ]
-                                        : attributes;
-
-                                      return compactAttributes.map((attribute, index) => (
+                                    {row.product.variant_name
+                                      .split("/")
+                                      .map((attribute) => attribute.trim())
+                                      .filter(Boolean)
+                                      .map((attribute, index) => (
                                         <span
                                           key={index}
                                           className="inline-flex max-w-full whitespace-normal break-words rounded border border-blue-200 bg-blue-50 px-1.5 py-0 text-[10px] font-medium leading-3.5 text-blue-800"
                                         >
                                           {attribute}
                                         </span>
-                                      ));
-                                    })()}
+                                      ))}
                                   </div>
                                 )}
-
-                                {belowMinimum && row.available > 0 && (
+                                {belowMinimum && row.status === "available" && (
                                   <span className="rounded-md bg-amber-100 px-2 py-1 text-xs font-medium text-amber-700">
                                     Di bawah minimum
                                   </span>
                                 )}
-
                                 {row.minimumStock > 0 && (
                                   <p className="text-xs text-slate-400">
                                     Minimum: {numberFormat(row.minimumStock)}
@@ -740,59 +880,40 @@ async function StockBalanceContent({
                                 )}
                               </div>
                             </td>
-
-                            <td className="px-3 py-2 text-center align-top font-medium text-slate-800 align-middle">
-                              <span className="block whitespace-normal break-all leading-5">
-                                {row.product.sku}
-                              </span>
+                            <td className="px-3 py-2 text-center align-middle font-semibold text-slate-800">
+                              <span className="block whitespace-normal break-all leading-5">{row.product.sku}</span>
                             </td>
-
-                            <td className="px-3 py-2 text-center align-top text-slate-700 align-middle">
-                              <p className="whitespace-normal break-words font-medium leading-5">
-                                {row.warehouse.warehouse_name}
-                              </p>
-                              <p className="mt-1 whitespace-normal break-all text-xs leading-4 text-slate-400">
-                                {row.warehouse.warehouse_code}
-                              </p>
+                            <td className="px-3 py-2 text-center align-middle text-slate-700">
+                              <p className="whitespace-normal break-words font-medium leading-5">{row.warehouse.warehouse_name}</p>
+                              <p className="mt-1 whitespace-normal break-all text-xs leading-4 text-slate-400">{row.warehouse.warehouse_code}</p>
                             </td>
-                            <td className="px-3 py-2 align-top text-center align-middle">
-                              {row.product.tracking_type === "quantity" ? (
-                                <span className="text-xs text-slate-400">—</span>
+                            <td className="px-3 py-2 text-center align-middle">
+                              {row.identifier ? (
+                                <span className="block whitespace-normal break-all font-mono text-xs leading-5 text-slate-800">{row.identifier}</span>
+                              ) : row.identityMissing ? (
+                                <span className="block whitespace-normal break-words text-xs font-semibold text-amber-700">Identitas IMEI / Serial belum tercatat</span>
                               ) : (
-                                <details className="min-w-0 max-w-full text-left">
-                                  <summary className="cursor-pointer select-none whitespace-normal break-words text-xs font-semibold leading-5 text-[#0756A5]">
-                                    Lihat detail IMEI / Serial
-                                  </summary>
-                                  {(row.units?.length ?? 0) > 0 ? (
-                                    <div className="mt-2 max-h-48 max-w-full overflow-y-auto border-t border-slate-200 pt-2">
-                                      <div className="space-y-0">
-                                        {row.units?.map((unit) => (
-                                          <div key={unit.id} className="min-w-0 border-b border-slate-100 py-2 text-xs last:border-b-0">
-                                            <span className="block min-w-0 whitespace-normal break-all font-mono leading-4 text-slate-800">{(unit.product_unit_identifiers ?? []).map((identifier) => identifier.identifier_value).join(" / ") || unit.unit_code}</span>
-                                          </div>
-                                        ))}
-                                      </div>
-                                    </div>
-                                  ) : (
-                                    <p className="mt-2 whitespace-normal break-words border-t border-slate-200 pt-2 text-xs leading-4 text-slate-500">Belum ada IMEI/unit tersimpan untuk varian dan gudang ini.</p>
-                                  )}
-                                </details>
+                                <span className="text-xs text-slate-400">Tidak menggunakan IMEI / Serial</span>
                               )}
                             </td>
-
-                            <td className={`whitespace-nowrap px-3 py-2 text-center align-top tabular-nums text-slate-900 align-middle ${row.available > 0 ? "font-semibold" : "font-normal"}`}>
-                              {numberFormat(row.available)}
+                            <td className="px-3 py-2 text-center align-middle">
+                              <span className={`inline-flex whitespace-normal rounded-md border px-2 py-1 text-xs font-semibold ${statusClass}`}>
+                                {row.status === "zero" ? "Stok Kosong" : statusLabel(row.status)}
+                              </span>
+                              {row.balanceMismatch && (
+                                <span className="mt-1 block text-[10px] font-semibold text-rose-700">Jumlah unit berbeda dari saldo</span>
+                              )}
+                              {row.identityMissing && (
+                                <span className="mt-1 block text-[10px] text-amber-700">Rincian unit belum lengkap</span>
+                              )}
                             </td>
-                            <td className={`whitespace-nowrap px-3 py-2 text-center align-top tabular-nums text-slate-900 align-middle ${row.reserved > 0 ? "font-semibold" : "font-normal"}`}>
-                              {numberFormat(row.reserved)}
+                            <td className="px-3 py-2 text-center align-middle font-semibold tabular-nums text-slate-900">
+                              {numberFormat(row.quantity)}
                             </td>
-                            <td className={`whitespace-nowrap px-3 py-2 text-center align-top tabular-nums text-slate-900 align-middle ${row.damaged > 0 ? "font-semibold" : "font-normal"}`}>
-                              {numberFormat(row.damaged)}
-                            </td>
-                            <td className="whitespace-nowrap px-3 py-2 text-center align-top tabular-nums align-middle">
+                            <td className="px-3 py-2 text-center align-middle whitespace-nowrap tabular-nums text-slate-700">
                               {currencyFormat(row.averageCost)}
                             </td>
-                            <td className="whitespace-nowrap px-3 py-2 text-center align-top font-semibold tabular-nums text-slate-900 align-middle">
+                            <td className="px-3 py-2 text-center align-middle whitespace-nowrap font-semibold tabular-nums text-slate-900">
                               {currencyFormat(row.value)}
                             </td>
                           </tr>

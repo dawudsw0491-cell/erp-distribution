@@ -6692,3 +6692,11 @@ html body:has(main.hexa-change-password-page) .hexa-app-navigation-shell > .erp-
     transform: none;
   }
 }
+/* The same full-width loader is used before standalone authentication pages mount. */
+html body:has(.hexa-global-loading-screen--standalone) .hexa-app-navigation-shell,
+html body:has(.hexa-global-loading-screen--standalone) .hexa-app-main {
+  display: contents !important;
+}
+html body:has(.hexa-global-loading-screen--standalone) .hexa-app-navigation-shell > .erp-sidebar {
+  display: none !important;
+}

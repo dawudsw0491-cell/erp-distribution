@@ -31,12 +31,14 @@ export default function ChangePasswordPage() {
     }
 
     setIsLoading(true);
+    window.dispatchEvent(new Event("hexa:navigation-start"));
 
     try {
       const result = await saveNewPin(pin);
 
       if (!result.success) {
         setErrorMessage(result.message);
+        window.dispatchEvent(new Event("hexa:navigation-end"));
         return;
       }
 
@@ -48,6 +50,7 @@ export default function ChangePasswordPage() {
       router.refresh();
     } catch {
       setErrorMessage("Terjadi kesalahan koneksi. Silakan coba kembali.");
+      window.dispatchEvent(new Event("hexa:navigation-end"));
     } finally {
       setIsLoading(false);
     }

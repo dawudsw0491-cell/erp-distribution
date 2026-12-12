@@ -6531,8 +6531,7 @@ html body:not(:has(.login-ambient)) main :is(div,section,article)[class*="rounde
   backdrop-filter: none !important;
 }
 /* A table stays inside its outer section/card; scroll wrappers are transparent. */
-html body:not(:has(.login-ambient)) main :is(section,div,article)[class*="rounded-"][class*="border"]:has(> div > table) > div:has(> table),
-html body:not(:has(.login-ambient)) main :is(section,div,article)[class*="rounded-"][class*="bg-white"]:has(> div > table) > div:has(> table),
+html body:not(:has(.login-ambient)) main :is(section,div,article):has(> div > table) > div:has(> table),
 html body:not(:has(.login-ambient)) main :is(section,div,article)[class*="rounded-"][class*="border"] > div.overflow-x-auto:has(> table),
 html body:not(:has(.login-ambient)) main :is(section,div,article)[class*="rounded-"][class*="bg-white"] > div.overflow-x-auto:has(> table) {
   margin: 0 !important;

@@ -543,14 +543,13 @@ async function StockBalanceContent({
     const units = row.product.tracking_type === "quantity"
       ? []
       : identityUnitsByBalance.get(`${row.product.id}:${row.warehouse.id}`) ?? [];
-    const registeredAvailableUnits = units.filter(
+    const availableUnits = units.filter(
       (unit) => unit.unit_status === "available"
-    ).length;
+    );
 
     return {
       ...row,
-      units,
-      registeredAvailableUnits,
+      units: availableUnits,
     };
   });
 
@@ -746,15 +745,10 @@ async function StockBalanceContent({
                                   </summary>
                                   {(row.units?.length ?? 0) > 0 ? (
                                     <div className="mt-2 max-h-48 max-w-full overflow-y-auto border-t border-slate-200 pt-2">
-                                      <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-2 border-b border-slate-200 pb-1.5 text-[11px] font-semibold text-slate-500">
-                                        <span>IMEI / Serial</span>
-                                        <span className="text-center">Status Unit</span>
-                                      </div>
                                       <div className="space-y-0">
                                         {row.units?.map((unit) => (
-                                          <div key={unit.id} className="grid min-w-0 grid-cols-[minmax(0,1fr)_auto] items-start gap-x-2 border-b border-slate-100 py-2 text-xs last:border-b-0">
-                                            <span className="min-w-0 whitespace-normal break-all font-mono leading-4 text-slate-800">{(unit.product_unit_identifiers ?? []).map((identifier) => identifier.identifier_value).join(" / ") || unit.unit_code}</span>
-                                            <StatusBadge status={unit.unit_status} label={unit.unit_status} />
+                                          <div key={unit.id} className="min-w-0 border-b border-slate-100 py-2 text-xs last:border-b-0">
+                                            <span className="block min-w-0 whitespace-normal break-all font-mono leading-4 text-slate-800">{(unit.product_unit_identifiers ?? []).map((identifier) => identifier.identifier_value).join(" / ") || unit.unit_code}</span>
                                           </div>
                                         ))}
                                       </div>

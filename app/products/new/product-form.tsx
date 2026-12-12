@@ -18,7 +18,6 @@ type BrandOption = {
 type ModelOption = {
   id: string;
   brand_id: string;
-  model_name: string;
   model_code: string;
 };
 
@@ -197,13 +196,12 @@ function ProductModelSelector({
   const [items, setItems] = useState(models);
   const [isManual, setIsManual] = useState(false);
   const [modelCode, setModelCode] = useState("");
-  const [modelName, setModelName] = useState("");
   const [isSaving, setIsSaving] = useState(false);
   const [error, setError] = useState("");
 
   async function handleCreate() {
-    if (!brandId || !modelCode.trim() || !modelName.trim() || isSaving) {
-      setError("Pilih Brand, isi Kode Model, dan isi Nama Product Model sebelum menyimpan.");
+    if (!brandId || !modelCode.trim() || isSaving) {
+      setError("Pilih Brand dan isi Kode Model sebelum menyimpan.");
       return;
     }
 
@@ -213,7 +211,6 @@ function ProductModelSelector({
       const result = await createProductModelInline({
         brandId,
         modelCode: normalize(modelCode),
-        modelName: normalize(modelName),
       });
 
       if (!result.success) {
@@ -224,14 +221,12 @@ function ProductModelSelector({
       const created: ModelOption = {
         id: result.id,
         brand_id: brandId,
-        model_name: result.name,
         model_code: normalize(modelCode),
       };
       setItems((current) => [...current.filter((item) => item.id !== created.id), created]);
       onChange(created.id);
       setIsManual(false);
       setModelCode("");
-      setModelName("");
     } catch (caught) {
       console.error("Create Product Model failed:", caught);
       setError("Terjadi kesalahan saat menyimpan Product Model.");
@@ -246,7 +241,6 @@ function ProductModelSelector({
     <div>
       <label className={labelClass}>Product Model</label>
       <select
-        name="model_id"
         value={isManual ? "__manual__" : value}
         disabled={disabled}
         className={inputClass}
@@ -265,11 +259,12 @@ function ProductModelSelector({
         <option value="">Tanpa Model</option>
         {availableModels.map((item) => (
           <option key={item.id} value={item.id}>
-            {item.model_name} ({item.model_code})
+            {item.model_code}
           </option>
         ))}
         <option value="__manual__">+ Tambah Product Model</option>
       </select>
+      <input type="hidden" name="model_id" value={value} />
 
       {isManual && (
         <div className="mt-3 space-y-2">
@@ -280,16 +275,6 @@ function ProductModelSelector({
             placeholder="Kode model, contoh: IPHONE-16"
             onChange={(event) => {
               setModelCode(event.target.value.toUpperCase());
-              setError("");
-            }}
-          />
-          <input
-            value={modelName}
-            maxLength={150}
-            className={inputClass}
-            placeholder="Nama Product Model"
-            onChange={(event) => {
-              setModelName(event.target.value.toUpperCase());
               setError("");
             }}
           />

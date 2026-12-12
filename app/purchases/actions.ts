@@ -32,8 +32,7 @@ type GoodsReceiptItemInput = {
     | "available"
     | "reserved"
     | "quarantine"
-    | "damaged"
-    | "repair";
+    | "damaged";
   notes?: string;
   units?: GoodsReceiptUnitInput[];
 };

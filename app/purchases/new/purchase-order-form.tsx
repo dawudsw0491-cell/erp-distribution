@@ -31,7 +31,6 @@ type SupplierSku = {
   product_name: string;
   tracking_type: string;
   purchasePrice: number | null;
-  minimumOrderQuantity: number;
 };
 
 type PurchaseItem = {
@@ -261,7 +260,6 @@ export default function PurchaseOrderForm({ suppliers, warehouses }: Props) {
       !selectedSku ||
       !Number.isFinite(quantity) ||
       quantity <= 0 ||
-      quantity < (selectedSku?.minimumOrderQuantity ?? 1) ||
       item.unit_cost.trim() === "" ||
       !Number.isFinite(unitCost) ||
       unitCost < 0 ||
@@ -447,7 +445,6 @@ export default function PurchaseOrderForm({ suppliers, warehouses }: Props) {
                         <div>
                           <p className="text-sm font-semibold text-slate-900">{selectedProduct.variant_sku} · {selectedProduct.product_name}</p>
                           <p className="mt-1 text-xs text-slate-600">{selectedProduct.variant_name} · Pelacakan: {selectedProduct.tracking_type === "imei" ? "IMEI" : selectedProduct.tracking_type === "serial" ? "Nomor Seri" : "Jumlah"}</p>
-                          <p className="mt-1 text-xs text-slate-600">Minimal Pembelian: {selectedProduct.minimumOrderQuantity}</p>
                         </div>
                         <button type="button" onClick={() => changeSku(index)} className="text-xs font-semibold text-blue-700 hover:underline">Ganti SKU</button>
                       </div>
@@ -517,11 +514,6 @@ export default function PurchaseOrderForm({ suppliers, warehouses }: Props) {
                       }
                       className="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm"
                     />
-                    {selectedProduct && (
-                      <p className="mt-1 text-xs text-slate-500">
-                        Minimal Pembelian: {selectedProduct.minimumOrderQuantity}
-                      </p>
-                    )}
                   </div>
 
                   <div>

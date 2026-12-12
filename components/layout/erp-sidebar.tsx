@@ -2,8 +2,8 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
-import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { memo, useState } from "react";
 import {
   LayoutDashboard,
   Database,
@@ -130,13 +130,12 @@ function isRouteActive(currentPath: string, href: string) {
   return currentPath === href || currentPath.startsWith(`${href}/`);
 }
 
-export default function ErpSidebar({
+function ErpSidebar({
   activePath = "/",
   persistent = false,
 }: ErpSidebarProps) {
-  const pathname = usePathname();
   const router = useRouter();
-  const currentPath = pathname || activePath;
+  const currentPath = activePath;
   // Warm the App Router cache before the user clicks a destination.
   // This changes navigation timing only; server authorization and data
   // fetching still run normally when the destination is requested.
@@ -314,3 +313,5 @@ export default function ErpSidebar({
     </aside>
   );
 }
+
+export default memo(ErpSidebar);

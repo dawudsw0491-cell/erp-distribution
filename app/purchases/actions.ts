@@ -126,8 +126,8 @@ type SupplierSkuSearchItem = {
 };
 
 /**
- * Search only the selected supplier's active SKU catalog.
- * The page does not preload the full product/variant catalog.
+ * Search all active goods SKUs registered in Master Product.
+ * Supplier mapping is optional and only supplies a reference purchase price.
  */
 export async function searchSupplierSkusAction(
   supplierId: string,
@@ -180,7 +180,7 @@ export async function searchSupplierSkusAction(
   ]);
 
   if (productResult.error || variantResult.error) {
-    console.error("Pencarian SKU pemasok gagal:", productResult.error || variantResult.error);
+    console.error("Pencarian SKU Master Product gagal:", productResult.error || variantResult.error);
     return { success: false, message: "Pencarian SKU gagal. Coba kembali.", data: [] };
   }
 
@@ -193,44 +193,79 @@ export async function searchSupplierSkusAction(
       : Promise.resolve({ data: [], error: null }),
     directVariantIds.length
       ? auth.supabase.from("product_variants").select("id, product_id, variant_sku, variant_name, barcode")
-          .in("id", directVariantIds)
+          .eq("is_active", true).in("id", directVariantIds)
       : Promise.resolve({ data: [], error: null }),
   ]);
 
   if (variantsByProduct.error || variantsBySku.error) {
-    return { success: false, message: "Gagal mengambil SKU.", data: [] };
+    return { success: false, message: "Gagal mengambil SKU Master Product.", data: [] };
   }
 
-  const variantMap = new Map<string, { id: string; product_id: string; variant_sku: string; variant_name: string; barcode: string | null }>();
+  const variantMap = new Map<string, {
+    id: string;
+    product_id: string;
+    variant_sku: string;
+    variant_name: string;
+    barcode: string | null;
+  }>();
+
   for (const variant of [...(variantsByProduct.data ?? []), ...(variantsBySku.data ?? [])]) {
     variantMap.set(variant.id, variant);
   }
+
   const variants = [...variantMap.values()];
-  if (!variants.length) return { success: true, message: "SKU tidak ditemukan.", data: [] };
+  if (!variants.length) {
+    return { success: true, message: "SKU Master Product tidak ditemukan.", data: [] };
+  }
 
   const variantIds = variants.map((variant) => variant.id);
   const parentIds = [...new Set(variants.map((variant) => variant.product_id))];
+
   const [catalogResult, productsResult] = await Promise.all([
     auth.supabase.from("product_suppliers")
-      .select("product_variant_id, purchase_price, minimum_order_quantity")
+      .select("product_variant_id, product_id, purchase_price, minimum_order_quantity")
       .eq("supplier_id", supplierId).eq("is_active", true)
-      .in("product_variant_id", variantIds),
+      .in("product_id", parentIds),
     auth.supabase.from("products")
       .select("id, sku, barcode, product_name, tracking_type")
       .in("id", parentIds).eq("is_active", true).eq("product_type", "goods"),
   ]);
 
-  if (catalogResult.error || productsResult.error) {
-    console.error("Daftar Pasokan gagal dimuat:", catalogResult.error || productsResult.error);
-    return { success: false, message: "Gagal membaca Daftar Pasokan pemasok.", data: [] };
+  if (productsResult.error) {
+    console.error("Identitas Master Product gagal dimuat:", productsResult.error);
+    return { success: false, message: "Gagal mengambil identitas produk.", data: [] };
   }
 
-  const catalogMap = new Map((catalogResult.data ?? []).map((row) => [row.product_variant_id, row]));
+  if (catalogResult.error) {
+    // Supplier mapping is optional. Keep SKU selectable without a catalog price.
+    console.error("Harga referensi Daftar Pasokan tidak tersedia:", catalogResult.error);
+  }
+
+  type SupplierPriceRow = {
+    product_variant_id: string | null;
+    product_id: string;
+    purchase_price: number | string | null;
+    minimum_order_quantity: number | string | null;
+  };
+
+  const exactCatalogMap = new Map<string, SupplierPriceRow>();
+  const parentCatalogMap = new Map<string, SupplierPriceRow>();
+
+  for (const row of (catalogResult.data ?? []) as SupplierPriceRow[]) {
+    if (row.product_variant_id) {
+      exactCatalogMap.set(row.product_variant_id, row);
+    } else {
+      parentCatalogMap.set(row.product_id, row);
+    }
+  }
+
   const productMap = new Map((productsResult.data ?? []).map((product) => [product.id, product]));
   const data = variants.flatMap((variant) => {
-    const catalog = catalogMap.get(variant.id);
     const product = productMap.get(variant.product_id);
-    if (!catalog || !product) return [];
+    if (!product) return [];
+
+    const catalog = exactCatalogMap.get(variant.id) ?? parentCatalogMap.get(product.id);
+
     return [{
       id: variant.id,
       product_id: variant.product_id,
@@ -240,12 +275,12 @@ export async function searchSupplierSkusAction(
       barcode: variant.barcode ?? product.barcode,
       product_name: product.product_name,
       tracking_type: product.tracking_type,
-      purchasePrice: catalog.purchase_price === null ? null : Number(catalog.purchase_price),
-      minimumOrderQuantity: Number(catalog.minimum_order_quantity ?? 1),
+      purchasePrice: catalog?.purchase_price == null ? null : Number(catalog.purchase_price),
+      minimumOrderQuantity: Number(catalog?.minimum_order_quantity ?? 1),
     }];
   }).sort((a, b) => a.variant_sku.localeCompare(b.variant_sku)).slice(0, 50);
 
-  return { success: true, message: "Pencarian SKU berhasil.", data };
+  return { success: true, message: "Pencarian SKU Master Product berhasil.", data };
 }
 
 export async function createPurchaseOrderAction(
@@ -357,33 +392,28 @@ export async function createPurchaseOrderAction(
   }
   const { data: variantRows, error: variantError } = await supabase
     .from("product_variants")
-    .select("id")
+    .select("id, product_id")
+    .eq("is_active", true)
     .in("id", variantIds);
 
   if (variantError || !variantRows || variantRows.length !== new Set(variantIds).size) {
     redirect("/purchases/new?error=invalid_item_data");
   }
 
-  const { data: supplierCatalogRows, error: catalogError } = await supabase
-    .from("product_suppliers")
-    .select("product_variant_id")
-    .eq("supplier_id", supplierId)
+  const parentProductIds = [...new Set(variantRows.map((variant) => variant.product_id))];
+  const { data: validProducts, error: productValidationError } = await supabase
+    .from("products")
+    .select("id")
     .eq("is_active", true)
-    .in("product_variant_id", variantIds);
+    .eq("product_type", "goods")
+    .in("id", parentProductIds);
 
-  if (catalogError) {
-    console.error("Pesanan Pembelian pemasok catalog validation failed:", catalogError);
-    redirect("/purchases/new?error=catalog_validation_failed");
-  }
-
-  const linkedVariantIds = new Set(
-    (supplierCatalogRows ?? []).map((row) => row.product_variant_id)
-  );
-
-  for (const item of items) {
-    if (!linkedVariantIds.has(item.product_variant_id)) {
-      redirect("/purchases/new?error=supplier_sku_not_linked");
-    }
+  if (
+    productValidationError ||
+    !validProducts ||
+    validProducts.length !== parentProductIds.length
+  ) {
+    redirect("/purchases/new?error=invalid_item_data");
   }
 
   const { data, error } = await supabase.rpc(

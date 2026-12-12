@@ -87,7 +87,6 @@ type StockDisplayRow = {
   value: number;
   averageCost: number;
   minimumStock: number;
-  units?: UnitDetailRow[];
 };
 
 type StockTableRow = {
@@ -402,17 +401,6 @@ async function StockBalanceContent({
     ? warehouseFilter
     : "";
 
-  const balanceMap = new Map<string, BalanceRow>();
-
-  for (const balance of balances) {
-    if (!balance.product_variant_id) continue;
-
-    balanceMap.set(
-      `${balance.product_variant_id}:${balance.warehouse_id}`,
-      balance
-    );
-  }
-
   const safeKeyword = keyword.toLowerCase();
 
   // Stock Balance hanya dibentuk dari kombinasi produk-gudang
@@ -461,8 +449,8 @@ async function StockBalanceContent({
     );
   }
 
-  // Untuk produk beridentitas, saldo status dihitung dari unit fisik.
-  // inventory_balances tetap menjadi sumber saldo agregat produk Quantity.
+  // inventory_balances remains the authoritative aggregate for quantity and value.
+  // product_units supplies the individual IMEI/Serial detail rows for tracked SKUs.
   const trackedVariantIds = [...new Set(
     rows
       .filter((row) => row.product.tracking_type !== "quantity")
@@ -531,8 +519,12 @@ async function StockBalanceContent({
       ? []
       : identityUnitsByBalance.get(balanceKey) ?? [];
     const displayRows: StockTableRow[] = [];
-    const valuePerUnit = row.onHand > 0
-      ? row.value / row.onHand
+    const identifiedUnitCount = units.filter((unit) =>
+      statusDefinitions.some((status) => status.key === unit.unit_status)
+    ).length;
+    const valuationUnitCount = Math.max(row.onHand, identifiedUnitCount);
+    const valuePerUnit = valuationUnitCount > 0
+      ? row.value / valuationUnitCount
       : row.averageCost;
 
     if (row.product.tracking_type === "quantity") {

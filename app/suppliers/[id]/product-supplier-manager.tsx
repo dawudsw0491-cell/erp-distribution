@@ -460,7 +460,7 @@ if (
                   </td>
 
                   <td className="px-3 py-2 text-center align-middle">
-                    <div className="flex flex-col items-start gap-1">
+                    <div className="flex flex-col items-center justify-center gap-1">
                       <span
                         className={!item.product_variant_id ? "supplier-status-neutral px-2 py-1 text-xs font-bold" : item.is_active ? "supplier-status-complete px-2 py-1 text-xs font-bold" : "supplier-status-neutral px-2 py-1 text-xs font-bold"}
                       >
@@ -472,7 +472,7 @@ if (
 
                   {canUpdate && (
                     <td className="px-3 py-2 text-center align-middle">
-                      <div className="flex justify-end gap-2">
+                      <div className="flex justify-center items-center gap-2">
                         <button
                           type="button"
                           onClick={() => openEditForm(item)}

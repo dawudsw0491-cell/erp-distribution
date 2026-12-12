@@ -20,7 +20,12 @@ export default function CustomerSearchForm({
       if (query.trim()) params.set("q", query.trim());
       if (status !== "all") params.set("status", status);
       const search = params.toString();
-      router.replace(`/customers${search ? `?${search}` : ""}`, { scroll: false });
+      const nextUrl = `/customers${search ? `?${search}` : ""}`;
+      const currentUrl = `${window.location.pathname}${window.location.search}`;
+      if (nextUrl !== currentUrl) {
+        window.dispatchEvent(new Event("hexa:customer-navigation-start"));
+        router.replace(nextUrl, { scroll: false });
+      }
     }, 350);
 
     return () => window.clearTimeout(timer);

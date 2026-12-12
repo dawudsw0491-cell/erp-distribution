@@ -31,7 +31,6 @@ const VALID_STATUSES = [
   "reserved",
   "quarantine",
   "damaged",
-  "repair",
 ] as const;
 
 export async function createInventoryTransferAction(

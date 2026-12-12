@@ -678,7 +678,6 @@ export async function createGoodsReceiptAction(
         "reserved",
         "quarantine",
         "damaged",
-        "repair",
       ].includes(inventoryStatus)
     ) {
       redirect(`${returnUrl}?error=invalid_inventory_status`);

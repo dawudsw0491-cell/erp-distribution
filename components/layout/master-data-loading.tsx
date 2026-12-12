@@ -1,20 +1,22 @@
 type MasterDataLoadingProps = {
   label?: string;
+  standalone?: boolean;
 };
 
 export default function MasterDataLoading({
   label = "data",
+  standalone = false,
 }: MasterDataLoadingProps) {
   return (
     <div
       role="status"
       aria-live="polite"
       aria-label={`Memuat ${label}`}
-      className="flex min-h-[calc(100vh-2rem)] w-full items-center justify-center bg-white px-6"
+      className={`hexa-global-loading-screen${standalone ? " hexa-global-loading-screen--standalone" : ""}`}
     >
-      <p className="text-center text-sm font-medium text-slate-600">
-        Memuat {label}...
-      </p>
+      <div className="hexa-global-loading-track" aria-hidden="true">
+        <span />
+      </div>
     </div>
   );
 }

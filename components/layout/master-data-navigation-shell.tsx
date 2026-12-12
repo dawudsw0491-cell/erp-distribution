@@ -3,7 +3,6 @@
 import { Suspense, type ReactNode } from "react";
 import ErpSidebar from "@/components/layout/erp-sidebar";
 import BackLinkStyler from "@/components/layout/back-link-styler";
-import CustomerNavigationProgress from "@/app/customers/customer-navigation-progress";
 import RouteStateObserver from "@/components/layout/route-state-observer";
 
 export default function MasterDataNavigationShell({
@@ -18,9 +17,6 @@ export default function MasterDataNavigationShell({
         <BackLinkStyler />
         <Suspense fallback={null}>
           <RouteStateObserver />
-        </Suspense>
-        <Suspense fallback={null}>
-          <CustomerNavigationProgress />
         </Suspense>
         {children}
       </div>

@@ -790,7 +790,7 @@ async function StockBalanceContent({
                               )}
                             </td>
 
-                            <td className="whitespace-nowrap px-3 py-2 text-center align-top font-semibold tabular-nums text-emerald-700 align-middle">
+                            <td className="whitespace-nowrap px-3 py-2 text-center align-top font-semibold tabular-nums text-slate-900 align-middle">
                               {numberFormat(row.available)}
                             </td>
                             <td className="whitespace-nowrap px-3 py-2 text-center align-top tabular-nums align-middle">

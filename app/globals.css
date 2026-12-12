@@ -6630,3 +6630,65 @@ html body:has(main.login-ambient) .hexa-app-navigation-shell > .erp-sidebar,
 html body:has(main.hexa-change-password-page) .hexa-app-navigation-shell > .erp-sidebar {
   display: none !important;
 }
+
+/* GLOBAL ERP NAVIGATION AND PAGE LOADING — shared blue progress accent. */
+.hexa-global-loading-screen {
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #FFFFFF;
+}
+.hexa-global-loading-screen--standalone {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  min-height: 100dvh;
+  height: 100dvh;
+}
+.hexa-global-loading-track,
+.hexa-global-route-progress {
+  position: fixed;
+  top: 0;
+  left: 16rem;
+  right: 0;
+  z-index: 10000;
+  height: 3px;
+  overflow: hidden;
+  pointer-events: none;
+  background: #E7F0F8;
+}
+.hexa-global-loading-track {
+  position: absolute;
+  left: 0;
+  right: 0;
+}
+.hexa-global-loading-screen--standalone .hexa-global-loading-track {
+  position: fixed;
+  left: 0;
+  right: 0;
+}
+.hexa-global-route-progress--standalone {
+  left: 0;
+}
+.hexa-global-loading-track > span,
+.hexa-global-route-progress > span {
+  display: block;
+  width: 28%;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #174B79 0%, #287DBA 55%, #22B8D6 100%);
+  box-shadow: 0 0 9px rgba(40, 125, 186, .35);
+  animation: hexaCustomerLoadingSweep 1.25s cubic-bezier(.45, 0, .55, 1) infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hexa-global-loading-track > span,
+  .hexa-global-route-progress > span {
+    width: 100%;
+    animation: none;
+    transform: none;
+  }
+}

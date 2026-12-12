@@ -6618,3 +6618,15 @@ html body:not(:has(.login-ambient)) main.hexa-customer-module {
     transform: none;
   }
 }
+
+/* Rendering-only shell bypass for standalone authentication routes. */
+html body:has(main.login-ambient) .hexa-app-navigation-shell,
+html body:has(main.login-ambient) .hexa-app-main,
+html body:has(main.hexa-change-password-page) .hexa-app-navigation-shell,
+html body:has(main.hexa-change-password-page) .hexa-app-main {
+  display: contents !important;
+}
+html body:has(main.login-ambient) .hexa-app-navigation-shell > .erp-sidebar,
+html body:has(main.hexa-change-password-page) .hexa-app-navigation-shell > .erp-sidebar {
+  display: none !important;
+}

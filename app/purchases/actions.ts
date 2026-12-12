@@ -122,7 +122,6 @@ type SupplierSkuSearchItem = {
   product_name: string;
   tracking_type: string;
   purchasePrice: number | null;
-  minimumOrderQuantity: number;
 };
 
 /**
@@ -223,7 +222,7 @@ export async function searchSupplierSkusAction(
 
   const [catalogResult, productsResult] = await Promise.all([
     auth.supabase.from("product_suppliers")
-      .select("product_variant_id, product_id, purchase_price, minimum_order_quantity")
+      .select("product_variant_id, product_id, purchase_price")
       .eq("supplier_id", supplierId).eq("is_active", true)
       .in("product_id", parentIds),
     auth.supabase.from("products")
@@ -245,7 +244,6 @@ export async function searchSupplierSkusAction(
     product_variant_id: string | null;
     product_id: string;
     purchase_price: number | string | null;
-    minimum_order_quantity: number | string | null;
   };
 
   const exactCatalogMap = new Map<string, SupplierPriceRow>();
@@ -276,7 +274,6 @@ export async function searchSupplierSkusAction(
       product_name: product.product_name,
       tracking_type: product.tracking_type,
       purchasePrice: catalog?.purchase_price == null ? null : Number(catalog.purchase_price),
-      minimumOrderQuantity: Number(catalog?.minimum_order_quantity ?? 1),
     }];
   }).sort((a, b) => a.variant_sku.localeCompare(b.variant_sku)).slice(0, 50);
 

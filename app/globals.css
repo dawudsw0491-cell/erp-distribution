@@ -6389,3 +6389,61 @@ html body:not(:has(.login-ambient)) main table tbody td a.hexa-stock-transfer-de
   -webkit-text-fill-color: #FFFFFF !important;
   font-weight: 800 !important;
 }
+
+/* GLOBAL BACK BUTTON STANDARD — Steel Blue square control (reference: screenshot 2).
+   Overrides historical transparent/grey and module-specific size variants. */
+html body:not(:has(.login-ambient)) main a.hexa-back-solid,
+html body:not(:has(.login-ambient)) main.hexa-sales-module a.hexa-back-solid,
+html body:not(:has(.login-ambient)) main.hexa-master-data-theme a.hexa-back-solid,
+html body:not(:has(.login-ambient)) main.hexa-purchases-theme a.hexa-back-solid,
+html body:not(:has(.login-ambient)) .hexa-stock-transfer-detail-page main a.hexa-back-solid {
+  display: inline-flex !important;
+  box-sizing: border-box !important;
+  flex: 0 0 34px !important;
+  width: 34px !important;
+  min-width: 34px !important;
+  max-width: 34px !important;
+  height: 34px !important;
+  min-height: 34px !important;
+  max-height: 34px !important;
+  align-items: center !important;
+  justify-content: center !important;
+  margin: .25rem !important;
+  padding: 0 !important;
+  border: 1px solid rgba(133, 190, 235, .58) !important;
+  border-radius: 9px !important;
+  background: linear-gradient(145deg, #174B79 0%, #286B9F 100%) !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  box-shadow: 0 3px 9px rgba(15, 55, 95, .16), inset 0 1px 0 rgba(255, 255, 255, .22) !important;
+  text-decoration: none !important;
+  vertical-align: middle !important;
+  backdrop-filter: blur(10px) saturate(125%) !important;
+  transition: background .16s ease, box-shadow .16s ease, transform .16s ease !important;
+}
+html body:not(:has(.login-ambient)) main a.hexa-back-solid:hover,
+html body:not(:has(.login-ambient)) main.hexa-sales-module a.hexa-back-solid:hover,
+html body:not(:has(.login-ambient)) main.hexa-master-data-theme a.hexa-back-solid:hover,
+html body:not(:has(.login-ambient)) main.hexa-purchases-theme a.hexa-back-solid:hover,
+html body:not(:has(.login-ambient)) .hexa-stock-transfer-detail-page main a.hexa-back-solid:hover {
+  border-color: rgba(133, 190, 235, .78) !important;
+  background: linear-gradient(145deg, #1B5688 0%, #347BAD 100%) !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  box-shadow: 0 5px 12px rgba(15, 55, 95, .20), inset 0 1px 0 rgba(255, 255, 255, .24) !important;
+  transform: translateY(-1px) !important;
+}
+html body:not(:has(.login-ambient)) main a.hexa-back-solid:active {
+  transform: translateY(1px) scale(.97) !important;
+}
+html body:not(:has(.login-ambient)) main a.hexa-back-solid:focus-visible {
+  outline: 2px solid rgba(92, 145, 189, .55) !important;
+  outline-offset: 2px !important;
+}
+html body:not(:has(.login-ambient)) main a.hexa-back-solid svg {
+  display: block !important;
+  width: 18px !important;
+  height: 18px !important;
+  color: #FFFFFF !important;
+  stroke: #FFFFFF !important;
+}

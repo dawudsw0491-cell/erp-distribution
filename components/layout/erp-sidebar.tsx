@@ -3,7 +3,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { memo, useState } from "react";
+import { memo, useEffect, useState } from "react";
 import {
   LayoutDashboard,
   Database,
@@ -135,7 +135,25 @@ function ErpSidebar({
   persistent = false,
 }: ErpSidebarProps) {
   const router = useRouter();
-  const currentPath = activePath;
+  const [currentPath, setCurrentPath] = useState(activePath);
+
+  useEffect(() => {
+    const syncRoute = (event?: Event) => {
+      const detail = (event as CustomEvent<{ pathname?: string }> | undefined)?.detail;
+      const nextPath = typeof detail?.pathname === "string"
+        ? detail.pathname
+        : window.location.pathname;
+      setCurrentPath(nextPath || activePath);
+    };
+
+    syncRoute();
+    window.addEventListener("hexa:route-state", syncRoute as EventListener);
+    window.addEventListener("popstate", syncRoute);
+    return () => {
+      window.removeEventListener("hexa:route-state", syncRoute as EventListener);
+      window.removeEventListener("popstate", syncRoute);
+    };
+  }, [activePath]);
   // Warm the App Router cache before the user clicks a destination.
   // This changes navigation timing only; server authorization and data
   // fetching still run normally when the destination is requested.
@@ -147,7 +165,7 @@ function ErpSidebar({
 
   const [expandedGroups, setExpandedGroups] = useState<Record<string, boolean>>({ "Master Data": true });
 
-  if (!persistent) return null;
+  if (!persistent || currentPath === "/login" || currentPath.startsWith("/change-password")) return null;
 
   function toggleGroup(label: string, currentlyExpanded: boolean) {
     setExpandedGroups((previous) => ({

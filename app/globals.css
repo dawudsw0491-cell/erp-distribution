@@ -6557,3 +6557,64 @@ html body:not(:has(.login-ambient)) main table {
     border-radius: 12px !important;
   }
 }
+
+/* CUSTOMER MODULE — full-bleed workspace and animated blue route loading. */
+html body:not(:has(.login-ambient)) main.hexa-customer-module {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  max-width: none !important;
+  min-height: 100dvh !important;
+  margin: 0 !important;
+  background: #FFFFFF !important;
+  background-color: #FFFFFF !important;
+  background-image: none !important;
+}
+.hexa-customer-loading-screen {
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 100dvh;
+  overflow: hidden;
+  background: #FFFFFF;
+}
+.hexa-customer-loading-track,
+.hexa-customer-route-progress {
+  position: fixed;
+  top: 0;
+  left: 16rem;
+  right: 0;
+  z-index: 10000;
+  height: 3px;
+  overflow: hidden;
+  pointer-events: none;
+  background: #E7F0F8;
+}
+.hexa-customer-loading-track {
+  position: absolute;
+  left: 0;
+  right: 0;
+}
+.hexa-customer-loading-track > span,
+.hexa-customer-route-progress > span {
+  display: block;
+  width: 28%;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #174B79 0%, #287DBA 55%, #22B8D6 100%);
+  box-shadow: 0 0 9px rgba(40, 125, 186, .35);
+  animation: hexaCustomerLoadingSweep 1.25s cubic-bezier(.45, 0, .55, 1) infinite;
+}
+@keyframes hexaCustomerLoadingSweep {
+  0% { transform: translateX(-115%); }
+  55% { transform: translateX(210%); }
+  100% { transform: translateX(430%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hexa-customer-loading-track > span,
+  .hexa-customer-route-progress > span {
+    width: 100%;
+    animation: none;
+    transform: none;
+  }
+}

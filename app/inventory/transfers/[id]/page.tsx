@@ -141,15 +141,35 @@ async function StockTransferDetailPage({ params }: { params: Params }) {
                 {identityUnits.length > 0 && (
                   <div className="mt-3 border-t border-slate-200/80 pt-2">
                     <p className="mb-2 text-[10px] font-bold uppercase tracking-wide text-slate-500">IDENTITAS UNIT ({identityUnits.length})</p>
-                    <ul className="space-y-1.5">
-                      {identityUnits.map((item: any) => (
-                        <li key={item.id} className="flex flex-col gap-1 border-b border-slate-100 py-1.5 text-xs font-semibold text-slate-700 last:border-0">
-                          {(item.product_unit_identifiers ?? []).map((identifier: UnitIdentifier) => (
-                            <span key={identifier.identifier_type + identifier.identifier_value} className="font-mono">{identifier.identifier_type}: {identifier.identifier_value}</span>
-                          ))}
-                        </li>
-                      ))}
-                    </ul>
+                    <div className="overflow-x-auto">
+                      <table className="w-full min-w-[480px] text-xs">
+                        <thead className="bg-slate-50 text-slate-600">
+                          <tr>
+                            <th className="px-2 py-2 text-left">IMEI / Serial</th>
+                            <th className="px-2 py-2 text-center">Kode Unit</th>
+                            <th className="px-2 py-2 text-center">Status Unit</th>
+                          </tr>
+                        </thead>
+                        <tbody className="divide-y divide-slate-100">
+                          {identityUnits.map((item: any) => {
+                            const values = (item.product_unit_identifiers ?? [])
+                              .slice()
+                              .sort((a: UnitIdentifier, b: UnitIdentifier) => {
+                                const rank = (value: string) => value === "IMEI_1" ? 0 : value === "IMEI_2" ? 1 : value === "SERIAL_NUMBER" ? 2 : 3;
+                                return rank(a.identifier_type) - rank(b.identifier_type);
+                              })
+                              .map((identifier: UnitIdentifier) => identifier.identifier_value);
+                            return (
+                              <tr key={item.id}>
+                                <td className="px-2 py-2 font-mono break-all">{values.join(" / ") || "Identitas belum tercatat"}</td>
+                                <td className="px-2 py-2 text-center font-mono">{item.unit_code}</td>
+                                <td className="px-2 py-2 text-center">{item.unit_status}</td>
+                              </tr>
+                            );
+                          })}
+                        </tbody>
+                      </table>
+                    </div>
                   </div>
                 )}
               </div>

@@ -49,14 +49,19 @@ export default function CustomerNavigationProgress() {
       if (pathname === "/customers" || pathname.startsWith("/customers/")) startProgress();
     }
 
+    function handlePopState() {
+      const isCustomerRoute = (path: string) => path === "/customers" || path.startsWith("/customers/");
+      if (isCustomerRoute(pathname) || isCustomerRoute(window.location.pathname)) startProgress();
+    }
+
     document.addEventListener("click", handleClick, true);
     document.addEventListener("submit", handleSubmit, true);
-    window.addEventListener("popstate", startProgress);
+    window.addEventListener("popstate", handlePopState);
     window.addEventListener("hexa:customer-navigation-start", handleExplicitStart);
     return () => {
       document.removeEventListener("click", handleClick, true);
       document.removeEventListener("submit", handleSubmit, true);
-      window.removeEventListener("popstate", startProgress);
+      window.removeEventListener("popstate", handlePopState);
       window.removeEventListener("hexa:customer-navigation-start", handleExplicitStart);
       if (timerRef.current) clearTimeout(timerRef.current);
     };

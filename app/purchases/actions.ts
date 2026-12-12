@@ -367,7 +367,7 @@ export async function createPurchaseOrderAction(
 
   const { data: supplierCatalogRows, error: catalogError } = await supabase
     .from("product_suppliers")
-    .select("product_variant_id, minimum_order_quantity, is_active")
+    .select("product_variant_id")
     .eq("supplier_id", supplierId)
     .eq("is_active", true)
     .in("product_variant_id", variantIds);
@@ -377,19 +377,13 @@ export async function createPurchaseOrderAction(
     redirect("/purchases/new?error=catalog_validation_failed");
   }
 
-  const catalogByVariant = new Map(
-    (supplierCatalogRows ?? []).map((row) => [row.product_variant_id, Number(row.minimum_order_quantity ?? 1)])
+  const linkedVariantIds = new Set(
+    (supplierCatalogRows ?? []).map((row) => row.product_variant_id)
   );
 
   for (const item of items) {
-    const minimumOrderQuantity = catalogByVariant.get(item.product_variant_id);
-
-    if (minimumOrderQuantity === undefined) {
+    if (!linkedVariantIds.has(item.product_variant_id)) {
       redirect("/purchases/new?error=supplier_sku_not_linked");
-    }
-
-    if (Number(item.quantity) < minimumOrderQuantity) {
-      redirect("/purchases/new?error=below_supplier_moq");
     }
   }
 

@@ -29,7 +29,6 @@ type BalanceRow = {
   reserved_quantity: number;
   quarantine_quantity: number;
   damaged_quantity: number;
-  repair_quantity: number;
   inventory_value: number;
   average_unit_cost: number;
 };
@@ -43,6 +42,7 @@ type ProductRow = {
   unit: string;
   minimum_stock: number;
   is_active: boolean;
+  product_type: string;
 };
 
 type WarehouseRow = {
@@ -68,7 +68,6 @@ type StockStatus =
   | "available"
   | "reserved"
   | "damaged"
-  | "repair"
   | "zero";
 
 type StockDisplayRow = {
@@ -77,7 +76,6 @@ type StockDisplayRow = {
   available: number;
   reserved: number;
   damaged: number;
-  repair: number;
   value: number;
   averageCost: number;
   minimumStock: number;
@@ -91,13 +89,12 @@ const STATUS_COLUMNS: Record<
   Exclude<StockStatus, "all" | "zero">,
   keyof Pick<
     StockDisplayRow,
-    "available" | "reserved" | "damaged" | "repair"
+    "available" | "reserved" | "damaged"
   >
 > = {
   available: "available",
   reserved: "reserved",
   damaged: "damaged",
-  repair: "repair",
 };
 
 type RangeQuery<T> = {
@@ -261,7 +258,6 @@ async function StockBalanceContent({
     "available",
     "reserved",
     "damaged",
-    "repair",
     "zero",
   ];
 
@@ -284,7 +280,7 @@ async function StockBalanceContent({
         supabase
           .from("products")
           .select(
-            "id, sku, product_name, tracking_type, unit, minimum_stock, is_active"
+            "id, sku, product_name, product_type, tracking_type, unit, minimum_stock, is_active"
           )
           .eq("is_active", true)
           .order("sku", { ascending: true })
@@ -309,7 +305,6 @@ async function StockBalanceContent({
             reserved_quantity,
             quarantine_quantity,
             damaged_quantity,
-            repair_quantity,
             inventory_value,
             average_unit_cost
           `)
@@ -358,7 +353,7 @@ async function StockBalanceContent({
   const productMap = new Map<string, ProductRow>();
   for (const variant of variantResult.data) {
     const parent = parentProductMap.get(variant.product_id);
-    if (!parent) continue;
+    if (!parent || parent.product_type !== "goods") continue;
     productMap.set(variant.id, {
       ...parent,
       id: variant.id,
@@ -416,7 +411,6 @@ async function StockBalanceContent({
       available: Number(balance.available_quantity ?? 0),
       reserved: Number(balance.reserved_quantity ?? 0),
       damaged: Number(balance.damaged_quantity ?? 0),
-      repair: Number(balance.repair_quantity ?? 0),
       value: Number(balance.inventory_value ?? 0),
       averageCost: Number(balance.average_unit_cost ?? 0),
       minimumStock: Number(product.minimum_stock ?? 0),
@@ -491,7 +485,6 @@ async function StockBalanceContent({
       available: identityUnits.filter((unit) => unit.unit_status === "available").length,
       reserved: identityUnits.filter((unit) => unit.unit_status === "reserved").length,
       damaged: identityUnits.filter((unit) => unit.unit_status === "damaged").length,
-      repair: identityUnits.filter((unit) => unit.unit_status === "repair").length,
     };
   });
 
@@ -625,7 +618,6 @@ async function StockBalanceContent({
                   { value: "available", label: "Available" },
                   { value: "reserved", label: "Reserved" },
                   { value: "damaged", label: "Damaged" },
-                  { value: "repair", label: "Repair" },
                   { value: "zero", label: "Stok Kosong" },
                 ],
               },
@@ -683,7 +675,6 @@ async function StockBalanceContent({
                         <th className="whitespace-nowrap px-3 py-2 text-center font-semibold align-middle">Available</th>
                         <th className="whitespace-nowrap px-3 py-2 text-center font-semibold align-middle">Reserved</th>
                         <th className="whitespace-nowrap px-3 py-2 text-center font-semibold align-middle">Damaged</th>
-                        <th className="whitespace-nowrap px-3 py-2 text-center font-semibold align-middle">Repair</th>
                         <th className="whitespace-nowrap px-3 py-2 text-center font-semibold align-middle">Harga Modal / Unit</th>
                         <th className="whitespace-nowrap px-3 py-2 text-center font-semibold align-middle">Total Value</th>
                       </tr>
@@ -798,9 +789,6 @@ async function StockBalanceContent({
                             </td>
                             <td className={`whitespace-nowrap px-3 py-2 text-center align-top tabular-nums text-slate-900 align-middle ${row.damaged > 0 ? "font-semibold" : "font-normal"}`}>
                               {numberFormat(row.damaged)}
-                            </td>
-                            <td className={`whitespace-nowrap px-3 py-2 text-center align-top tabular-nums text-slate-900 align-middle ${row.repair > 0 ? "font-semibold" : "font-normal"}`}>
-                              {numberFormat(row.repair)}
                             </td>
                             <td className="whitespace-nowrap px-3 py-2 text-center align-top tabular-nums align-middle">
                               {currencyFormat(row.averageCost)}

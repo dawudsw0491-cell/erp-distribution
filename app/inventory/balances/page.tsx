@@ -38,6 +38,7 @@ type ProductRow = {
   id: string;
   sku: string;
   product_name: string;
+  variant_name?: string;
   tracking_type: string;
   unit: string;
   minimum_stock: number;
@@ -362,7 +363,8 @@ async function StockBalanceContent({
       ...parent,
       id: variant.id,
       sku: variant.variant_sku,
-      product_name: parent.product_name + " · " + variant.variant_name,
+      product_name: parent.product_name,
+      variant_name: variant.variant_name,
     });
   }
 
@@ -699,24 +701,40 @@ async function StockBalanceContent({
                             className="align-top hover:bg-blue-50/40"
                           >
                             <td className="px-3 py-2 align-top text-center align-middle">
-                              <p className="whitespace-normal break-words font-semibold leading-5 text-slate-900">
-                                {row.product.product_name}
-                              </p>
+                              <div className="flex flex-col items-center gap-1.5">
+                                <p className="w-full whitespace-normal break-words text-center font-semibold leading-5 text-slate-900">
+                                  {row.product.product_name}
+                                </p>
 
-                              <div className="mt-2 flex flex-wrap gap-1.5">
+                                {row.product.variant_name && (
+                                  <div className="flex max-w-full flex-wrap items-center justify-center gap-1">
+                                    {row.product.variant_name
+                                      .split("/")
+                                      .map((attribute) => attribute.trim())
+                                      .filter(Boolean)
+                                      .map((attribute, index) => (
+                                        <span
+                                          key={index}
+                                          className="inline-flex max-w-full whitespace-normal break-words rounded-md border border-blue-200 bg-blue-50 px-2 py-0.5 text-[11px] font-medium leading-4 text-blue-800"
+                                        >
+                                          {attribute}
+                                        </span>
+                                      ))}
+                                  </div>
+                                )}
+
                                 {belowMinimum && row.available > 0 && (
                                   <span className="rounded-md bg-amber-100 px-2 py-1 text-xs font-medium text-amber-700">
                                     Di bawah minimum
                                   </span>
                                 )}
+
+                                {row.minimumStock > 0 && (
+                                  <p className="text-xs text-slate-400">
+                                    Minimum: {numberFormat(row.minimumStock)}
+                                  </p>
+                                )}
                               </div>
-
-                              {row.minimumStock > 0 && (
-                                <p className="mt-1 text-xs text-slate-400">
-                                  Minimum: {numberFormat(row.minimumStock)}
-                                </p>
-                              )}
-
                             </td>
 
                             <td className="px-3 py-2 text-center align-top font-medium text-slate-800 align-middle">

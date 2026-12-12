@@ -3,9 +3,9 @@ import { Suspense } from "react";
 import { connection } from "next/server";
 import { notFound, redirect } from "next/navigation";
 import { getAuthorizationContext } from "@/lib/auth/authorization";
-import ErpSidebar from "@/components/layout/erp-sidebar";
 import CustomerEditForm from "./customer-edit-form";
 import ProductBackButton from "@/app/products/product-back-button";
+import CustomerLoading from "../../customer-loading";
 
 export const metadata = {
   title: "Edit Pelanggan | HEXACORE ERP",
@@ -70,11 +70,8 @@ async function CustomerEditContent({ params, searchParams }: Props) {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 md:flex">
-      <ErpSidebar activePath="/customers" />
-
-      <main className="min-w-0 flex-1 hexa-master-data-theme">
-        <div className="mx-auto w-full max-w-6xl p-4 sm:p-6 lg:p-8">
+    <main className="hexa-customer-module min-h-dvh min-w-0 w-full flex-1 hexa-master-data-theme">
+      <div className="w-full px-4 py-6 sm:px-6 lg:px-8">
 
           <div className="mb-6">
             <div className="flex items-center gap-2">
@@ -95,9 +92,8 @@ async function CustomerEditContent({ params, searchParams }: Props) {
           )}
           <CustomerEditForm customer={customer} />
 
-        </div>
-      </main>
-    </div>
+      </div>
+    </main>
   );
 }
 
@@ -105,9 +101,7 @@ export default function CustomerEditPage({ params, searchParams }: Props) {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-gray-50 p-6">
-          Memuat formulir edit pelanggan...
-        </div>
+        <CustomerLoading label="Form edit pelanggan" />
       }
     >
       <CustomerEditContent params={params} searchParams={searchParams} />

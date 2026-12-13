@@ -3742,11 +3742,12 @@ html body:not(:has(.login-ambient)) main span.hexa-po-status-badge[data-po-text-
 /* Purchase Order summary cards: enforce navy surface and white text on actual content nodes. */
 html body:not(:has(.login-ambient)) main .purchase-summary-card,
 html body:not(:has(.login-ambient)) main .hexa-po-receipt-metric-card {
-  background: #071D36 !important;
-  background-color: #071D36 !important;
-  background-image: none !important;
-  border-color: #071D36 !important;
+  background: linear-gradient(135deg, #347FAE 0%, #2D78A6 58%, #24658F 100%) !important;
+  background-color: #2D78A6 !important;
+  background-image: linear-gradient(135deg, #347FAE 0%, #2D78A6 58%, #24658F 100%) !important;
+  border-color: #69A9D0 !important;
   color: #FFFFFF !important;
+  box-shadow: 0 5px 14px rgba(32, 99, 143, .22), inset 0 1px 0 rgba(255,255,255,.22) !important;
 }
 html body:not(:has(.login-ambient)) main .purchase-summary-card > p,
 html body:not(:has(.login-ambient)) main .purchase-summary-card > p *,
@@ -3765,10 +3766,11 @@ html body:not(:has(.login-ambient)) main .hexa-po-receipt-metric-card > p * {
 /* PO metric cards: explicit component-scoped surfaces and text. */
 html body:not(:has(.login-ambient)) main #purchase-summary-cards > .purchase-summary-card,
 html body:not(:has(.login-ambient)) main #accounting-summary-cards > .purchase-summary-card {
-  background: #071D36 !important;
-  background-color: #071D36 !important;
-  background-image: none !important;
-  border: 1px solid #071D36 !important;
+  background: linear-gradient(135deg, #347FAE 0%, #2D78A6 58%, #24658F 100%) !important;
+  background-color: #2D78A6 !important;
+  background-image: linear-gradient(135deg, #347FAE 0%, #2D78A6 58%, #24658F 100%) !important;
+  border: 1px solid #69A9D0 !important;
+  box-shadow: 0 5px 14px rgba(32, 99, 143, .22), inset 0 1px 0 rgba(255,255,255,.22) !important;
 }
 html body:not(:has(.login-ambient)) main #purchase-receipt-metric-cards > .hexa-po-receipt-metric-card {
   background: linear-gradient(135deg, #236B9A 0%, #2B73A5 100%) !important;
@@ -4154,12 +4156,12 @@ html body:not(:has(.login-ambient)) main #stock-opname-detail-metric-cards > .he
   min-width: 0 !important;
   margin: 0 !important;
   padding: 20px !important;
-  background: #071D36 !important;
-  background-color: #071D36 !important;
-  background-image: none !important;
-  border: 1px solid #071D36 !important;
+  background: linear-gradient(135deg, #347FAE 0%, #2D78A6 58%, #24658F 100%) !important;
+  background-color: #2D78A6 !important;
+  background-image: linear-gradient(135deg, #347FAE 0%, #2D78A6 58%, #24658F 100%) !important;
+  border: 1px solid #69A9D0 !important;
   border-radius: 12px !important;
-  box-shadow: 0 1px 2px rgba(15,23,42,.08) !important;
+  box-shadow: 0 5px 14px rgba(32, 99, 143, .22), inset 0 1px 0 rgba(255,255,255,.22) !important;
 }
 html body:not(:has(.login-ambient)) main #stock-opname-metric-cards > .hexa-stock-opname-metric-card *,
 html body:not(:has(.login-ambient)) main #stock-opname-detail-metric-cards > .hexa-stock-opname-detail-metric-card * {
@@ -7121,39 +7123,4 @@ html body:not(:has(.login-ambient)) main :is(button,a)[class*="bg-green-"],
 html body:not(:has(.login-ambient)) main :is(button,a)[class*="bg-amber-"],
 html body:not(:has(.login-ambient)) main :is(button,a)[class*="bg-yellow-"] {
   background-image: none !important;
-}
-
-
-/* HEXA CORE — explicit Steel Blue Glass coverage for audited summary/action components. */
-html body:not(:has(.login-ambient)) main .hexa-summary-card-steel,
-html body:not(:has(.login-ambient)) main #stock-opname-metric-cards > .hexa-summary-card-steel,
-html body:not(:has(.login-ambient)) main #accounting-summary-cards > .hexa-summary-card-steel {
-  background: linear-gradient(135deg, #347FAE 0%, #2D78A6 58%, #24658F 100%) !important;
-  background-color: #2D78A6 !important;
-  background-image: linear-gradient(135deg, #347FAE 0%, #2D78A6 58%, #24658F 100%) !important;
-  border: 1px solid #69A9D0 !important;
-  color: #FFFFFF !important;
-  box-shadow: 0 5px 14px rgba(32, 99, 143, .22), inset 0 1px 0 rgba(255,255,255,.22) !important;
-}
-html body:not(:has(.login-ambient)) main .hexa-summary-card-steel :is(p,span,strong,small,h2,h3,svg) {
-  color: #FFFFFF !important;
-  -webkit-text-fill-color: #FFFFFF !important;
-  opacity: 1 !important;
-}
-html body:not(:has(.login-ambient)) main .hexa-primary-action,
-html body:not(:has(.login-ambient)) main button.hexa-primary-action {
-  background: linear-gradient(135deg, #347FAE 0%, #2D78A6 58%, #24658F 100%) !important;
-  background-color: #2D78A6 !important;
-  background-image: linear-gradient(135deg, #347FAE 0%, #2D78A6 58%, #24658F 100%) !important;
-  border: 1px solid #69A9D0 !important;
-  color: #FFFFFF !important;
-  -webkit-text-fill-color: #FFFFFF !important;
-  font-weight: 700 !important;
-  box-shadow: 0 4px 12px rgba(32, 99, 143, .22), inset 0 1px 0 rgba(255,255,255,.2) !important;
-}
-html body:not(:has(.login-ambient)) main .hexa-primary-action:hover,
-html body:not(:has(.login-ambient)) main button.hexa-primary-action:hover {
-  background: #225D84 !important;
-  background-image: none !important;
-  border-color: #69A9D0 !important;
 }

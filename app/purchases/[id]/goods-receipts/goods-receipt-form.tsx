@@ -348,7 +348,7 @@ export default function GoodsReceiptForm({
     <form
       action={createGoodsReceiptAction}
       onSubmit={handleSubmit}
-      className="hexa-goods-receipt-form space-y-4"
+      className="hexa-goods-receipt-form flex flex-col gap-5"
     >
       <input
         type="hidden"
@@ -425,7 +425,7 @@ export default function GoodsReceiptForm({
         return (
           <section
             key={product.id}
-            className="hexa-goods-receipt-sku-card space-y-4 rounded-2xl p-5 text-white"
+            className="hexa-goods-receipt-sku-card relative w-full space-y-4 rounded-2xl p-6 text-white"
           >
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div className="min-w-0">
@@ -456,7 +456,7 @@ export default function GoodsReceiptForm({
                 ) : null}
               </div>
 
-              <span className="rounded-full border border-white/25 bg-white/15 px-3 py-1 text-xs font-semibold text-white">
+              <span className="hexa-goods-receipt-tracking-badge rounded-full border border-white/40 bg-white/90 px-3 py-1 text-xs font-semibold text-[#071D36]">
                 {product.tracking_type === "imei" ? "IMEI" : product.tracking_type === "serial" ? "Nomor Seri" : "Jumlah"}
               </span>
             </div>

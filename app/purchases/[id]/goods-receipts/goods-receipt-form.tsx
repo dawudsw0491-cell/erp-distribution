@@ -521,6 +521,7 @@ export default function GoodsReceiptForm({
                         requireConfirmation
                         scanProfile="imei"
                         iconOnlyCameraButton
+                        hideHeader
                         onScan={(rawValue) => {
                           const value = rawValue.replace(/\D/g, "");
                           if (!isValidImei(value)) {
@@ -556,6 +557,7 @@ export default function GoodsReceiptForm({
                         : `Terisi ${state.units.filter((unit) => unit.serialNumber.trim()).length} dari ${state.units.length} unit.`}
                     </p>
                     {state.units.map((unit, unitIndex) => (
+                      product.tracking_type === "imei" && !unit.imei1.trim() ? null : (
                       <div
                         key={`${product.id}-${unitIndex}`}
                         className="grid gap-2 rounded-lg border border-slate-200 bg-slate-50 p-3 sm:grid-cols-[88px_minmax(0,1fr)] sm:items-center"
@@ -566,7 +568,7 @@ export default function GoodsReceiptForm({
                         <div className="min-w-0">
                           {product.tracking_type === "imei" ? (
                             <p className={`break-all text-sm font-medium ${unit.imei1 ? "text-slate-800" : "text-slate-400"}`}>
-                              {unit.imei1 || "Menunggu IMEI dari pemindaian atau input manual di atas"}
+                              {unit.imei1}
                             </p>
                           ) : (
                             <>
@@ -591,6 +593,7 @@ export default function GoodsReceiptForm({
                           )}
                         </div>
                       </div>
+                      )
                     ))}
                   </div>
                 </div>

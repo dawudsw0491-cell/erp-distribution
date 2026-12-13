@@ -20,8 +20,8 @@ type PurchaseOrderRow = {
   order_date: string;
   status: string;
   grand_total: number | string | null;
-  supplier: { supplier_name: string | null; supplier_code: string | null }[] | null;
-  warehouse: { warehouse_name: string | null; warehouse_code: string | null }[] | null;
+  supplier: { supplier_name: string | null; supplier_code: string | null } | null;
+  warehouse: { warehouse_name: string | null; warehouse_code: string | null } | null;
 };
 
 type PurchasesPageProps = {
@@ -456,11 +456,11 @@ async function PurchasesContent({
                           </td>
 
                           <td className="px-3 py-2 text-center text-slate-700 align-middle">
-                            {order.supplier?.[0]?.supplier_name ?? "-"}
+                            {order.supplier?.supplier_name ?? "-"}
                           </td>
 
                           <td className="px-3 py-2 text-slate-700 text-center align-middle">
-                            {order.warehouse?.[0]?.warehouse_name ?? "-"}
+                            {order.warehouse?.warehouse_name ?? "-"}
                           </td>
 
                           <td className="whitespace-nowrap px-3 py-2 text-center text-slate-700 align-middle">

@@ -427,8 +427,8 @@ export default function GoodsReceiptForm({
             key={product.id}
             className="hexa-goods-receipt-sku-card relative w-full space-y-4 rounded-2xl p-6 text-[#071D36]"
           >
-            <div className="flex flex-wrap items-start justify-between gap-3">
-              <div className="min-w-0">
+            <div className="flex flex-wrap items-start justify-between gap-3" style={{ color: "#071D36", WebkitTextFillColor: "#071D36", visibility: "visible", opacity: 1 }}>
+              <div className="min-w-0" style={{ color: "#071D36", WebkitTextFillColor: "#071D36", visibility: "visible", opacity: 1 }}>
                 <h3 className="font-semibold text-[#071D36]">
                   {product.product_name}
                 </h3>
@@ -461,30 +461,30 @@ export default function GoodsReceiptForm({
               </span>
             </div>
 
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-4" style={{ color: "#071D36", WebkitTextFillColor: "#071D36", visibility: "visible", opacity: 1 }}>
               <div>
-                <p className="text-xs text-[#071D36]/80">Dipesan</p>
+                <p className="text-xs font-medium text-[#071D36]" style={{ color: "#071D36", WebkitTextFillColor: "#071D36" }}>Dipesan</p>
                 <p className="mt-1 font-semibold">
                   {formatNumber(product.ordered_quantity)}
                 </p>
               </div>
 
               <div>
-                <p className="text-xs text-[#071D36]/80">Diterima</p>
+                <p className="text-xs font-medium text-[#071D36]" style={{ color: "#071D36", WebkitTextFillColor: "#071D36" }}>Diterima</p>
                 <p className="mt-1 font-semibold">
                   {formatNumber(product.received_quantity)}
                 </p>
               </div>
 
               <div>
-                <p className="text-xs text-[#071D36]/80">Sudah dalam Draf</p>
+                <p className="text-xs font-medium text-[#071D36]" style={{ color: "#071D36", WebkitTextFillColor: "#071D36" }}>Sudah dalam Draf</p>
                 <p className="mt-1 font-semibold">
                   {formatNumber(product.draft_quantity)}
                 </p>
               </div>
 
               <div>
-                <p className="text-xs text-[#071D36]/80">Sisa</p>
+                <p className="text-xs font-medium text-[#071D36]" style={{ color: "#071D36", WebkitTextFillColor: "#071D36" }}>Sisa</p>
                 <p className="mt-1 font-semibold text-[#071D36]">
                   {formatNumber(product.remaining_quantity)}
                 </p>
@@ -502,8 +502,8 @@ export default function GoodsReceiptForm({
 
             {product.tracking_type !== "quantity" &&
               quantity > 0 && (
-                <div className="space-y-3 border-t border-white/35 pt-3">
-                  <div className="flex items-center justify-between">
+                <div className="space-y-3 border-t border-slate-200 pt-3" style={{ color: "#071D36", WebkitTextFillColor: "#071D36", visibility: "visible", opacity: 1 }}>
+                  <div className="flex items-center justify-between" style={{ color: "#071D36", WebkitTextFillColor: "#071D36" }}>
                     <h4 className="text-sm font-semibold text-[#071D36]">
                       Identitas Unit
                     </h4>

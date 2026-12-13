@@ -6871,3 +6871,19 @@ html body:not(:has(.login-ambient)) main.hexa-purchases-theme form.hexa-goods-re
   color: #071D36 !important;
   -webkit-text-fill-color: #071D36 !important;
 }
+
+
+/* GOODS RECEIPT — force readable navy typography on every white SKU surface. */
+html body:not(:has(.login-ambient)) main.hexa-purchases-theme form.hexa-goods-receipt-form section.hexa-goods-receipt-sku-card,
+html body:not(:has(.login-ambient)) main.hexa-purchases-theme form.hexa-goods-receipt-form section.hexa-goods-receipt-sku-card * {
+  color: #071D36 !important;
+  -webkit-text-fill-color: #071D36 !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-purchases-theme form.hexa-goods-receipt-form section.hexa-goods-receipt-sku-card input::placeholder {
+  color: #64748B !important;
+  -webkit-text-fill-color: #64748B !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-purchases-theme form.hexa-goods-receipt-form section.hexa-goods-receipt-sku-card svg {
+  color: #071D36 !important;
+  stroke: #071D36 !important;
+}

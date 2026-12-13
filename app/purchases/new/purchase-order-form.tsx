@@ -346,6 +346,20 @@ export default function PurchaseOrderForm({ suppliers, warehouses }: Props) {
           </div>
 
           <div>
+            <label htmlFor="payment_method" className="mb-2 block text-sm font-medium text-slate-700">
+              Jenis Pembelian <span className="text-red-600">*</span>
+            </label>
+            <select id="payment_method" name="payment_method" defaultValue="credit" required
+              className="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm">
+              <option value="credit">Kredit / Tempo Supplier</option>
+              <option value="cash">Cash / Tunai</option>
+            </select>
+            <p className="mt-1 text-xs text-slate-500">
+              Kredit menggunakan limit supplier. Kewajiban pembayaran baru dihitung dari nilai GR yang sudah diterima.
+            </p>
+          </div>
+
+          <div>
             <label
               htmlFor="order_date"
               className="mb-2 block text-sm font-medium text-slate-700"

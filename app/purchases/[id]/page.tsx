@@ -136,6 +136,44 @@ function formatJumlah(value: number): string {
   }).format(Number(value) || 0);
 }
 
+function formatVariantAttributeValue(value: string): string {
+  const normalized = value.trim().toLowerCase();
+  return normalized ? normalized.charAt(0).toUpperCase() + normalized.slice(1) : "";
+}
+
+function getVariantBadgeValues(
+  attributes: { name: string; value: string }[]
+): string[] {
+  const attributeMap = new Map(
+    attributes.map((attribute) => [attribute.name.trim().toLowerCase(), attribute.value.trim()])
+  );
+  const badgeValues: string[] = [];
+  const knownNames = new Set(["network", "ram", "rom", "color", "warna", "warranty", "garansi"]);
+
+  const network = attributeMap.get("network");
+  if (network) badgeValues.push(network);
+
+  const ram = attributeMap.get("ram")?.replace(/\\s*gb\\s*/i, "").trim();
+  const rom = attributeMap.get("rom")?.replace(/\\s*gb\\s*/i, "").trim();
+  if (ram && rom) badgeValues.push(`${ram}/${rom}GB`);
+  else if (ram) badgeValues.push(`${ram}GB`);
+  else if (rom) badgeValues.push(`${rom}GB`);
+
+  const color = attributeMap.get("color") ?? attributeMap.get("warna");
+  if (color) badgeValues.push(formatVariantAttributeValue(color));
+
+  const warranty = attributeMap.get("warranty") ?? attributeMap.get("garansi");
+  if (warranty) badgeValues.push(formatVariantAttributeValue(warranty));
+
+  for (const attribute of attributes) {
+    if (!knownNames.has(attribute.name.trim().toLowerCase()) && attribute.value.trim()) {
+      badgeValues.push(attribute.value.trim());
+    }
+  }
+
+  return badgeValues;
+}
+
 function DetailRow({
   label,
   value,
@@ -662,16 +700,11 @@ export default async function PurchaseOrderDetailPage({
                         <p className="mt-1 text-xs text-slate-500">
                           SKU: {item.variant?.variant_sku ?? (item.product?.sku ? `${item.product.sku} · Data lama tanpa varian` : "Varian tidak dikenali")}
                         </p>
-                        {item.variant?.variant_name && (
-                          <p className="mt-1 text-sm font-medium text-slate-700">
-                            {item.variant.variant_name}
-                          </p>
-                        )}
                         {item.variant_attributes && item.variant_attributes.length > 0 && (
-                          <div className="mt-2 flex flex-wrap gap-1.5">
-                            {item.variant_attributes.map((attribute) => (
-                              <span key={attribute.name} className="rounded-md bg-blue-50 px-2 py-1 text-xs text-blue-800">
-                                {attribute.name}: {attribute.value}
+                          <div className="mt-2 flex flex-wrap justify-center gap-1.5">
+                            {getVariantBadgeValues(item.variant_attributes).map((value, index) => (
+                              <span key={`${item.id}-variant-${index}`} className="rounded-md bg-blue-50 px-2 py-1 text-xs text-blue-800">
+                                {value}
                               </span>
                             ))}
                           </div>

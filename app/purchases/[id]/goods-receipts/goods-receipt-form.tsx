@@ -443,7 +443,7 @@ export default function GoodsReceiptForm({
                     {product.variant_attributes.map((attribute) => (
                       <span
                         key={attribute.name}
-                        className="rounded-md border px-2 py-1 text-xs font-semibold !text-[#071D36]" style={{ background: "linear-gradient(135deg, rgba(91, 166, 214, .34) 0%, rgba(38, 112, 168, .22) 100%)", borderColor: "rgba(66, 137, 190, .52)", color: "#071D36", WebkitTextFillColor: "#071D36", backdropFilter: "blur(8px)", WebkitBackdropFilter: "blur(8px)" }}
+                        className="hexa-goods-receipt-variant-badge rounded-md border px-2 py-1 text-xs font-semibold"
                       >
                         {attribute.value}
                       </span>
@@ -456,7 +456,7 @@ export default function GoodsReceiptForm({
                 ) : null}
               </div>
 
-              <span className="hexa-goods-receipt-tracking-badge rounded-full border px-3 py-1 text-xs font-semibold !text-[#071D36]" style={{ background: "linear-gradient(135deg, rgba(91, 166, 214, .34) 0%, rgba(38, 112, 168, .22) 100%)", borderColor: "rgba(66, 137, 190, .52)", color: "#071D36", WebkitTextFillColor: "#071D36", backdropFilter: "blur(8px)", WebkitBackdropFilter: "blur(8px)" }}>
+              <span className="hexa-goods-receipt-tracking-badge rounded-full border px-3 py-1 text-xs font-semibold">
                 {product.tracking_type === "imei" ? "IMEI" : product.tracking_type === "serial" ? "Nomor Seri" : "Jumlah"}
               </span>
             </div>

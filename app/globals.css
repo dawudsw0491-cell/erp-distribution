@@ -6785,6 +6785,11 @@ html body:not(:has(.login-ambient)) main.hexa-purchases-theme .hexa-goods-receip
   box-shadow: 0 2px 7px rgba(7, 29, 54, .16), inset 0 1px 0 rgba(255, 255, 255, .22) !important;
 }
 
+/* GOODS RECEIPT — unify every inner border with the outer SKU card border. */
+html body:not(:has(.login-ambient)) main.hexa-purchases-theme form.hexa-goods-receipt-form > section.hexa-goods-receipt-sku-card * {
+  border-color: rgba(133, 190, 235, .62) !important;
+}
+
 /* GOODS RECEIPT — spacing and inset alignment refinement. */
 html body:not(:has(.login-ambient)) main.hexa-purchases-theme form.hexa-goods-receipt-form {
   display: flex !important;

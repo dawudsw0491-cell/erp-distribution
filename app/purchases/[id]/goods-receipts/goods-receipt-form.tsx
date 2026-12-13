@@ -362,7 +362,7 @@ export default function GoodsReceiptForm({
         value={JSON.stringify(payload)}
       />
 
-      <section className="hexa-goods-receipt-info-card rounded-xl border border-slate-200 bg-white p-5" style={{ color: "#071D36", WebkitTextFillColor: "#071D36" }}>
+      <section className="hexa-goods-receipt-info-card rounded-xl bg-white p-5" style={{ color: "#071D36", WebkitTextFillColor: "#071D36" }}>
         <h2 className="mb-4 font-semibold text-[#071D36]" style={{ color: "#071D36", WebkitTextFillColor: "#071D36" }}>
           Informasi Penerimaan
         </h2>

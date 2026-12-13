@@ -362,8 +362,8 @@ export default function GoodsReceiptForm({
         value={JSON.stringify(payload)}
       />
 
-      <section className="rounded-xl border border-slate-200 bg-white p-5">
-        <h2 className="mb-4 font-semibold text-slate-900">
+      <section className="hexa-goods-receipt-info-card rounded-xl border border-slate-200 bg-white p-5" style={{ color: "#071D36", WebkitTextFillColor: "#071D36" }}>
+        <h2 className="mb-4 font-semibold text-[#071D36]" style={{ color: "#071D36", WebkitTextFillColor: "#071D36" }}>
           Informasi Penerimaan
         </h2>
 
@@ -371,7 +371,7 @@ export default function GoodsReceiptForm({
           <div>
             <label
               htmlFor="receipt_date"
-              className="mb-1 block text-sm font-medium text-slate-700"
+              className="mb-1 block text-sm font-medium text-[#071D36]" style={{ color: "#071D36", WebkitTextFillColor: "#071D36" }}
             >
               Tanggal Penerimaan
             </label>
@@ -383,7 +383,7 @@ export default function GoodsReceiptForm({
               value={date}
               onChange={(event) => setDate(event.target.value)}
               required
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-[#071D36]" style={{ color: "#071D36", WebkitTextFillColor: "#071D36" }}
             />
           </div>
 

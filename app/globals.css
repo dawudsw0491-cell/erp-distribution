@@ -5584,6 +5584,22 @@ html body:not(:has(.login-ambient)) main #product-list-table tbody tr:hover > td
 }
 
 
+/* Goods Receipt detail: keep the merged product cell visually separate from variant rows. */
+html body:not(:has(.login-ambient)) main #goods-receipt-items-table tbody tr:hover,
+html body:not(:has(.login-ambient)) main #goods-receipt-items-table tbody tr:hover > td,
+html body:not(:has(.login-ambient)) main #goods-receipt-items-table tbody tr:nth-child(odd),
+html body:not(:has(.login-ambient)) main #goods-receipt-items-table tbody tr:nth-child(odd) > td,
+html body:not(:has(.login-ambient)) main #goods-receipt-items-table tbody tr:nth-child(even),
+html body:not(:has(.login-ambient)) main #goods-receipt-items-table tbody tr:nth-child(even) > td {
+  background: #FFFFFF !important;
+  background-color: #FFFFFF !important;
+  background-image: none !important;
+}
+html body:not(:has(.login-ambient)) main #goods-receipt-items-table tbody td[rowspan] {
+  background: #FFFFFF !important;
+  background-color: #FFFFFF !important;
+}
+
 /* Carry the same aurora palette into the upper sidebar, fading smoothly back to navy. */
 html body:not(:has(.login-ambient)):has(main.hexa-dashboard-page) .erp-sidebar {
   position: relative !important;

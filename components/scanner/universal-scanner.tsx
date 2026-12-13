@@ -448,7 +448,7 @@ export default function UniversalScanner({
             type="button"
             onClick={stopCamera}
             disabled={disabled}
-            className="inline-flex items-center gap-2 rounded-lg bg-red-600 px-3 py-1.5 text-xs font-medium !text-white hover:bg-red-700 disabled:!text-white disabled:opacity-50"
+            className="hexa-goods-receipt-camera-stop-action inline-flex items-center gap-2 rounded-lg px-3 py-1.5 text-xs font-medium disabled:cursor-not-allowed"
           >
             <CameraOff className="h-4 w-4" />
             Hentikan Kamera

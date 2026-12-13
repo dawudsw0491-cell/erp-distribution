@@ -550,7 +550,7 @@ export default function UniversalScanner({
             placeholder={placeholder}
             disabled={disabled}
             autoComplete="off"
-            className={`min-w-0 flex-1 rounded-lg border border-gray-300 px-3 ${requireConfirmation ? "py-1.5 text-xs" : "py-2 text-sm"} outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 disabled:bg-gray-100`}
+            className={`hexa-goods-receipt-manual-input min-w-0 flex-1 rounded-lg border px-3 ${requireConfirmation ? "py-1.5 text-xs" : "py-2 text-sm"} outline-none`}
           />
 
           <button

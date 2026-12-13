@@ -505,6 +505,25 @@ export default async function PurchaseOrderDetailPage({
             </section>
           )}
 
+          {/* Ringkasan Penerimaan */}
+          <section id="purchase-receipt-metric-cards" className="grid grid-cols-1 gap-4 sm:grid-cols-3" aria-label="Ringkasan penerimaan Pesanan Pembelian">
+            <div className="hexa-po-receipt-metric-card rounded-xl border border-[#071D36] bg-[#071D36] p-5 shadow-sm">
+              <p className="hexa-po-metric-label text-sm font-medium text-white">Total Dipesan</p>
+              <p className="hexa-po-metric-value mt-2 text-2xl font-bold text-white">{formatJumlah(totalOrdered)}</p>
+            </div>
+
+            <div className="hexa-po-receipt-metric-card rounded-xl border border-[#071D36] bg-[#071D36] p-5 shadow-sm">
+              <p className="hexa-po-metric-label text-sm font-medium text-white">Total Diterima</p>
+              <p className="hexa-po-metric-value mt-2 text-2xl font-bold text-white">{formatJumlah(totalReceived)}</p>
+            </div>
+
+            <div className="hexa-po-receipt-metric-card rounded-xl border border-[#071D36] bg-[#071D36] p-5 shadow-sm">
+              <p className="hexa-po-metric-label text-sm font-medium text-white">Sisa Belum Diterima</p>
+              <p className="hexa-po-metric-value mt-2 text-2xl font-bold text-white">{formatJumlah(totalRemaining)}</p>
+            </div>
+          </section>
+
+
           {/* Informasi Utama */}
           <section className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
             <h2 className="mb-4 text-lg font-semibold text-slate-900">
@@ -651,24 +670,6 @@ export default async function PurchaseOrderDetailPage({
             )}
           </section>
 
-
-          {/* Ringkasan Penerimaan */}
-          <section id="purchase-receipt-metric-cards" className="grid grid-cols-1 gap-4 sm:grid-cols-3" aria-label="Ringkasan penerimaan Pesanan Pembelian">
-            <div className="hexa-po-receipt-metric-card rounded-xl border border-[#071D36] bg-[#071D36] p-5 shadow-sm">
-              <p className="hexa-po-metric-label text-sm font-medium text-white">Total Dipesan</p>
-              <p className="hexa-po-metric-value mt-2 text-2xl font-bold text-white">{formatJumlah(totalOrdered)}</p>
-            </div>
-
-            <div className="hexa-po-receipt-metric-card rounded-xl border border-[#071D36] bg-[#071D36] p-5 shadow-sm">
-              <p className="hexa-po-metric-label text-sm font-medium text-white">Total Diterima</p>
-              <p className="hexa-po-metric-value mt-2 text-2xl font-bold text-white">{formatJumlah(totalReceived)}</p>
-            </div>
-
-            <div className="hexa-po-receipt-metric-card rounded-xl border border-[#071D36] bg-[#071D36] p-5 shadow-sm">
-              <p className="hexa-po-metric-label text-sm font-medium text-white">Sisa Belum Diterima</p>
-              <p className="hexa-po-metric-value mt-2 text-2xl font-bold text-white">{formatJumlah(totalRemaining)}</p>
-            </div>
-          </section>
 
           {/* Daftar Item Pesanan Pembelian */}
           <section className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">

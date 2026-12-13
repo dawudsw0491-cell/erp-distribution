@@ -251,6 +251,19 @@ async function SuppliersContent({
     );
   }
 
+  const supplierIds = (suppliers ?? []).map((supplier) => supplier.id);
+  const { data: primaryAddresses } = supplierIds.length > 0
+    ? await supabase
+        .from("supplier_addresses")
+        .select("supplier_id, city, province, is_primary")
+        .in("supplier_id", supplierIds)
+        .eq("is_primary", true)
+    : { data: [] };
+
+  const primaryAddressBySupplier = new Map(
+    (primaryAddresses ?? []).map((address) => [address.supplier_id, address])
+  );
+
   const filteredTotal = count ?? 0;
   const totalPages = Math.ceil(filteredTotal / PAGE_SIZE);
 
@@ -433,9 +446,9 @@ async function SuppliersContent({
                           </td>
 
                           <td className="px-3 py-2 text-slate-700 text-center align-middle">
-                            <div>{supplier.city || "-"}</div>
+                            <div>{primaryAddressBySupplier.get(supplier.id)?.city || supplier.city || "-"}</div>
                             <div className="mt-1 text-xs text-slate-500">
-                              {supplier.province || "-"}
+                              {primaryAddressBySupplier.get(supplier.id)?.province || supplier.province || "-"}
                             </div>
                           </td>
 

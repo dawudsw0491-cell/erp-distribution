@@ -6748,8 +6748,10 @@ html body:not(:has(.login-ambient)) main.hexa-purchases-theme .hexa-goods-receip
   opacity: 1 !important;
   box-shadow: 0 2px 6px rgba(7, 29, 54, .10), inset 0 1px 0 rgba(255, 255, 255, .58) !important;
 }
-html body:not(:has(.login-ambient)) main.hexa-purchases-theme .hexa-goods-receipt-scanner > section input[type="text"],
-html body:not(:has(.login-ambient)) main.hexa-purchases-theme .hexa-goods-receipt-scanner > section input[type="text"]:is(:hover,:focus,:disabled) {
+html body:not(:has(.login-ambient)) main.hexa-purchases-theme .hexa-goods-receipt-scanner input.hexa-goods-receipt-manual-input,
+html body:not(:has(.login-ambient)) main.hexa-purchases-theme .hexa-goods-receipt-scanner input.hexa-goods-receipt-manual-input:hover,
+html body:not(:has(.login-ambient)) main.hexa-purchases-theme .hexa-goods-receipt-scanner input.hexa-goods-receipt-manual-input:focus,
+html body:not(:has(.login-ambient)) main.hexa-purchases-theme .hexa-goods-receipt-scanner input.hexa-goods-receipt-manual-input:disabled {
   box-sizing: border-box !important;
   border: 1px solid #071D36 !important;
   background: #FFFFFF !important;
@@ -6772,8 +6774,10 @@ html body:not(:has(.login-ambient)) main.hexa-purchases-theme .hexa-goods-receip
   align-items: center !important;
   justify-content: center !important;
   border: 1px solid rgba(133, 190, 235, .72) !important;
-  background: linear-gradient(135deg, rgba(23, 75, 121, .94), rgba(40, 107, 159, .90)) !important;
-  background-color: #174B79 !important;
+  background: linear-gradient(135deg, rgba(23, 75, 121, .82), rgba(40, 107, 159, .70)) !important;
+  background-color: rgba(23, 75, 121, .78) !important;
+  -webkit-backdrop-filter: blur(10px) saturate(135%) !important;
+  backdrop-filter: blur(10px) saturate(135%) !important;
   color: #FFFFFF !important;
   -webkit-text-fill-color: #FFFFFF !important;
   opacity: 1 !important;

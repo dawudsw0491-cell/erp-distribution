@@ -437,117 +437,6 @@ export async function createPurchaseOrderAction(
 }
 
 /**
- * Approve Pesanan Pembelian.
- */
-export async function approvePurchaseOrderAction(
-  formData: FormData
-): Promise<never> {
-  const purchaseOrderId = getString(
-    formData,
-    "purchase_order_id"
-  );
-
-  if (!isValidUUID(purchaseOrderId)) {
-    redirect("/purchases?error=invalid_id");
-  }
-
-  const {
-    supabase,
-    user,
-    profile,
-  } = await getAuthenticatedContext();
-
-  if (!user) {
-    redirect("/login");
-  }
-
-  if (!profile) {
-    redirect("/purchases?error=permission_denied");
-  }
-
-  const { data, error } = await supabase.rpc(
-    "approve_purchase_order",
-    {
-      p_purchase_order_id: purchaseOrderId,
-    }
-  );
-
-  if (error || !data) {
-    console.error("Approve Pesanan Pembelian failed:", error);
-
-    redirect(`/purchases/${purchaseOrderId}?error=approve_failed`);
-  }
-
-  revalidatePath("/purchases");
-  revalidatePath(`/purchases/${purchaseOrderId}`);
-
-  redirect(`/purchases/${purchaseOrderId}?approved=1`);
-}
-
-/**
- * Reject Pesanan Pembelian.
- */
-export async function rejectPurchaseOrderAction(
-  formData: FormData
-): Promise<never> {
-  const purchaseOrderId = getString(
-    formData,
-    "purchase_order_id"
-  );
-
-  const rejectionReason = getString(
-    formData,
-    "rejection_reason"
-  );
-
-  if (!isValidUUID(purchaseOrderId)) {
-    redirect("/purchases?error=invalid_id");
-  }
-
-  if (
-    !rejectionReason ||
-    rejectionReason.length > 1000
-  ) {
-    redirect(
-      `/purchases/${purchaseOrderId}?error=invalid_rejection_reason`
-    );
-  }
-
-  const {
-    supabase,
-    user,
-    profile,
-  } = await getAuthenticatedContext();
-
-  if (!user) {
-    redirect("/login");
-  }
-
-  if (!profile) {
-    redirect("/purchases?error=permission_denied");
-  }
-
-  const { data, error } = await supabase.rpc(
-    "reject_purchase_order",
-    {
-      p_purchase_order_id: purchaseOrderId,
-      p_rejection_reason: rejectionReason,
-    }
-  );
-
-  if (error || !data) {
-    console.error("Reject Pesanan Pembelian failed:", error);
-
-    redirect(`/purchases/${purchaseOrderId}?error=reject_failed`);
-  }
-
-  revalidatePath("/purchases");
-  revalidatePath(`/purchases/${purchaseOrderId}`);
-
-  redirect(`/purchases/${purchaseOrderId}?rejected=1`);
-}
-
-/**
  * Cancel Pesanan Pembelian.
  *
  * Hanya PO approved yang dapat dibatalkan.
@@ -621,10 +510,8 @@ export async function cancelPurchaseOrderAction(
 }
 
 /**
- * Create Goods Receipt draft.
- *
- * This action does not post inventory movements.
- * Stock changes will happen only through the posting RPC.
+ * Create and finalize Goods Receipt in one database transaction.
+ * Inventory movements and stock balances are posted by the same RPC.
  */
 export async function createGoodsReceiptAction(
   formData: FormData
@@ -883,73 +770,14 @@ export async function createGoodsReceiptAction(
 
   revalidatePath("/purchases");
   revalidatePath(`/purchases/${purchaseOrderId}`);
+  revalidatePath("/inventory/balances");
+  revalidatePath("/inventory/movements");
+  revalidatePath("/inventory/units");
 
   redirect(
     `/purchases/${purchaseOrderId}/goods-receipts/${data}?created=1`
   );
 }
-
-/**
- * Post Goods Receipt and update inventory.
- */
-export async function confirmGoodsReceiptAction(
-  formData: FormData
-): Promise<never> {
-  const goodsReceiptId = getString(
-    formData,
-    "goods_receipt_id"
-  );
-
-  const purchaseOrderId = getString(
-    formData,
-    "purchase_order_id"
-  );
-
-  if (
-    !isValidUUID(goodsReceiptId) ||
-    !isValidUUID(purchaseOrderId)
-  ) {
-    redirect("/purchases?error=invalid_id");
-  }
-
-  const {
-    supabase,
-    user,
-    profile,
-  } = await getAuthenticatedContext();
-
-  if (!user) {
-    redirect("/login");
-  }
-
-  const returnUrl = `/purchases/${purchaseOrderId}`;
-
-  if (!profile) {
-    redirect(`${returnUrl}?error=permission_denied`);
-  }
-
-  const { error } = await supabase.rpc(
-    "post_goods_receipt",
-    {
-      p_goods_receipt_id: goodsReceiptId,
-    }
-  );
-
-  if (error) {
-    console.error("Post Goods Receipt failed:", error);
-
-    redirect(`${returnUrl}?error=post_failed`);
-  }
-
-  revalidatePath("/purchases");
-  revalidatePath(returnUrl);
-  revalidatePath("/inventory/balances");
-  revalidatePath("/inventory/movements");
-  revalidatePath("/inventory/units");
-
-  redirect(`${returnUrl}?receipt_posted=1`);
-}
-
 
 /**
  * Restore a missing IMEI identity for an already-posted Goods Receipt.

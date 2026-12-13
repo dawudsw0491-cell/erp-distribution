@@ -6708,21 +6708,22 @@ html body:not(:has(.login-ambient)) main.hexa-purchases-theme form.hexa-goods-re
   box-sizing: border-box !important;
   border: 1px solid rgba(133, 190, 235, .62) !important;
   border-radius: 16px !important;
-  background: linear-gradient(135deg, rgba(23, 75, 121, .96) 0%, rgba(40, 107, 159, .90) 100%) !important;
-  background-color: #174B79 !important;
-  background-image: linear-gradient(135deg, rgba(23, 75, 121, .96) 0%, rgba(40, 107, 159, .90) 100%) !important;
+  background: #071D36 !important;
+  background-color: #071D36 !important;
+  background-image: none !important;
   box-shadow: 0 8px 20px rgba(15, 55, 95, .17), inset 0 1px 0 rgba(255, 255, 255, .20) !important;
   -webkit-backdrop-filter: blur(12px) !important;
   backdrop-filter: blur(12px) !important;
-  color: #FFFFFF !important;
+  color: #071D36 !important;
 }
+html body:not(:has(.login-ambient)) main.hexa-purchases-theme form.hexa-goods-receipt-form > section.hexa-goods-receipt-sku-card *,
 html body:not(:has(.login-ambient)) main.hexa-purchases-theme form.hexa-goods-receipt-form > section.hexa-goods-receipt-sku-card > *,
 html body:not(:has(.login-ambient)) main.hexa-purchases-theme form.hexa-goods-receipt-form > section.hexa-goods-receipt-sku-card h3,
 html body:not(:has(.login-ambient)) main.hexa-purchases-theme form.hexa-goods-receipt-form > section.hexa-goods-receipt-sku-card h4,
 html body:not(:has(.login-ambient)) main.hexa-purchases-theme form.hexa-goods-receipt-form > section.hexa-goods-receipt-sku-card p,
 html body:not(:has(.login-ambient)) main.hexa-purchases-theme form.hexa-goods-receipt-form > section.hexa-goods-receipt-sku-card span {
-  color: #FFFFFF !important;
-  -webkit-text-fill-color: #FFFFFF !important;
+  color: #071D36 !important;
+  -webkit-text-fill-color: #071D36 !important;
 }
 html body:not(:has(.login-ambient)) main.hexa-purchases-theme form.hexa-goods-receipt-form > section.hexa-goods-receipt-sku-card .border-white\/35 {
   border-color: rgba(255, 255, 255, .38) !important;
@@ -6807,8 +6808,8 @@ html body:not(:has(.login-ambient)) main.hexa-purchases-theme form.hexa-goods-re
   box-shadow: inset 0 1px 3px rgba(5, 30, 55, .12) !important;
 }
 html body:not(:has(.login-ambient)) main.hexa-purchases-theme form.hexa-goods-receipt-form > section.hexa-goods-receipt-sku-card section.relative.rounded-xl.border input::placeholder {
-  color: #64748B !important;
-  -webkit-text-fill-color: #64748B !important;
+  color: #071D36 !important;
+  -webkit-text-fill-color: #071D36 !important;
 }
 html body:not(:has(.login-ambient)) main.hexa-purchases-theme form.hexa-goods-receipt-form > section.hexa-goods-receipt-sku-card section.relative.rounded-xl.border p {
   color: #071D36 !important;

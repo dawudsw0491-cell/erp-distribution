@@ -449,6 +449,7 @@ export default function PurchaseOrderForm({ suppliers, warehouses }: Props) {
                         <div>
                           <p className="text-sm font-semibold text-slate-900">{selectedProduct.variant_sku} · {selectedProduct.product_name}</p>
                           <p className="mt-1 text-xs text-slate-600">{selectedProduct.variant_name} · Pelacakan: {selectedProduct.tracking_type === "imei" ? "IMEI" : selectedProduct.tracking_type === "serial" ? "Nomor Seri" : "Jumlah"}</p>
+                          <p className="mt-1 text-xs text-slate-600">MOQ: {selectedProduct.minimumOrderQuantity} · Lead time: {selectedProduct.leadTimeDays} hari{selectedProduct.supplierProductCode ? ` · Kode pemasok: ${selectedProduct.supplierProductCode}` : ""}</p>
                         </div>
                         <button type="button" onClick={() => changeSku(index)} className="text-xs font-semibold text-blue-700 hover:underline">Ganti SKU</button>
                       </div>

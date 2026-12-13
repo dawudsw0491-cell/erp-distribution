@@ -100,6 +100,28 @@ function formatDateTime(value: string | null): string {
   return value ? new Date(value).toLocaleString("id-ID") : "-";
 }
 
+function getReceiptVariantBadges(attributes: { name: string; value: string }[]) {
+  const values = new Map(attributes.map((attribute) => [
+    attribute.name.trim().toLowerCase().replace(/[^a-z0-9]/g, ""),
+    attribute.value.trim(),
+  ]));
+  const network = values.get("network") ?? values.get("jaringan");
+  const ram = values.get("ram")?.replace(/\s*gb$/i, "");
+  const rom = values.get("rom")?.replace(/\s*gb$/i, "");
+  const color = values.get("color") ?? values.get("warna");
+  const warranty = values.get("warranty") ?? values.get("garansi");
+
+  const titleCase = (value: string) =>
+    value.toLowerCase().replace(/\b\w/g, (letter) => letter.toUpperCase());
+
+  return [
+    network,
+    ram && rom ? `${ram}/${rom}GB` : ram ? `${ram}GB` : rom ? `${rom}GB` : null,
+    color ? titleCase(color) : null,
+    warranty ? titleCase(warranty).replace(/^Internasional$/i, "International") : null,
+  ].filter((value): value is string => Boolean(value));
+}
+
 function formatJumlah(value: number): string {
   return new Intl.NumberFormat("id-ID", {
     maximumFractionDigits: 3,
@@ -392,32 +414,41 @@ export default async function GoodsReceiptDetailPage({
                 </thead>
 
                 <tbody className="divide-y divide-slate-100">
-                  {receipt.items.map((item) => {
-                    const product =
-                      item.purchase_order_item?.product;
+                  {(() => {
+                    const productGroups = new Map<string, typeof receipt.items>();
+                    for (const receiptItem of receipt.items) {
+                      const productKey = receiptItem.purchase_order_item?.product?.sku ?? receiptItem.purchase_order_item?.product?.product_name ?? receiptItem.id;
+                      const group = productGroups.get(productKey) ?? [];
+                      group.push(receiptItem);
+                      productGroups.set(productKey, group);
+                    }
 
-                    return (
+                    return [...productGroups.values()].flatMap((group) =>
+                      group.map((item, itemIndex) => {
+                        const product = item.purchase_order_item?.product;
+                        const variantBadges = getReceiptVariantBadges(item.variant_attributes ?? []);
+
+                        return (
                       <tr key={item.id}>
-                        <td className="px-3 py-2 align-middle text-center">
-                          <p className="font-medium text-slate-900">
-                            {product?.product_name || "-"}
-                          </p>
-                          <p className="mt-1 text-xs text-slate-500">
-                            SKU Produk: {product?.sku || "-"}
-                          </p>
-                          <p className="mt-1 text-xs font-medium text-blue-700">
-                            SKU: {item.purchase_order_item?.product_variant?.variant_sku || "Varian belum terhubung"}
-                          </p>
-                          {item.purchase_order_item?.product_variant?.variant_name && (
-                            <p className="mt-1 text-sm font-semibold text-slate-800">
-                              {item.purchase_order_item.product_variant.variant_name}
+                        {itemIndex === 0 && (
+                          <td rowSpan={group.length} className="px-3 py-2 align-middle text-center">
+                            <p className="font-medium text-slate-900">
+                              {product?.product_name || "-"}
                             </p>
-                          )}
-                          {item.variant_attributes && item.variant_attributes.length > 0 && (
-                            <div className="mt-2 flex flex-wrap gap-1.5">
-                              {item.variant_attributes.map((attribute) => (
-                                <span key={attribute.name} className="rounded-md bg-blue-50 px-2 py-1 text-xs text-blue-800">
-                                  {attribute.name}: {attribute.value}
+                            <p className="mt-1 text-xs text-slate-500">
+                              SKU Produk: {product?.sku || "-"}
+                            </p>
+                          </td>
+                        )}
+                        <td className="px-3 py-2 align-middle text-center">
+                          <p className="text-xs font-medium text-blue-700">
+                            {item.purchase_order_item?.product_variant?.variant_sku || "Varian belum terhubung"}
+                          </p>
+                          {variantBadges.length > 0 && (
+                            <div className="mt-2 flex flex-wrap justify-center gap-1.5">
+                              {variantBadges.map((value, index) => (
+                                <span key={`${item.id}-badge-${index}`} className="rounded-md bg-blue-50 px-2 py-1 text-xs text-blue-800">
+                                  {value}
                                 </span>
                               ))}
                             </div>
@@ -444,8 +475,10 @@ export default async function GoodsReceiptDetailPage({
                           {item.inventory_status === "available" ? "Tersedia" : item.inventory_status === "quarantine" ? "Karantina" : item.inventory_status === "damaged" ? "Rusak" : item.inventory_status === "repair" ? "Perbaikan" : item.inventory_status === "reserved" ? "Dipesan" : item.inventory_status}
                         </td>
                       </tr>
+                        );
+                      })
                     );
-                  })}
+                  })()}
 
                   {receipt.items.length === 0 && (
                     <tr>

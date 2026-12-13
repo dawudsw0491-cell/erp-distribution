@@ -428,44 +428,32 @@ export default function GoodsReceiptForm({
             className="space-y-4 rounded-xl border border-slate-200 bg-white p-5"
           >
             <div className="flex flex-wrap items-start justify-between gap-3">
-              <div>
+              <div className="min-w-0">
                 <h3 className="font-semibold text-slate-900">
                   {product.product_name}
                 </h3>
 
-                <p className="mt-1 text-xs text-slate-500">
-                  SKU Produk: {product.product_sku}
-                </p>
-                {product.product_model && (
-                  <p className="mt-1 text-sm text-slate-700">
-                    Model: {product.product_model}
-                  </p>
-                )}
-                {product.variant_name && (
-                  <div className="mt-2">
-                    <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
-                      Detail SKU
-                    </p>
-                    <p className="mt-1 text-sm font-semibold text-slate-900">
-                      {product.variant_name}
-                    </p>
-                    {product.variant_sku && (
-                      <p className="mt-1 text-xs text-slate-500">
-                        SKU: {product.variant_sku}
-                      </p>
-                    )}
-                    {product.variant_attributes && product.variant_attributes.length > 0 && (
-                      <dl className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-3">
-                        {product.variant_attributes.map((attribute) => (
-                          <div key={attribute.name}>
-                            <dt className="text-xs text-slate-500">{attribute.name}</dt>
-                            <dd className="text-sm font-medium text-slate-800">{attribute.value}</dd>
-                          </div>
-                        ))}
-                      </dl>
-                    )}
+                <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500">
+                  <span>SKU: {product.variant_sku || product.product_sku}</span>
+                  {product.product_model && <span>Model: {product.product_model}</span>}
+                </div>
+
+                {product.variant_attributes && product.variant_attributes.length > 0 ? (
+                  <div className="mt-2 flex flex-wrap gap-1.5">
+                    {product.variant_attributes.map((attribute) => (
+                      <span
+                        key={attribute.name}
+                        className="rounded-md bg-blue-50 px-2 py-1 text-xs font-medium text-blue-800"
+                      >
+                        {attribute.value}
+                      </span>
+                    ))}
                   </div>
-                )}
+                ) : product.variant_name ? (
+                  <p className="mt-2 text-sm font-medium text-slate-700">
+                    {product.variant_name}
+                  </p>
+                ) : null}
               </div>
 
               <span className="rounded-full bg-blue-50 px-3 py-1 text-xs font-medium text-blue-700">
@@ -519,7 +507,7 @@ export default function GoodsReceiptForm({
                 <div className="space-y-2 border-t border-slate-200 pt-2">
                   <div className="flex items-center justify-between">
                     <h4 className="text-sm font-semibold text-slate-900">
-                      Unit IMEI
+                      Identitas Unit
                     </h4>
 
                     <span className="text-xs text-slate-500">
@@ -530,7 +518,7 @@ export default function GoodsReceiptForm({
                   {product.tracking_type === "imei" && (
                     <>
                       <UniversalScanner
-                        label="Scanner IMEI untuk varian ini"
+                        label="Pindai IMEI"
                         placeholder="Scan IMEI atau masukkan manual"
                         requireConfirmation
                         scanProfile="imei"
@@ -565,8 +553,8 @@ export default function GoodsReceiptForm({
                   <div className="space-y-2">
                     <p className="text-xs text-slate-500">
                       {product.tracking_type === "imei"
-                        ? `IMEI tercatat: ${state.units.filter((unit) => unit.imei1.trim()).length} / ${state.units.length} unit. Scanner mengisi slot kosong berikutnya.`
-                        : `Nomor seri tercatat: ${state.units.filter((unit) => unit.serialNumber.trim()).length} / ${state.units.length} unit.`}
+                        ? `Terisi ${state.units.filter((unit) => unit.imei1.trim()).length} dari ${state.units.length} unit. Pemindaian mengisi kolom kosong berikutnya.`
+                        : `Terisi ${state.units.filter((unit) => unit.serialNumber.trim()).length} dari ${state.units.length} unit.`}
                     </p>
                     {state.units.map((unit, unitIndex) => (
                       <div

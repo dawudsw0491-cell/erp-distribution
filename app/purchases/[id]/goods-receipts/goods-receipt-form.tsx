@@ -471,14 +471,14 @@ export default function GoodsReceiptForm({
 
               <div>
                 <p className="text-xs font-medium text-[#071D36]" style={{ color: "#071D36", WebkitTextFillColor: "#071D36" }}>Diterima</p>
-                <p className="mt-1 font-semibold">
+                <p className="mt-1 font-semibold text-[#071D36]" style={{ color: "#071D36", WebkitTextFillColor: "#071D36", fontSize: "14px", lineHeight: "20px" }}>
                   {formatNumber(product.received_quantity)}
                 </p>
               </div>
 
               <div>
                 <p className="text-xs font-medium text-[#071D36]" style={{ color: "#071D36", WebkitTextFillColor: "#071D36" }}>Sudah dalam Draf</p>
-                <p className="mt-1 font-semibold">
+                <p className="mt-1 font-semibold text-[#071D36]" style={{ color: "#071D36", WebkitTextFillColor: "#071D36", fontSize: "14px", lineHeight: "20px" }}>
                   {formatNumber(product.draft_quantity)}
                 </p>
               </div>

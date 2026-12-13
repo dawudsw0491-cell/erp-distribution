@@ -547,17 +547,9 @@ export default function SupplierForm() {
 
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           <div>
-            <label className={labelClass}>
-              Termin Pembayaran (Hari)
-            </label>
-            <input
-              name="payment_term_days"
-              type="number"
-              min="0"
-              step="1"
-              defaultValue="0"
-              className={inputClass}
-            />
+            <label className={labelClass}>Termin Pembayaran</label>
+            <div className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm font-semibold text-slate-700">14 hari</div>
+            <input type="hidden" name="payment_term_days" value="14" />
           </div>
 
           <div>

@@ -126,12 +126,44 @@ set customer_name=excluded.customer_name, customer_type=excluded.customer_type, 
 insert into public.suppliers
 (id,supplier_code,supplier_name,supplier_type,contact_person,phone,email,address,city,province,payment_term_days,credit_limit,currency_code,is_active)
 values
-('d1000000-0000-4000-8000-000000000001','TEST-SUP-001','TEST - Supplier Samsung','company','TEST Contact 01','000000000011',null,'Data uji - bukan alamat nyata','Kediri','Jawa Timur',0,0,'IDR',true),
-('d1000000-0000-4000-8000-000000000002','TEST-SUP-002','TEST - Supplier OPPO','company','TEST Contact 02','000000000012',null,'Data uji - bukan alamat nyata','Kediri','Jawa Timur',0,0,'IDR',true),
-('d1000000-0000-4000-8000-000000000003','TEST-SUP-003','TEST - Supplier Apple','company','TEST Contact 03','000000000013',null,'Data uji - bukan alamat nyata','Kediri','Jawa Timur',0,0,'IDR',true)
+('d1000000-0000-4000-8000-000000000001','TEST-SUP-001','TEST - Supplier Samsung','company','TEST Contact 01','000000000011',null,'Jl. Dr. Rajiman No. 128, RT 03/RW 06, Kerten, Laweyan','Kota Surakarta','Jawa Tengah',14,0,'IDR',true),
+('d1000000-0000-4000-8000-000000000002','TEST-SUP-002','TEST - Supplier OPPO','company','TEST Contact 02','000000000012',null,'Jl. Raya Bandar Lor No. 45, RT 02/RW 04, Bandar Lor, Mojoroto','Kota Kediri','Jawa Timur',14,0,'IDR',true),
+('d1000000-0000-4000-8000-000000000003','TEST-SUP-003','TEST - Supplier Apple','company','TEST Contact 03','000000000013',null,'Jl. Cideng Barat No. 76, RT 05/RW 03, Cideng, Gambir','Kota Administrasi Jakarta Pusat','Daerah Khusus Ibukota Jakarta',14,0,'IDR',true)
 on conflict (supplier_code) do update
 set supplier_name=excluded.supplier_name, supplier_type=excluded.supplier_type,
-    city=excluded.city, province=excluded.province, is_active=true, updated_at=now();
+    address=excluded.address, city=excluded.city, province=excluded.province,
+    payment_term_days=14, currency_code='IDR', is_active=true, updated_at=now();
+
+-- Primary supplier addresses for testing supplier detail and payment workflows.
+with address_seed(supplier_id,address,address_label,city,province,postal_code,village_id,district_id,regency_code,province_code) as (
+ values
+ ('d1000000-0000-4000-8000-000000000001'::uuid,'Jl. Dr. Rajiman No. 128, RT 03/RW 06, Kerten, Laweyan','Alamat Kantor - Data Uji','Kota Surakarta','Jawa Tengah','57143','3372011009','337201','3372','33'),
+ ('d1000000-0000-4000-8000-000000000002'::uuid,'Jl. Raya Bandar Lor No. 45, RT 02/RW 04, Bandar Lor, Mojoroto','Alamat Kantor - Data Uji','Kota Kediri','Jawa Timur','64114','3571011001','357101','3571','35'),
+ ('d1000000-0000-4000-8000-000000000003'::uuid,'Jl. Cideng Barat No. 76, RT 05/RW 03, Cideng, Gambir','Alamat Kantor - Data Uji','Kota Administrasi Jakarta Pusat','Daerah Khusus Ibukota Jakarta','10150','3171011002','317101','3171','31')
+)
+update public.supplier_addresses sa
+set address=seed.address,address_label=seed.address_label,city=seed.city,province=seed.province,
+    postal_code=seed.postal_code,country_code='ID',village_id=seed.village_id,
+    district_id=seed.district_id,regency_code=seed.regency_code,province_code=seed.province_code,
+    address_type='office',is_primary=true,updated_at=now()
+from address_seed seed
+where sa.supplier_id=seed.supplier_id and sa.is_primary=true;
+
+with address_seed(supplier_id,address,address_label,city,province,postal_code,village_id,district_id,regency_code,province_code) as (
+ values
+ ('d1000000-0000-4000-8000-000000000001'::uuid,'Jl. Dr. Rajiman No. 128, RT 03/RW 06, Kerten, Laweyan','Alamat Kantor - Data Uji','Kota Surakarta','Jawa Tengah','57143','3372011009','337201','3372','33'),
+ ('d1000000-0000-4000-8000-000000000002'::uuid,'Jl. Raya Bandar Lor No. 45, RT 02/RW 04, Bandar Lor, Mojoroto','Alamat Kantor - Data Uji','Kota Kediri','Jawa Timur','64114','3571011001','357101','3571','35'),
+ ('d1000000-0000-4000-8000-000000000003'::uuid,'Jl. Cideng Barat No. 76, RT 05/RW 03, Cideng, Gambir','Alamat Kantor - Data Uji','Kota Administrasi Jakarta Pusat','Daerah Khusus Ibukota Jakarta','10150','3171011002','317101','3171','31')
+)
+insert into public.supplier_addresses
+(supplier_id,address_type,address_label,address,city,province,postal_code,country_code,is_primary,village_id,district_id,regency_code,province_code)
+select seed.supplier_id,'office',seed.address_label,seed.address,seed.city,seed.province,seed.postal_code,'ID',true,
+       seed.village_id,seed.district_id,seed.regency_code,seed.province_code
+from address_seed seed
+where not exists (
+ select 1 from public.supplier_addresses sa
+ where sa.supplier_id=seed.supplier_id and sa.is_primary=true
+);
 
 -- Dummy supplier bank accounts for UI/workflow testing only.
 -- Account numbers are clearly marked TEST values, not usable banking details.

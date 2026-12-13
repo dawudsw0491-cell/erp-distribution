@@ -29,6 +29,7 @@ interface UniversalScannerProps {
   requireConfirmation?: boolean;
   scanProfile?: "general" | "imei";
   iconOnlyCameraButton?: boolean;
+  hideHeader?: boolean;
 }
 
 const IMEI_FORMATS = [
@@ -89,6 +90,7 @@ export default function UniversalScanner({
   requireConfirmation = false,
   scanProfile = "general",
   iconOnlyCameraButton = false,
+  hideHeader = false,
 }: UniversalScannerProps) {
   const generatedId = useId();
   const scannerId = `hexa-scanner-${generatedId.replace(/:/g, "")}`;
@@ -402,24 +404,26 @@ export default function UniversalScanner({
           {toast.message}
         </div>
       )}
-      <div className="flex items-center justify-between gap-3">
-        <div className="flex items-center gap-2">
-          <ScanLine className={`${requireConfirmation ? "h-4 w-4" : "h-5 w-5"} text-blue-600`} />
-          <h3 className={`${requireConfirmation ? "text-sm" : ""} font-semibold text-gray-900`}>
-            {label}
-          </h3>
-        </div>
+      {!hideHeader && (
+        <div className="flex items-center justify-between gap-3">
+          <div className="flex items-center gap-2">
+            <ScanLine className={`${requireConfirmation ? "h-4 w-4" : "h-5 w-5"} text-blue-600`} />
+            <h3 className={`${requireConfirmation ? "text-sm" : ""} font-semibold text-gray-900`}>
+              {label}
+            </h3>
+          </div>
 
-        <span
-          className={`rounded-full px-2 py-0.5 text-[11px] font-medium ${
-            scanning
-              ? "bg-green-100 text-green-700"
-              : "bg-gray-100 text-gray-600"
-          }`}
-        >
-          {scanning ? "Kamera Aktif" : "Siap Scan"}
-        </span>
-      </div>
+          <span
+            className={`rounded-full px-2 py-0.5 text-[11px] font-medium ${
+              scanning
+                ? "bg-green-100 text-green-700"
+                : "bg-gray-100 text-gray-600"
+            }`}
+          >
+            {scanning ? "Kamera Aktif" : "Siap Scan"}
+          </span>
+        </div>
+      )}
 
       <div
         id={scannerId}

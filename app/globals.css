@@ -6730,3 +6730,39 @@ html body:not(:has(.login-ambient)) main.hexa-purchases-theme form.hexa-goods-re
 html body:not(:has(.login-ambient)) main.hexa-purchases-theme form.hexa-goods-receipt-form > section.hexa-goods-receipt-sku-card .border-white\/35 {
   border-color: rgba(255, 255, 255, .38) !important;
 }
+
+
+/* GOODS RECEIPT — spacing and inset alignment refinement. */
+html body:not(:has(.login-ambient)) main.hexa-purchases-theme form.hexa-goods-receipt-form {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 20px !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-purchases-theme form.hexa-goods-receipt-form > section.hexa-goods-receipt-sku-card {
+  width: 100% !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 24px !important;
+  box-sizing: border-box !important;
+  overflow: visible !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-purchases-theme form.hexa-goods-receipt-form > section.hexa-goods-receipt-sku-card .hexa-goods-receipt-tracking-badge {
+  color: #071D36 !important;
+  -webkit-text-fill-color: #071D36 !important;
+  background: rgba(255, 255, 255, .94) !important;
+  border-color: rgba(255, 255, 255, .72) !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-purchases-theme form.hexa-goods-receipt-form > section.hexa-goods-receipt-sku-card > :is(section, .relative.rounded-xl.border) {
+  box-sizing: border-box !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-purchases-theme form.hexa-goods-receipt-form > section.hexa-goods-receipt-sku-card section.relative.rounded-xl.border {
+  width: calc(100% - 8px) !important;
+  margin: 4px auto 0 !important;
+  padding: 12px !important;
+  border-radius: 12px !important;
+}
+@media (max-width: 640px) {
+  html body:not(:has(.login-ambient)) main.hexa-purchases-theme form.hexa-goods-receipt-form > section.hexa-goods-receipt-sku-card {
+    padding: 16px !important;
+  }
+}

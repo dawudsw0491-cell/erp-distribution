@@ -31,6 +31,9 @@ type SupplierSku = {
   product_name: string;
   tracking_type: string;
   purchasePrice: number | null;
+  supplierProductCode: string | null;
+  minimumOrderQuantity: number;
+  leadTimeDays: number;
 };
 
 type PurchaseItem = {
@@ -52,7 +55,7 @@ function PurchaseSubmitButton({ disabled }: { disabled: boolean }) {
       aria-disabled={disabled || pending}
       className="rounded-lg bg-blue-600 px-6 py-3 text-sm font-semibold text-white hover:bg-blue-700 active:scale-[.97] disabled:cursor-not-allowed disabled:opacity-50"
     >
-      {pending ? "Menyimpan Pesanan Pembelian..." : "Simpan sebagai Draf"}
+      {pending ? "Menyimpan Pesanan Pembelian..." : "Buat Pesanan Pembelian"}
     </button>
   );
 }
@@ -260,6 +263,7 @@ export default function PurchaseOrderForm({ suppliers, warehouses }: Props) {
       !selectedSku ||
       !Number.isFinite(quantity) ||
       quantity <= 0 ||
+      (selectedSku !== undefined && quantity < selectedSku.minimumOrderQuantity) ||
       item.unit_cost.trim() === "" ||
       !Number.isFinite(unitCost) ||
       unitCost < 0 ||

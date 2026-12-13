@@ -498,9 +498,7 @@ export default function GoodsReceiptForm({
                 </label>
                 <input id={`quantity-${product.id}`} type="number" min="0" max={product.remaining_quantity} step="0.001" value={state.quantity} onChange={(event) => updateQuantity(index, event.target.value)} className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
               </div>
-            ) : (
-              <p className="text-sm text-slate-600">Jumlah diterima: <strong>{formatNumber(quantity)} unit</strong></p>
-            )}
+            ) : null}
 
             {product.tracking_type !== "quantity" &&
               quantity > 0 && (

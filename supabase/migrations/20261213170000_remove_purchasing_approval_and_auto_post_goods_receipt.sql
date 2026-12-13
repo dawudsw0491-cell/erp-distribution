@@ -55,6 +55,19 @@ BEGIN
   END IF;
   EXECUTE v_def;
 
+  -- Remove approval terminology from posting permission failures.
+  v_def := pg_get_functiondef('public.post_goods_receipt(uuid)'::regprocedure);
+  v_def := replace(v_def, 'Permission denied: purchasing.approve', 'Permission denied: purchasing.create');
+  EXECUTE v_def;
+
+  v_def := pg_get_functiondef('public.post_inventory_movement(uuid,numeric)'::regprocedure);
+  v_def := replace(v_def, 'Permission denied: inventory, sales or purchasing approval required.', 'Permission denied: inventory, sales or purchasing permission required.');
+  EXECUTE v_def;
+
+  v_def := pg_get_functiondef('public.post_inventory_movement_unlocked(uuid,numeric)'::regprocedure);
+  v_def := replace(v_def, 'Movement purchase hanya dapat diposting melalui Goods Receipt yang valid oleh approver Purchasing.', 'Movement purchase hanya dapat diposting melalui Goods Receipt yang valid oleh pengguna Purchasing yang berwenang.');
+  EXECUTE v_def;
+
   -- Existing draft PO records are treated as active and may be cancelled before any GR.
   v_def := pg_get_functiondef('public.cancel_purchase_order(uuid,text)'::regprocedure);
   v_def := replace(v_def,

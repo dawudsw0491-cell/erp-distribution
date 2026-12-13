@@ -3,6 +3,7 @@
 import Link from "next/link";
 
 import { useActionState, useCallback, useEffect, useState } from "react";
+import { useOutsideDismiss } from "@/hooks/use-outside-dismiss";
 import {
   createSupplierAction,
   searchSupplierRegionsAction,
@@ -44,6 +45,7 @@ export default function SupplierForm() {
   const [village, setVillage] = useState<SelectedRegion | null>(null);
 
   const [activeLevel, setActiveLevel] = useState<RegionLevel | null>(null);
+  useOutsideDismiss(activeLevel !== null, () => setActiveLevel(null));
   const [searchQuery, setSearchQuery] = useState("");
 
   const [options, setOptions] = useState<RegionOption[]>([]);
@@ -238,7 +240,7 @@ export default function SupplierForm() {
     const optionsId = `${level}_options`;
 
     return (
-      <div className="relative" key={level}>
+      <div className="relative" key={level} data-outside-dismiss-root={isOpen ? "" : undefined}>
         <label htmlFor={inputId} className={labelClass}>
           {regionLabels[level]} <span className="text-red-600">*</span>
         </label>

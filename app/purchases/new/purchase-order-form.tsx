@@ -32,8 +32,9 @@ type SupplierSku = {
   tracking_type: string;
   purchasePrice: number | null;
   supplierProductCode: string | null;
-  minimumOrderQuantity: number;
-  leadTimeDays: number;
+  minimumOrderQuantity: number | null;
+  leadTimeDays: number | null;
+  supplierMappingExists: boolean;
 };
 
 type PurchaseItem = {
@@ -263,7 +264,7 @@ export default function PurchaseOrderForm({ suppliers, warehouses }: Props) {
       !selectedSku ||
       !Number.isFinite(quantity) ||
       quantity <= 0 ||
-      (selectedSku !== undefined && quantity < selectedSku.minimumOrderQuantity) ||
+      (selectedSku !== undefined && (!selectedSku.supplierMappingExists || (selectedSku.minimumOrderQuantity !== null && quantity < selectedSku.minimumOrderQuantity))) ||
       item.unit_cost.trim() === "" ||
       !Number.isFinite(unitCost) ||
       unitCost < 0 ||
@@ -449,7 +450,11 @@ export default function PurchaseOrderForm({ suppliers, warehouses }: Props) {
                         <div>
                           <p className="text-sm font-semibold text-slate-900">{selectedProduct.variant_sku} · {selectedProduct.product_name}</p>
                           <p className="mt-1 text-xs text-slate-600">{selectedProduct.variant_name} · Pelacakan: {selectedProduct.tracking_type === "imei" ? "IMEI" : selectedProduct.tracking_type === "serial" ? "Nomor Seri" : "Jumlah"}</p>
-                          <p className="mt-1 text-xs text-slate-600">MOQ: {selectedProduct.minimumOrderQuantity} · Lead time: {selectedProduct.leadTimeDays} hari{selectedProduct.supplierProductCode ? ` · Kode pemasok: ${selectedProduct.supplierProductCode}` : ""}</p>
+                          {selectedProduct.supplierMappingExists ? (
+                            <p className="mt-1 text-xs text-slate-600">MOQ: {selectedProduct.minimumOrderQuantity} · Lead time: {selectedProduct.leadTimeDays} hari{selectedProduct.supplierProductCode ? ` · Kode pemasok: ${selectedProduct.supplierProductCode}` : ""}</p>
+                          ) : (
+                            <p className="mt-1 text-xs font-medium text-red-700">Relasi SKU pemasok belum tersedia. Lengkapi data pemasok sebelum PO dapat disimpan.</p>
+                          )}
                         </div>
                         <button type="button" onClick={() => changeSku(index)} className="text-xs font-semibold text-blue-700 hover:underline">Ganti SKU</button>
                       </div>
@@ -486,7 +491,8 @@ export default function PurchaseOrderForm({ suppliers, warehouses }: Props) {
                                 <button key={sku.id} type="button" onClick={() => chooseSku(index, sku)} className="block w-full border-b border-slate-100 px-3 py-3 text-left last:border-0 hover:bg-blue-50">
                                   <span className="block text-sm font-semibold text-slate-900">{sku.variant_sku} · {sku.product_name}</span>
                                   <span className="mt-1 block text-xs text-slate-500">{sku.variant_name}{sku.product_sku ? ` · SKU induk: ${sku.product_sku}` : ""}{sku.barcode ? ` · Barcode: ${sku.barcode}` : ""}</span>
-                                  {sku.purchasePrice === null && <span className="mt-1 block text-xs text-amber-700">Harga referensi belum tersedia</span>}
+                                  {!sku.supplierMappingExists && <span className="mt-1 block text-xs font-medium text-red-700">Relasi SKU pemasok belum tersedia · belum dapat dimasukkan ke PO</span>}
+                                  {sku.supplierMappingExists && sku.purchasePrice === null && <span className="mt-1 block text-xs text-amber-700">Harga referensi belum tersedia</span>}
                                 </button>
                               ))}
                           </div>
@@ -506,7 +512,7 @@ export default function PurchaseOrderForm({ suppliers, warehouses }: Props) {
                     <input
                       id={`quantity-${index}`}
                       type="number"
-                      min="0.001"
+                      min={selectedProduct?.minimumOrderQuantity ?? "0.001"}
                       step="0.001"
                       required
                       value={item.quantity}

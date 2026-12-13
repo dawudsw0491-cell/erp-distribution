@@ -28,6 +28,7 @@ interface UniversalScannerProps {
   disabled?: boolean;
   requireConfirmation?: boolean;
   scanProfile?: "general" | "imei";
+  iconOnlyCameraButton?: boolean;
 }
 
 const IMEI_FORMATS = [
@@ -87,6 +88,7 @@ export default function UniversalScanner({
   disabled = false,
   requireConfirmation = false,
   scanProfile = "general",
+  iconOnlyCameraButton = false,
 }: UniversalScannerProps) {
   const generatedId = useId();
   const scannerId = `hexa-scanner-${generatedId.replace(/:/g, "")}`;
@@ -430,12 +432,12 @@ export default function UniversalScanner({
             type="button"
             onClick={() => void startCamera()}
             disabled={disabled || starting}
-            className="hexa-supplier-primary-action inline-flex items-center gap-2 rounded-lg border border-[#071D36] bg-[#071D36] px-3 py-1.5 text-xs font-semibold hover:bg-[#0B315B] disabled:cursor-not-allowed"
+            aria-label="Aktifkan kamera"
+            title="Aktifkan kamera"
+            className={`hexa-supplier-primary-action inline-flex items-center justify-center rounded-lg border border-[#071D36] bg-[#071D36] text-xs font-semibold hover:bg-[#0B315B] disabled:cursor-not-allowed ${iconOnlyCameraButton ? "h-8 w-8 p-1.5" : "gap-2 px-3 py-1.5"}`}
           >
             <Camera className="h-4 w-4" />
-            {starting
-              ? "Mengaktifkan..."
-              : "Aktifkan Kamera"}
+            {!iconOnlyCameraButton && (starting ? "Mengaktifkan..." : "Aktifkan Kamera")}
           </button>
         ) : (
           <button

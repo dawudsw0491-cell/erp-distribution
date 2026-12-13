@@ -616,7 +616,7 @@ export default function GoodsReceiptForm({
           type="submit"
           className="rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-700 active:scale-[.97]"
         >
-          Simpan Draf Penerimaan Barang
+          Simpan & Selesaikan Penerimaan Barang
         </button>
       </div>
     </form>

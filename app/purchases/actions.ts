@@ -438,6 +438,13 @@ export async function createPurchaseOrderAction(
 
   if (error || !data) {
     console.error("Create Pesanan Pembelian failed:", error);
+    const databaseMessage = error?.message?.toLowerCase() ?? "";
+    if (databaseMessage.includes("belum terdaftar")) {
+      redirect("/purchases/new?error=supplier_sku_not_linked");
+    }
+    if (databaseMessage.includes("di bawah moq")) {
+      redirect("/purchases/new?error=below_supplier_moq");
+    }
     redirect("/purchases/new?error=save_failed");
   }
 

@@ -133,6 +133,26 @@ on conflict (supplier_code) do update
 set supplier_name=excluded.supplier_name, supplier_type=excluded.supplier_type,
     city=excluded.city, province=excluded.province, is_active=true, updated_at=now();
 
+-- Dummy supplier bank accounts for UI/workflow testing only.
+-- Account numbers are clearly marked TEST values, not usable banking details.
+insert into public.supplier_bank_accounts
+(id,supplier_id,bank_name,bank_branch,account_name,account_number,currency_code,is_primary,is_active,notes)
+values
+('d2000000-0000-4000-8000-000000000001',
+ 'd1000000-0000-4000-8000-000000000001',
+ 'BCA','Kediri','TEST - Supplier Samsung','TEST-REK-SUP-001','IDR',true,true,'TEST DATA - rekening dummy, bukan rekening pembayaran'),
+('d2000000-0000-4000-8000-000000000002',
+ 'd1000000-0000-4000-8000-000000000002',
+ 'Bank Mandiri','Kediri','TEST - Supplier OPPO','TEST-REK-SUP-002','IDR',true,true,'TEST DATA - rekening dummy, bukan rekening pembayaran'),
+('d2000000-0000-4000-8000-000000000003',
+ 'd1000000-0000-4000-8000-000000000003',
+ 'BRI','Kediri','TEST - Supplier Apple','TEST-REK-SUP-003','IDR',true,true,'TEST DATA - rekening dummy, bukan rekening pembayaran')
+on conflict (id) do update
+set supplier_id=excluded.supplier_id, bank_name=excluded.bank_name, bank_branch=excluded.bank_branch,
+    account_name=excluded.account_name, account_number=excluded.account_number,
+    currency_code=excluded.currency_code, is_primary=true, is_active=true,
+    notes=excluded.notes, updated_at=now();
+
 insert into public.warehouses
 (id,warehouse_code,warehouse_name,address,city,province,is_active)
 values

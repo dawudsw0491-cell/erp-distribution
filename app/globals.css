@@ -2830,9 +2830,9 @@ body:not(:has(.login-ambient)) main .settings-admin-grid > a {
 
 
 /* Search/filter forms with a Cari input submit automatically; remove redundant Cari buttons ERP-wide. */
-body:not(:has(.login-ambient)) main form:not(.supplier-form):has(input[placeholder^="Cari"]) button[type="submit"],
-body:not(:has(.login-ambient)) main form:not(.supplier-form):has(input[placeholder*="Cari"]) button[aria-label="Cari"],
-body:not(:has(.login-ambient)) main form:not(.supplier-form):has(input[placeholder*="Cari"]) button[data-action="search"] {
+body:not(:has(.login-ambient)) main form:not(.supplier-form):not(.hexa-purchase-order-form):has(input[placeholder^="Cari"]) button[type="submit"],
+body:not(:has(.login-ambient)) main form:not(.supplier-form):not(.hexa-purchase-order-form):has(input[placeholder*="Cari"]) button[aria-label="Cari"],
+body:not(:has(.login-ambient)) main form:not(.supplier-form):not(.hexa-purchase-order-form):has(input[placeholder*="Cari"]) button[data-action="search"] {
   display: none !important;
 }
 

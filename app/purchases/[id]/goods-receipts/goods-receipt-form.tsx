@@ -520,6 +520,7 @@ export default function GoodsReceiptForm({
                         placeholder="Scan IMEI atau masukkan manual"
                         requireConfirmation
                         scanProfile="imei"
+                        iconOnlyCameraButton
                         onScan={(rawValue) => {
                           const value = rawValue.replace(/\D/g, "");
                           if (!isValidImei(value)) {
@@ -562,30 +563,32 @@ export default function GoodsReceiptForm({
                         <p className="text-xs font-semibold text-slate-600">
                           Unit {unitIndex + 1}
                         </p>
-                        <div>
-                          <label
-                            htmlFor={`identity-${product.id}-${unitIndex}`}
-                            className="mb-1 block text-xs font-medium text-slate-600"
-                          >
-                            {product.tracking_type === "imei" ? "IMEI *" : "Nomor Seri *"}
-                          </label>
-                          <input
-                            id={`identity-${product.id}-${unitIndex}`}
-                            value={product.tracking_type === "imei" ? unit.imei1 : unit.serialNumber}
-                            maxLength={product.tracking_type === "imei" ? 15 : 255}
-                            inputMode={product.tracking_type === "imei" ? "numeric" : "text"}
-                            onChange={(event) =>
-                              updateUnit(
-                                index,
-                                unitIndex,
-                                product.tracking_type === "imei"
-                                  ? { imei1: event.target.value.replace(/\D/g, "").slice(0, 15) }
-                                  : { serialNumber: event.target.value }
-                              )
-                            }
-                            placeholder={product.tracking_type === "imei" ? "Masukkan IMEI unit" : "Masukkan nomor seri"}
-                            className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
-                          />
+                        <div className="min-w-0">
+                          {product.tracking_type === "imei" ? (
+                            <p className={`break-all text-sm font-medium ${unit.imei1 ? "text-slate-800" : "text-slate-400"}`}>
+                              {unit.imei1 || "Menunggu IMEI dari pemindaian atau input manual di atas"}
+                            </p>
+                          ) : (
+                            <>
+                              <label
+                                htmlFor={`identity-${product.id}-${unitIndex}`}
+                                className="mb-1 block text-xs font-medium text-slate-600"
+                              >
+                                Nomor Seri *
+                              </label>
+                              <input
+                                id={`identity-${product.id}-${unitIndex}`}
+                                value={unit.serialNumber}
+                                maxLength={255}
+                                inputMode="text"
+                                onChange={(event) =>
+                                  updateUnit(index, unitIndex, { serialNumber: event.target.value })
+                                }
+                                placeholder="Masukkan nomor seri"
+                                className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
+                              />
+                            </>
+                          )}
                         </div>
                       </div>
                     ))}

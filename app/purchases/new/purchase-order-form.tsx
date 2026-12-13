@@ -3,6 +3,7 @@
 import Link from "next/link";
 
 import { useEffect, useMemo, useState } from "react";
+import { useOutsideDismiss } from "@/hooks/use-outside-dismiss";
 import { useFormStatus } from "react-dom";
 
 import { createPurchaseOrderAction, searchSupplierSkusAction } from "../actions";
@@ -112,6 +113,7 @@ export default function PurchaseOrderForm({ suppliers, warehouses }: Props) {
   const currency = selectedPemasok?.currency_code || "IDR";
   const [selectedSkus, setSelectedSkus] = useState<Record<string, SupplierSku>>({});
   const [activeItemIndex, setActiveItemIndex] = useState<number | null>(0);
+  useOutsideDismiss(activeItemIndex !== null, () => setActiveItemIndex(null));
   const [searchKeyword, setSearchKeyword] = useState("");
   const [searchResults, setSearchResults] = useState<SupplierSku[]>([]);
   const [searching, setSearching] = useState(false);
@@ -363,7 +365,7 @@ export default function PurchaseOrderForm({ suppliers, warehouses }: Props) {
             />
           </div>
 
-          <div className="md:col-span-2">
+          <div className="md:col-span-2" data-outside-dismiss-root={activeItemIndex === index ? "" : undefined}>
             <label
               htmlFor="notes"
               className="mb-2 block text-sm font-medium text-slate-700"

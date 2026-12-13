@@ -451,9 +451,8 @@ export default async function GoodsReceiptDetailPage({
                             <div className="flex flex-col items-center gap-1">
                               {item.units.flatMap((unit, unitIndex) =>
                                 unit.identifiers.map((identifier, identifierIndex) => (
-                                  <div key={`${unit.id}-${identifierIndex}`} className="rounded-md bg-slate-50 px-2 py-1 text-xs">
-                                    <span className="mr-1 text-slate-500">Unit {unitIndex + 1} · {identifier.identifier_type === "SERIAL_NUMBER" ? "Serial" : identifier.identifier_type.replace("_", " ")}</span>
-                                    <span className="font-mono font-semibold text-slate-800">{identifier.identifier_value}</span>
+                                  <div key={`${unit.id}-${identifierIndex}`} className="rounded-md bg-slate-50 px-2 py-1 text-xs font-mono font-semibold text-slate-800">
+                                    {identifier.identifier_value}
                                   </div>
                                 ))
                               )}

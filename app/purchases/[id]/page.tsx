@@ -435,12 +435,6 @@ export default async function PurchaseOrderDetailPage({
 
           {query.error && (
             <div className="rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-800">
-              {query.error === "approve_failed" &&
-                "Persetujuan Pesanan Pembelian gagal diproses."}
-
-              {query.error === "reject_failed" &&
-                "Penolakan Pesanan Pembelian gagal diproses."}
-
               {query.error === "cancel_failed" &&
                 "Pembatalan Pesanan Pembelian gagal diproses."}
 
@@ -451,8 +445,6 @@ export default async function PurchaseOrderDetailPage({
                 "Anda tidak memiliki hak akses untuk melakukan tindakan ini."}
 
               {![
-                "approve_failed",
-                "reject_failed",
                 "cancel_failed",
                 "invalid_rejection_reason",
                 "permission_denied",

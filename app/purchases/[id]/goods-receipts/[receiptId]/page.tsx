@@ -406,6 +406,7 @@ export default async function GoodsReceiptDetailPage({
                   <tr>
                     <th className="px-3 py-2 text-center align-middle">Produk</th>
                     <th className="px-3 py-2 text-center align-middle">Varian</th>
+                    <th className="px-3 py-2 text-center align-middle">IMEI / Serial</th>
                     <th className="px-3 py-2 text-center align-middle">Jumlah</th>
                     <th className="px-3 py-2 text-center align-middle">Harga Satuan</th>
                     <th className="px-3 py-2 text-center align-middle">Diskon</th>
@@ -445,6 +446,23 @@ export default async function GoodsReceiptDetailPage({
                           )}
                         </td>
 
+                        <td className="px-3 py-2 align-middle text-center">
+                          {item.units.length > 0 ? (
+                            <div className="flex flex-col items-center gap-1">
+                              {item.units.flatMap((unit, unitIndex) =>
+                                unit.identifiers.map((identifier, identifierIndex) => (
+                                  <div key={`${unit.id}-${identifierIndex}`} className="rounded-md bg-slate-50 px-2 py-1 text-xs">
+                                    <span className="mr-1 text-slate-500">Unit {unitIndex + 1} · {identifier.identifier_type === "SERIAL_NUMBER" ? "Serial" : identifier.identifier_type.replace("_", " ")}</span>
+                                    <span className="font-mono font-semibold text-slate-800">{identifier.identifier_value}</span>
+                                  </div>
+                                ))
+                              )}
+                            </div>
+                          ) : (
+                            <span className="text-slate-400">-</span>
+                          )}
+                        </td>
+
                         <td className="whitespace-nowrap px-3 py-2 align-middle tabular-nums text-center">
                           {formatJumlah(item.quantity_received)}
                         </td>
@@ -470,7 +488,7 @@ export default async function GoodsReceiptDetailPage({
 
                   {receipt.items.length === 0 && (
                     <tr>
-                      <td colSpan={7} className="px-5 py-8 text-center text-slate-500 align-middle">
+                      <td colSpan={8} className="px-5 py-8 text-center text-slate-500 align-middle">
                         Belum ada item penerimaan.
                       </td>
                     </tr>
@@ -479,35 +497,6 @@ export default async function GoodsReceiptDetailPage({
               </table>
             </div>
           </section>
-
-          {receipt.items.some((item) => item.units.length > 0) && (
-            <section className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
-              <div className="border-b border-slate-200 p-5">
-                <h2 className="text-lg font-semibold text-slate-900">Identitas Unit per SKU</h2>
-                <p className="mt-1 text-sm text-slate-500">Setiap IMEI ditampilkan bersama produk, SKU, dan warna dari baris PO asal.</p>
-              </div>
-              <div className="divide-y divide-slate-100">
-                {receipt.items.filter((item) => item.units.length > 0).map((item) => (
-                  <div key={item.id} className="space-y-3 p-5">
-                    <div>
-                      <p className="font-semibold text-slate-900">{item.purchase_order_item?.product?.product_name || "Produk"}</p>
-                      <p className="text-xs text-slate-500">SKU: {item.purchase_order_item?.product_variant?.variant_sku || "-"}</p>
-                      {item.purchase_order_item?.product_variant?.variant_name && <p className="text-sm font-medium text-slate-700">{item.purchase_order_item.product_variant.variant_name}</p>}
-                      {item.variant_attributes?.length ? <div className="mt-2 flex flex-wrap gap-1.5">{item.variant_attributes.map((attribute) => <span key={attribute.name} className="rounded-md bg-blue-50 px-2 py-1 text-xs text-blue-800">{attribute.name}: {attribute.value}</span>)}</div> : null}
-                    </div>
-                    <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-                      {item.units.map((unit, index) => (
-                        <div key={unit.id} className="rounded-lg border border-slate-200 bg-slate-50 p-3">
-                          <p className="text-xs text-slate-500">Unit {index + 1} · {unit.unit_code}</p>
-                          {unit.identifiers.map((identifier, identifierIndex) => <p key={`${unit.id}-${identifierIndex}`} className="mt-1 font-mono text-sm font-semibold text-slate-800">{identifier.identifier_value}</p>)}
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </section>
-          )}
 
           {receipt.status === "posted" && receipt.items.some((item) =>
             item.purchase_order_item?.product_variant?.product?.tracking_type === "imei" &&

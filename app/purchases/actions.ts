@@ -275,7 +275,7 @@ export async function searchSupplierSkusAction(
       barcode: variant.barcode ?? product.barcode,
       product_name: product.product_name,
       tracking_type: product.tracking_type,
-      supplierProductCode: catalog.supplier_product_code,
+      supplierProductCode: catalog?.supplier_product_code ?? null,
       purchasePrice: catalog?.purchase_price == null ? null : Number(catalog.purchase_price),
       minimumOrderQuantity: catalog ? Number(catalog.minimum_order_quantity) : null,
       leadTimeDays: catalog ? Number(catalog.lead_time_days) : null,

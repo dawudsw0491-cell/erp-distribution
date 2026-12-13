@@ -153,7 +153,7 @@ async function PurchasesContent({
   const params = await searchParams;
 
   const notice = params.created === "1"
-    ? { type: "success", message: "Pesanan Pembelian berhasil disimpan sebagai draf." }
+    ? { type: "success", message: "Pesanan Pembelian berhasil dibuat dan berstatus Aktif." }
     : params.approved === "1"
       ? { type: "success", message: "Pesanan Pembelian berhasil disetujui." }
       : params.rejected === "1"
@@ -219,9 +219,9 @@ async function PurchasesContent({
 
   const [
     totalResult,
-    draftResult,
-    submittedResult,
-    approvedResult,
+    activeResult,
+    legacySubmittedResult,
+    legacyApprovedResult,
   ] = await Promise.all([
     supabase
       .from("purchase_orders")
@@ -230,7 +230,7 @@ async function PurchasesContent({
     supabase
       .from("purchase_orders")
       .select("id", { count: "exact", head: true })
-      .eq("status", "draft"),
+      .in("status", ["draft", "approved"]),
 
     supabase
       .from("purchase_orders")

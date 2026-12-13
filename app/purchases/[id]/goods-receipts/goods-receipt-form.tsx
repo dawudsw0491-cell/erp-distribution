@@ -348,7 +348,7 @@ export default function GoodsReceiptForm({
     <form
       action={createGoodsReceiptAction}
       onSubmit={handleSubmit}
-      className="space-y-6"
+      className="hexa-goods-receipt-form space-y-4"
     >
       <input
         type="hidden"
@@ -425,7 +425,7 @@ export default function GoodsReceiptForm({
         return (
           <section
             key={product.id}
-            className="purchase-summary-card mt-4 space-y-4 rounded-xl p-5 text-white"
+            className="hexa-goods-receipt-sku-card space-y-4 rounded-2xl p-5 text-white"
           >
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div className="min-w-0">
@@ -502,7 +502,7 @@ export default function GoodsReceiptForm({
 
             {product.tracking_type !== "quantity" &&
               quantity > 0 && (
-                <div className="space-y-2 border-t border-slate-200 pt-2">
+                <div className="space-y-3 border-t border-white/35 pt-3">
                   <div className="flex items-center justify-between">
                     <h4 className="text-sm font-semibold text-white">
                       Identitas Unit

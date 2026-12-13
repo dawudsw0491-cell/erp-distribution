@@ -6897,3 +6897,22 @@ html body:not(:has(.login-ambient)) main.hexa-purchases-theme form.hexa-goods-re
     padding: 10px !important;
   }
 }
+
+/* GOODS RECEIPT — match scanner and unit-identity borders to the outer SKU card. */
+html body:not(:has(.login-ambient)) main.hexa-purchases-theme form.hexa-goods-receipt-form > section.hexa-goods-receipt-sku-card .hexa-goods-receipt-scanner > section,
+html body:not(:has(.login-ambient)) main.hexa-purchases-theme form.hexa-goods-receipt-form > section.hexa-goods-receipt-sku-card section.relative.rounded-xl.border,
+html body:not(:has(.login-ambient)) main.hexa-purchases-theme form.hexa-goods-receipt-form > section.hexa-goods-receipt-sku-card .hexa-goods-receipt-scanner input.hexa-goods-receipt-manual-input {
+  border-color: rgba(133, 190, 235, .62) !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-purchases-theme form.hexa-goods-receipt-form > section.hexa-goods-receipt-sku-card .hexa-goods-receipt-scanner button.hexa-goods-receipt-camera-stop-action,
+html body:not(:has(.login-ambient)) main.hexa-purchases-theme form.hexa-goods-receipt-form > section.hexa-goods-receipt-sku-card .hexa-goods-receipt-scanner button.hexa-goods-receipt-camera-stop-action:hover,
+html body:not(:has(.login-ambient)) main.hexa-purchases-theme form.hexa-goods-receipt-form > section.hexa-goods-receipt-sku-card .hexa-goods-receipt-scanner button.hexa-goods-receipt-camera-stop-action:disabled {
+  border: 1px solid rgba(133, 190, 235, .62) !important;
+  background: #FFFFFF !important;
+  background-color: #FFFFFF !important;
+  background-image: none !important;
+  color: #071D36 !important;
+  -webkit-text-fill-color: #071D36 !important;
+  opacity: 1 !important;
+  box-shadow: none !important;
+}

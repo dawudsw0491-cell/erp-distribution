@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import LogoutButton from "@/components/layout/logout-button";
+import { useOutsideDismiss } from "@/hooks/use-outside-dismiss";
 import { Bell, CalendarDays, Clock3, UserRound, Users, UserPlus, ChevronDown, X, PackageCheck, ShoppingCart, ArrowDownToLine, ArrowUpFromLine, CalendarCheck } from "lucide-react";
 
 export type DashboardNotification = { id: string; title: string; detail: string; date: string; href: string; kind: "sales" | "receipt" | "purchase" | "movement" | "opname"; details?: {label:string;value:string}[] };
@@ -27,6 +28,7 @@ export default function DashboardHeader({profileName,roleName,notifications}:Pro
   const fullDateTimeText=now?new Intl.DateTimeFormat("id-ID",{weekday:"long",day:"2-digit",month:"long",year:"numeric",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false,timeZone:"Asia/Jakarta"}).format(now)+" WIB":"Tanggal dan waktu belum tersedia";
   const shortName=profileName.trim()||"Pengguna";
   const close=()=>setPanel(null);
+  useOutsideDismiss(panel === "account" || panel === "notifications", close);
   return (
     <header className="hexa-dashboard-header relative z-40 overflow-visible px-5 py-4 md:px-8">
       <div className="flex flex-wrap items-center justify-between gap-4">
@@ -38,7 +40,7 @@ export default function DashboardHeader({profileName,roleName,notifications}:Pro
           </div>
         </div>
         <div className="flex flex-wrap items-center justify-end gap-2">
-          <div className="relative order-3">
+          <div className="relative order-3" data-outside-dismiss-root={panel === "notifications" ? "" : undefined}>
             <button type="button" onClick={()=>{const opening=panel!=="notifications";setPanel(opening?"notifications":null);if(opening)router.refresh();}} aria-expanded={panel==="notifications"} aria-label="Buka notifikasi aktivitas operasional" className="hexa-toolbar-button hexa-toolbar-notification relative flex h-10 w-10 items-center justify-center rounded-xl text-white transition active:scale-95">
               <Bell size={18}/>{unreadCount>0&&<span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#08C5E8] px-1 text-[9px] font-extrabold text-[#071D36]">{unreadCount>9?"9+":unreadCount}</span>}
             </button>
@@ -49,7 +51,7 @@ export default function DashboardHeader({profileName,roleName,notifications}:Pro
               <div className="bg-[#F7FAFC] px-4 py-2 text-[10px] text-slate-500">Klik aktivitas untuk membaca rincian. Tidak ada pengalihan halaman.</div>
             </div>}
           </div>
-          <div className="relative order-1">
+          <div className="relative order-1" data-outside-dismiss-root={panel === "account" ? "" : undefined}>
             <button type="button" onClick={()=>setPanel(panel==="account"?null:"account")} aria-expanded={panel==="account"} className="hexa-toolbar-account flex h-[42px] items-center gap-2 rounded-xl px-3 text-left text-white transition active:scale-[.98]"><span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#0879C9] text-white"><UserRound size={16}/></span><span className="min-w-[82px] leading-tight"><span className="block max-w-[125px] truncate text-[10px] font-bold">{shortName}</span><span className="block text-[10px] font-semibold text-[#B9D8EC]">{roleName}</span></span><ChevronDown size={14} className={"transition-transform "+(panel==="account"?"rotate-180":"")}/></button>
             {panel==="account"&&<div className="absolute right-0 top-full z-[90] mt-2 w-60 overflow-hidden rounded-xl border border-[#D8E3EC] bg-white text-[#071D36] shadow-2xl"><div className="hexa-account-panel-header border-b px-4 py-3"><p className="text-xs font-extrabold">{shortName}</p><p className="text-[11px] font-semibold">{roleName}</p></div><Link href="/users" onClick={close} className="flex items-center gap-2 px-4 py-3 text-xs font-semibold hover:bg-[#F2F7FA]"><Users size={15} className="text-[#0756A5]"/>Kelola User & Role</Link><Link href="/users/new" onClick={close} className="flex items-center gap-2 px-4 py-3 text-xs font-semibold hover:bg-[#F2F7FA]"><UserPlus size={15} className="text-[#0799B8]"/>Tambah User</Link><div className="px-3 pb-3"><LogoutButton/></div></div>}
           </div>

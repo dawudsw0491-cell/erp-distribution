@@ -6724,7 +6724,7 @@ html body:not(:has(.login-ambient)) main.hexa-purchases-theme form.hexa-goods-re
   color: #FFFFFF !important;
   -webkit-text-fill-color: #FFFFFF !important;
 }
-html body:not(:has(.login-ambient)) main.hexa-purchases-theme form.hexa-goods-receipt-form > section.hexa-goods-receipt-sku-card .border-white\\/35 {
+html body:not(:has(.login-ambient)) main.hexa-purchases-theme form.hexa-goods-receipt-form > section.hexa-goods-receipt-sku-card .border-white\/35 {
   border-color: rgba(255, 255, 255, .38) !important;
 }
 

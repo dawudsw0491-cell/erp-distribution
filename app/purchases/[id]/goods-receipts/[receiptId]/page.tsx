@@ -295,6 +295,7 @@ export default async function GoodsReceiptDetailPage({
   const paidTotal = payments.reduce((sum, payment) => sum + Number(payment.amount || 0), 0);
   const outstanding = Math.max(paymentGrandTotal - paidTotal, 0);
   const isCreditPurchase = receipt.purchase_order?.payment_method === "credit";
+  const { data: canRecordPayment } = await supabase.rpc("has_permission", { required_permission: "purchasing.create" });
 
   return (
     <div className="min-h-screen bg-slate-100 md:flex md:h-screen md:overflow-hidden">
@@ -586,12 +587,12 @@ export default async function GoodsReceiptDetailPage({
                 </table>
               </div>
             )}
-            {receipt.status === "posted" && isCreditPurchase && outstanding > 0 && (
+            {receipt.status === "posted" && isCreditPurchase && outstanding > 0 && canRecordPayment === true && (
               <form action={recordSupplierPaymentAction} className="mt-5 grid gap-3 border-t border-slate-200 pt-5 sm:grid-cols-2">
                 <input type="hidden" name="goods_receipt_id" value={receipt.id} />
                 <input type="hidden" name="purchase_order_id" value={receipt.purchase_order_id} />
                 <label className="text-sm font-medium text-slate-700">Tanggal Pembayaran
-                  <input name="payment_date" type="date" required defaultValue={new Date().toISOString().slice(0,10)} className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2" />
+                  <input name="payment_date" type="date" required defaultValue={new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Jakarta" })} className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2" />
                 </label>
                 <label className="text-sm font-medium text-slate-700">Nominal Pembayaran
                   <input name="amount" type="number" min="0.01" max={outstanding.toFixed(2)} step="0.01" required placeholder="Masukkan nominal" className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2" />

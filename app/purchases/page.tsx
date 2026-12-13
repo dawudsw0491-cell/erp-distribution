@@ -56,8 +56,6 @@ function purchaseErrorMessage(code: string) {
     below_supplier_moq: "Jumlah pesanan berada di bawah Minimal Pembelian pemasok.",
     catalog_validation_failed: "Daftar Pasokan gagal divalidasi. Coba kembali.",
     save_failed: "Pesanan Pembelian gagal disimpan. Tidak ada konfirmasi penyimpanan dari server.",
-    approve_failed: "Pesanan Pembelian gagal disetujui. Periksa status dokumen dan hak akses.",
-    reject_failed: "Pesanan Pembelian gagal ditolak.",
     cancel_failed: "Pesanan Pembelian gagal dibatalkan.",
     post_failed: "Penerimaan barang gagal diproses. Periksa stok, unit, dan status dokumen.",
   };
@@ -84,9 +82,9 @@ function formatDate(value: string) {
 
 function statusLabel(status: string) {
   const labels: Record<string, string> = {
-    draft: "Draf",
+    draft: "Aktif",
     submitted: "Diajukan",
-    approved: "Disetujui",
+    approved: "Aktif",
     partially_received: "Diterima Sebagian",
     received: "Selesai Diterima",
     cancelled: "Dibatalkan",
@@ -359,7 +357,7 @@ async function PurchasesContent({
                 color: "text-blue-700",
               },
               {
-                label: "Disetujui",
+                label: "Aktif",
                 value: approvedResult.count ?? 0,
                 color: "text-emerald-700",
               },

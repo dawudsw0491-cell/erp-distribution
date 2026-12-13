@@ -240,7 +240,7 @@ async function StockOpnameContent({
           )}
 
           <section id="stock-opname-metric-cards" className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-5">
-            <div className="hexa-stock-opname-metric-card hexa-summary-card-steel rounded-xl border p-5 shadow-sm">
+            <div className="hexa-stock-opname-metric-card rounded-xl border p-5 shadow-sm">
               <p className="hexa-stock-opname-metric-label text-sm">Total Sesi</p>
               <p className="hexa-stock-opname-metric-value mt-2 text-2xl font-bold">
                 {sessions.length.toLocaleString("id-ID")}
@@ -250,7 +250,7 @@ async function StockOpnameContent({
               </p>
             </div>
 
-            <div className="hexa-stock-opname-metric-card hexa-summary-card-steel rounded-xl border p-5 shadow-sm">
+            <div className="hexa-stock-opname-metric-card rounded-xl border p-5 shadow-sm">
               <p className="hexa-stock-opname-metric-label text-sm">Draft</p>
               <p className="hexa-stock-opname-metric-value mt-2 text-2xl font-bold">
                 {draftCount.toLocaleString("id-ID")}
@@ -260,7 +260,7 @@ async function StockOpnameContent({
               </p>
             </div>
 
-            <div className="hexa-stock-opname-metric-card hexa-summary-card-steel rounded-xl border p-5 shadow-sm">
+            <div className="hexa-stock-opname-metric-card rounded-xl border p-5 shadow-sm">
               <p className="hexa-stock-opname-metric-label text-sm">Penghitungan</p>
               <p className="hexa-stock-opname-metric-value mt-2 text-2xl font-bold">
                 {countingCount.toLocaleString("id-ID")}
@@ -270,7 +270,7 @@ async function StockOpnameContent({
               </p>
             </div>
 
-            <div className="hexa-stock-opname-metric-card hexa-summary-card-steel rounded-xl border p-5 shadow-sm">
+            <div className="hexa-stock-opname-metric-card rounded-xl border p-5 shadow-sm">
               <p className="hexa-stock-opname-metric-label text-sm">Menunggu Review</p>
               <p className="hexa-stock-opname-metric-value mt-2 text-2xl font-bold">
                 {reviewCount.toLocaleString("id-ID")}
@@ -280,7 +280,7 @@ async function StockOpnameContent({
               </p>
             </div>
 
-            <div className="hexa-stock-opname-metric-card hexa-summary-card-steel rounded-xl border p-5 shadow-sm">
+            <div className="hexa-stock-opname-metric-card rounded-xl border p-5 shadow-sm">
               <p className="hexa-stock-opname-metric-label text-sm">Selesai Posting</p>
               <p className="hexa-stock-opname-metric-value mt-2 text-2xl font-bold">
                 {postedCount.toLocaleString("id-ID")}

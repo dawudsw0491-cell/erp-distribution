@@ -6824,3 +6824,50 @@ html body:not(:has(.login-ambient)) main.hexa-purchases-theme form.hexa-goods-re
     padding: 10px !important;
   }
 }
+
+
+/* GOODS RECEIPT — preserve layout; switch card and all card typography to white/navy. */
+html body:not(:has(.login-ambient)) main.hexa-purchases-theme form.hexa-goods-receipt-form > section.hexa-goods-receipt-sku-card,
+html body:not(:has(.login-ambient)) main.hexa-purchases-theme form.hexa-goods-receipt-form > section.hexa-goods-receipt-sku-card:hover {
+  background: #FFFFFF !important;
+  background-color: #FFFFFF !important;
+  background-image: none !important;
+  border-color: #D7E2EC !important;
+  color: #071D36 !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-purchases-theme form.hexa-goods-receipt-form > section.hexa-goods-receipt-sku-card :is(*, *::before, *::after) {
+  color: #071D36 !important;
+  -webkit-text-fill-color: #071D36 !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-purchases-theme form.hexa-goods-receipt-form > section.hexa-goods-receipt-sku-card .hexa-goods-receipt-tracking-badge {
+  color: #071D36 !important;
+  -webkit-text-fill-color: #071D36 !important;
+  background: #FFFFFF !important;
+  border-color: #C7D5E3 !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-purchases-theme form.hexa-goods-receipt-form > section.hexa-goods-receipt-sku-card section.relative.rounded-xl.border {
+  background: #FFFFFF !important;
+  background-color: #FFFFFF !important;
+  background-image: none !important;
+  border-color: #D7E2EC !important;
+  box-shadow: none !important;
+  color: #071D36 !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-purchases-theme form.hexa-goods-receipt-form > section.hexa-goods-receipt-sku-card section.relative.rounded-xl.border input {
+  background: #FFFFFF !important;
+  background-color: #FFFFFF !important;
+  color: #071D36 !important;
+  -webkit-text-fill-color: #071D36 !important;
+  border-color: #C7D5E3 !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-purchases-theme form.hexa-goods-receipt-form > section.hexa-goods-receipt-sku-card section.relative.rounded-xl.border input::placeholder {
+  color: #64748B !important;
+  -webkit-text-fill-color: #64748B !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-purchases-theme form.hexa-goods-receipt-form > section.hexa-goods-receipt-sku-card .hexa-supplier-primary-action {
+  background: #FFFFFF !important;
+  background-color: #FFFFFF !important;
+  border-color: #AFC2D4 !important;
+  color: #071D36 !important;
+  -webkit-text-fill-color: #071D36 !important;
+}

@@ -6932,3 +6932,14 @@ html body button.hexa-goods-receipt-camera-stop-action svg * {
   fill: none !important;
   opacity: 1 !important;
 }
+
+/* GOODS RECEIPT — override SKU-card navy text rule for the active stop-camera control. */
+html body:not(:has(.login-ambient)) main.hexa-purchases-theme form.hexa-goods-receipt-form > section.hexa-goods-receipt-sku-card .hexa-goods-receipt-scanner button.hexa-goods-receipt-camera-stop-action,
+html body:not(:has(.login-ambient)) main.hexa-purchases-theme form.hexa-goods-receipt-form > section.hexa-goods-receipt-sku-card .hexa-goods-receipt-scanner button.hexa-goods-receipt-camera-stop-action *,
+html body:not(:has(.login-ambient)) main.hexa-purchases-theme form.hexa-goods-receipt-form > section.hexa-goods-receipt-sku-card .hexa-goods-receipt-scanner button.hexa-goods-receipt-camera-stop-action svg,
+html body:not(:has(.login-ambient)) main.hexa-purchases-theme form.hexa-goods-receipt-form > section.hexa-goods-receipt-sku-card .hexa-goods-receipt-scanner button.hexa-goods-receipt-camera-stop-action svg * {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  stroke: #FFFFFF !important;
+  opacity: 1 !important;
+}

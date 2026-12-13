@@ -32,6 +32,7 @@ type PurchaseOrderDetail = {
   po_number: string;
   order_date: string;
   status: string;
+  payment_method: "cash" | "credit";
   currency: string;
   subtotal: number;
   discount_amount: number;
@@ -223,6 +224,7 @@ export default async function PurchaseOrderDetailPage({
       po_number,
       order_date,
       status,
+      payment_method,
       currency,
       subtotal,
       discount_amount,
@@ -562,6 +564,7 @@ export default async function PurchaseOrderDetailPage({
                   }
                 />
 
+                <DetailRow label="Jenis Pembelian" value={order.payment_method === "cash" ? "Cash / Tunai" : "Kredit / Tempo Supplier"} />
                 <DetailRow
                   label="Mata Uang"
                   value={currency}

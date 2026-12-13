@@ -281,7 +281,7 @@ export default function PurchaseOrderForm({ suppliers, warehouses }: Props) {
   return (
     <form
       action={createPurchaseOrderAction}
-      className="space-y-6"
+      className="hexa-purchase-order-form space-y-6"
     >
       {/* Informasi PO */}
       <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">

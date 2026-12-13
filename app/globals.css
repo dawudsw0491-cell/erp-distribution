@@ -2954,19 +2954,21 @@ body:not(:has(.login-ambient)) main .hexa-search-reset-link {
   height: 38px !important;
   align-items: center !important;
   justify-content: center !important;
-  border: 1px solid #D5DFE9 !important;
+  border: 1px solid #69A9D0 !important;
   border-radius: 9px !important;
-  background: #E8EEF5 !important;
-  color: #17365D !important;
+  background: linear-gradient(135deg, #347FAE 0%, #2D78A6 58%, #24658F 100%) !important;
+  background-color: #2D78A6 !important;
+  color: #FFFFFF !important;
   padding: 0 !important;
   text-decoration: none !important;
+  box-shadow: 0 4px 12px rgba(32, 99, 143, .22), inset 0 1px 0 rgba(255,255,255,.2) !important;
 }
 body:not(:has(.login-ambient)) main .hexa-search-reset svg,
 body:not(:has(.login-ambient)) main .hexa-search-reset-link svg {
   width: 17px;
   height: 17px;
   fill: none;
-  stroke: currentColor;
+  stroke: #FFFFFF;
   stroke-width: 1.8;
 }
 body:not(:has(.login-ambient)) main .hexa-search-reset:disabled {
@@ -3792,13 +3794,14 @@ html body:not(:has(.login-ambient)) main #purchase-receipt-metric-cards > .hexa-
 }
 
 
-/* Stock Balance metric cards: three equal columns with solid navy and white text. */
+/* Stock Balance metric cards: Steel Blue Glass with solid white text. */
 html body:not(:has(.login-ambient)) main #stock-balance-metric-cards > .hexa-stock-balance-metric-card {
-  background: #071D36 !important;
-  background-color: #071D36 !important;
-  background-image: none !important;
-  border: 1px solid #071D36 !important;
+  background: linear-gradient(135deg, #347FAE 0%, #2D78A6 58%, #24658F 100%) !important;
+  background-color: #2D78A6 !important;
+  background-image: linear-gradient(135deg, #347FAE 0%, #2D78A6 58%, #24658F 100%) !important;
+  border: 1px solid #69A9D0 !important;
   color: #FFFFFF !important;
+  box-shadow: 0 5px 14px rgba(32, 99, 143, .22), inset 0 1px 0 rgba(255,255,255,.22) !important;
 }
 html body:not(:has(.login-ambient)) main #stock-balance-metric-cards > .hexa-stock-balance-metric-card > .hexa-stock-balance-metric-label,
 html body:not(:has(.login-ambient)) main #stock-balance-metric-cards > .hexa-stock-balance-metric-card > .hexa-stock-balance-metric-value,
@@ -3827,10 +3830,12 @@ html body:not(:has(.login-ambient)) main .hexa-stock-pagination-next.is-disabled
   -webkit-text-fill-color: #94A3B8 !important;
 }
 html body:not(:has(.login-ambient)) main .hexa-stock-pagination-next.is-active {
-  background: #071D36 !important;
-  background-color: #071D36 !important;
-  border-color: #071D36 !important;
+  background: linear-gradient(135deg, #347FAE 0%, #2D78A6 58%, #24658F 100%) !important;
+  background-color: #2D78A6 !important;
+  background-image: linear-gradient(135deg, #347FAE 0%, #2D78A6 58%, #24658F 100%) !important;
+  border-color: #69A9D0 !important;
   color: #FFFFFF !important;
+  box-shadow: 0 4px 12px rgba(32, 99, 143, .22), inset 0 1px 0 rgba(255,255,255,.2) !important;
 }
 html body:not(:has(.login-ambient)) main .hexa-stock-pagination-next.is-active .hexa-stock-pagination-label {
   color: #FFFFFF !important;
@@ -4228,11 +4233,13 @@ html body:not(:has(.login-ambient)) main #stock-opname-session-table a.hexa-stoc
 html body:not(:has(.login-ambient)) main #stock-opname-session-table a.hexa-stock-opname-detail-action:hover,
 html body:not(:has(.login-ambient)) main #stock-opname-session-table a.hexa-stock-opname-detail-action:focus,
 html body:not(:has(.login-ambient)) main #stock-opname-session-table a.hexa-stock-opname-detail-action:active {
-  background: #071D36 !important;
-  background-color: #071D36 !important;
-  border-color: #071D36 !important;
+  background: linear-gradient(135deg, #347FAE 0%, #2D78A6 58%, #24658F 100%) !important;
+  background-color: #2D78A6 !important;
+  background-image: linear-gradient(135deg, #347FAE 0%, #2D78A6 58%, #24658F 100%) !important;
+  border-color: #69A9D0 !important;
   color: #FFFFFF !important;
   -webkit-text-fill-color: #FFFFFF !important;
+  box-shadow: 0 4px 12px rgba(32, 99, 143, .22), inset 0 1px 0 rgba(255,255,255,.2) !important;
   opacity: 1 !important;
 }
 

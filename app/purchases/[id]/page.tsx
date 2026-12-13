@@ -8,11 +8,7 @@ import type { ReactNode } from "react";
 
 import { getAuthorizationContext } from "@/lib/auth/authorization";
 import ErpSidebar from "@/components/layout/erp-sidebar";
-import {
-  approvePurchaseOrderAction,
-  rejectPurchaseOrderAction,
-  cancelPurchaseOrderAction,
-} from "../actions";
+import { cancelPurchaseOrderAction } from "../actions";
 
 export const instant = false;
 
@@ -90,9 +86,9 @@ type GoodsReceiptSummary = {
 };
 
 const statusLabels: Record<string, string> = {
-  draft: "Draf",
+  draft: "Aktif",
   submitted: "Diajukan",
-  approved: "Disetujui",
+  approved: "Aktif",
   rejected: "Ditolak",
   partially_received: "Diterima Sebagian",
   received: "Selesai Diterima",
@@ -374,7 +370,7 @@ export default async function PurchaseOrderDetailPage({
   );
 
   const canBuatGoodsReceipt =
-    ["approved", "partially_received"].includes(order.status) &&
+    ["draft", "approved", "partially_received"].includes(order.status) &&
     order.items.some(
       (item) =>
         Number(item.quantity) >
@@ -383,7 +379,7 @@ export default async function PurchaseOrderDetailPage({
 
   // PO hanya dapat dibatalkan jika masih approved dan belum memiliki GR.
   const canCancelPurchaseOrder =
-    order.status === "approved" &&
+    ["draft", "approved"].includes(order.status) &&
     !receiptError &&
     !hasAnyGoodsReceipt &&
     canUpdatePurchaseOrder;
@@ -427,19 +423,7 @@ export default async function PurchaseOrderDetailPage({
           {/* Notifikasi */}
           {query.created === "1" && (
             <div className="rounded-lg border border-green-200 bg-green-50 p-4 text-sm text-green-800">
-              Pesanan Pembelian berhasil dibuat dan menunggu persetujuan.
-            </div>
-          )}
-
-          {query.approved === "1" && (
-            <div className="rounded-lg border border-green-200 bg-green-50 p-4 text-sm text-green-800">
-              Pesanan Pembelian berhasil disetujui.
-            </div>
-          )}
-
-          {query.rejected === "1" && (
-            <div className="rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-800">
-              Pesanan Pembelian berhasil ditolak.
+              Pesanan Pembelian berhasil dibuat dan siap diproses.
             </div>
           )}
 
@@ -475,76 +459,6 @@ export default async function PurchaseOrderDetailPage({
               ].includes(query.error) &&
                 "Terjadi kesalahan saat memproses Pesanan Pembelian."}
             </div>
-          )}
-
-          {/* Persetujuan dan Penolakan */}
-          {order.status === "draft" && (
-            <section className="rounded-xl border border-blue-200 bg-white p-4 shadow-sm sm:p-6">
-              <h2 className="text-lg font-semibold text-slate-900">
-                Keputusan Pesanan Pembelian
-              </h2>
-
-              <p className="mt-1 text-sm text-slate-500">
-                Pesanan Pembelian ini menunggu keputusan akhir.
-                Pilih Setujui untuk melanjutkan proses pembelian
-                atau Tolak untuk menghentikan proses Pesanan Pembelian ini.
-              </p>
-
-              <div className="mt-5 flex flex-wrap items-end gap-4">
-                <form
-                  action={approvePurchaseOrderAction}
-                  className="w-auto shrink-0"
-                >
-                  <input
-                    type="hidden"
-                    name="purchase_order_id"
-                    value={order.id}
-                  />
-
-                  <button
-                    type="submit"
-                    className="hexa-po-approve-action w-auto min-w-[140px] rounded-md bg-green-600 px-3 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-green-700 active:scale-[.97]"
-                  >
-                    Setujui Pesanan Pembelian
-                  </button>
-                </form>
-
-                <form
-                  action={rejectPurchaseOrderAction}
-                  className="flex w-full min-w-0 flex-col items-start gap-3"
-                >
-                  <input
-                    type="hidden"
-                    name="purchase_order_id"
-                    value={order.id}
-                  />
-
-                  <label
-                    htmlFor="rejection_reason"
-                    className="w-full text-sm font-medium text-slate-700"
-                  >
-                    Alasan Penolakan
-                  </label>
-
-                  <textarea
-                    id="rejection_reason"
-                    name="rejection_reason"
-                    required
-                    maxLength={1000}
-                    rows={1}
-                    placeholder="Tuliskan alasan penolakan Pesanan Pembelian..."
-                    className="min-h-10 w-full max-w-[640px] resize rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-800 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
-                  />
-
-                  <button
-                    type="submit"
-                    className="hexa-po-cancel-action group flex w-fit items-center justify-center rounded-lg border border-red-200/50 bg-gradient-to-br from-red-500/90 via-red-600/85 to-red-800/90 px-4 py-3 text-center text-sm font-bold !text-white shadow-[inset_0_1px_0_rgba(255,255,255,.28),0_5px_14px_rgba(127,29,29,.22)] backdrop-blur-md transition duration-150 hover:from-red-500 hover:via-red-600 hover:to-red-800 active:translate-y-px active:scale-[.99] active:shadow-inner disabled:cursor-not-allowed disabled:opacity-50"
-                  >
-                    Tolak Pesanan Pembelian
-                  </button>
-                </form>
-              </div>
-            </section>
           )}
 
           {/* Batalkan Pesanan Pembelian */}
@@ -920,27 +834,6 @@ export default async function PurchaseOrderDetailPage({
               label="Dibuat"
               value={formatDateTime(order.created_at)}
             />
-
-            <DetailRow
-              label="Disetujui"
-              value={formatDateTime(order.approved_at)}
-            />
-
-            <DetailRow
-              label="Ditolak"
-              value={formatDateTime(order.rejected_at)}
-            />
-
-            {order.status === "rejected" && (
-              <DetailRow
-                label="Alasan Penolakan"
-                value={
-                  <span className="whitespace-pre-wrap text-red-700">
-                    {order.rejection_reason || "-"}
-                  </span>
-                }
-              />
-            )}
 
             <DetailRow
               label="Waktu Pembatalan"

@@ -425,9 +425,9 @@ export default function GoodsReceiptForm({
         return (
           <section
             key={product.id}
-            className="mt-4 space-y-4 rounded-xl border border-slate-200 bg-white p-5"
+            className="purchase-summary-card mt-4 space-y-4 rounded-xl p-5 text-white"
           >
-            <div className="purchase-summary-card flex flex-wrap items-start justify-between gap-3 rounded-xl p-4">
+            <div className="flex flex-wrap items-start justify-between gap-3">
               <div className="min-w-0">
                 <h3 className="font-semibold text-white">
                   {product.product_name}
@@ -463,29 +463,29 @@ export default function GoodsReceiptForm({
 
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
               <div>
-                <p className="text-xs text-slate-500">Dipesan</p>
+                <p className="text-xs text-white/80">Dipesan</p>
                 <p className="mt-1 font-semibold">
                   {formatNumber(product.ordered_quantity)}
                 </p>
               </div>
 
               <div>
-                <p className="text-xs text-slate-500">Diterima</p>
+                <p className="text-xs text-white/80">Diterima</p>
                 <p className="mt-1 font-semibold">
                   {formatNumber(product.received_quantity)}
                 </p>
               </div>
 
               <div>
-                <p className="text-xs text-slate-500">Sudah dalam Draf</p>
+                <p className="text-xs text-white/80">Sudah dalam Draf</p>
                 <p className="mt-1 font-semibold">
                   {formatNumber(product.draft_quantity)}
                 </p>
               </div>
 
               <div>
-                <p className="text-xs text-slate-500">Sisa</p>
-                <p className="mt-1 font-semibold text-blue-700">
+                <p className="text-xs text-white/80">Sisa</p>
+                <p className="mt-1 font-semibold text-white">
                   {formatNumber(product.remaining_quantity)}
                 </p>
               </div>
@@ -493,7 +493,7 @@ export default function GoodsReceiptForm({
 
             {product.tracking_type === "quantity" ? (
               <div>
-                <label htmlFor={`quantity-${product.id}`} className="mb-1 block text-sm font-medium text-slate-700">
+                <label htmlFor={`quantity-${product.id}`} className="mb-1 block text-sm font-medium text-white">
                   Jumlah Diterima
                 </label>
                 <input id={`quantity-${product.id}`} type="number" min="0" max={product.remaining_quantity} step="0.001" value={state.quantity} onChange={(event) => updateQuantity(index, event.target.value)} className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
@@ -504,11 +504,11 @@ export default function GoodsReceiptForm({
               quantity > 0 && (
                 <div className="space-y-2 border-t border-slate-200 pt-2">
                   <div className="flex items-center justify-between">
-                    <h4 className="text-sm font-semibold text-slate-900">
+                    <h4 className="text-sm font-semibold text-white">
                       Identitas Unit
                     </h4>
 
-                    <span className="text-xs text-slate-500">
+                    <span className="text-xs text-white/80">
                       {state.units.length} unit
                     </span>
                   </div>
@@ -551,7 +551,7 @@ export default function GoodsReceiptForm({
                   )}
 
                   <div className="space-y-2">
-                    <p className="text-xs text-slate-500">
+                    <p className="text-xs text-white/80">
                       {product.tracking_type === "imei"
                         ? `Terisi ${state.units.filter((unit) => unit.imei1.trim()).length} dari ${state.units.length} unit. Pemindaian mengisi kolom kosong berikutnya.`
                         : `Terisi ${state.units.filter((unit) => unit.serialNumber.trim()).length} dari ${state.units.length} unit.`}

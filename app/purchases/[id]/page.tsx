@@ -773,37 +773,31 @@ export default async function PurchaseOrderDetailPage({
           {/* Ringkasan Total */}
           <section className="w-full">
             <div className="w-full overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
-              <h2 className="px-5 py-4 text-lg font-semibold text-slate-900">
+              <h2 className="px-5 pb-2 pt-4 text-base font-semibold text-slate-900">
                 Ringkasan Pembayaran
               </h2>
-              <table id="purchase-payment-summary-table" className="w-full table-fixed border-collapse text-sm">
-                <colgroup>
-                  <col className="w-[55%]" />
-                  <col className="w-[45%]" />
-                </colgroup>
-                <tbody>
-                  <tr className="border-t border-slate-100">
-                    <th scope="row" className="px-5 py-3 text-left font-normal text-slate-600">Subtotal</th>
-                    <td className="px-5 py-3 text-right tabular-nums text-slate-900">{formatCurrency(order.subtotal, currency)}</td>
-                  </tr>
-                  <tr className="border-t border-slate-100">
-                    <th scope="row" className="px-5 py-3 text-left font-normal text-slate-600">Total Diskon</th>
-                    <td className="px-5 py-3 text-right tabular-nums text-slate-900">{formatCurrency(order.discount_amount, currency)}</td>
-                  </tr>
-                  <tr className="border-t border-slate-100">
-                    <th scope="row" className="px-5 py-3 text-left font-normal text-slate-600">Total Pajak</th>
-                    <td className="px-5 py-3 text-right tabular-nums text-slate-900">{formatCurrency(order.tax_amount, currency)}</td>
-                  </tr>
-                  <tr className="border-t border-slate-100">
-                    <th scope="row" className="px-5 py-3 text-left font-normal text-slate-600">Biaya Pengiriman</th>
-                    <td className="px-5 py-3 text-right tabular-nums text-slate-900">{formatCurrency(order.shipping_cost, currency)}</td>
-                  </tr>
-                  <tr className="border-t border-slate-200 bg-slate-50">
-                    <th scope="row" className="px-5 py-4 text-left font-bold text-slate-900">Grand Total</th>
-                    <td className="px-5 py-4 text-right text-base font-extrabold tabular-nums text-[#0756A5]">{formatCurrency(order.grand_total, currency)}</td>
-                  </tr>
-                </tbody>
-              </table>
+              <div id="purchase-payment-summary-table" className="space-y-1 px-5 pb-4 text-sm">
+                <div className="flex items-center justify-between gap-4 py-1.5">
+                  <span className="text-slate-500">Subtotal</span>
+                  <span className="tabular-nums text-slate-800">{formatCurrency(order.subtotal, currency)}</span>
+                </div>
+                <div className="flex items-center justify-between gap-4 py-1.5">
+                  <span className="text-slate-500">Total Diskon</span>
+                  <span className="tabular-nums text-slate-800">{formatCurrency(order.discount_amount, currency)}</span>
+                </div>
+                <div className="flex items-center justify-between gap-4 py-1.5">
+                  <span className="text-slate-500">Total Pajak</span>
+                  <span className="tabular-nums text-slate-800">{formatCurrency(order.tax_amount, currency)}</span>
+                </div>
+                <div className="flex items-center justify-between gap-4 py-1.5">
+                  <span className="text-slate-500">Biaya Pengiriman</span>
+                  <span className="tabular-nums text-slate-800">{formatCurrency(order.shipping_cost, currency)}</span>
+                </div>
+                <div className="mt-2 flex items-center justify-between gap-4 rounded-lg bg-slate-50 px-4 py-3">
+                  <span className="font-bold text-slate-900">Grand Total</span>
+                  <span className="text-base font-extrabold tabular-nums text-[#0756A5]">{formatCurrency(order.grand_total, currency)}</span>
+                </div>
+              </div>
             </div>
           </section>
 

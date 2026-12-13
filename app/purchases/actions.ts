@@ -125,8 +125,8 @@ type SupplierSkuSearchItem = {
 };
 
 /**
- * Search all active goods SKUs registered in Master Product.
- * Supplier mapping is optional and only supplies a reference purchase price.
+ * Search active goods SKUs registered for the selected supplier.
+ * Exact variant mapping takes precedence over legacy product-level mapping.
  */
 export async function searchSupplierSkusAction(
   supplierId: string,
@@ -222,7 +222,7 @@ export async function searchSupplierSkusAction(
 
   const [catalogResult, productsResult] = await Promise.all([
     auth.supabase.from("product_suppliers")
-      .select("product_variant_id, product_id, purchase_price")
+      .select("product_variant_id, product_id, supplier_product_code, purchase_price, minimum_order_quantity, lead_time_days")
       .eq("supplier_id", supplierId).eq("is_active", true)
       .in("product_id", parentIds),
     auth.supabase.from("products")
@@ -236,14 +236,17 @@ export async function searchSupplierSkusAction(
   }
 
   if (catalogResult.error) {
-    // Supplier mapping is optional. Keep SKU selectable without a catalog price.
-    console.error("Harga referensi Daftar Pasokan tidak tersedia:", catalogResult.error);
+    console.error("Daftar Pasokan pemasok gagal dimuat:", catalogResult.error);
+    return { success: false, message: "Gagal memvalidasi SKU terhadap pemasok.", data: [] };
   }
 
   type SupplierPriceRow = {
     product_variant_id: string | null;
     product_id: string;
+    supplier_product_code: string | null;
     purchase_price: number | string | null;
+    minimum_order_quantity: number | string;
+    lead_time_days: number;
   };
 
   const exactCatalogMap = new Map<string, SupplierPriceRow>();
@@ -263,6 +266,7 @@ export async function searchSupplierSkusAction(
     if (!product) return [];
 
     const catalog = exactCatalogMap.get(variant.id) ?? parentCatalogMap.get(product.id);
+    if (!catalog) return [];
 
     return [{
       id: variant.id,
@@ -273,7 +277,10 @@ export async function searchSupplierSkusAction(
       barcode: variant.barcode ?? product.barcode,
       product_name: product.product_name,
       tracking_type: product.tracking_type,
-      purchasePrice: catalog?.purchase_price == null ? null : Number(catalog.purchase_price),
+      supplierProductCode: catalog.supplier_product_code,
+      purchasePrice: catalog.purchase_price == null ? null : Number(catalog.purchase_price),
+      minimumOrderQuantity: Number(catalog.minimum_order_quantity),
+      leadTimeDays: Number(catalog.lead_time_days),
     }];
   }).sort((a, b) => a.variant_sku.localeCompare(b.variant_sku)).slice(0, 50);
 

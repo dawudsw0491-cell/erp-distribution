@@ -20,7 +20,7 @@ function SettingCard({
   return (
     <Link
       href={item.href}
-      className="group block min-h-[88px] rounded-lg border border-slate-200 bg-white p-3 shadow-sm transition hover:border-blue-300 hover:shadow-md"
+      className="hexa-settings-admin-card group block min-h-[88px] rounded-lg p-3 transition"
     >
       <div className="min-w-0">
         <div>

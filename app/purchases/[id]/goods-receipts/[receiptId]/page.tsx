@@ -615,7 +615,7 @@ export default async function GoodsReceiptDetailPage({
             )}
           </section>
 
-          {uiAnchor}
+          {receipt.status === "posted" && receipt.items.some((item) =>
             item.purchase_order_item?.product_variant?.product?.tracking_type === "imei" &&
             Number(item.quantity_received) > item.units.length
           ) && (

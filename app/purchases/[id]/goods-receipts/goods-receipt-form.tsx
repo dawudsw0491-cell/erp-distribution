@@ -515,7 +515,8 @@ export default function GoodsReceiptForm({
 
                   {product.tracking_type === "imei" && (
                     <>
-                      <UniversalScanner
+                      <div className="hexa-goods-receipt-scanner">
+                        <UniversalScanner
                         label="Pindai IMEI"
                         placeholder="Scan IMEI atau masukkan manual"
                         requireConfirmation
@@ -546,7 +547,8 @@ export default function GoodsReceiptForm({
                           setClientError("");
                           return true;
                         }}
-                      />
+                        />
+                      </div>
                     </>
                   )}
 

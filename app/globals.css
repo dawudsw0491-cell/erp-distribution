@@ -6735,27 +6735,49 @@ html body:not(:has(.login-ambient)) main.hexa-purchases-theme .hexa-goods-receip
   border-color: rgba(133, 190, 235, .30) !important;
   background: rgba(91, 166, 214, .08) !important;
 }
-html body:not(:has(.login-ambient)) main.hexa-purchases-theme .hexa-goods-receipt-scanner button[aria-label="Aktifkan kamera"] {
+html body:not(:has(.login-ambient)) main.hexa-purchases-theme .hexa-goods-receipt-scanner > section button.hexa-goods-receipt-camera-action,
+html body:not(:has(.login-ambient)) main.hexa-purchases-theme .hexa-goods-receipt-scanner > section button.hexa-goods-receipt-camera-action:is(:hover,:focus,:active,:disabled) {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
   border: 1px solid rgba(66, 137, 190, .38) !important;
-  background: linear-gradient(135deg, rgba(91, 166, 214, .48), rgba(38, 112, 168, .34)) !important;
+  background: linear-gradient(135deg, rgba(91, 166, 214, .38), rgba(38, 112, 168, .26)) !important;
+  background-color: rgba(91, 166, 214, .30) !important;
   color: #FFFFFF !important;
-  box-shadow: 0 2px 6px rgba(7, 29, 54, .12), inset 0 1px 0 rgba(255, 255, 255, .55) !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  opacity: 1 !important;
+  box-shadow: 0 2px 6px rgba(7, 29, 54, .10), inset 0 1px 0 rgba(255, 255, 255, .58) !important;
 }
-html body:not(:has(.login-ambient)) main.hexa-purchases-theme .hexa-goods-receipt-scanner input {
+html body:not(:has(.login-ambient)) main.hexa-purchases-theme .hexa-goods-receipt-scanner > section input[type="text"],
+html body:not(:has(.login-ambient)) main.hexa-purchases-theme .hexa-goods-receipt-scanner > section input[type="text"]:is(:hover,:focus,:disabled) {
+  box-sizing: border-box !important;
   border: 1px solid #071D36 !important;
   background: #FFFFFF !important;
+  background-color: #FFFFFF !important;
+  background-image: none !important;
   color: #071D36 !important;
   -webkit-text-fill-color: #071D36 !important;
+  opacity: 1 !important;
+  filter: none !important;
+  box-shadow: none !important;
 }
 html body:not(:has(.login-ambient)) main.hexa-purchases-theme .hexa-goods-receipt-scanner input::placeholder {
   color: #64748B !important;
   -webkit-text-fill-color: #64748B !important;
 }
-html body:not(:has(.login-ambient)) main.hexa-purchases-theme .hexa-goods-receipt-scanner > section > div:last-child button {
+html body:not(:has(.login-ambient)) main.hexa-purchases-theme .hexa-goods-receipt-scanner > section button.hexa-goods-receipt-send-action,
+html body:not(:has(.login-ambient)) main.hexa-purchases-theme .hexa-goods-receipt-scanner > section button.hexa-goods-receipt-send-action:is(:hover,:focus,:active,:disabled) {
+  display: inline-flex !important;
+  min-width: 44px !important;
+  align-items: center !important;
+  justify-content: center !important;
   border: 1px solid rgba(133, 190, 235, .72) !important;
   background: linear-gradient(135deg, rgba(23, 75, 121, .94), rgba(40, 107, 159, .90)) !important;
+  background-color: #174B79 !important;
   color: #FFFFFF !important;
   -webkit-text-fill-color: #FFFFFF !important;
+  opacity: 1 !important;
+  visibility: visible !important;
   box-shadow: 0 2px 7px rgba(7, 29, 54, .16), inset 0 1px 0 rgba(255, 255, 255, .22) !important;
 }
 

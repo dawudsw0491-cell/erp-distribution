@@ -308,10 +308,15 @@ export async function createPurchaseOrderAction(
   const orderDate = getString(formData, "order_date");
   const notes = getString(formData, "notes");
   const shippingCost = getString(formData, "shipping_cost");
+  const paymentMethod = getString(formData, "payment_method");
   const rawItems = getString(formData, "items");
 
   if (!isValidUUID(supplierId) || !isValidUUID(warehouseId)) {
     redirect("/purchases/new?error=invalid_reference");
+  }
+
+  if (!["cash", "credit"].includes(paymentMethod)) {
+    redirect("/purchases/new?error=invalid_payment_method");
   }
 
   if (!isValidDate(orderDate)) {
@@ -429,6 +434,7 @@ export async function createPurchaseOrderAction(
       p_notes: notes || null,
       p_items: items,
       p_shipping_cost: shippingCost,
+      p_payment_method: paymentMethod,
     }
   );
 
@@ -832,4 +838,43 @@ export async function recoverPostedGoodsReceiptImeiAction(
   revalidatePath("/inventory/units");
 
   redirect(`${returnUrl}?imei_recovered=1`);
+}
+
+
+/** Catat pembayaran terhadap satu GR kredit yang sudah diposting. */
+export async function recordSupplierPaymentAction(formData: FormData): Promise<never> {
+  const goodsReceiptId = getString(formData, "goods_receipt_id");
+  const purchaseOrderId = getString(formData, "purchase_order_id");
+  const paymentDate = getString(formData, "payment_date");
+  const amount = getString(formData, "amount");
+  const paymentMethod = getString(formData, "payment_method");
+  const referenceNumber = getString(formData, "reference_number");
+  const notes = getString(formData, "notes");
+  if (!isValidUUID(goodsReceiptId) || !isValidUUID(purchaseOrderId)) redirect("/purchases?error=invalid_id");
+  const returnUrl = `/purchases/${purchaseOrderId}/goods-receipts/${goodsReceiptId}`;
+  if (!isValidDate(paymentDate) || !isValidAmount(amount, 2) || Number(amount) <= 0 ||
+      !["cash", "bank_transfer", "other"].includes(paymentMethod) ||
+      referenceNumber.length > 120 || notes.length > 1000) {
+    redirect(`${returnUrl}?error=invalid_payment_data`);
+  }
+  const { supabase, user, profile } = await getAuthenticatedContext();
+  if (!user) redirect("/login");
+  if (!profile) redirect(`${returnUrl}?error=permission_denied`);
+  const { error } = await supabase.rpc("record_supplier_payment", {
+    p_goods_receipt_id: goodsReceiptId,
+    p_payment_date: paymentDate,
+    p_amount: amount,
+    p_payment_method: paymentMethod,
+    p_reference_number: referenceNumber || null,
+    p_notes: notes || null,
+  });
+  if (error) {
+    console.error("Catat pembayaran supplier gagal:", error);
+    redirect(`${returnUrl}?error=payment_failed`);
+  }
+  revalidatePath(returnUrl);
+  revalidatePath(`/purchases/${purchaseOrderId}`);
+  revalidatePath("/suppliers");
+  revalidatePath(`/suppliers/${getString(formData, "supplier_id")}`);
+  redirect(`${returnUrl}?payment_saved=1`);
 }

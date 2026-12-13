@@ -405,6 +405,7 @@ export default async function GoodsReceiptDetailPage({
                 <thead className="bg-slate-50 text-xs font-semibold uppercase tracking-wide text-slate-600">
                   <tr>
                     <th className="px-3 py-2 text-center align-middle">Produk</th>
+                    <th className="px-3 py-2 text-center align-middle">Varian</th>
                     <th className="px-3 py-2 text-center align-middle">Jumlah</th>
                     <th className="px-3 py-2 text-center align-middle">Harga Satuan</th>
                     <th className="px-3 py-2 text-center align-middle">Diskon</th>
@@ -482,7 +483,7 @@ export default async function GoodsReceiptDetailPage({
 
                   {receipt.items.length === 0 && (
                     <tr>
-                      <td colSpan={6} className="px-5 py-8 text-center text-slate-500 align-middle">
+                      <td colSpan={7} className="px-5 py-8 text-center text-slate-500 align-middle">
                         Belum ada item penerimaan.
                       </td>
                     </tr>

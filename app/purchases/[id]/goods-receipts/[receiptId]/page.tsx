@@ -443,7 +443,7 @@ export default async function GoodsReceiptDetailPage({
                   </tr>
                 </thead>
 
-                <tbody className="divide-y divide-slate-100">
+                <tbody className="divide-y divide-slate-200">
                   {receipt.items.map((item) => {
                     const product = item.purchase_order_item?.product;
                     const variantBadges = getReceiptVariantBadges(item.variant_attributes ?? []);
@@ -569,9 +569,13 @@ export default async function GoodsReceiptDetailPage({
             {paymentRowsError ? (
               <p className="mt-4 text-sm text-red-600">Riwayat pembayaran gagal dimuat.</p>
             ) : (
-              <div className="mt-6 overflow-x-auto rounded-lg border border-slate-200">
-                <table id="supplier-payment-history-table" className="w-full min-w-[700px] text-sm text-slate-700">
-                  <thead className="bg-slate-50 text-xs font-semibold uppercase tracking-wide text-slate-600">
+              <div
+                id="supplier-payment-history-spacing"
+                className="overflow-x-auto rounded-lg border border-slate-200"
+                style={{ marginTop: "24px", marginBottom: "24px", paddingTop: "8px", paddingBottom: "8px" }}
+              >
+                <table id="supplier-payment-history-table" className="w-full min-w-[700px] border-collapse text-sm text-slate-700">
+                  <thead className="bg-[#B7D0E8] text-xs font-bold uppercase tracking-wide text-[#17365D]">
                     <tr>
                       <th className="px-3 py-2 text-center align-middle">Nomor Pembayaran</th>
                       <th className="px-3 py-2 text-center align-middle">Tanggal</th>
@@ -582,7 +586,7 @@ export default async function GoodsReceiptDetailPage({
                   </thead>
                   <tbody className="divide-y divide-slate-100">
                     {payments.map((payment) => (
-                      <tr key={payment.id} className="transition-colors hover:bg-slate-50">
+                      <tr key={payment.id} className="border-b border-slate-200 transition-colors hover:bg-slate-50">
                         <td className="px-3 py-2 text-center align-middle font-semibold">{payment.payment_number}</td>
                         <td className="px-3 py-2 text-center align-middle">{formatDate(payment.payment_date)}</td>
                         <td className="px-3 py-2 text-center align-middle">{payment.payment_method === "bank_transfer" ? "Transfer Bank" : payment.payment_method === "cash" ? "Tunai" : "Lainnya"}</td>
@@ -591,7 +595,7 @@ export default async function GoodsReceiptDetailPage({
                       </tr>
                     ))}
                     {payments.length === 0 && (
-                      <tr>
+                      <tr className="border-b border-slate-200">
                         <td colSpan={5} className="px-5 py-8 text-center align-middle text-slate-500">Belum ada pembayaran.</td>
                       </tr>
                     )}

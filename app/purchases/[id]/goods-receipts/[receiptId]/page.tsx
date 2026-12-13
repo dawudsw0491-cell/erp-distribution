@@ -321,24 +321,17 @@ export default async function GoodsReceiptDetailPage({
             </div>
           )}
 
-          <section id="goods-receipt-summary-cards" className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <div className="rounded-xl border border-[#071D36] bg-[#071D36] p-5 shadow-sm">
-              <p className="text-sm font-medium text-white">Total Jumlah Diterima</p>
-              <p className="mt-2 text-2xl font-bold text-white">
-                {formatJumlah(totalJumlah)}
-              </p>
+          <section id="goods-receipt-summary-cards" className="grid grid-cols-1 gap-4 sm:grid-cols-2" aria-label="Ringkasan Penerimaan Barang">
+            <div className="hexa-po-receipt-metric-card rounded-xl border border-[#071D36] bg-[#071D36] p-5 shadow-sm">
+              <p className="hexa-po-metric-label text-sm font-medium text-white">Total Jumlah Diterima</p>
+              <p className="hexa-po-metric-value mt-2 text-2xl font-bold text-white">{formatJumlah(totalJumlah)}</p>
             </div>
 
-            <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-              <p className="text-sm font-medium text-white">
-                Nilai Barang Setelah Diskon
-              </p>
-              <p className="mt-2 text-2xl font-bold text-white">
-                {formatCurrency(totalValue)}
-              </p>
+            <div className="hexa-po-receipt-metric-card rounded-xl border border-[#071D36] bg-[#071D36] p-5 shadow-sm">
+              <p className="hexa-po-metric-label text-sm font-medium text-white">Nilai Barang Setelah Diskon</p>
+              <p className="hexa-po-metric-value mt-2 text-2xl font-bold text-white">{formatCurrency(totalValue)}</p>
             </div>
           </section>
-
 
           <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
             <h2 className="mb-4 text-lg font-semibold text-slate-900">

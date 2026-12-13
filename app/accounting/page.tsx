@@ -338,28 +338,28 @@ export default async function ReportsPage({
             </label>
             <button
               type="submit"
-              className="hexa-primary-action rounded-lg px-4 py-2 text-sm font-semibold text-white"
+              className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700"
             >
               Terapkan Periode
             </button>
           </form>
 
           <section id="accounting-summary-cards" className="grid grid-cols-1 gap-4 bg-transparent p-0 sm:grid-cols-2 xl:grid-cols-4">
-            <div className="purchase-summary-card hexa-summary-card-steel rounded-xl border p-5 shadow-sm">
+            <div className="purchase-summary-card rounded-xl border p-5 shadow-sm">
               <p className="text-sm font-medium text-white">Purchase Order ditampilkan</p>
               <p className="mt-2 text-2xl font-bold text-white">
                 {purchasingAccess.authorized ? formatNumber(purchaseOrders.length) : "—"}
               </p>
               <p className="mt-1 text-xs text-white">Maksimal 100 dokumen pada periode</p>
             </div>
-            <div className="purchase-summary-card hexa-summary-card-steel rounded-xl border p-5 shadow-sm">
+            <div className="purchase-summary-card rounded-xl border p-5 shadow-sm">
               <p className="text-sm font-medium text-white">Goods Receipt ditampilkan</p>
               <p className="mt-2 text-2xl font-bold text-white">
                 {purchasingAccess.authorized ? formatNumber(receipts.length) : "—"}
               </p>
               <p className="mt-1 text-xs text-white">Maksimal 100 dokumen pada periode</p>
             </div>
-            <div className="purchase-summary-card hexa-summary-card-steel rounded-xl border p-5 shadow-sm">
+            <div className="purchase-summary-card rounded-xl border p-5 shadow-sm">
               <p className="text-sm font-medium text-white">Mutasi posted ditampilkan</p>
               <p className="mt-2 text-2xl font-bold text-white">
                 {inventoryAccess.authorized ? formatNumber(movements.length) : "—"}
@@ -368,7 +368,7 @@ export default async function ReportsPage({
                 Net kuantitas: {inventoryAccess.authorized ? formatNumber(displayedMovementQuantity) : "—"}
               </p>
             </div>
-            <div className="purchase-summary-card hexa-summary-card-steel rounded-xl border p-5 shadow-sm">
+            <div className="purchase-summary-card rounded-xl border p-5 shadow-sm">
               <p className="text-sm font-medium text-white">Nilai persediaan saat ini</p>
               <p className="mt-2 break-words text-xl font-bold text-white">
                 {inventoryAccess.authorized ? formatCurrency(totalInventoryValue) : "—"}

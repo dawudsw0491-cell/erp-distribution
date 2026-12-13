@@ -25,6 +25,8 @@ function purchaseFormError(code?: string) {
     below_supplier_moq: "Jumlah pesanan berada di bawah Minimal Pembelian pemasok.",
     save_failed: "Pesanan Pembelian gagal disimpan. Periksa data dan hak akses.",
     duplicate_sku: "SKU yang sama tidak boleh dimasukkan lebih dari satu kali. Gabungkan jumlahnya dalam satu baris.",
+    invalid_payment_method: "Jenis pembelian harus Cash atau Kredit.",
+    save_failed: "Pesanan Pembelian gagal disimpan. Periksa data, limit kredit pemasok, dan hak akses.",
   };
   return code ? messages[code] ?? "Data Pesanan Pembelian tidak valid." : null;
 }

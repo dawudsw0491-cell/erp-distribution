@@ -3,6 +3,7 @@
 import Link from "next/link";
 
 import { useCallback, useEffect, useState } from "react";
+import { useOutsideDismiss } from "@/hooks/use-outside-dismiss";
 import {
   createCustomerAction,
   searchCustomerRegionsAction,
@@ -44,6 +45,7 @@ export default function CustomerForm() {
 
   const [activeLevel, setActiveLevel] =
     useState<RegionLevel | null>(null);
+  useOutsideDismiss(activeLevel !== null, () => setActiveLevel(null));
 
   const [searchQuery, setSearchQuery] = useState("");
 
@@ -248,7 +250,7 @@ export default function CustomerForm() {
     const optionsId = `${level}_options`;
 
     return (
-      <div className="relative" key={level}>
+      <div className="relative" key={level} data-outside-dismiss-root={isOpen ? "" : undefined}>
         <label htmlFor={inputId} className={labelClass}>
           {regionLabels[level]}{" "}
           <span className="text-red-500">*</span>

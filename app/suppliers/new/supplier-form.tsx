@@ -564,19 +564,7 @@ export default function SupplierForm() {
             />
           </div>
 
-          <div>
-            <label className={labelClass}>Mata Uang</label>
-            <select
-              name="currency_code"
-              defaultValue="IDR"
-              className={inputClass}
-            >
-              <option value="IDR">IDR - Rupiah</option>
-              <option value="USD">USD - US Dollar</option>
-              <option value="SGD">SGD - Singapore Dollar</option>
-              <option value="EUR">EUR - Euro</option>
-            </select>
-          </div>
+          <input type="hidden" name="currency_code" value="IDR" />
         </div>
       </section>
 

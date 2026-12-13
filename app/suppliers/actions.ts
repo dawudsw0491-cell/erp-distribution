@@ -149,9 +149,7 @@ export async function createSupplierAction(
   const paymentTermDays = 14;
   const creditLimitRaw = getString(formData, "credit_limit");
 
-  const currencyCode = (
-    getString(formData, "currency_code") || "IDR"
-  ).toUpperCase();
+  const currencyCode = "IDR";
 
   if (!supplierName || supplierName.length > 200) {
     return {
@@ -290,9 +288,7 @@ export async function updateSupplierAction(
     getString(formData, "credit_limit") || "0"
   );
 
-  const currencyCode = (
-    getString(formData, "currency_code") || "IDR"
-  ).toUpperCase();
+  const currencyCode = "IDR";
 
   if (!supplierName || supplierName.length > 200) {
     return {

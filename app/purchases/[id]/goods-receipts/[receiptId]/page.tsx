@@ -559,17 +559,17 @@ export default async function GoodsReceiptDetailPage({
                   {isCreditPurchase ? "Pembayaran dicatat berdasarkan nilai barang yang benar-benar diterima pada GR ini." : "Pembelian cash tidak membentuk piutang supplier."}
                 </p>
               </div>
-              <span className="rounded-md bg-slate-100 px-3 py-1.5 text-xs font-bold text-slate-700">{isCreditPurchase ? (outstanding <= 0 ? "Lunas" : paidTotal > 0 ? "Dibayar Sebagian" : "Belum Dibayar") : "Cash"}</span>
+              <span className={isCreditPurchase && outstanding > 0 && paidTotal <= 0 ? "hexa-payment-status-unpaid" : "hexa-payment-status-paid"}>{isCreditPurchase ? (outstanding <= 0 ? "Lunas" : paidTotal > 0 ? "Dibayar Sebagian" : "Belum Dibayar") : "Cash"}</span>
             </div>
-            <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
-              <div className="rounded-lg bg-slate-50 p-3"><p className="text-xs text-slate-500">Nilai GR</p><p className="mt-1 font-bold text-slate-900">{formatCurrency(paymentGrandTotal)}</p></div>
-              <div className="rounded-lg bg-slate-50 p-3"><p className="text-xs text-slate-500">Sudah Dibayar</p><p className="mt-1 font-bold text-slate-900">{formatCurrency(paidTotal)}</p></div>
-              <div className="rounded-lg bg-slate-50 p-3"><p className="text-xs text-slate-500">Sisa Piutang</p><p className="mt-1 font-bold text-slate-900">{formatCurrency(isCreditPurchase ? outstanding : 0)}</p></div>
+            <div id="supplier-gr-payment-summary-cards" className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
+              <div className="purchase-summary-card rounded-lg p-3"><p className="text-xs font-medium">Nilai GR</p><p className="mt-1 font-bold">{formatCurrency(paymentGrandTotal)}</p></div>
+              <div className="purchase-summary-card rounded-lg p-3"><p className="text-xs font-medium">Sudah Dibayar</p><p className="mt-1 font-bold">{formatCurrency(paidTotal)}</p></div>
+              <div className="purchase-summary-card rounded-lg p-3"><p className="text-xs font-medium">Sisa Piutang</p><p className="mt-1 font-bold">{formatCurrency(isCreditPurchase ? outstanding : 0)}</p></div>
             </div>
             {paymentRowsError ? (
               <p className="mt-4 text-sm text-red-600">Riwayat pembayaran gagal dimuat.</p>
             ) : (
-              <div className="mt-4 overflow-x-auto">
+              <div className="mt-5 overflow-x-auto">
                 <table className="w-full min-w-[620px] text-sm">
                   <thead className="bg-slate-50 text-slate-600"><tr>
                     <th className="px-3 py-2 text-center">Nomor Pembayaran</th><th className="px-3 py-2 text-center">Tanggal</th><th className="px-3 py-2 text-center">Metode</th><th className="px-3 py-2 text-center">Referensi</th><th className="px-3 py-2 text-right">Nominal</th>
@@ -609,7 +609,7 @@ export default async function GoodsReceiptDetailPage({
                   <input name="notes" maxLength={1000} className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2" placeholder="Opsional" />
                 </label>
                 <div className="sm:col-span-2">
-                  <button type="submit" className="rounded-lg border border-[#69A9D0] bg-[#2D78A6] px-5 py-2.5 text-sm font-bold text-white hover:bg-[#225D84]">Simpan Pembayaran</button>
+                  <button type="submit" className="hexa-supplier-payment-submit">Simpan Pembayaran</button>
                 </div>
               </form>
             )}

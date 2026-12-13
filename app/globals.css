@@ -6730,6 +6730,35 @@ html body:not(:has(.login-ambient)) main.hexa-purchases-theme form.hexa-goods-re
 }
 
 
+/* GOODS RECEIPT — scanner controls: muted glass camera, white field, steel-blue action. */
+html body:not(:has(.login-ambient)) main.hexa-purchases-theme .hexa-goods-receipt-scanner > section {
+  border-color: rgba(133, 190, 235, .30) !important;
+  background: rgba(91, 166, 214, .08) !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-purchases-theme .hexa-goods-receipt-scanner button[aria-label="Aktifkan kamera"] {
+  border: 1px solid rgba(66, 137, 190, .38) !important;
+  background: linear-gradient(135deg, rgba(91, 166, 214, .48), rgba(38, 112, 168, .34)) !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 2px 6px rgba(7, 29, 54, .12), inset 0 1px 0 rgba(255, 255, 255, .55) !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-purchases-theme .hexa-goods-receipt-scanner input {
+  border: 1px solid #071D36 !important;
+  background: #FFFFFF !important;
+  color: #071D36 !important;
+  -webkit-text-fill-color: #071D36 !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-purchases-theme .hexa-goods-receipt-scanner input::placeholder {
+  color: #64748B !important;
+  -webkit-text-fill-color: #64748B !important;
+}
+html body:not(:has(.login-ambient)) main.hexa-purchases-theme .hexa-goods-receipt-scanner > section > div:last-child button {
+  border: 1px solid rgba(133, 190, 235, .72) !important;
+  background: linear-gradient(135deg, rgba(23, 75, 121, .94), rgba(40, 107, 159, .90)) !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  box-shadow: 0 2px 7px rgba(7, 29, 54, .16), inset 0 1px 0 rgba(255, 255, 255, .22) !important;
+}
+
 /* GOODS RECEIPT — spacing and inset alignment refinement. */
 html body:not(:has(.login-ambient)) main.hexa-purchases-theme form.hexa-goods-receipt-form {
   display: flex !important;

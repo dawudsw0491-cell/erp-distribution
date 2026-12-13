@@ -551,6 +551,107 @@ export default async function PurchaseOrderDetailPage({
             </div>
           </section>
 
+          {/* Riwayat Penerimaan Barang */}
+          <section className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+            <div className="border-b border-slate-200 p-4 sm:p-6">
+              <h2 className="text-lg font-semibold text-slate-900">
+                Riwayat Penerimaan Barang
+              </h2>
+
+              <p className="mt-1 text-sm text-slate-500">
+                Daftar penerimaan barang berdasarkan Pesanan Pembelian ini.
+              </p>
+            </div>
+
+            <div className="border-b border-slate-200 p-5">
+              <RealtimeFilterBar
+                key={[receiptKeyword, receiptStatus].join("|")}
+                initialKeyword={receiptKeyword}
+                searchLabel="Nomor Penerimaan Barang"
+                searchPlaceholder="Cari nomor GR..."
+                hideSearchLabel
+                hideResetButton
+                filters={[
+                  {
+                    param: "gr_status",
+                    label: "Status Penerimaan Barang",
+                    initialValue: receiptStatus,
+                    options: [
+                      { value: "", label: "Semua Status" },
+                      { value: "draft", label: "Draf" },
+                      { value: "posted", label: "Diterima" },
+                      { value: "cancelled", label: "Dibatalkan" },
+                    ],
+                  },
+                ]}
+              />
+            </div>
+
+            {receiptError ? (
+              <div className="p-5 text-sm text-red-600">
+                Riwayat Penerimaan Barang gagal dimuat.
+              </div>
+            ) : goodsReceipts.length === 0 ? (
+              <div className="p-8 text-center">
+                <p className="font-medium text-slate-700">
+                  {hasAnyGoodsReceipt
+                    ? "Penerimaan Barang tidak ditemukan"
+                    : "Belum ada Penerimaan Barang."}
+                </p>
+
+                <p className="mt-1 text-sm text-slate-500">
+                  {hasAnyGoodsReceipt
+                    ? "Ubah kata kunci atau filter status untuk melihat hasil lain."
+                    : "Penerimaan barang akan tercatat di sini."}
+                </p>
+              </div>
+            ) : (
+              <div className="overflow-x-auto">
+                <table className="w-full min-w-[650px] text-center text-sm">
+                  <thead className="bg-slate-50 text-center text-xs uppercase text-slate-500">
+                    <tr>
+                      <th className="px-3 py-2 text-center align-middle">Nomor GR</th>
+                      <th className="px-3 py-2 text-center align-middle">Tanggal</th>
+                      <th className="px-3 py-2 text-center align-middle">Status</th>
+                      <th className="px-3 py-2 text-center align-middle">Waktu Penerimaan</th>
+                    </tr>
+                  </thead>
+
+                  <tbody className="divide-y divide-slate-100">
+                    {goodsReceipts.map((receipt) => (
+                      <tr
+                        key={receipt.id}
+                        className="hover:bg-slate-50"
+                      >
+                        <td className="px-3 py-2 text-center font-semibold text-blue-700 align-middle">
+                          <a
+                            href={`/purchases/${id}/goods-receipts/${receipt.id}`}
+                            className="hover:text-blue-900 hover:underline"
+                          >
+                            {receipt.receipt_number}
+                          </a>
+                        </td>
+
+                        <td className="px-3 py-2 text-center text-slate-600 align-middle">
+                          {formatDate(receipt.receipt_date)}
+                        </td>
+
+                        <td className="px-3 py-2 text-center align-middle">
+                          <StatusBadge status={receipt.status} label={receipt.status === "posted" ? "Diterima" : receipt.status === "cancelled" ? "Dibatalkan" : "Draf"} />
+                        </td>
+
+                        <td className="px-3 py-2 text-slate-600 text-center align-middle">
+                          {formatDateTime(receipt.posted_at)}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </section>
+
+
           {/* Ringkasan Penerimaan */}
           <section id="purchase-receipt-metric-cards" className="grid grid-cols-1 gap-4 sm:grid-cols-3" aria-label="Ringkasan penerimaan Pesanan Pembelian">
             <div className="hexa-po-receipt-metric-card rounded-xl border border-[#071D36] bg-[#071D36] p-5 shadow-sm">
@@ -666,106 +767,6 @@ export default async function PurchaseOrderDetailPage({
                 </tbody>
               </table>
             </div>
-          </section>
-
-          {/* Riwayat Penerimaan Barang */}
-          <section className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
-            <div className="border-b border-slate-200 p-4 sm:p-6">
-              <h2 className="text-lg font-semibold text-slate-900">
-                Riwayat Penerimaan Barang
-              </h2>
-
-              <p className="mt-1 text-sm text-slate-500">
-                Daftar penerimaan barang berdasarkan Pesanan Pembelian ini.
-              </p>
-            </div>
-
-            <div className="border-b border-slate-200 p-5">
-              <RealtimeFilterBar
-                key={[receiptKeyword, receiptStatus].join("|")}
-                initialKeyword={receiptKeyword}
-                searchLabel="Nomor Penerimaan Barang"
-                searchPlaceholder="Cari nomor GR..."
-                hideSearchLabel
-                hideResetButton
-                filters={[
-                  {
-                    param: "gr_status",
-                    label: "Status Penerimaan Barang",
-                    initialValue: receiptStatus,
-                    options: [
-                      { value: "", label: "Semua Status" },
-                      { value: "draft", label: "Draf" },
-                      { value: "posted", label: "Diterima" },
-                      { value: "cancelled", label: "Dibatalkan" },
-                    ],
-                  },
-                ]}
-              />
-            </div>
-
-            {receiptError ? (
-              <div className="p-5 text-sm text-red-600">
-                Riwayat Penerimaan Barang gagal dimuat.
-              </div>
-            ) : goodsReceipts.length === 0 ? (
-              <div className="p-8 text-center">
-                <p className="font-medium text-slate-700">
-                  {hasAnyGoodsReceipt
-                    ? "Penerimaan Barang tidak ditemukan"
-                    : "Belum ada Penerimaan Barang."}
-                </p>
-
-                <p className="mt-1 text-sm text-slate-500">
-                  {hasAnyGoodsReceipt
-                    ? "Ubah kata kunci atau filter status untuk melihat hasil lain."
-                    : "Penerimaan barang akan tercatat di sini."}
-                </p>
-              </div>
-            ) : (
-              <div className="overflow-x-auto">
-                <table className="w-full min-w-[650px] text-center text-sm">
-                  <thead className="bg-slate-50 text-center text-xs uppercase text-slate-500">
-                    <tr>
-                      <th className="px-3 py-2 text-center align-middle">Nomor GR</th>
-                      <th className="px-3 py-2 text-center align-middle">Tanggal</th>
-                      <th className="px-3 py-2 text-center align-middle">Status</th>
-                      <th className="px-3 py-2 text-center align-middle">Waktu Penerimaan</th>
-                    </tr>
-                  </thead>
-
-                  <tbody className="divide-y divide-slate-100">
-                    {goodsReceipts.map((receipt) => (
-                      <tr
-                        key={receipt.id}
-                        className="hover:bg-slate-50"
-                      >
-                        <td className="px-3 py-2 text-center font-semibold text-blue-700 align-middle">
-                          <a
-                            href={`/purchases/${id}/goods-receipts/${receipt.id}`}
-                            className="hover:text-blue-900 hover:underline"
-                          >
-                            {receipt.receipt_number}
-                          </a>
-                        </td>
-
-                        <td className="px-3 py-2 text-center text-slate-600 align-middle">
-                          {formatDate(receipt.receipt_date)}
-                        </td>
-
-                        <td className="px-3 py-2 text-center align-middle">
-                          <StatusBadge status={receipt.status} label={receipt.status === "posted" ? "Diterima" : receipt.status === "cancelled" ? "Dibatalkan" : "Draf"} />
-                        </td>
-
-                        <td className="px-3 py-2 text-slate-600 text-center align-middle">
-                          {formatDateTime(receipt.posted_at)}
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            )}
           </section>
 
           {/* Ringkasan Total */}

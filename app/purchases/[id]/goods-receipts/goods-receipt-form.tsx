@@ -425,15 +425,15 @@ export default function GoodsReceiptForm({
         return (
           <section
             key={product.id}
-            className="hexa-goods-receipt-sku-card relative w-full space-y-4 rounded-2xl p-6 text-white"
+            className="hexa-goods-receipt-sku-card relative w-full space-y-4 rounded-2xl p-6 text-[#071D36]"
           >
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div className="min-w-0">
-                <h3 className="font-semibold text-white">
+                <h3 className="font-semibold text-[#071D36]">
                   {product.product_name}
                 </h3>
 
-                <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-white">
+                <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#071D36]">
                   <span>SKU: {product.variant_sku || product.product_sku}</span>
                   {product.product_model && <span>Model: {product.product_model}</span>}
                 </div>
@@ -443,14 +443,14 @@ export default function GoodsReceiptForm({
                     {product.variant_attributes.map((attribute) => (
                       <span
                         key={attribute.name}
-                        className="rounded-md border border-white/25 bg-white/15 px-2 py-1 text-xs font-semibold text-white"
+                        className="rounded-md border border-white/25 bg-white/15 px-2 py-1 text-xs font-semibold text-[#071D36]"
                       >
                         {attribute.value}
                       </span>
                     ))}
                   </div>
                 ) : product.variant_name ? (
-                  <p className="mt-2 text-sm font-medium text-white">
+                  <p className="mt-2 text-sm font-medium text-[#071D36]">
                     {product.variant_name}
                   </p>
                 ) : null}
@@ -463,29 +463,29 @@ export default function GoodsReceiptForm({
 
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
               <div>
-                <p className="text-xs text-white/80">Dipesan</p>
+                <p className="text-xs text-[#071D36]/80">Dipesan</p>
                 <p className="mt-1 font-semibold">
                   {formatNumber(product.ordered_quantity)}
                 </p>
               </div>
 
               <div>
-                <p className="text-xs text-white/80">Diterima</p>
+                <p className="text-xs text-[#071D36]/80">Diterima</p>
                 <p className="mt-1 font-semibold">
                   {formatNumber(product.received_quantity)}
                 </p>
               </div>
 
               <div>
-                <p className="text-xs text-white/80">Sudah dalam Draf</p>
+                <p className="text-xs text-[#071D36]/80">Sudah dalam Draf</p>
                 <p className="mt-1 font-semibold">
                   {formatNumber(product.draft_quantity)}
                 </p>
               </div>
 
               <div>
-                <p className="text-xs text-white/80">Sisa</p>
-                <p className="mt-1 font-semibold text-white">
+                <p className="text-xs text-[#071D36]/80">Sisa</p>
+                <p className="mt-1 font-semibold text-[#071D36]">
                   {formatNumber(product.remaining_quantity)}
                 </p>
               </div>
@@ -493,7 +493,7 @@ export default function GoodsReceiptForm({
 
             {product.tracking_type === "quantity" ? (
               <div>
-                <label htmlFor={`quantity-${product.id}`} className="mb-1 block text-sm font-medium text-white">
+                <label htmlFor={`quantity-${product.id}`} className="mb-1 block text-sm font-medium text-[#071D36]">
                   Jumlah Diterima
                 </label>
                 <input id={`quantity-${product.id}`} type="number" min="0" max={product.remaining_quantity} step="0.001" value={state.quantity} onChange={(event) => updateQuantity(index, event.target.value)} className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
@@ -504,11 +504,11 @@ export default function GoodsReceiptForm({
               quantity > 0 && (
                 <div className="space-y-3 border-t border-white/35 pt-3">
                   <div className="flex items-center justify-between">
-                    <h4 className="text-sm font-semibold text-white">
+                    <h4 className="text-sm font-semibold text-[#071D36]">
                       Identitas Unit
                     </h4>
 
-                    <span className="text-xs text-white/80">
+                    <span className="text-xs text-[#071D36]/80">
                       {state.units.length} unit
                     </span>
                   </div>
@@ -551,7 +551,7 @@ export default function GoodsReceiptForm({
                   )}
 
                   <div className="space-y-2">
-                    <p className="text-xs text-white/80">
+                    <p className="text-xs text-[#071D36]/80">
                       {product.tracking_type === "imei"
                         ? `Terisi ${state.units.filter((unit) => unit.imei1.trim()).length} dari ${state.units.length} unit. Pemindaian mengisi kolom kosong berikutnya.`
                         : `Terisi ${state.units.filter((unit) => unit.serialNumber.trim()).length} dari ${state.units.length} unit.`}

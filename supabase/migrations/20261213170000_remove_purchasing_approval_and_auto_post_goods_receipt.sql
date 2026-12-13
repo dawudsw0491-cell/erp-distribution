@@ -55,6 +55,16 @@ BEGIN
   END IF;
   EXECUTE v_def;
 
+  -- Existing draft PO records are treated as active and may be cancelled before any GR.
+  v_def := pg_get_functiondef('public.cancel_purchase_order(uuid,text)'::regprocedure);
+  v_def := replace(v_def,
+    'IF v_po.status <> ''approved'' THEN',
+    'IF v_po.status NOT IN (''draft'', ''approved'') THEN');
+  v_def := replace(v_def,
+    'Hanya PO berstatus approved yang dapat dibatalkan. Status saat ini: %',
+    'Hanya PO aktif yang belum memiliki penerimaan dapat dibatalkan. Status saat ini: %');
+  EXECUTE v_def;
+
   -- Approval/posting RPCs are no longer directly callable by application users.
   REVOKE EXECUTE ON FUNCTION public.approve_purchase_order(uuid) FROM PUBLIC, anon, authenticated;
   REVOKE EXECUTE ON FUNCTION public.reject_purchase_order(uuid,text) FROM PUBLIC, anon, authenticated;

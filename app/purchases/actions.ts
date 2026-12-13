@@ -28,11 +28,7 @@ type GoodsReceiptUnitInput = {
 type GoodsReceiptItemInput = {
   purchase_order_item_id: string;
   quantity_received: string | number;
-  inventory_status:
-    | "available"
-    | "reserved"
-    | "quarantine"
-    | "damaged";
+  inventory_status: "available";
   notes?: string;
   units?: GoodsReceiptUnitInput[];
 };
@@ -603,12 +599,7 @@ export async function createGoodsReceiptAction(
 
     if (
       typeof inventoryStatus !== "string" ||
-      ![
-        "available",
-        "reserved",
-        "quarantine",
-        "damaged",
-      ].includes(inventoryStatus)
+      inventoryStatus !== "available"
     ) {
       redirect(`${returnUrl}?error=invalid_inventory_status`);
     }

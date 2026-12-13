@@ -321,7 +321,7 @@ export default async function GoodsReceiptDetailPage({
             </div>
           )}
 
-          <section id="goods-receipt-summary-cards" className="grid grid-cols-1 gap-4 sm:grid-cols-2" aria-label="Ringkasan Penerimaan Barang">
+          <section id="purchase-receipt-metric-cards" className="grid grid-cols-1 gap-4 sm:grid-cols-2" aria-label="Ringkasan Penerimaan Barang">
             <div className="hexa-po-receipt-metric-card rounded-xl border border-[#071D36] bg-[#071D36] p-5 shadow-sm">
               <p className="hexa-po-metric-label text-sm font-medium text-white">Total Jumlah Diterima</p>
               <p className="hexa-po-metric-value mt-2 text-2xl font-bold text-white">{formatJumlah(totalJumlah)}</p>

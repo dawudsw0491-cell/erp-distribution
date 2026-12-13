@@ -466,7 +466,7 @@ export default async function GoodsReceiptDetailPage({
                         </td>
                       </tr>
                     );
-                  })}}
+                  })}
 
                   {receipt.items.length === 0 && (
                     <tr>

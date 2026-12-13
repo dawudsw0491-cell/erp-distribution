@@ -365,7 +365,7 @@ export default function PurchaseOrderForm({ suppliers, warehouses }: Props) {
             />
           </div>
 
-          <div className="md:col-span-2" data-outside-dismiss-root={activeItemIndex === index ? "" : undefined}>
+          <div className="md:col-span-2">
             <label
               htmlFor="notes"
               className="mb-2 block text-sm font-medium text-slate-700"
@@ -442,7 +442,7 @@ export default function PurchaseOrderForm({ suppliers, warehouses }: Props) {
                 </div>
 
                 <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-                  <div className="md:col-span-2">
+                  <div className="md:col-span-2" data-outside-dismiss-root>
                     <label htmlFor={`product-${index}`} className="mb-2 block text-sm font-medium text-slate-700">
                       Pilih SKU <span className="text-red-600">*</span>
                     </label>

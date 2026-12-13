@@ -539,16 +539,7 @@ export default function SupplierEditForm({
             />
           </div>
 
-          <div>
-            <label className={labelClass}>Mata Uang</label>
-            <input
-              name="currency_code"
-              type="text"
-              maxLength={3}
-              defaultValue={initialData.currency_code}
-              className={inputClass}
-            />
-          </div>
+          <input type="hidden" name="currency_code" value="IDR" />
         </div>
       </section>
 

@@ -401,7 +401,7 @@ export default async function GoodsReceiptDetailPage({
             </div>
 
             <div className="overflow-x-auto">
-              <table className="w-full min-w-[900px] text-sm text-slate-700">
+              <table id="goods-receipt-items-table" className="w-full min-w-[900px] text-sm text-slate-700">
                 <thead className="bg-slate-50 text-xs font-semibold uppercase tracking-wide text-slate-600">
                   <tr>
                     <th className="px-3 py-2 text-center align-middle">Produk</th>
@@ -432,7 +432,7 @@ export default async function GoodsReceiptDetailPage({
                         return (
                       <tr key={item.id}>
                         {itemIndex === 0 && (
-                          <td rowSpan={group.length} className="px-3 py-2 align-middle text-center">
+                          <td rowSpan={group.length} className="bg-white px-3 py-2 align-middle text-center">
                             <p className="font-medium text-slate-900">
                               {product?.product_name || "-"}
                             </p>

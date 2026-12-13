@@ -425,15 +425,15 @@ export default function GoodsReceiptForm({
         return (
           <section
             key={product.id}
-            className="space-y-4 rounded-xl border border-slate-200 bg-white p-5"
+            className="mt-4 space-y-4 rounded-xl border border-slate-200 bg-white p-5"
           >
-            <div className="flex flex-wrap items-start justify-between gap-3">
+            <div className="purchase-summary-card flex flex-wrap items-start justify-between gap-3 rounded-xl p-4">
               <div className="min-w-0">
-                <h3 className="font-semibold text-slate-900">
+                <h3 className="font-semibold text-white">
                   {product.product_name}
                 </h3>
 
-                <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500">
+                <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-white">
                   <span>SKU: {product.variant_sku || product.product_sku}</span>
                   {product.product_model && <span>Model: {product.product_model}</span>}
                 </div>
@@ -443,20 +443,20 @@ export default function GoodsReceiptForm({
                     {product.variant_attributes.map((attribute) => (
                       <span
                         key={attribute.name}
-                        className="rounded-md bg-blue-50 px-2 py-1 text-xs font-medium text-blue-800"
+                        className="rounded-md border border-white/25 bg-white/15 px-2 py-1 text-xs font-semibold text-white"
                       >
                         {attribute.value}
                       </span>
                     ))}
                   </div>
                 ) : product.variant_name ? (
-                  <p className="mt-2 text-sm font-medium text-slate-700">
+                  <p className="mt-2 text-sm font-medium text-white">
                     {product.variant_name}
                   </p>
                 ) : null}
               </div>
 
-              <span className="rounded-full bg-blue-50 px-3 py-1 text-xs font-medium text-blue-700">
+              <span className="rounded-full border border-white/25 bg-white/15 px-3 py-1 text-xs font-semibold text-white">
                 {product.tracking_type === "imei" ? "IMEI" : product.tracking_type === "serial" ? "Nomor Seri" : "Jumlah"}
               </span>
             </div>

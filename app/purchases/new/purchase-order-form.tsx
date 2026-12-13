@@ -55,9 +55,10 @@ function PurchaseSubmitButton({ disabled }: { disabled: boolean }) {
       type="submit"
       disabled={disabled || pending}
       aria-disabled={disabled || pending}
-      className="rounded-lg bg-blue-600 px-6 py-3 text-sm font-semibold text-white hover:bg-blue-700 active:scale-[.97] disabled:cursor-not-allowed disabled:opacity-50"
+      className="inline-flex min-h-11 items-center justify-center rounded-lg border border-[#69A9D0] bg-[#2D78A6] px-6 py-3 text-sm font-bold text-white shadow-sm transition-colors hover:bg-[#225D84] active:scale-[.97] disabled:cursor-not-allowed disabled:bg-[#2D78A6] disabled:text-white disabled:opacity-70"
+      title={disabled ? "Lengkapi pemasok, SKU, jumlah, dan harga beli sebelum menyimpan." : "Simpan Pesanan Pembelian"}
     >
-      {pending ? "Menyimpan Pesanan Pembelian..." : "Buat Pesanan Pembelian"}
+      {pending ? "Menyimpan Pesanan Pembelian..." : "Simpan Pesanan Pembelian"}
     </button>
   );
 }

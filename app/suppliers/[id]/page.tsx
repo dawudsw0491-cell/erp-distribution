@@ -171,9 +171,7 @@ export default async function SupplierDetailPage({
   }
 
   const { data: creditSummaryRows, error: creditSummaryError } = await supabase
-    .from("supplier_credit_summary")
-    .select("credit_limit, credit_used, credit_available, accounts_payable")
-    .eq("supplier_id", id)
+    .rpc("get_supplier_credit_summary", { p_supplier_id: id })
     .maybeSingle();
 
   const { data: addresses, error: addressError } = await supabase

@@ -875,6 +875,5 @@ export async function recordSupplierPaymentAction(formData: FormData): Promise<n
   revalidatePath(returnUrl);
   revalidatePath(`/purchases/${purchaseOrderId}`);
   revalidatePath("/suppliers");
-  revalidatePath(`/suppliers/${getString(formData, "supplier_id")}`);
   redirect(`${returnUrl}?payment_saved=1`);
 }

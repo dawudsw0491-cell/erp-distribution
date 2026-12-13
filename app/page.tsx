@@ -224,7 +224,7 @@ async function DashboardContent() {
   return <div className="flex min-h-screen bg-white text-slate-800 md:flex">
     <ErpSidebar activePath="/" />
     <main className="hexa-dashboard-page flex min-h-screen min-w-0 flex-1 flex-col bg-white">
-      <DashboardHeader profileName={dashboard.profile.full_name || dashboard.user.email || "Pengguna"} roleName={dashboardRoleName} notifications={notificationRows} />
+      <DashboardHeader profileName={dashboard.profile.full_name || "-"} roleName={dashboardRoleName} notifications={notificationRows} />
       <div className="hexa-dashboard-content mx-auto w-full max-w-[1600px] flex-1 space-y-4 px-5 pb-6 pt-4 md:px-8">
         {(masterError || inventoryError || salesError || customerCountResult.error || deliveryOrderCountResult.error) && <p className="rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">Sebagian data dashboard gagal dimuat. Data yang tidak tersedia ditampilkan sebagai tanda strip.</p>}
         <div><h1 className="text-xl font-bold text-[#071D36]">Dashboard Operasional</h1><p className="mt-1 text-xs font-medium text-slate-500">Ringkasan aktivitas, penjualan, persediaan, dan performa distribusi.</p></div>

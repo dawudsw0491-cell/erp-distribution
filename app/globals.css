@@ -6920,3 +6920,15 @@ html body button.hexa-goods-receipt-camera-stop-action:disabled {
   opacity: 1 !important;
   box-shadow: 0 2px 7px rgba(127, 29, 29, .18), inset 0 1px 0 rgba(255, 255, 255, .24) !important;
 }
+
+/* GOODS RECEIPT — stop-camera label and icon must remain solid white. */
+html body button.hexa-goods-receipt-camera-stop-action,
+html body button.hexa-goods-receipt-camera-stop-action *,
+html body button.hexa-goods-receipt-camera-stop-action svg,
+html body button.hexa-goods-receipt-camera-stop-action svg * {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  stroke: #FFFFFF !important;
+  fill: none !important;
+  opacity: 1 !important;
+}

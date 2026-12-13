@@ -6853,7 +6853,7 @@ html body:not(:has(.login-ambient)) main.hexa-purchases-theme form.hexa-goods-re
   border: 0 !important;
   padding: 0 !important;
 }
-html body:not(:has(.login-ambient)) main.hexa-purchases-theme form.hexa-goods-receipt-form > section.hexa-goods-receipt-sku-card section.relative.rounded-xl.border input {
+html body:not(:has(.login-ambient)) main.hexa-purchases-theme form.hexa-goods-receipt-form > section.hexa-goods-receipt-sku-card section.relative.rounded-xl.border input:not(.hexa-goods-receipt-scanner input) {
   min-width: 0 !important;
   border: 1px solid rgba(215, 235, 250, .62) !important;
   border-radius: 9px !important;
@@ -6862,7 +6862,7 @@ html body:not(:has(.login-ambient)) main.hexa-purchases-theme form.hexa-goods-re
   -webkit-text-fill-color: #071D36 !important;
   box-shadow: inset 0 1px 3px rgba(5, 30, 55, .12) !important;
 }
-html body:not(:has(.login-ambient)) main.hexa-purchases-theme form.hexa-goods-receipt-form > section.hexa-goods-receipt-sku-card section.relative.rounded-xl.border input::placeholder {
+html body:not(:has(.login-ambient)) main.hexa-purchases-theme form.hexa-goods-receipt-form > section.hexa-goods-receipt-sku-card section.relative.rounded-xl.border input:not(.hexa-goods-receipt-scanner input)::placeholder {
   color: #071D36 !important;
   -webkit-text-fill-color: #071D36 !important;
 }

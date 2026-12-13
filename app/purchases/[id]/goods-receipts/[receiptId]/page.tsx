@@ -6,7 +6,7 @@ import { notFound, redirect } from "next/navigation";
 import ErpSidebar from "@/components/layout/erp-sidebar";
 import ProductBackButton from "@/app/products/product-back-button";
 import { getAuthorizationContext } from "@/lib/auth/authorization";
-import { confirmGoodsReceiptAction, recoverPostedGoodsReceiptImeiAction } from "../../../actions";
+import { recoverPostedGoodsReceiptImeiAction } from "../../../actions";
 
 export const instant = false;
 
@@ -293,13 +293,13 @@ export default async function GoodsReceiptDetailPage({
 
           {query.created === "1" && (
             <div className="rounded-lg border border-green-200 bg-green-50 p-4 text-sm text-green-800">
-              Penerimaan Barang berhasil dibuat sebagai draf.
+              Penerimaan Barang berhasil disimpan dan stok telah diperbarui.
             </div>
           )}
 
           {query.receipt_posted === "1" && (
             <div className="rounded-lg border border-green-200 bg-green-50 p-4 text-sm text-green-800">
-              Penerimaan barang berhasil dikonfirmasi dan saldo persediaan telah diperbarui.
+              Penerimaan barang berhasil disimpan dan saldo persediaan telah diperbarui.
             </div>
           )}
 
@@ -548,37 +548,7 @@ export default async function GoodsReceiptDetailPage({
             </p>
           </section>
 
-          {receipt.status === "draft" && (
-            <section className="flex flex-col gap-4 rounded-xl border border-amber-200 bg-white p-5 shadow-sm sm:flex-row sm:items-center sm:justify-between">
-              <div>
-                <h2 className="font-semibold text-slate-900">
-                  Konfirmasi Penerimaan
-                </h2>
-                <p className="mt-1 text-sm text-slate-500">
-                  Konfirmasi akan memperbarui saldo dan nilai stok.
-                </p>
-              </div>
 
-              <form action={confirmGoodsReceiptAction}>
-                <input
-                  type="hidden"
-                  name="goods_receipt_id"
-                  value={receipt.id}
-                />
-                <input
-                  type="hidden"
-                  name="purchase_order_id"
-                  value={receipt.purchase_order_id}
-                />
-                <button
-                  type="submit"
-                  className="hexa-master-product-primary-action w-full rounded-lg border border-[#071D36] bg-[#071D36] px-6 py-3 text-sm font-semibold sm:w-auto"
-                >
-                  Konfirmasi Penerimaan
-                </button>
-              </form>
-            </section>
-          )}
 
         </div>
       </main>

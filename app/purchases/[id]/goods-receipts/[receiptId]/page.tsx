@@ -566,13 +566,18 @@ export default async function GoodsReceiptDetailPage({
               <div className="purchase-summary-card rounded-lg p-3"><p className="text-xs font-medium">Sudah Dibayar</p><p className="mt-1 font-bold">{formatCurrency(paidTotal)}</p></div>
               <div className="purchase-summary-card rounded-lg p-3"><p className="text-xs font-medium">Sisa Piutang</p><p className="mt-1 font-bold">{formatCurrency(isCreditPurchase ? outstanding : 0)}</p></div>
             </div>
+            <div
+              id="supplier-payment-summary-table-gap"
+              aria-hidden="true"
+              style={{ display: "block", width: "100%", height: "32px", minHeight: "32px", flexShrink: 0 }}
+            />
             {paymentRowsError ? (
               <p className="mt-4 text-sm text-red-600">Riwayat pembayaran gagal dimuat.</p>
             ) : (
               <div
                 id="supplier-payment-history-spacing"
                 className="overflow-x-auto rounded-lg border border-slate-200"
-                style={{ marginTop: "24px", marginBottom: "24px", paddingTop: "8px", paddingBottom: "8px" }}
+                style={{ display: "block", width: "100%", marginTop: 0, marginBottom: "24px", paddingTop: "8px", paddingBottom: "8px" }}
               >
                 <table id="supplier-payment-history-table" className="w-full min-w-[700px] border-collapse text-sm text-slate-700">
                   <thead className="bg-[#B7D0E8] text-xs font-bold uppercase tracking-wide text-[#17365D]">

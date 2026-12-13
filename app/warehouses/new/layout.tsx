@@ -12,3 +12,9 @@ export default async function NewWarehouseLayout({
   await connection();
 
   const auth = await getAuthorizationContext("master.create");
+
+  if (!auth.user) redirect("/login");
+  if (!auth.authorized) redirect("/");
+
+  return children;
+}

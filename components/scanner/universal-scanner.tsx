@@ -438,7 +438,7 @@ export default function UniversalScanner({
             disabled={disabled || starting}
             aria-label="Aktifkan kamera"
             title="Aktifkan kamera"
-            className={`hexa-supplier-primary-action inline-flex items-center justify-center rounded-lg border border-[#071D36] bg-[#071D36] text-xs font-semibold hover:bg-[#0B315B] disabled:cursor-not-allowed ${iconOnlyCameraButton ? "h-8 w-8 p-1.5" : "gap-2 px-3 py-1.5"}`}
+            className={`hexa-goods-receipt-camera-action inline-flex items-center justify-center rounded-lg text-xs font-semibold disabled:cursor-not-allowed ${iconOnlyCameraButton ? "h-8 w-8 p-1.5" : "gap-2 px-3 py-1.5"}`}
           >
             <Camera className="h-4 w-4" />
             {!iconOnlyCameraButton && (starting ? "Mengaktifkan..." : "Aktifkan Kamera")}
@@ -559,7 +559,7 @@ export default function UniversalScanner({
             disabled={
               disabled || !manualValue.trim()
             }
-            className={`hexa-supplier-primary-action rounded-lg border border-[#071D36] bg-[#071D36] px-3 ${requireConfirmation ? "py-1.5 text-xs" : "py-2 text-sm"} font-semibold hover:bg-[#0B315B] disabled:cursor-not-allowed`}
+            className={`hexa-goods-receipt-send-action rounded-lg px-3 ${requireConfirmation ? "py-1.5 text-xs" : "py-2 text-sm"} font-semibold disabled:cursor-not-allowed`}
           >
             Kirim
           </button>

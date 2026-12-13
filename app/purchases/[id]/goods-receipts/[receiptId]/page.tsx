@@ -321,6 +321,25 @@ export default async function GoodsReceiptDetailPage({
             </div>
           )}
 
+          <section id="goods-receipt-summary-cards" className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div className="rounded-xl border border-[#071D36] bg-[#071D36] p-5 shadow-sm">
+              <p className="text-sm font-medium text-white">Total Jumlah Diterima</p>
+              <p className="mt-2 text-2xl font-bold text-white">
+                {formatJumlah(totalJumlah)}
+              </p>
+            </div>
+
+            <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+              <p className="text-sm font-medium text-white">
+                Nilai Barang Setelah Diskon
+              </p>
+              <p className="mt-2 text-2xl font-bold text-white">
+                {formatCurrency(totalValue)}
+              </p>
+            </div>
+          </section>
+
+
           <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
             <h2 className="mb-4 text-lg font-semibold text-slate-900">
               Informasi Penerimaan
@@ -372,24 +391,6 @@ export default async function GoodsReceiptDetailPage({
                   {formatDateTime(receipt.posted_at)}
                 </p>
               </div>
-            </div>
-          </section>
-
-          <section className="grid gap-4 sm:grid-cols-2">
-            <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-              <p className="text-sm text-slate-500">Total Jumlah Diterima</p>
-              <p className="mt-2 text-2xl font-bold text-slate-900">
-                {formatJumlah(totalJumlah)}
-              </p>
-            </div>
-
-            <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-              <p className="text-sm text-slate-500">
-                Nilai Barang Setelah Diskon
-              </p>
-              <p className="mt-2 text-2xl font-bold text-blue-700">
-                {formatCurrency(totalValue)}
-              </p>
             </div>
           </section>
 

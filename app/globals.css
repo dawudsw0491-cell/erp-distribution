@@ -6702,6 +6702,16 @@ html body:has(.hexa-global-loading-screen--standalone) .hexa-app-navigation-shel
 }
 
 
+/* GOODS RECEIPT — keep receipt information surface pure white, not global glass tint. */
+html body:not(:has(.login-ambient)) main.hexa-purchases-theme form.hexa-goods-receipt-form > section.hexa-goods-receipt-info-card {
+  background: #FFFFFF !important;
+  background-color: #FFFFFF !important;
+  background-image: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  box-shadow: none !important;
+}
+
 /* GOODS RECEIPT — one complete SKU container using the established Steel Blue Glass treatment. */
 html body:not(:has(.login-ambient)) main.hexa-purchases-theme form.hexa-goods-receipt-form > section.hexa-goods-receipt-sku-card,
 html body:not(:has(.login-ambient)) main.hexa-purchases-theme form.hexa-goods-receipt-form > section.hexa-goods-receipt-sku-card:hover {

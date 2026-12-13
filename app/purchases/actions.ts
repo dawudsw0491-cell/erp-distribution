@@ -122,6 +122,9 @@ type SupplierSkuSearchItem = {
   product_name: string;
   tracking_type: string;
   purchasePrice: number | null;
+  supplierProductCode: string | null;
+  minimumOrderQuantity: number;
+  leadTimeDays: number;
 };
 
 /**

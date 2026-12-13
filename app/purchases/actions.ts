@@ -120,7 +120,8 @@ type SupplierSkuSearchItem = {
   purchasePrice: number | null;
   supplierProductCode: string | null;
   minimumOrderQuantity: number;
-  leadTimeDays: number;
+  leadTimeDays: number | null;
+  supplierMappingExists: boolean;
 };
 
 /**
@@ -265,8 +266,6 @@ export async function searchSupplierSkusAction(
     if (!product) return [];
 
     const catalog = exactCatalogMap.get(variant.id) ?? parentCatalogMap.get(product.id);
-    if (!catalog) return [];
-
     return [{
       id: variant.id,
       product_id: variant.product_id,
@@ -277,9 +276,10 @@ export async function searchSupplierSkusAction(
       product_name: product.product_name,
       tracking_type: product.tracking_type,
       supplierProductCode: catalog.supplier_product_code,
-      purchasePrice: catalog.purchase_price == null ? null : Number(catalog.purchase_price),
-      minimumOrderQuantity: Number(catalog.minimum_order_quantity),
-      leadTimeDays: Number(catalog.lead_time_days),
+      purchasePrice: catalog?.purchase_price == null ? null : Number(catalog.purchase_price),
+      minimumOrderQuantity: catalog ? Number(catalog.minimum_order_quantity) : null,
+      leadTimeDays: catalog ? Number(catalog.lead_time_days) : null,
+      supplierMappingExists: Boolean(catalog),
     }];
   }).sort((a, b) => a.variant_sku.localeCompare(b.variant_sku)).slice(0, 50);
 

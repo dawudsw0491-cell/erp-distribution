@@ -6904,13 +6904,15 @@ html body:not(:has(.login-ambient)) main.hexa-purchases-theme form.hexa-goods-re
 html body:not(:has(.login-ambient)) main.hexa-purchases-theme form.hexa-goods-receipt-form > section.hexa-goods-receipt-sku-card .hexa-goods-receipt-scanner input.hexa-goods-receipt-manual-input {
   border-color: rgba(133, 190, 235, .62) !important;
 }
-html body:not(:has(.login-ambient)) main.hexa-purchases-theme form.hexa-goods-receipt-form > section.hexa-goods-receipt-sku-card .hexa-goods-receipt-scanner button.hexa-goods-receipt-camera-stop-action,
-html body:not(:has(.login-ambient)) main.hexa-purchases-theme form.hexa-goods-receipt-form > section.hexa-goods-receipt-sku-card .hexa-goods-receipt-scanner button.hexa-goods-receipt-camera-stop-action:hover,
-html body:not(:has(.login-ambient)) main.hexa-purchases-theme form.hexa-goods-receipt-form > section.hexa-goods-receipt-sku-card .hexa-goods-receipt-scanner button.hexa-goods-receipt-camera-stop-action:disabled {
-  border: 1px solid rgba(248, 113, 113, .72) !important;
-  background: linear-gradient(135deg, rgba(220, 38, 38, .88) 0%, rgba(185, 28, 28, .78) 100%) !important;
-  background-color: rgba(185, 28, 28, .84) !important;
-  background-image: linear-gradient(135deg, rgba(220, 38, 38, .88) 0%, rgba(185, 28, 28, .78) 100%) !important;
+html body button.hexa-goods-receipt-camera-stop-action,
+html body button.hexa-goods-receipt-camera-stop-action:hover,
+html body button.hexa-goods-receipt-camera-stop-action:focus,
+html body button.hexa-goods-receipt-camera-stop-action:active,
+html body button.hexa-goods-receipt-camera-stop-action:disabled {
+  border: 1px solid rgba(248, 113, 113, .78) !important;
+  background: linear-gradient(135deg, rgba(220, 38, 38, .90) 0%, rgba(185, 28, 28, .82) 100%) !important;
+  background-color: #B91C1C !important;
+  background-image: linear-gradient(135deg, rgba(220, 38, 38, .90) 0%, rgba(185, 28, 28, .82) 100%) !important;
   -webkit-backdrop-filter: blur(10px) saturate(130%) !important;
   backdrop-filter: blur(10px) saturate(130%) !important;
   color: #FFFFFF !important;

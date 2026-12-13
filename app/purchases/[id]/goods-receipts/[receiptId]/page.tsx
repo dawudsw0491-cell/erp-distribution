@@ -267,6 +267,22 @@ export default async function GoodsReceiptDetailPage({
     0
   );
 
+  const paymentSubtotal = receipt.items.reduce(
+    (sum, item) =>
+      sum +
+      Number(item.quantity_received || 0) * Number(item.unit_cost || 0),
+    0
+  );
+  const paymentDiscount = receipt.items.reduce(
+    (sum, item) => sum + Number(item.discount_amount || 0),
+    0
+  );
+  const paymentTax = receipt.items.reduce(
+    (sum, item) => sum + Number(item.tax_amount || 0),
+    0
+  );
+  const paymentGrandTotal = paymentSubtotal - paymentDiscount + paymentTax;
+
   return (
     <div className="min-h-screen bg-slate-100 md:flex md:h-screen md:overflow-hidden">
       <ErpSidebar activePath="/purchases" />
@@ -488,6 +504,32 @@ export default async function GoodsReceiptDetailPage({
                   )}
                 </tbody>
               </table>
+            </div>
+          </section>
+
+          <section className="w-full">
+            <div className="w-full overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+              <h2 className="px-5 pb-2 pt-4 text-base font-semibold text-slate-900">
+                Ringkasan Pembayaran
+              </h2>
+              <div id="goods-receipt-payment-summary" className="space-y-1 px-5 pb-4 text-sm">
+                <div className="flex items-center justify-between gap-4 py-1.5">
+                  <span className="text-slate-500">Subtotal</span>
+                  <span className="tabular-nums text-slate-800">{formatCurrency(paymentSubtotal)}</span>
+                </div>
+                <div className="flex items-center justify-between gap-4 py-1.5">
+                  <span className="text-slate-500">Total Diskon</span>
+                  <span className="tabular-nums text-slate-800">{formatCurrency(paymentDiscount)}</span>
+                </div>
+                <div className="flex items-center justify-between gap-4 py-1.5">
+                  <span className="text-slate-500">Total Pajak</span>
+                  <span className="tabular-nums text-slate-800">{formatCurrency(paymentTax)}</span>
+                </div>
+                <div className="mt-2 flex items-center justify-between gap-4 rounded-lg bg-slate-50 px-4 py-3">
+                  <span className="font-bold text-slate-900">Grand Total</span>
+                  <span className="text-base font-extrabold tabular-nums text-[#0756A5]">{formatCurrency(paymentGrandTotal)}</span>
+                </div>
+              </div>
             </div>
           </section>
 

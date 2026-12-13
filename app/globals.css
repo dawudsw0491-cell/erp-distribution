@@ -6907,12 +6907,14 @@ html body:not(:has(.login-ambient)) main.hexa-purchases-theme form.hexa-goods-re
 html body:not(:has(.login-ambient)) main.hexa-purchases-theme form.hexa-goods-receipt-form > section.hexa-goods-receipt-sku-card .hexa-goods-receipt-scanner button.hexa-goods-receipt-camera-stop-action,
 html body:not(:has(.login-ambient)) main.hexa-purchases-theme form.hexa-goods-receipt-form > section.hexa-goods-receipt-sku-card .hexa-goods-receipt-scanner button.hexa-goods-receipt-camera-stop-action:hover,
 html body:not(:has(.login-ambient)) main.hexa-purchases-theme form.hexa-goods-receipt-form > section.hexa-goods-receipt-sku-card .hexa-goods-receipt-scanner button.hexa-goods-receipt-camera-stop-action:disabled {
-  border: 1px solid rgba(133, 190, 235, .62) !important;
-  background: #FFFFFF !important;
-  background-color: #FFFFFF !important;
-  background-image: none !important;
-  color: #071D36 !important;
-  -webkit-text-fill-color: #071D36 !important;
+  border: 1px solid rgba(248, 113, 113, .72) !important;
+  background: linear-gradient(135deg, rgba(220, 38, 38, .88) 0%, rgba(185, 28, 28, .78) 100%) !important;
+  background-color: rgba(185, 28, 28, .84) !important;
+  background-image: linear-gradient(135deg, rgba(220, 38, 38, .88) 0%, rgba(185, 28, 28, .78) 100%) !important;
+  -webkit-backdrop-filter: blur(10px) saturate(130%) !important;
+  backdrop-filter: blur(10px) saturate(130%) !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
   opacity: 1 !important;
-  box-shadow: none !important;
+  box-shadow: 0 2px 7px rgba(127, 29, 29, .18), inset 0 1px 0 rgba(255, 255, 255, .24) !important;
 }

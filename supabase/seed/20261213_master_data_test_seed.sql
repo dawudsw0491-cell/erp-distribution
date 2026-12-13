@@ -119,7 +119,7 @@ insert into public.customers
 values
 ('c1000000-0000-4000-8000-000000000001','TEST-CUST-001','TEST - Pelanggan Retail 01','company','000000000001',null,'Data uji - bukan alamat nyata','Kediri','Jawa Timur',0,0,true),
 ('c1000000-0000-4000-8000-000000000002','TEST-CUST-002','TEST - Pelanggan Grosir 02','company','000000000002',null,'Data uji - bukan alamat nyata','Kediri','Jawa Timur',0,0,true)
-on conflict (customer_code) do update
+on conflict (id) do update
 set customer_name=excluded.customer_name, customer_type=excluded.customer_type, city=excluded.city,
     province=excluded.province, is_active=true, updated_at=now();
 

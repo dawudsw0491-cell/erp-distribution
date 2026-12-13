@@ -415,32 +415,21 @@ export default async function GoodsReceiptDetailPage({
                 </thead>
 
                 <tbody className="divide-y divide-slate-100">
-                  {(() => {
-                    const productGroups = new Map<string, typeof receipt.items>();
-                    for (const receiptItem of receipt.items) {
-                      const productKey = receiptItem.purchase_order_item?.product?.sku ?? receiptItem.purchase_order_item?.product?.product_name ?? receiptItem.id;
-                      const group = productGroups.get(productKey) ?? [];
-                      group.push(receiptItem);
-                      productGroups.set(productKey, group);
-                    }
+                  {receipt.items.map((item) => {
+                    const product = item.purchase_order_item?.product;
+                    const variantBadges = getReceiptVariantBadges(item.variant_attributes ?? []);
 
-                    return [...productGroups.values()].flatMap((group) =>
-                      group.map((item, itemIndex) => {
-                        const product = item.purchase_order_item?.product;
-                        const variantBadges = getReceiptVariantBadges(item.variant_attributes ?? []);
-
-                        return (
+                    return (
                       <tr key={item.id}>
-                        {itemIndex === 0 && (
-                          <td rowSpan={group.length} className="bg-white px-3 py-2 align-middle text-center">
-                            <p className="font-medium text-slate-900">
-                              {product?.product_name || "-"}
-                            </p>
-                            <p className="mt-1 text-xs text-slate-500">
-                              SKU Produk: {product?.sku || "-"}
-                            </p>
-                          </td>
-                        )}
+                        <td className="px-3 py-2 align-middle text-center">
+                          <p className="font-medium text-slate-900">
+                            {product?.product_name || "-"}
+                          </p>
+                          <p className="mt-1 text-xs text-slate-500">
+                            SKU Produk: {product?.sku || "-"}
+                          </p>
+                        </td>
+
                         <td className="px-3 py-2 align-middle text-center">
                           <p className="text-xs font-medium text-blue-700">
                             {item.purchase_order_item?.product_variant?.variant_sku || "Varian belum terhubung"}
@@ -476,10 +465,8 @@ export default async function GoodsReceiptDetailPage({
                           {item.inventory_status === "available" ? "Tersedia" : item.inventory_status === "quarantine" ? "Karantina" : item.inventory_status === "damaged" ? "Rusak" : item.inventory_status === "repair" ? "Perbaikan" : item.inventory_status === "reserved" ? "Dipesan" : item.inventory_status}
                         </td>
                       </tr>
-                        );
-                      })
                     );
-                  })()}
+                  })}}
 
                   {receipt.items.length === 0 && (
                     <tr>

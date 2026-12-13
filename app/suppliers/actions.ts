@@ -146,7 +146,7 @@ export async function createSupplierAction(
   const address = getString(formData, "address");
   const postalCode = getString(formData, "postal_code");
 
-  const paymentTermDaysRaw = getString(formData, "payment_term_days");
+  const paymentTermDays = 14;
   const creditLimitRaw = getString(formData, "credit_limit");
 
   const currencyCode = (
@@ -171,7 +171,7 @@ export async function createSupplierAction(
     return { error: "Alamat jalan dan detail alamat wajib diisi." };
   }
 
-  const paymentTermDays = Number(paymentTermDaysRaw || "0");
+  
   const creditLimit = Number(creditLimitRaw || "0");
 
   if (!Number.isInteger(paymentTermDays) || paymentTermDays < 0) {
@@ -284,9 +284,7 @@ export async function updateSupplierAction(
   const address = getString(formData, "address");
   const postalCode = getString(formData, "postal_code");
 
-  const paymentTermDays = Number(
-    getString(formData, "payment_term_days") || "0"
-  );
+  const paymentTermDays = 14;
 
   const creditLimit = Number(
     getString(formData, "credit_limit") || "0"

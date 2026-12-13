@@ -153,8 +153,8 @@ function getVariantBadgeValues(
   const network = attributeMap.get("network");
   if (network) badgeValues.push(network);
 
-  const ram = attributeMap.get("ram")?.replace(/\\s*gb\\s*/i, "").trim();
-  const rom = attributeMap.get("rom")?.replace(/\\s*gb\\s*/i, "").trim();
+  const ram = attributeMap.get("ram")?.replace(/\s*gb\s*/i, "").trim();
+  const rom = attributeMap.get("rom")?.replace(/\s*gb\s*/i, "").trim();
   if (ram && rom) badgeValues.push(`${ram}/${rom}GB`);
   else if (ram) badgeValues.push(`${ram}GB`);
   else if (rom) badgeValues.push(`${rom}GB`);

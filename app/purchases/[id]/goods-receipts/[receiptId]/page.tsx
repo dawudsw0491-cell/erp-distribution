@@ -6,7 +6,7 @@ import { notFound, redirect } from "next/navigation";
 import ErpSidebar from "@/components/layout/erp-sidebar";
 import ProductBackButton from "@/app/products/product-back-button";
 import { getAuthorizationContext } from "@/lib/auth/authorization";
-import { recoverPostedGoodsReceiptImeiAction } from "../../../actions";
+import { recoverPostedGoodsReceiptImeiAction, recordSupplierPaymentAction } from "../../../actions";
 
 export const instant = false;
 
@@ -20,6 +20,7 @@ type PageProps = {
     created?: string;
     receipt_posted?: string;
     imei_recovered?: string;
+    payment_saved?: string;
   }>;
 };
 
@@ -36,6 +37,7 @@ type ReceiptDetail = {
   warehouse_id: string;
   purchase_order: {
     po_number: string;
+    payment_method: "cash" | "credit";
   } | null;
   supplier: {
     supplier_code: string;
@@ -170,7 +172,8 @@ export default async function GoodsReceiptDetailPage({
       supplier_id,
       warehouse_id,
       purchase_order:purchase_orders (
-        po_number
+        po_number,
+        payment_method
       ),
       supplier:suppliers (
         supplier_code,
@@ -282,6 +285,16 @@ export default async function GoodsReceiptDetailPage({
     0
   );
   const paymentGrandTotal = paymentSubtotal - paymentDiscount + paymentTax;
+  const { data: paymentRows, error: paymentRowsError } = await supabase
+    .from("supplier_payments")
+    .select("id, payment_number, payment_date, amount, payment_method, reference_number, notes")
+    .eq("goods_receipt_id", receipt.id)
+    .order("payment_date", { ascending: false })
+    .order("created_at", { ascending: false });
+  const payments = paymentRows ?? [];
+  const paidTotal = payments.reduce((sum, payment) => sum + Number(payment.amount || 0), 0);
+  const outstanding = Math.max(paymentGrandTotal - paidTotal, 0);
+  const isCreditPurchase = receipt.purchase_order?.payment_method === "credit";
 
   return (
     <div className="min-h-screen bg-slate-100 md:flex md:h-screen md:overflow-hidden">
@@ -319,6 +332,10 @@ export default async function GoodsReceiptDetailPage({
             </div>
           )}
 
+          {query.payment_saved === "1" && (
+            <div className="rounded-lg border border-green-200 bg-green-50 p-4 text-sm text-green-800">Pembayaran supplier berhasil dicatat.</div>
+          )}
+
           {query.imei_recovered === "1" && (
             <div className="rounded-lg border border-green-200 bg-green-50 p-4 text-sm text-green-800">
               Identitas IMEI berhasil dipulihkan dan ditautkan ke pergerakan stok yang sudah ada. Kuantitas persediaan tidak ditambah.
@@ -327,7 +344,7 @@ export default async function GoodsReceiptDetailPage({
 
           {query.error && (
             <div className="rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-800">
-              {query.error === "post_failed"
+              {query.error === "payment_failed" ? "Pembayaran gagal dicatat. Pastikan nominal tidak melebihi sisa piutang." : query.error === "invalid_payment_data" ? "Data pembayaran tidak valid." : query.error === "post_failed"
                 ? "Proses penerimaan barang gagal. Periksa data penerimaan dan hak akses."
                 : query.error === "imei_recovery_failed"
                   ? "Pemulihan IMEI gagal. Pastikan IMEI benar, belum digunakan unit lain, dan item memenuhi syarat pemulihan."
@@ -533,7 +550,71 @@ export default async function GoodsReceiptDetailPage({
             </div>
           </section>
 
-          {receipt.status === "posted" && receipt.items.some((item) =>
+          <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 className="text-lg font-semibold text-slate-900">Pembayaran Supplier</h2>
+                <p className="mt-1 text-sm text-slate-500">
+                  {isCreditPurchase ? "Pembayaran dicatat berdasarkan nilai barang yang benar-benar diterima pada GR ini." : "Pembelian cash tidak membentuk piutang supplier."}
+                </p>
+              </div>
+              <span className="rounded-md bg-slate-100 px-3 py-1.5 text-xs font-bold text-slate-700">{isCreditPurchase ? (outstanding <= 0 ? "Lunas" : paidTotal > 0 ? "Dibayar Sebagian" : "Belum Dibayar") : "Cash"}</span>
+            </div>
+            <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
+              <div className="rounded-lg bg-slate-50 p-3"><p className="text-xs text-slate-500">Nilai GR</p><p className="mt-1 font-bold text-slate-900">{formatCurrency(paymentGrandTotal)}</p></div>
+              <div className="rounded-lg bg-slate-50 p-3"><p className="text-xs text-slate-500">Sudah Dibayar</p><p className="mt-1 font-bold text-slate-900">{formatCurrency(paidTotal)}</p></div>
+              <div className="rounded-lg bg-slate-50 p-3"><p className="text-xs text-slate-500">Sisa Piutang</p><p className="mt-1 font-bold text-slate-900">{formatCurrency(isCreditPurchase ? outstanding : 0)}</p></div>
+            </div>
+            {paymentRowsError ? (
+              <p className="mt-4 text-sm text-red-600">Riwayat pembayaran gagal dimuat.</p>
+            ) : (
+              <div className="mt-4 overflow-x-auto">
+                <table className="w-full min-w-[620px] text-sm">
+                  <thead className="bg-slate-50 text-slate-600"><tr>
+                    <th className="px-3 py-2 text-center">Nomor Pembayaran</th><th className="px-3 py-2 text-center">Tanggal</th><th className="px-3 py-2 text-center">Metode</th><th className="px-3 py-2 text-center">Referensi</th><th className="px-3 py-2 text-right">Nominal</th>
+                  </tr></thead>
+                  <tbody className="divide-y divide-slate-100">
+                    {payments.map((payment) => <tr key={payment.id}>
+                      <td className="px-3 py-2 text-center font-semibold">{payment.payment_number}</td>
+                      <td className="px-3 py-2 text-center">{formatDate(payment.payment_date)}</td>
+                      <td className="px-3 py-2 text-center">{payment.payment_method === "bank_transfer" ? "Transfer Bank" : payment.payment_method === "cash" ? "Tunai" : "Lainnya"}</td>
+                      <td className="px-3 py-2 text-center">{payment.reference_number || "-"}</td>
+                      <td className="px-3 py-2 text-right tabular-nums">{formatCurrency(Number(payment.amount))}</td>
+                    </tr>)}
+                    {payments.length === 0 && <tr><td colSpan={5} className="px-3 py-5 text-center text-slate-500">Belum ada pembayaran.</td></tr>}
+                  </tbody>
+                </table>
+              </div>
+            )}
+            {receipt.status === "posted" && isCreditPurchase && outstanding > 0 && (
+              <form action={recordSupplierPaymentAction} className="mt-5 grid gap-3 border-t border-slate-200 pt-5 sm:grid-cols-2">
+                <input type="hidden" name="goods_receipt_id" value={receipt.id} />
+                <input type="hidden" name="purchase_order_id" value={receipt.purchase_order_id} />
+                <label className="text-sm font-medium text-slate-700">Tanggal Pembayaran
+                  <input name="payment_date" type="date" required defaultValue={new Date().toISOString().slice(0,10)} className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2" />
+                </label>
+                <label className="text-sm font-medium text-slate-700">Nominal Pembayaran
+                  <input name="amount" type="number" min="0.01" max={outstanding.toFixed(2)} step="0.01" required placeholder="Masukkan nominal" className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2" />
+                </label>
+                <label className="text-sm font-medium text-slate-700">Metode
+                  <select name="payment_method" required defaultValue="bank_transfer" className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2">
+                    <option value="bank_transfer">Transfer Bank</option><option value="cash">Tunai</option><option value="other">Lainnya</option>
+                  </select>
+                </label>
+                <label className="text-sm font-medium text-slate-700">Nomor Referensi
+                  <input name="reference_number" maxLength={120} className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2" placeholder="Opsional" />
+                </label>
+                <label className="text-sm font-medium text-slate-700 sm:col-span-2">Catatan
+                  <input name="notes" maxLength={1000} className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2" placeholder="Opsional" />
+                </label>
+                <div className="sm:col-span-2">
+                  <button type="submit" className="rounded-lg border border-[#69A9D0] bg-[#2D78A6] px-5 py-2.5 text-sm font-bold text-white hover:bg-[#225D84]">Simpan Pembayaran</button>
+                </div>
+              </form>
+            )}
+          </section>
+
+          {uiAnchor}
             item.purchase_order_item?.product_variant?.product?.tracking_type === "imei" &&
             Number(item.quantity_received) > item.units.length
           ) && (

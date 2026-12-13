@@ -123,7 +123,7 @@ export default async function NewGoodsReceiptPage({
   const purchaseOrder = poData as PurchaseOrderRow;
 
   if (
-    !["approved", "partially_received"].includes(
+    !["draft", "approved", "partially_received"].includes(
       purchaseOrder.status
     )
   ) {

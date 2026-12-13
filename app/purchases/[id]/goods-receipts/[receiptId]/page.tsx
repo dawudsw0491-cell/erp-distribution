@@ -569,20 +569,32 @@ export default async function GoodsReceiptDetailPage({
             {paymentRowsError ? (
               <p className="mt-4 text-sm text-red-600">Riwayat pembayaran gagal dimuat.</p>
             ) : (
-              <div className="mt-5 overflow-x-auto">
-                <table className="w-full min-w-[620px] text-sm">
-                  <thead className="bg-slate-50 text-slate-600"><tr>
-                    <th className="px-3 py-2 text-center">Nomor Pembayaran</th><th className="px-3 py-2 text-center">Tanggal</th><th className="px-3 py-2 text-center">Metode</th><th className="px-3 py-2 text-center">Referensi</th><th className="px-3 py-2 text-right">Nominal</th>
-                  </tr></thead>
+              <div className="mt-6 overflow-x-auto rounded-lg border border-slate-200">
+                <table id="supplier-payment-history-table" className="w-full min-w-[700px] text-sm text-slate-700">
+                  <thead className="bg-slate-50 text-xs font-semibold uppercase tracking-wide text-slate-600">
+                    <tr>
+                      <th className="px-3 py-2 text-center align-middle">Nomor Pembayaran</th>
+                      <th className="px-3 py-2 text-center align-middle">Tanggal</th>
+                      <th className="px-3 py-2 text-center align-middle">Metode</th>
+                      <th className="px-3 py-2 text-center align-middle">Referensi</th>
+                      <th className="px-3 py-2 text-center align-middle">Nominal</th>
+                    </tr>
+                  </thead>
                   <tbody className="divide-y divide-slate-100">
-                    {payments.map((payment) => <tr key={payment.id}>
-                      <td className="px-3 py-2 text-center font-semibold">{payment.payment_number}</td>
-                      <td className="px-3 py-2 text-center">{formatDate(payment.payment_date)}</td>
-                      <td className="px-3 py-2 text-center">{payment.payment_method === "bank_transfer" ? "Transfer Bank" : payment.payment_method === "cash" ? "Tunai" : "Lainnya"}</td>
-                      <td className="px-3 py-2 text-center">{payment.reference_number || "-"}</td>
-                      <td className="px-3 py-2 text-right tabular-nums">{formatCurrency(Number(payment.amount))}</td>
-                    </tr>)}
-                    {payments.length === 0 && <tr><td colSpan={5} className="px-3 py-5 text-center text-slate-500">Belum ada pembayaran.</td></tr>}
+                    {payments.map((payment) => (
+                      <tr key={payment.id} className="transition-colors hover:bg-slate-50">
+                        <td className="px-3 py-2 text-center align-middle font-semibold">{payment.payment_number}</td>
+                        <td className="px-3 py-2 text-center align-middle">{formatDate(payment.payment_date)}</td>
+                        <td className="px-3 py-2 text-center align-middle">{payment.payment_method === "bank_transfer" ? "Transfer Bank" : payment.payment_method === "cash" ? "Tunai" : "Lainnya"}</td>
+                        <td className="px-3 py-2 text-center align-middle">{payment.reference_number || "-"}</td>
+                        <td className="px-3 py-2 text-center align-middle tabular-nums">{formatCurrency(Number(payment.amount))}</td>
+                      </tr>
+                    ))}
+                    {payments.length === 0 && (
+                      <tr>
+                        <td colSpan={5} className="px-5 py-8 text-center align-middle text-slate-500">Belum ada pembayaran.</td>
+                      </tr>
+                    )}
                   </tbody>
                 </table>
               </div>

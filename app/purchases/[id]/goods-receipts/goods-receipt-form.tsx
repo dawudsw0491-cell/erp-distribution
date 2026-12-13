@@ -428,22 +428,22 @@ export default function GoodsReceiptForm({
             className="hexa-goods-receipt-sku-card relative w-full space-y-4 rounded-2xl p-6 text-[#071D36]"
           >
             <div className="flex flex-wrap items-start justify-between gap-3" style={{ color: "#071D36", WebkitTextFillColor: "#071D36", visibility: "visible", opacity: 1 }}>
-              <div className="min-w-0" style={{ color: "#071D36", WebkitTextFillColor: "#071D36", visibility: "visible", opacity: 1 }}>
-                <h3 className="font-semibold text-[#071D36]">
+              <div className="min-w-0 flex-1" style={{ color: "#071D36", WebkitTextFillColor: "#071D36", visibility: "visible", opacity: 1, display: "block" }}>
+                <h3 className="font-semibold text-[#071D36]" style={{ color: "#071D36", WebkitTextFillColor: "#071D36", fontSize: "14px", lineHeight: "20px", display: "block" }}>
                   {product.product_name}
                 </h3>
 
-                <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#071D36]">
+                <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#071D36]" style={{ color: "#071D36", WebkitTextFillColor: "#071D36", fontSize: "12px", lineHeight: "18px" }}>
                   <span>SKU: {product.variant_sku || product.product_sku}</span>
                   {product.product_model && <span>Model: {product.product_model}</span>}
                 </div>
 
                 {product.variant_attributes && product.variant_attributes.length > 0 ? (
-                  <div className="mt-2 flex flex-wrap gap-1.5">
+                  <div className="mt-2 flex flex-wrap gap-1.5" style={{ color: "#071D36", WebkitTextFillColor: "#071D36" }}>
                     {product.variant_attributes.map((attribute) => (
                       <span
                         key={attribute.name}
-                        className="rounded-md border border-white/25 bg-white/15 px-2 py-1 text-xs font-semibold text-[#071D36]"
+                        className="rounded-md border border-slate-200 bg-slate-50 px-2 py-1 text-xs font-semibold text-[#071D36]" style={{ color: "#071D36", WebkitTextFillColor: "#071D36" }}
                       >
                         {attribute.value}
                       </span>
@@ -463,8 +463,8 @@ export default function GoodsReceiptForm({
 
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-4" style={{ color: "#071D36", WebkitTextFillColor: "#071D36", visibility: "visible", opacity: 1 }}>
               <div>
-                <p className="text-xs font-medium text-[#071D36]" style={{ color: "#071D36", WebkitTextFillColor: "#071D36" }}>Dipesan</p>
-                <p className="mt-1 font-semibold">
+                <p className="text-xs font-medium text-[#071D36]" style={{ color: "#071D36", WebkitTextFillColor: "#071D36", fontSize: "12px", lineHeight: "18px" }}>Dipesan</p>
+                <p className="mt-1 font-semibold text-[#071D36]" style={{ color: "#071D36", WebkitTextFillColor: "#071D36", fontSize: "14px", lineHeight: "20px" }}>
                   {formatNumber(product.ordered_quantity)}
                 </p>
               </div>
@@ -504,11 +504,11 @@ export default function GoodsReceiptForm({
               quantity > 0 && (
                 <div className="space-y-3 border-t border-slate-200 pt-3" style={{ color: "#071D36", WebkitTextFillColor: "#071D36", visibility: "visible", opacity: 1 }}>
                   <div className="flex items-center justify-between" style={{ color: "#071D36", WebkitTextFillColor: "#071D36" }}>
-                    <h4 className="text-sm font-semibold text-[#071D36]">
+                    <h4 className="text-sm font-semibold text-[#071D36]" style={{ color: "#071D36", WebkitTextFillColor: "#071D36", fontSize: "14px", lineHeight: "20px" }}>
                       Identitas Unit
                     </h4>
 
-                    <span className="text-xs text-[#071D36]/80">
+                    <span className="text-xs text-[#071D36]" style={{ color: "#071D36", WebkitTextFillColor: "#071D36", fontSize: "12px", lineHeight: "18px" }}>
                       {state.units.length} unit
                     </span>
                   </div>
@@ -551,7 +551,7 @@ export default function GoodsReceiptForm({
                   )}
 
                   <div className="space-y-2">
-                    <p className="text-xs text-[#071D36]/80">
+                    <p className="text-xs text-[#071D36]" style={{ color: "#071D36", WebkitTextFillColor: "#071D36", fontSize: "12px", lineHeight: "18px" }}>
                       {product.tracking_type === "imei"
                         ? `Terisi ${state.units.filter((unit) => unit.imei1.trim()).length} dari ${state.units.length} unit. Pemindaian mengisi kolom kosong berikutnya.`
                         : `Terisi ${state.units.filter((unit) => unit.serialNumber.trim()).length} dari ${state.units.length} unit.`}

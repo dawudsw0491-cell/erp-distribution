@@ -220,8 +220,8 @@ async function PurchasesContent({
   const [
     totalResult,
     activeResult,
-    legacySubmittedResult,
-    legacyApprovedResult,
+    partialResult,
+    receivedResult,
   ] = await Promise.all([
     supabase
       .from("purchase_orders")
@@ -235,19 +235,19 @@ async function PurchasesContent({
     supabase
       .from("purchase_orders")
       .select("id", { count: "exact", head: true })
-      .eq("status", "submitted"),
+      .eq("status", "partially_received"),
 
     supabase
       .from("purchase_orders")
       .select("id", { count: "exact", head: true })
-      .eq("status", "approved"),
+      .eq("status", "received"),
   ]);
 
   if (
     totalResult.error ||
-    draftResult.error ||
-    submittedResult.error ||
-    approvedResult.error
+    activeResult.error ||
+    partialResult.error ||
+    receivedResult.error
   ) {
     return (
       <div className="min-h-screen bg-slate-100 md:flex md:h-screen md:min-h-0 md:overflow-hidden">
@@ -347,19 +347,19 @@ async function PurchasesContent({
                 color: "text-slate-900",
               },
               {
-                label: "Draf",
-                value: draftResult.count ?? 0,
-                color: "text-slate-700",
+                label: "Aktif",
+                value: activeResult.count ?? 0,
+                color: "text-emerald-700",
               },
               {
-                label: "Diajukan",
-                value: submittedResult.count ?? 0,
+                label: "Diterima Sebagian",
+                value: partialResult.count ?? 0,
                 color: "text-blue-700",
               },
               {
-                label: "Aktif",
-                value: approvedResult.count ?? 0,
-                color: "text-emerald-700",
+                label: "Selesai Diterima",
+                value: receivedResult.count ?? 0,
+                color: "text-slate-700",
               },
             ].map((item) => (
               <div

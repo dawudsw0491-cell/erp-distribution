@@ -6959,3 +6959,86 @@ html body:not(:has(.login-ambient)) main.hexa-purchases-theme form.hexa-goods-re
   stroke: #FFFFFF !important;
   opacity: 1 !important;
 }
+
+
+/* HEXA CORE — unified Steel Blue Glass component standard. */
+:root {
+  --hexa-steel-blue: #2D78A6;
+  --hexa-steel-blue-deep: #24658F;
+  --hexa-steel-blue-hover: #225D84;
+  --hexa-steel-blue-border: #69A9D0;
+  --hexa-steel-blue-shadow: rgba(32, 99, 143, .22);
+}
+
+/* 1. Summary Card — one consistent Steel Blue Glass treatment. */
+body:not(:has(.login-ambient)) main .hexa-kpi-card,
+body:not(:has(.login-ambient)) main .grid > div[class*="rounded"][class*="border"] {
+  background: linear-gradient(135deg, #2F80AF 0%, var(--hexa-steel-blue) 58%, var(--hexa-steel-blue-deep) 100%) !important;
+  background-color: var(--hexa-steel-blue) !important;
+  border: 1px solid var(--hexa-steel-blue-border) !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 5px 14px var(--hexa-steel-blue-shadow), inset 0 1px 0 rgba(255,255,255,.22) !important;
+}
+body:not(:has(.login-ambient)) main .hexa-kpi-card :is(*),
+body:not(:has(.login-ambient)) main .grid > div[class*="rounded"][class*="border"] :is(p,span,strong,small,h2,h3,svg) {
+  color: #FFFFFF !important;
+}
+
+/* 2. Primary Action Button — shared Steel Blue Glass treatment. */
+body:not(:has(.login-ambient)) main a[class*="bg-blue"],
+body:not(:has(.login-ambient)) main button[class*="bg-blue"],
+body:not(:has(.login-ambient)) main a[class*="bg-indigo"],
+body:not(:has(.login-ambient)) main button[class*="bg-indigo"],
+body:not(:has(.login-ambient)) main a[class*="bg-cyan"],
+body:not(:has(.login-ambient)) main button[class*="bg-cyan"],
+body:not(:has(.login-ambient)) main a[class*="bg-sky"],
+body:not(:has(.login-ambient)) main button[class*="bg-sky"],
+body:not(:has(.login-ambient)) main .hexa-glass-action {
+  background: linear-gradient(135deg, #2F80AF 0%, var(--hexa-steel-blue) 58%, var(--hexa-steel-blue-deep) 100%) !important;
+  background-image: linear-gradient(135deg, #2F80AF 0%, var(--hexa-steel-blue) 58%, var(--hexa-steel-blue-deep) 100%) !important;
+  border: 1px solid var(--hexa-steel-blue-border) !important;
+  color: #FFFFFF !important;
+  font-weight: 700 !important;
+  box-shadow: 0 4px 12px var(--hexa-steel-blue-shadow), inset 0 1px 0 rgba(255,255,255,.2) !important;
+  text-decoration: none !important;
+}
+body:not(:has(.login-ambient)) main a[class*="bg-blue"]:hover,
+body:not(:has(.login-ambient)) main button[class*="bg-blue"]:hover,
+body:not(:has(.login-ambient)) main a[class*="bg-indigo"]:hover,
+body:not(:has(.login-ambient)) main button[class*="bg-indigo"]:hover,
+body:not(:has(.login-ambient)) main a[class*="bg-cyan"]:hover,
+body:not(:has(.login-ambient)) main button[class*="bg-cyan"]:hover,
+body:not(:has(.login-ambient)) main a[class*="bg-sky"]:hover,
+body:not(:has(.login-ambient)) main button[class*="bg-sky"]:hover,
+body:not(:has(.login-ambient)) main .hexa-glass-action:hover {
+  background: var(--hexa-steel-blue-hover) !important;
+  background-image: none !important;
+  border-color: var(--hexa-steel-blue-border) !important;
+}
+
+/* 3. Icon Button — compact form, same color, contrast and depth. */
+body:not(:has(.login-ambient)) main button.hexa-icon-button,
+body:not(:has(.login-ambient)) main a.hexa-icon-button,
+body:not(:has(.login-ambient)) main button:has(> svg:only-child)[class*="bg-blue"],
+body:not(:has(.login-ambient)) main a.hexa-back-solid {
+  background: linear-gradient(135deg, #2F80AF 0%, var(--hexa-steel-blue) 58%, var(--hexa-steel-blue-deep) 100%) !important;
+  border: 1px solid var(--hexa-steel-blue-border) !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 4px 12px var(--hexa-steel-blue-shadow), inset 0 1px 0 rgba(255,255,255,.2) !important;
+}
+body:not(:has(.login-ambient)) main button.hexa-icon-button svg,
+body:not(:has(.login-ambient)) main a.hexa-icon-button svg,
+body:not(:has(.login-ambient)) main a.hexa-back-solid svg {
+  color: #FFFFFF !important;
+  stroke: #FFFFFF !important;
+}
+
+/* Preserve semantic colors: destructive, warning, success and status controls are excluded. */
+body:not(:has(.login-ambient)) main :is(button,a)[class*="bg-red-"],
+body:not(:has(.login-ambient)) main :is(button,a)[class*="bg-rose-"],
+body:not(:has(.login-ambient)) main :is(button,a)[class*="bg-emerald-"],
+body:not(:has(.login-ambient)) main :is(button,a)[class*="bg-green-"],
+body:not(:has(.login-ambient)) main :is(button,a)[class*="bg-amber-"],
+body:not(:has(.login-ambient)) main :is(button,a)[class*="bg-yellow-"] {
+  background-image: none !important;
+}

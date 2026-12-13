@@ -6961,84 +6961,162 @@ html body:not(:has(.login-ambient)) main.hexa-purchases-theme form.hexa-goods-re
 }
 
 
-/* HEXA CORE — unified Steel Blue Glass component standard. */
+
+/* HEXA CORE — unified Steel Blue Glass standard for all ERP modules. */
 :root {
   --hexa-steel-blue: #2D78A6;
+  --hexa-steel-blue-mid: #347FAE;
   --hexa-steel-blue-deep: #24658F;
   --hexa-steel-blue-hover: #225D84;
   --hexa-steel-blue-border: #69A9D0;
   --hexa-steel-blue-shadow: rgba(32, 99, 143, .22);
 }
+html body:not(:has(.login-ambient)) main {
+  --hexa-glass-fill: linear-gradient(135deg, #347FAE 0%, #2D78A6 58%, #24658F 100%);
+}
 
-/* 1. Summary Card — one consistent Steel Blue Glass treatment. */
-body:not(:has(.login-ambient)) main .hexa-kpi-card,
-body:not(:has(.login-ambient)) main .grid > div[class*="rounded"][class*="border"] {
-  background: linear-gradient(135deg, #2F80AF 0%, var(--hexa-steel-blue) 58%, var(--hexa-steel-blue-deep) 100%) !important;
+/* 1. SUMMARY CARD — dashboard, inventory, purchasing, accounting and reports. */
+html body:not(:has(.login-ambient)) main :is(
+  .hexa-kpi-card,
+  .hexa-inventory-summary-card,
+  .hexa-stock-balance-metric-card,
+  .hexa-stock-transfer-metric-card,
+  .hexa-stock-opname-metric-card,
+  .hexa-po-receipt-metric-card,
+  .purchase-summary-card
+),
+html body:not(:has(.login-ambient)) main #stock-balance-metric-cards > div,
+html body:not(:has(.login-ambient)) main #stock-transfer-metric-cards > div,
+html body:not(:has(.login-ambient)) main #stock-opname-metric-cards > div,
+html body:not(:has(.login-ambient)) main #accounting-summary-cards > div {
+  background: var(--hexa-glass-fill) !important;
   background-color: var(--hexa-steel-blue) !important;
+  background-image: var(--hexa-glass-fill) !important;
   border: 1px solid var(--hexa-steel-blue-border) !important;
   color: #FFFFFF !important;
   box-shadow: 0 5px 14px var(--hexa-steel-blue-shadow), inset 0 1px 0 rgba(255,255,255,.22) !important;
 }
-body:not(:has(.login-ambient)) main .hexa-kpi-card :is(*),
-body:not(:has(.login-ambient)) main .grid > div[class*="rounded"][class*="border"] :is(p,span,strong,small,h2,h3,svg) {
+html body:not(:has(.login-ambient)) main :is(
+  .hexa-kpi-card,
+  .hexa-inventory-summary-card,
+  .hexa-stock-balance-metric-card,
+  .hexa-stock-transfer-metric-card,
+  .hexa-stock-opname-metric-card,
+  .hexa-po-receipt-metric-card,
+  .purchase-summary-card
+) :is(p,span,strong,small,h2,h3,svg),
+html body:not(:has(.login-ambient)) main :is(
+  #stock-balance-metric-cards,
+  #stock-transfer-metric-cards,
+  #stock-opname-metric-cards,
+  #accounting-summary-cards
+) > div :is(p,span,strong,small,h2,h3,svg) {
   color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  opacity: 1 !important;
 }
 
-/* 2. Primary Action Button — shared Steel Blue Glass treatment. */
-body:not(:has(.login-ambient)) main a[class*="bg-blue"],
-body:not(:has(.login-ambient)) main button[class*="bg-blue"],
-body:not(:has(.login-ambient)) main a[class*="bg-indigo"],
-body:not(:has(.login-ambient)) main button[class*="bg-indigo"],
-body:not(:has(.login-ambient)) main a[class*="bg-cyan"],
-body:not(:has(.login-ambient)) main button[class*="bg-cyan"],
-body:not(:has(.login-ambient)) main a[class*="bg-sky"],
-body:not(:has(.login-ambient)) main button[class*="bg-sky"],
-body:not(:has(.login-ambient)) main .hexa-glass-action {
-  background: linear-gradient(135deg, #2F80AF 0%, var(--hexa-steel-blue) 58%, var(--hexa-steel-blue-deep) 100%) !important;
-  background-image: linear-gradient(135deg, #2F80AF 0%, var(--hexa-steel-blue) 58%, var(--hexa-steel-blue-deep) 100%) !important;
+/* 2. PRIMARY ACTION BUTTON — standard class and existing module action classes. */
+html body:not(:has(.login-ambient)) main :is(
+  button[type="submit"],
+  a.hexa-customer-primary-action,
+  button.hexa-customer-primary-action,
+  .hexa-stock-opname-primary-action,
+  .hexa-stock-opname-detail-action,
+  .hexa-stock-transfer-primary-action,
+  .hexa-stock-transfer-process-action,
+  .hexa-stock-transfer-detail-link,
+  .hexa-solid-action,
+  .hexa-glass-action,
+  .hexa-primary-action,
+  a[class*="bg-blue"],
+  button[class*="bg-blue"],
+  a[class*="bg-indigo"],
+  button[class*="bg-indigo"],
+  a[class*="bg-cyan"],
+  button[class*="bg-cyan"],
+  a[class*="bg-sky"],
+  button[class*="bg-sky"],
+  a[class*="bg-[#071D36"],
+  button[class*="bg-[#071D36"],
+  a[class*="bg-[#0B315B"],
+  button[class*="bg-[#0B315B"]
+):not([class*="bg-red-"]):not([class*="bg-rose-"]):not([class*="bg-emerald-"]):not([class*="bg-green-"]):not([class*="bg-amber-"]):not([class*="bg-yellow-"]):not(.hexa-do-cancel-button):not(.hexa-delete-action):not(.hexa-danger-action) {
+  background: var(--hexa-glass-fill) !important;
+  background-color: var(--hexa-steel-blue) !important;
+  background-image: var(--hexa-glass-fill) !important;
   border: 1px solid var(--hexa-steel-blue-border) !important;
   color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
   font-weight: 700 !important;
   box-shadow: 0 4px 12px var(--hexa-steel-blue-shadow), inset 0 1px 0 rgba(255,255,255,.2) !important;
   text-decoration: none !important;
 }
-body:not(:has(.login-ambient)) main a[class*="bg-blue"]:hover,
-body:not(:has(.login-ambient)) main button[class*="bg-blue"]:hover,
-body:not(:has(.login-ambient)) main a[class*="bg-indigo"]:hover,
-body:not(:has(.login-ambient)) main button[class*="bg-indigo"]:hover,
-body:not(:has(.login-ambient)) main a[class*="bg-cyan"]:hover,
-body:not(:has(.login-ambient)) main button[class*="bg-cyan"]:hover,
-body:not(:has(.login-ambient)) main a[class*="bg-sky"]:hover,
-body:not(:has(.login-ambient)) main button[class*="bg-sky"]:hover,
-body:not(:has(.login-ambient)) main .hexa-glass-action:hover {
+html body:not(:has(.login-ambient)) main :is(
+  button[type="submit"],
+  a.hexa-customer-primary-action,
+  button.hexa-customer-primary-action,
+  .hexa-stock-opname-primary-action,
+  .hexa-stock-opname-detail-action,
+  .hexa-stock-transfer-primary-action,
+  .hexa-stock-transfer-process-action,
+  .hexa-stock-transfer-detail-link,
+  .hexa-solid-action,
+  .hexa-glass-action,
+  .hexa-primary-action,
+  a[class*="bg-blue"],
+  button[class*="bg-blue"],
+  a[class*="bg-indigo"],
+  button[class*="bg-indigo"],
+  a[class*="bg-cyan"],
+  button[class*="bg-cyan"],
+  a[class*="bg-sky"],
+  button[class*="bg-sky"],
+  a[class*="bg-[#071D36"],
+  button[class*="bg-[#071D36"],
+  a[class*="bg-[#0B315B"],
+  button[class*="bg-[#0B315B"]
+):not([class*="bg-red-"]):not([class*="bg-rose-"]):not([class*="bg-emerald-"]):not([class*="bg-green-"]):not([class*="bg-amber-"]):not([class*="bg-yellow-"]):not(.hexa-do-cancel-button):not(.hexa-delete-action):not(.hexa-danger-action):hover {
   background: var(--hexa-steel-blue-hover) !important;
   background-image: none !important;
   border-color: var(--hexa-steel-blue-border) !important;
 }
 
-/* 3. Icon Button — compact form, same color, contrast and depth. */
-body:not(:has(.login-ambient)) main button.hexa-icon-button,
-body:not(:has(.login-ambient)) main a.hexa-icon-button,
-body:not(:has(.login-ambient)) main button:has(> svg:only-child)[class*="bg-blue"],
-body:not(:has(.login-ambient)) main a.hexa-back-solid {
-  background: linear-gradient(135deg, #2F80AF 0%, var(--hexa-steel-blue) 58%, var(--hexa-steel-blue-deep) 100%) !important;
+/* 3. ICON BUTTON — icon-only controls use the same glass surface and white icon. */
+html body:not(:has(.login-ambient)) main :is(
+  button.hexa-icon-button,
+  a.hexa-icon-button,
+  button[aria-label]:has(> svg),
+  button[title]:has(> svg),
+  a[aria-label]:has(> svg),
+  a[title]:has(> svg)
+):not([class*="bg-red-"]):not([class*="bg-rose-"]):not([class*="bg-emerald-"]):not([class*="bg-green-"]):not([class*="bg-amber-"]):not([class*="bg-yellow-"]):not(.hexa-do-cancel-button):not(.hexa-delete-action):not(.hexa-danger-action) {
+  background: var(--hexa-glass-fill) !important;
+  background-color: var(--hexa-steel-blue) !important;
+  background-image: var(--hexa-glass-fill) !important;
   border: 1px solid var(--hexa-steel-blue-border) !important;
   color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
   box-shadow: 0 4px 12px var(--hexa-steel-blue-shadow), inset 0 1px 0 rgba(255,255,255,.2) !important;
 }
-body:not(:has(.login-ambient)) main button.hexa-icon-button svg,
-body:not(:has(.login-ambient)) main a.hexa-icon-button svg,
-body:not(:has(.login-ambient)) main a.hexa-back-solid svg {
+html body:not(:has(.login-ambient)) main :is(
+  button.hexa-icon-button,
+  a.hexa-icon-button,
+  button[aria-label]:has(> svg),
+  button[title]:has(> svg),
+  a[aria-label]:has(> svg),
+  a[title]:has(> svg)
+):not([class*="bg-red--"]):not([class*="bg-rose-"]):not([class*="bg-emerald-"]):not([class*="bg-green-"]):not([class*="bg-amber-"]):not([class*="bg-yellow-"]):not(.hexa-do-cancel-button):not(.hexa-delete-action):not(.hexa-danger-action) :is(svg,path) {
   color: #FFFFFF !important;
   stroke: #FFFFFF !important;
 }
 
-/* Preserve semantic colors: destructive, warning, success and status controls are excluded. */
-body:not(:has(.login-ambient)) main :is(button,a)[class*="bg-red-"],
-body:not(:has(.login-ambient)) main :is(button,a)[class*="bg-rose-"],
-body:not(:has(.login-ambient)) main :is(button,a)[class*="bg-emerald-"],
-body:not(:has(.login-ambient)) main :is(button,a)[class*="bg-green-"],
-body:not(:has(.login-ambient)) main :is(button,a)[class*="bg-amber-"],
-body:not(:has(.login-ambient)) main :is(button,a)[class*="bg-yellow-"] {
+/* Keep destructive, warning and semantic status controls on their functional colors. */
+html body:not(:has(.login-ambient)) main :is(button,a)[class*="bg-red-"],
+html body:not(:has(.login-ambient)) main :is(button,a)[class*="bg-rose-"],
+html body:not(:has(.login-ambient)) main :is(button,a)[class*="bg-emerald-"],
+html body:not(:has(.login-ambient)) main :is(button,a)[class*="bg-green-"],
+html body:not(:has(.login-ambient)) main :is(button,a)[class*="bg-amber-"],
+html body:not(:has(.login-ambient)) main :is(button,a)[class*="bg-yellow-"] {
   background-image: none !important;
 }

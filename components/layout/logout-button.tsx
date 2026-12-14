@@ -49,7 +49,7 @@ export default function LogoutButton() {
         type="button"
         onClick={handleLogout}
         disabled={isLoading}
-        className="hexa-account-logout group flex w-full items-center gap-3 rounded-lg px-4 py-3 text-left text-sm font-bold text-white transition duration-150 active:translate-y-px active:scale-[.99] disabled:cursor-not-allowed disabled:opacity-50" style={{ color: "#FFFFFF", backgroundImage: "linear-gradient(135deg, rgba(239,68,68,.88) 0%, rgba(185,28,28,.90) 100%)", backgroundColor: "rgba(185,28,28,.90)", border: "1px solid rgba(254,202,202,.72)", boxShadow: "inset 0 1px 0 rgba(255,255,255,.28), 0 5px 14px rgba(127,29,29,.22)", backdropFilter: "blur(12px) saturate(135%)", WebkitBackdropFilter: "blur(12px) saturate(135%)" }}
+        className="hexa-account-logout group flex w-full items-center gap-3 rounded-lg !border !border-solid !border-red-200/70 !bg-gradient-to-br !from-red-500/90 !via-red-600/85 !to-red-800/90 !px-4 !py-3 text-left !text-sm !font-bold !text-white !shadow-[inset_0_1px_0_rgba(255,255,255,.28),0_5px_14px_rgba(127,29,29,.22)] !backdrop-blur-md transition duration-150 active:translate-y-px active:scale-[.99] disabled:cursor-not-allowed disabled:opacity-50 hover:!text-white"
       >
         <LogOut size={17} strokeWidth={2.5} className="!text-white transition-transform group-hover:translate-x-0.5" />
 

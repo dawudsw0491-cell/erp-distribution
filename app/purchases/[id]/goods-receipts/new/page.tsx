@@ -351,7 +351,7 @@ export default async function NewGoodsReceiptPage({
         tracking_type: trackingType,
         ordered_quantity: orderedQuantity,
         received_quantity: receivedQuantity,
-        draf_quantity: drafQuantity,
+        draft_quantity: drafQuantity,
         remaining_quantity: remainingQuantity,
       };
     })

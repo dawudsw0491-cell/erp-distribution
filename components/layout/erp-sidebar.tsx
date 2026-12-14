@@ -189,14 +189,14 @@ function ErpSidebar({
       >
         {mobileMenuOpen ? <X size={21} /> : <Menu size={21} />}
       </button>
-      {mobileMenuOpen && (
-        <button
-          type="button"
-          className="erp-mobile-menu-backdrop"
-          aria-label="Tutup navigasi"
-          onClick={() => setMobileMenuOpen(false)}
-        />
-      )}
+      <button
+        type="button"
+        className={`erp-mobile-menu-backdrop${mobileMenuOpen ? " is-open" : ""}`}
+        aria-label="Tutup navigasi"
+        aria-hidden={!mobileMenuOpen}
+        tabIndex={mobileMenuOpen ? 0 : -1}
+        onClick={() => setMobileMenuOpen(false)}
+      />
       <aside className={`erp-sidebar flex h-full min-h-0 w-64 shrink-0 flex-col${mobileMenuOpen ? " is-mobile-open" : ""}`}>
         <button
           type="button"
@@ -263,14 +263,14 @@ function ErpSidebar({
 
                   <ChevronDown
                     size={16}
-                    className={`shrink-0 transition-transform duration-300 ease-in-out ${
+                    className={`shrink-0 transition-transform duration-[400ms] ease-in-out ${
                       isExpanded ? "rotate-180" : "rotate-0"
                     }`}
                   />
                 </button>
 
                 <div
-                  className={`grid transition-all duration-300 ease-in-out ${
+                  className={`grid transition-all duration-[400ms] ease-in-out ${
                     isExpanded
                       ? "grid-rows-[1fr] opacity-100"
                       : "grid-rows-[0fr] opacity-0"

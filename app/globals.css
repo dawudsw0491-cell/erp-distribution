@@ -7771,3 +7771,64 @@ html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-con
     position: fixed !important;
   }
 }
+
+
+/* MOBILE SIDEBAR POSITION OVERRIDE — outrank desktop theme's !important relative positioning. */
+@media (max-width: 767px) {
+  html body:not(:has(.login-ambient)) .hexa-app-navigation-shell > .erp-sidebar {
+    position: fixed !important;
+    inset: 0 auto 0 0 !important;
+    z-index: 1002 !important;
+    display: flex !important;
+    width: min(19rem, 86vw) !important;
+    height: 100dvh !important;
+    max-height: 100dvh !important;
+    margin: 0 !important;
+    flex: none !important;
+    overflow: hidden !important;
+    transform: translate3d(-105%, 0, 0) !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+    transition: transform 360ms cubic-bezier(.22,.8,.25,1), visibility 360ms !important;
+    will-change: transform;
+  }
+
+  html body:not(:has(.login-ambient)) .hexa-app-navigation-shell > .erp-sidebar.is-mobile-open {
+    position: fixed !important;
+    inset: 0 auto 0 0 !important;
+    z-index: 1002 !important;
+    transform: translate3d(0, 0, 0) !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+    transition: transform 360ms cubic-bezier(.22,.8,.25,1), visibility 0s !important;
+  }
+
+  html body:not(:has(.login-ambient)) .erp-mobile-menu-trigger {
+    z-index: 1003 !important;
+    pointer-events: auto !important;
+  }
+
+  html body:not(:has(.login-ambient)) .erp-mobile-menu-backdrop {
+    z-index: 1000 !important;
+    pointer-events: none !important;
+  }
+
+  html body:not(:has(.login-ambient)) .erp-mobile-menu-backdrop.is-open {
+    pointer-events: auto !important;
+  }
+
+  html body:not(:has(.login-ambient)) .erp-sidebar .erp-sidebar-navigation,
+  html body:not(:has(.login-ambient)) .erp-sidebar .erp-sidebar-menu-item,
+  html body:not(:has(.login-ambient)) .erp-sidebar .erp-sidebar-submenu-item,
+  html body:not(:has(.login-ambient)) .erp-sidebar .erp-mobile-menu-close {
+    pointer-events: auto !important;
+    touch-action: manipulation;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html body:not(:has(.login-ambient)) .hexa-app-navigation-shell > .erp-sidebar,
+  html body:not(:has(.login-ambient)) .hexa-app-navigation-shell > .erp-sidebar.is-mobile-open {
+    transition-duration: .01ms !important;
+  }
+}

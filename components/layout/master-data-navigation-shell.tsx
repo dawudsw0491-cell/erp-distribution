@@ -13,7 +13,7 @@ export default function MasterDataNavigationShell({
   return (
     <div className="hexa-app-navigation-shell flex h-dvh min-h-0 w-full overflow-hidden bg-slate-100">
       <ErpSidebar persistent activePath="/" />
-      <div className="hexa-app-main relative h-full min-h-0 min-w-0 flex-1 overflow-y-auto overscroll-y-contain">
+      <div className="hexa-app-main relative h-full min-h-0 min-w-0 flex-1 overflow-y-auto overflow-x-hidden overscroll-y-contain">
         <BackLinkStyler />
         <Suspense fallback={null}>
           <RouteStateObserver />

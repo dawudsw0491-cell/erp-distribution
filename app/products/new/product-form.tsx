@@ -124,7 +124,7 @@ function BrandSelector({
 
           if (event.target.value === "__manual__") {
             setIsManual(true);
-            onChange("", "");
+            onChange("");
             return;
           }
 

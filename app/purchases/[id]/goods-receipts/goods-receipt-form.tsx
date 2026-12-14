@@ -95,7 +95,7 @@ export default function GoodsReceiptForm({
   receiptDate,
 }: Props) {
   const [date, setDate] = useState(receiptDate);
-  const [notes, setCatatan] = useState("");
+  const [notes, setNotes] = useState("");
   const [items, setItems] = useState<ItemState[]>(() =>
     createInitialState(receiptItems)
   );

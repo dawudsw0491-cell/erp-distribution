@@ -7418,3 +7418,155 @@ body:not(:has(.login-ambient)) main {
     display: none !important;
   }
 }
+
+
+/* RESPONSIVE AUDIT — animated mobile navigation, readable tables and dashboard overlays. */
+@media (max-width: 767px) {
+  .erp-sidebar,
+  .erp-sidebar.is-mobile-open {
+    position: fixed !important;
+    z-index: 1002 !important;
+    inset: 0 auto 0 0 !important;
+    display: flex !important;
+    width: min(19rem, 86vw) !important;
+    height: 100dvh !important;
+    max-height: 100dvh !important;
+    transform: translate3d(-105%, 0, 0);
+    visibility: hidden;
+    transition: transform 360ms cubic-bezier(.22,.8,.25,1), visibility 360ms;
+    will-change: transform;
+  }
+
+  .erp-sidebar.is-mobile-open {
+    transform: translate3d(0, 0, 0);
+    visibility: visible;
+    transition: transform 360ms cubic-bezier(.22,.8,.25,1), visibility 0s;
+  }
+
+  .erp-mobile-menu-backdrop {
+    display: block !important;
+    position: fixed;
+    z-index: 1000;
+    inset: 0;
+    border: 0;
+    background: rgba(2, 12, 27, .48);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 300ms ease, visibility 300ms;
+    backdrop-filter: blur(2px);
+  }
+
+  .erp-mobile-menu-backdrop.is-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition: opacity 300ms ease, visibility 0s;
+  }
+
+  .erp-mobile-menu-trigger,
+  .erp-mobile-menu-close {
+    transition: transform 180ms ease, background-color 180ms ease;
+  }
+
+  .erp-mobile-menu-trigger:active,
+  .erp-mobile-menu-close:active {
+    transform: scale(.94);
+  }
+
+  /* Account and inbox controls must fit the viewport, not inherit desktop minimum widths. */
+  .hexa-dashboard-header .hexa-toolbar-account {
+    min-width: 0 !important;
+    max-width: calc(100vw - 28px) !important;
+    width: auto !important;
+  }
+
+  .hexa-dashboard-header > div:last-child {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    flex-wrap: wrap;
+    justify-content: flex-start !important;
+    align-items: center !important;
+  }
+
+  .hexa-dashboard-header > div:last-child > .relative {
+    min-width: 0;
+  }
+
+  .hexa-account-popover,
+  .hexa-notification-popover {
+    position: fixed !important;
+    z-index: 120 !important;
+    top: calc(4.25rem + env(safe-area-inset-top)) !important;
+    left: 50% !important;
+    right: auto !important;
+    width: min(calc(100vw - 24px), 390px) !important;
+    max-width: calc(100vw - 24px) !important;
+    margin: 0 !important;
+    transform: translateX(-50%);
+  }
+
+  .hexa-activity-dialog {
+    width: min(calc(100vw - 24px), 42rem) !important;
+    max-width: calc(100vw - 24px) !important;
+    max-height: calc(100dvh - 32px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) !important;
+    margin: auto !important;
+  }
+
+  .hexa-activity-dialog > div:nth-child(2) {
+    max-height: calc(100dvh - 190px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) !important;
+    overflow-y: auto !important;
+  }
+}
+
+/* Tables: let column content determine width; scroll horizontally instead of wrapping text into narrow columns. */
+html body:not(:has(.login-ambient)) main table:not(#invoice-print table) {
+  display: table !important;
+  width: max-content !important;
+  min-width: 100% !important;
+  max-width: none !important;
+  table-layout: auto !important;
+}
+
+html body:not(:has(.login-ambient)) main table:not(#invoice-print table) :is(th, td) {
+  white-space: nowrap !important;
+  overflow-wrap: normal !important;
+  word-break: normal !important;
+  hyphens: none !important;
+  max-width: none !important;
+}
+
+html body:not(:has(.login-ambient)) main table:not(#invoice-print table) :is(th, td) :is(span, p, a, div) {
+  white-space: nowrap !important;
+  overflow-wrap: normal !important;
+  word-break: normal !important;
+  hyphens: none !important;
+  max-width: none !important;
+}
+
+html body:not(:has(.login-ambient)) main :is(.overflow-x-auto, [class*="overflow-x-auto"]) {
+  max-width: 100%;
+  overflow-x: auto !important;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 767px) {
+  html body:not(:has(.login-ambient)) main table:not(#invoice-print table) {
+    display: table !important;
+    width: max-content !important;
+    min-width: 100% !important;
+    table-layout: auto !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .erp-sidebar,
+  .erp-sidebar.is-mobile-open,
+  .erp-mobile-menu-backdrop,
+  .erp-mobile-menu-trigger,
+  .erp-mobile-menu-close {
+    transition-duration: .01ms !important;
+  }
+}

@@ -7570,3 +7570,170 @@ html body:not(:has(.login-ambient)) main :is(.overflow-x-auto, [class*="overflow
     transition-duration: .01ms !important;
   }
 }
+
+
+/* MOBILE REFINEMENT — tuned for 393 CSS-pixel portrait viewports (Infinix Note 40 Pro 4G). */
+@media (max-width: 767px) {
+  /* Do not add a second horizontal gutter to the dashboard main column. */
+  html body:not(:has(.login-ambient)) main.hexa-dashboard-page {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    padding-top: calc(3.25rem + env(safe-area-inset-top)) !important;
+    padding-bottom: 0 !important;
+    overflow-x: clip !important;
+  }
+
+  html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-header {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    padding-left: 14px !important;
+    padding-right: 14px !important;
+  }
+
+  html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-content {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+
+  html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-header > div:first-child {
+    width: 100% !important;
+    min-width: 0 !important;
+    padding-left: 42px !important;
+  }
+
+  html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-header > div:last-child {
+    display: flex !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    justify-content: flex-start !important;
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+  }
+
+  html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-header .hexa-toolbar-account {
+    min-width: 0 !important;
+    width: auto !important;
+    max-width: calc(100vw - 100px) !important;
+    flex: 0 1 auto !important;
+  }
+
+  html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-header .hexa-toolbar-account > span:nth-child(2) {
+    min-width: 0 !important;
+    max-width: min(125px, calc(100vw - 180px)) !important;
+  }
+
+  html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-header .hexa-toolbar-datetime {
+    min-width: 0 !important;
+    max-width: 100% !important;
+    flex-wrap: wrap !important;
+    font-size: 11px !important;
+  }
+
+  .hexa-account-popover,
+  .hexa-notification-popover {
+    position: fixed !important;
+    top: calc(3.75rem + env(safe-area-inset-top)) !important;
+    left: 50% !important;
+    right: auto !important;
+    width: calc(100vw - 24px) !important;
+    max-width: 390px !important;
+    max-height: calc(100dvh - 5rem - env(safe-area-inset-top) - env(safe-area-inset-bottom)) !important;
+    overflow: hidden !important;
+    transform: translateX(-50%) !important;
+  }
+
+  .hexa-notification-popover > div.max-h-\[420px\] {
+    max-height: min(420px, calc(100dvh - 13rem)) !important;
+    overflow-y: auto !important;
+  }
+
+  .hexa-activity-dialog {
+    width: calc(100vw - 24px) !important;
+    max-width: 640px !important;
+    max-height: calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) !important;
+  }
+
+  /* Every mobile table gets its own horizontal viewport; it cannot widen the page. */
+  html body:not(:has(.login-ambient)) main div:has(> table),
+  html body:not(:has(.login-ambient)) main section:has(> table) {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    overflow-x: auto !important;
+    overscroll-behavior-x: contain !important;
+    -webkit-overflow-scrolling: touch !important;
+  }
+}
+
+/* Final table alignment and sizing: left-readable body cells, centered headings, intrinsic column widths. */
+html body:not(:has(.login-ambient)) main table:not(#invoice-print table) {
+  width: max-content !important;
+  min-width: 100% !important;
+  max-width: none !important;
+  table-layout: auto !important;
+}
+
+html body:not(:has(.login-ambient)) main table:not(#invoice-print table) th {
+  text-align: center !important;
+  white-space: nowrap !important;
+  overflow-wrap: normal !important;
+  word-break: normal !important;
+}
+
+html body:not(:has(.login-ambient)) main table:not(#invoice-print table) td {
+  text-align: left !important;
+  white-space: nowrap !important;
+  overflow-wrap: normal !important;
+  word-break: normal !important;
+  max-width: none !important;
+}
+
+html body:not(:has(.login-ambient)) main table:not(#invoice-print table) td :is(span, p, a, div) {
+  white-space: nowrap !important;
+  overflow-wrap: normal !important;
+  word-break: normal !important;
+  max-width: none !important;
+}
+
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-content .hexa-dashboard-uniform-table-card table.hexa-dashboard-bottom-table {
+  width: max-content !important;
+  min-width: 100% !important;
+  max-width: none !important;
+  table-layout: auto !important;
+}
+
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-content .hexa-dashboard-uniform-table-card table.hexa-dashboard-bottom-table th {
+  text-align: center !important;
+  white-space: nowrap !important;
+  overflow-wrap: normal !important;
+  word-break: normal !important;
+}
+
+html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-content .hexa-dashboard-uniform-table-card table.hexa-dashboard-bottom-table td {
+  text-align: left !important;
+  white-space: nowrap !important;
+  overflow-wrap: normal !important;
+  word-break: normal !important;
+  width: auto !important;
+  max-width: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .erp-sidebar,
+  .erp-sidebar.is-mobile-open,
+  .erp-mobile-menu-backdrop,
+  .erp-mobile-menu-trigger,
+  .erp-mobile-menu-close {
+    transition-duration: .01ms !important;
+  }
+}

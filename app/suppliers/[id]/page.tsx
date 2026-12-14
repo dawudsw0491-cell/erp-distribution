@@ -170,9 +170,16 @@ export default async function SupplierDetailPage({
     notFound();
   }
 
-  const { data: creditSummaryRows, error: creditSummaryError } = await supabase
+  const { data: creditSummaryRowsRaw, error: creditSummaryError } = await supabase
     .rpc("get_supplier_credit_summary", { p_supplier_id: id })
     .maybeSingle();
+
+  const creditSummaryRows = creditSummaryRowsRaw as {
+    credit_limit?: number | string | null;
+    credit_used?: number | string | null;
+    credit_available?: number | string | null;
+    accounts_payable?: number | string | null;
+  } | null;
 
   const { data: addresses, error: addressError } = await supabase
     .from("supplier_addresses")

@@ -294,6 +294,12 @@ async function PurchasesContent({
     );
   }
 
+  const normalizedOrders = (orders ?? []).map((order) => ({
+    ...order,
+    supplier: Array.isArray(order.supplier) ? order.supplier[0] ?? null : order.supplier,
+    warehouse: Array.isArray(order.warehouse) ? order.warehouse[0] ?? null : order.warehouse,
+  }));
+
   const filteredTotal = count ?? 0;
   const totalPages = Math.ceil(filteredTotal / PAGE_SIZE);
 
@@ -444,7 +450,7 @@ async function PurchasesContent({
                     </thead>
 
                     <tbody className="divide-y divide-slate-100">
-                      {orders?.map((order: PurchaseOrderRow) => (
+                      {normalizedOrders.map((order) => (
                         <tr key={order.id} className="hover:bg-blue-50/40">
                           <td className="whitespace-nowrap px-3 py-2 font-semibold text-center align-middle">
                             <Link

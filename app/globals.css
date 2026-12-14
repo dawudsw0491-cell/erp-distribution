@@ -7894,3 +7894,26 @@ html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-con
     z-index: 1003 !important;
   }
 }
+
+
+/* DASHBOARD ACCOUNT MENU — solid white action rows with navy labels/icons. */
+html body:not(:has(.login-ambient)) .hexa-dashboard-header .hexa-account-popover > a.hexa-account-action-link,
+html body:not(:has(.login-ambient)) .hexa-dashboard-header .hexa-account-popover > a.hexa-account-action-link:visited,
+html body:not(:has(.login-ambient)) .hexa-dashboard-header .hexa-account-popover > a.hexa-account-action-link:hover,
+html body:not(:has(.login-ambient)) .hexa-dashboard-header .hexa-account-popover > a.hexa-account-action-link:focus-visible,
+html body:not(:has(.login-ambient)) .hexa-dashboard-header .hexa-account-popover > a.hexa-account-action-link:active {
+  background: #FFFFFF !important;
+  background-color: #FFFFFF !important;
+  background-image: none !important;
+  color: #0B2D50 !important;
+  -webkit-text-fill-color: #0B2D50 !important;
+  border-bottom: 1px solid #E5EDF4 !important;
+  box-shadow: none !important;
+  opacity: 1 !important;
+}
+html body:not(:has(.login-ambient)) .hexa-dashboard-header .hexa-account-popover > a.hexa-account-action-link svg,
+html body:not(:has(.login-ambient)) .hexa-dashboard-header .hexa-account-popover > a.hexa-account-action-link span {
+  color: #0B2D50 !important;
+  -webkit-text-fill-color: #0B2D50 !important;
+  stroke: #0B2D50 !important;
+}

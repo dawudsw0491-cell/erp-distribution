@@ -19,6 +19,8 @@ import {
   RotateCcw,
   Wallet,
   Settings,
+  Menu,
+  X,
 } from "lucide-react";
 
 
@@ -144,6 +146,7 @@ function ErpSidebar({
         ? detail.pathname
         : window.location.pathname;
       setCurrentPath(nextPath || activePath);
+      setMobileMenuOpen(false);
     };
 
     syncRoute();
@@ -164,6 +167,7 @@ function ErpSidebar({
   }
 
   const [expandedGroups, setExpandedGroups] = useState<Record<string, boolean>>({ "Master Data": true });
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   if (!persistent || currentPath === "/login" || currentPath.startsWith("/change-password")) return null;
 
@@ -175,7 +179,33 @@ function ErpSidebar({
   }
 
   return (
-    <aside className="erp-sidebar flex h-full min-h-0 w-64 shrink-0 flex-col">
+    <>
+      <button
+        type="button"
+        className="erp-mobile-menu-trigger"
+        aria-label={mobileMenuOpen ? "Tutup navigasi" : "Buka navigasi"}
+        aria-expanded={mobileMenuOpen}
+        onClick={() => setMobileMenuOpen((open) => !open)}
+      >
+        {mobileMenuOpen ? <X size={21} /> : <Menu size={21} />}
+      </button>
+      {mobileMenuOpen && (
+        <button
+          type="button"
+          className="erp-mobile-menu-backdrop"
+          aria-label="Tutup navigasi"
+          onClick={() => setMobileMenuOpen(false)}
+        />
+      )}
+      <aside className={`erp-sidebar flex h-full min-h-0 w-64 shrink-0 flex-col${mobileMenuOpen ? " is-mobile-open" : ""}`}>
+        <button
+          type="button"
+          className="erp-mobile-menu-close"
+          aria-label="Tutup navigasi"
+          onClick={() => setMobileMenuOpen(false)}
+        >
+          <X size={20} />
+        </button>
       <div className="erp-sidebar-brand px-5 py-5">
         <div className="flex items-center gap-3">
           <div className="erp-sidebar-logo flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-600 via-blue-600 to-cyan-500 text-white shadow-[0_3px_9px_rgba(76,105,220,0.16)]">
@@ -262,6 +292,7 @@ function ErpSidebar({
                             onMouseEnter={() => prefetchDestination(child.href)}
                             onFocus={() => prefetchDestination(child.href)}
                             onTouchStart={() => prefetchDestination(child.href)}
+                            onClick={() => setMobileMenuOpen(false)}
                             className={`erp-sidebar-submenu-item group/child flex items-center gap-2 rounded-md px-3 py-2 text-xs transition-colors duration-150 ${childActive ? "font-semibold text-cyan-200" : "font-semibold text-slate-100 hover:text-cyan-200"}`}
                           >
                             {child.icon && (
@@ -295,6 +326,7 @@ function ErpSidebar({
               onMouseEnter={() => prefetchDestination(group.href || "/")}
               onFocus={() => prefetchDestination(group.href || "/")}
               onTouchStart={() => prefetchDestination(group.href || "/")}
+              onClick={() => setMobileMenuOpen(false)}
               className={`erp-sidebar-menu-item group flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-all duration-200 ${
                 groupActive
                   ? "text-white"
@@ -328,7 +360,8 @@ function ErpSidebar({
         </div>
 
       </div>
-    </aside>
+      </aside>
+    </>
   );
 }
 

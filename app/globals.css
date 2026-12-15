@@ -8059,6 +8059,49 @@ html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-con
     line-height: 1 !important;
   }
 
+  html body:not(:has(.login-ambient)) main a[href$="/new"],
+  html body:not(:has(.login-ambient)) main a[href*="/new/"] {
+    box-sizing: border-box !important;
+    display: inline-flex !important;
+    width: fit-content !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    height: 36px !important;
+    min-height: 36px !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex: 0 0 auto !important;
+    padding: 0 10px !important;
+    font-size: 12px !important;
+    line-height: 1 !important;
+    white-space: nowrap !important;
+  }
+
+  html body:not(:has(.login-ambient)) main a[href*="/edit"] {
+    box-sizing: border-box !important;
+    display: inline-flex !important;
+    width: fit-content !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    min-height: 32px !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0 8px !important;
+    font-size: 11px !important;
+    line-height: 1 !important;
+    white-space: nowrap !important;
+  }
+
+  html body:not(:has(.login-ambient)) main :is(button.hexa-stock-opname-primary-action,button.hexa-stock-transfer-primary-action,button.hexa-po-create-action) {
+    width: fit-content !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    min-height: 36px !important;
+    padding: 0 10px !important;
+    font-size: 12px !important;
+    white-space: nowrap !important;
+  }
+
   html body:not(:has(.login-ambient)) main.hexa-master-data-theme .hexa-master-product-create-action {
     box-sizing: border-box !important;
     width: fit-content !important;

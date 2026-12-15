@@ -270,7 +270,7 @@ export default function ContactManager({ supplierId }: Props) {
           type="button"
           onClick={openCreateForm}
           disabled={loading || saving}
-          className={`${primaryButtonClass} hexa-supplier-header-action shrink-0`}
+          className={`${primaryButtonClass} hexa-supplier-header-action hexa-supplier-detail-compact-action shrink-0`}
         >
           <span className="hexa-supplier-action-icon text-base font-bold text-white">+</span>
           <span>Tambah Kontak</span>

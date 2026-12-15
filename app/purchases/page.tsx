@@ -345,7 +345,7 @@ async function PurchasesContent({
             </div>
           )}
 
-          <section id="purchase-summary-cards" className="grid grid-cols-1 gap-4 bg-transparent p-0 sm:grid-cols-2 lg:grid-cols-4">
+          <section id="purchase-summary-cards" className="grid grid-cols-2 gap-2 bg-transparent p-0 sm:gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {[
               {
                 label: "Total Pesanan Pembelian",
@@ -370,7 +370,7 @@ async function PurchasesContent({
             ].map((item) => (
               <div
                 key={item.label}
-                className="purchase-summary-card rounded-xl border border-[#071D36] bg-[#071D36] p-5 shadow-sm"
+                className="purchase-summary-card min-w-0 rounded-xl border border-[#071D36] bg-[#071D36] p-3 sm:p-5 shadow-sm"
               >
                 <p className="text-sm font-medium text-white">
                   {item.label}

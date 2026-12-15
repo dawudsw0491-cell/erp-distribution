@@ -8033,84 +8033,36 @@ html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-con
 }
 
 
-/* MOBILE DETAIL ACTIONS — keep Add Contact and Add Bank Account compact.
-   The scoped override prevents the mobile card/button rules from stretching them into large tiles. */
+/* MOBILE MODULE ACTIONS — one compact control rule shared by create, add and edit actions. */
 @media (max-width: 767px) {
-  html body:not(:has(.login-ambient)) main.supplier-detail-page button.hexa-supplier-header-action.hexa-supplier-detail-compact-action {
+  html body:not(:has(.login-ambient)) main :is(
+    a[href*="/new"],
+    a[href*="/edit"],
+    button[class*="create-action"],
+    button[class*="add-action"],
+    button[class*="edit-action"],
+    button.hexa-supplier-header-action.hexa-supplier-detail-compact-action,
+    .hexa-master-product-create-action,
+    .hexa-stock-opname-primary-action,
+    .hexa-stock-transfer-primary-action,
+    .hexa-po-create-action
+  ) {
     box-sizing: border-box !important;
     display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
     width: fit-content !important;
     min-width: 0 !important;
     max-width: 100% !important;
-    height: 40px !important;
-    min-height: 40px !important;
-    max-height: 40px !important;
+    height: 36px !important;
+    min-height: 36px !important;
+    max-height: 36px !important;
+    align-items: center !important;
+    justify-content: center !important;
     flex: 0 0 auto !important;
     align-self: flex-start !important;
-    padding: 0 12px !important;
     gap: 6px !important;
-    white-space: nowrap !important;
-  }
-
-  html body:not(:has(.login-ambient)) main.supplier-detail-page button.hexa-supplier-detail-compact-action > span {
-    font-size: 13px !important;
-    line-height: 1 !important;
-  }
-
-  html body:not(:has(.login-ambient)) main a[href$="/new"],
-  html body:not(:has(.login-ambient)) main a[href*="/new/"] {
-    box-sizing: border-box !important;
-    display: inline-flex !important;
-    width: fit-content !important;
-    min-width: 0 !important;
-    max-width: 100% !important;
-    height: 36px !important;
-    min-height: 36px !important;
-    align-items: center !important;
-    justify-content: center !important;
-    flex: 0 0 auto !important;
     padding: 0 10px !important;
     font-size: 12px !important;
     line-height: 1 !important;
-    white-space: nowrap !important;
-  }
-
-  html body:not(:has(.login-ambient)) main a[href*="/edit"] {
-    box-sizing: border-box !important;
-    display: inline-flex !important;
-    width: fit-content !important;
-    min-width: 0 !important;
-    max-width: 100% !important;
-    min-height: 32px !important;
-    align-items: center !important;
-    justify-content: center !important;
-    padding: 0 8px !important;
-    font-size: 11px !important;
-    line-height: 1 !important;
-    white-space: nowrap !important;
-  }
-
-  html body:not(:has(.login-ambient)) main :is(button.hexa-stock-opname-primary-action,button.hexa-stock-transfer-primary-action,button.hexa-po-create-action) {
-    width: fit-content !important;
-    min-width: 0 !important;
-    max-width: 100% !important;
-    min-height: 36px !important;
-    padding: 0 10px !important;
-    font-size: 12px !important;
-    white-space: nowrap !important;
-  }
-
-  html body:not(:has(.login-ambient)) main.hexa-master-data-theme .hexa-master-product-create-action {
-    box-sizing: border-box !important;
-    width: fit-content !important;
-    min-width: 0 !important;
-    max-width: 100% !important;
-    height: 36px !important;
-    min-height: 36px !important;
-    padding: 0 10px !important;
-    font-size: 11px !important;
     white-space: nowrap !important;
   }
 }

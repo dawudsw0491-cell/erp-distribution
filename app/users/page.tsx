@@ -115,13 +115,13 @@ async function UsersContent() {
     return (
     <main className="hexa-users-page space-y-8 p-6">
       {/* HEADER */}
-      <div className="flex items-center justify-between">
+      <div className="flex items-center justify-between gap-2"><div className="min-w-0 flex-1">
         <div>
           <h1 className="text-2xl font-bold">User Management</h1>
           <p className="text-sm text-gray-500">
             Kelola akun, role, status, dan riwayat penghapusan pengguna.
           </p>
-        </div>
+        </div></div>
 
         <Link
           href="/users/new"

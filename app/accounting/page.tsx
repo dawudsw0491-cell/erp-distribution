@@ -469,7 +469,7 @@ export default async function ReportsPage({
               <EmptyState message="Tidak ada mutasi posted pada periode dan warehouse yang dapat diakses." />
             ) : (
               <div className="overflow-x-auto">
-                <table className="w-full min-w-[680px] text-left text-sm">
+                <table id="accounting-inventory-movement-table" className="w-full min-w-[680px] text-left text-sm">
                   <thead className="border-b border-slate-200 text-xs uppercase text-slate-500">
                     <tr>
                       <th className="px-3 py-2 text-center align-middle">Referensi</th>

@@ -798,8 +798,8 @@ async function StockBalanceContent({
               </div>
             ) : (
               <>
-                <div className="overflow-x-auto">
-                  <table className="w-full min-w-[1450px] table-fixed text-sm">
+                <div className="w-full min-w-0 overflow-x-auto overscroll-x-contain">
+                  <table id="stock-balance-detail-table" className="w-full min-w-[1450px] table-fixed text-sm">
                     <colgroup>
                       <col style={{ width: "270px" }} />
                       <col style={{ width: "170px" }} />

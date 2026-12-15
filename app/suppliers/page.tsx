@@ -316,8 +316,8 @@ async function SuppliersContent({
             )}
           </header>
 
-          <section id="supplier-stat-cards" className="supplier-stat-grid grid grid-cols-1 gap-4 sm:grid-cols-3">
-            <div className="hexa-supplier-stat-card rounded-xl border p-5">
+          <section id="supplier-stat-cards" className="supplier-stat-grid grid grid-cols-3 gap-2 sm:gap-4">
+            <div className="hexa-supplier-stat-card min-w-0 rounded-xl border p-3 sm:p-5">
               <p className="text-sm font-medium text-slate-600">
                 Total Supplier
               </p>
@@ -326,7 +326,7 @@ async function SuppliersContent({
               </p>
             </div>
 
-            <div className="hexa-supplier-stat-card rounded-xl border p-5">
+            <div className="hexa-supplier-stat-card min-w-0 rounded-xl border p-3 sm:p-5">
               <p className="text-sm font-medium text-slate-600">
                 Supplier Aktif
               </p>
@@ -335,7 +335,7 @@ async function SuppliersContent({
               </p>
             </div>
 
-            <div className="hexa-supplier-stat-card rounded-xl border p-5">
+            <div className="hexa-supplier-stat-card min-w-0 rounded-xl border p-3 sm:p-5">
               <p className="text-sm font-semibold">Supplier Nonaktif</p>
               <p className="mt-2 text-2xl font-bold">
                 {inactiveSuppliers}

@@ -287,8 +287,8 @@ async function ProductsContent({
                     </colgroup>
                     <thead className="bg-slate-50 text-slate-900">
                       <tr>
-                        <th className="whitespace-nowrap px-3 py-2 font-semibold text-center align-middle">SKU</th>
-                        <th className="whitespace-nowrap px-3 py-2 font-semibold text-center align-middle">Nama Produk</th>
+                        <th className="whitespace-nowrap px-3 py-2 font-semibold text-left align-middle">SKU</th>
+                        <th className="whitespace-nowrap px-3 py-2 font-semibold text-left align-middle">Nama Produk</th>
                         <th className="whitespace-nowrap px-3 py-2 font-semibold text-center align-middle">Kategori</th>
                         <th className="whitespace-nowrap px-3 py-2 font-semibold text-center align-middle">Brand</th>
                         <th className="whitespace-nowrap px-3 py-2 font-semibold text-center align-middle">Jenis</th>
@@ -301,12 +301,12 @@ async function ProductsContent({
                     <tbody className="divide-y divide-slate-100">
                       {products?.map((product) => (
                         <tr key={product.id} className="transition hover:bg-blue-50/40">
-                          <td className="whitespace-nowrap px-3 py-2 font-semibold text-center align-middle">
+                          <td className="whitespace-nowrap px-3 py-2 font-semibold text-left align-middle">
                             <a href={`/products/${product.id}`} className="text-blue-700 hover:text-blue-900 hover:underline" title="Lihat detail produk">
                               {product.sku}
                             </a>
                           </td>
-                          <td className="px-3 py-2 font-medium text-slate-900 text-center align-middle">
+                          <td className="px-3 py-2 font-medium text-slate-900 text-left align-middle">
                             <div>{product.product_name}</div>
                             {product.barcode && <div className="mt-1 text-xs text-slate-500">Barcode: {product.barcode}</div>}
                           </td>

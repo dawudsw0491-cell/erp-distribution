@@ -48,12 +48,12 @@ function MetricCard({
   description: string;
 }) {
   return (
-    <div className="hexa-inventory-summary-card rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+    <div className="hexa-inventory-summary-card min-w-0 rounded-xl border border-slate-200 bg-white p-3 sm:p-5 shadow-sm">
       <p className="text-sm font-medium text-slate-500">{label}</p>
-      <p className="mt-2 break-words text-2xl font-bold text-slate-900">
+      <p className="mt-2 break-words text-xl font-bold text-slate-900 sm:text-2xl">
         {value}
       </p>
-      <p className="mt-2 text-xs text-slate-500">{description}</p>
+      <p className="mt-2 hidden text-xs text-slate-500 sm:block">{description}</p>
     </div>
   );
 }
@@ -220,7 +220,7 @@ async function InventoryContent() {
             </p>
           </header>
 
-          <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+          <section className="grid grid-cols-3 gap-2 sm:gap-4 sm:grid-cols-2 xl:grid-cols-3">
             <MetricCard
               label="Variant SKU Teridentifikasi"
               value={formatNumber(variantSkuCount)}
@@ -258,7 +258,7 @@ async function InventoryContent() {
               </p>
             </div>
 
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
+            <div className="grid grid-cols-3 gap-2 sm:gap-4 sm:grid-cols-2 lg:grid-cols-5">
               {[
                 {
                   label: "Available",
@@ -288,7 +288,7 @@ async function InventoryContent() {
               ].map((item) => (
                 <div
                   key={item.label}
-                  className="rounded-lg border border-slate-200 p-4"
+                  className="min-w-0 rounded-lg border border-slate-200 p-2 sm:p-4"
                 >
                   <p className="text-sm text-slate-500">{item.label}</p>
                   <p className={`mt-2 text-2xl font-bold ${item.color}`}>

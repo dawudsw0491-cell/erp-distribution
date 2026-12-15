@@ -712,18 +712,18 @@ async function StockBalanceContent({
             </div>
           </header>
 
-          <section id="stock-balance-metric-cards" className="grid grid-cols-1 gap-4 sm:grid-cols-3 xl:grid-cols-3">
-            <div className="hexa-stock-balance-metric-card rounded-xl border p-5 shadow-sm">
+          <section id="stock-balance-metric-cards" className="grid grid-cols-3 gap-2 sm:gap-4 xl:grid-cols-3">
+            <div className="hexa-stock-balance-metric-card min-w-0 rounded-xl border p-3 sm:p-5 shadow-sm">
               <p className="hexa-stock-balance-metric-label text-sm font-medium">Total Baris</p>
               <p className="hexa-stock-balance-metric-value mt-2 text-2xl font-bold">{numberFormat(totalRows)}</p>
               <p className="hexa-stock-balance-metric-description mt-1 text-xs">Rincian unit IMEI/Serial dan SKU jumlah</p>
             </div>
-            <div className="hexa-stock-balance-metric-card rounded-xl border p-5 shadow-sm">
+            <div className="hexa-stock-balance-metric-card min-w-0 rounded-xl border p-3 sm:p-5 shadow-sm">
               <p className="hexa-stock-balance-metric-label text-sm font-medium">Available</p>
               <p className="hexa-stock-balance-metric-value mt-2 text-2xl font-bold">{numberFormat(totals.available)}</p>
               <p className="hexa-stock-balance-metric-description mt-1 text-xs">Siap digunakan atau dijual</p>
             </div>
-            <div className="hexa-stock-balance-metric-card rounded-xl border p-5 shadow-sm">
+            <div className="hexa-stock-balance-metric-card min-w-0 rounded-xl border p-3 sm:p-5 shadow-sm">
               <p className="hexa-stock-balance-metric-label text-sm font-medium">Nilai Persediaan</p>
               <p className="hexa-stock-balance-metric-value mt-2 break-words text-xl font-bold">{currencyFormat(totals.value)}</p>
               <p className="hexa-stock-balance-metric-description mt-1 text-xs">Berdasarkan penilaian persediaan</p>

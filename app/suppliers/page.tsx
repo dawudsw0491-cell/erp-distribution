@@ -292,8 +292,8 @@ async function SuppliersContent({
     <div className="flex min-h-screen flex-col md:flex-row">
       <ErpSidebar activePath="/suppliers" />
 
-      <main className="supplier-list-page min-w-0 flex-1 p-5 md:p-8">
-        <div className="mx-auto max-w-7xl space-y-6">
+      <main className="supplier-list-page w-full min-w-0 flex-1 p-5 md:p-8">
+        <div className="mx-auto w-full min-w-0 max-w-7xl space-y-6">
 
           <header className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
             <div>

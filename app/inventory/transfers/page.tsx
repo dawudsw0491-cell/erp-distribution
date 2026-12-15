@@ -555,7 +555,7 @@ async function StockTransferContent({
               </p>
             </div>
 
-            <div className="stock-transfer-filter-panel border-b border-slate-200 p-5">
+            <div className="stock-transfer-filter-panel w-full min-w-0 border-b border-slate-200 p-5">
               <RealtimeFilterBar
                 key={[
                   keyword,
@@ -636,7 +636,7 @@ async function StockTransferContent({
                 </p>
               </div>
             ) : (
-              <div className="overflow-x-auto">
+              <div className="w-full min-w-0 overflow-x-auto overscroll-x-contain">
                 <table id="stock-transfer-history-table" className="w-full text-sm">
                   <thead className="bg-slate-50 text-slate-700">
                     <tr>

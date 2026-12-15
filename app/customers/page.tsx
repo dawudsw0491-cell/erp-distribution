@@ -239,7 +239,7 @@ async function CustomerContent({
         </div>
 
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[900px] text-sm">
+          <table id="customer-list-table" className="w-full min-w-[900px] text-sm">
             <thead className="bg-gray-50 text-xs uppercase text-gray-500">
               <tr>
                 <th className="px-3 py-2 text-center align-middle">Kode Pelanggan</th>

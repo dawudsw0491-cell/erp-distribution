@@ -8066,3 +8066,43 @@ html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-con
     white-space: nowrap !important;
   }
 }
+
+/* SUMMARY GROUP WRAPPERS — transparent page canvas; preserve every individual card surface. */
+html body:not(:has(.login-ambient)) main :is(div,section,article):is(
+  #dashboard-kpi-cards,
+  #product-stat-cards,
+  #customer-stat-cards,
+  #supplier-stat-cards,
+  #warehouse-stat-cards,
+  #purchase-summary-cards,
+  #accounting-summary-cards,
+  #stock-balance-metric-cards,
+  #stock-transfer-metric-cards,
+  #stock-opname-metric-cards,
+  #purchase-receipt-metric-cards,
+  #supplier-payment-summary-cards,
+  #supplier-gr-payment-summary-cards
+),
+html body:not(:has(.login-ambient)) main :is(div,section,article):has(
+  > .hexa-kpi-card,
+  > .hexa-dashboard-kpi-card,
+  > .hexa-inventory-summary-card,
+  > .hexa-stock-balance-metric-card,
+  > .hexa-stock-transfer-metric-card,
+  > .hexa-stock-opname-metric-card,
+  > .hexa-po-receipt-metric-card,
+  > .purchase-summary-card,
+  > .hexa-master-product-stat-card,
+  > .hexa-customer-stat-card,
+  > .hexa-supplier-stat-card,
+  > .hexa-warehouse-stat-card
+) {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  outline: 0 !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}

@@ -344,22 +344,22 @@ export default async function ReportsPage({
             </button>
           </form>
 
-          <section id="accounting-summary-cards" className="grid grid-cols-1 gap-4 bg-transparent p-0 sm:grid-cols-2 xl:grid-cols-4">
-            <div className="purchase-summary-card rounded-xl border p-5 shadow-sm">
+          <section id="accounting-summary-cards" className="grid grid-cols-2 gap-2 bg-transparent p-0 sm:gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            <div className="purchase-summary-card min-w-0 rounded-xl border p-3 sm:p-5 shadow-sm">
               <p className="text-sm font-medium text-white">Purchase Order ditampilkan</p>
               <p className="mt-2 text-2xl font-bold text-white">
                 {purchasingAccess.authorized ? formatNumber(purchaseOrders.length) : "—"}
               </p>
               <p className="mt-1 text-xs text-white">Maksimal 100 dokumen pada periode</p>
             </div>
-            <div className="purchase-summary-card rounded-xl border p-5 shadow-sm">
+            <div className="purchase-summary-card min-w-0 rounded-xl border p-3 sm:p-5 shadow-sm">
               <p className="text-sm font-medium text-white">Goods Receipt ditampilkan</p>
               <p className="mt-2 text-2xl font-bold text-white">
                 {purchasingAccess.authorized ? formatNumber(receipts.length) : "—"}
               </p>
               <p className="mt-1 text-xs text-white">Maksimal 100 dokumen pada periode</p>
             </div>
-            <div className="purchase-summary-card rounded-xl border p-5 shadow-sm">
+            <div className="purchase-summary-card min-w-0 rounded-xl border p-3 sm:p-5 shadow-sm">
               <p className="text-sm font-medium text-white">Mutasi posted ditampilkan</p>
               <p className="mt-2 text-2xl font-bold text-white">
                 {inventoryAccess.authorized ? formatNumber(movements.length) : "—"}
@@ -368,7 +368,7 @@ export default async function ReportsPage({
                 Net kuantitas: {inventoryAccess.authorized ? formatNumber(displayedMovementQuantity) : "—"}
               </p>
             </div>
-            <div className="purchase-summary-card rounded-xl border p-5 shadow-sm">
+            <div className="purchase-summary-card min-w-0 rounded-xl border p-3 sm:p-5 shadow-sm">
               <p className="text-sm font-medium text-white">Nilai persediaan saat ini</p>
               <p className="mt-2 break-words text-xl font-bold text-white">
                 {inventoryAccess.authorized ? formatCurrency(totalInventoryValue) : "—"}

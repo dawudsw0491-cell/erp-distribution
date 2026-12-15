@@ -7894,3 +7894,140 @@ html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-con
     z-index: 1003 !important;
   }
 }
+
+
+/* MOBILE LANDSCAPE AUDIT — constrain filters to the available content column
+   and explicitly restore the requested per-column alignment. */
+@media screen and (orientation: landscape) and (max-height: 600px) and (max-width: 1100px) {
+  html body:not(:has(.login-ambient)) main .stock-transfer-filter-panel {
+    width: 100% !important;
+    min-width: 0 !important;
+    padding: 12px !important;
+    box-sizing: border-box !important;
+  }
+
+  html body:not(:has(.login-ambient)) main .stock-transfer-filter-panel .hexa-list-search-toolbar {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    align-items: start !important;
+    gap: 12px !important;
+  }
+
+  html body:not(:has(.login-ambient)) main .stock-transfer-filter-panel .hexa-list-search-filters {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    overflow: visible !important;
+    gap: 10px !important;
+    margin: 0 !important;
+  }
+
+  html body:not(:has(.login-ambient)) main .stock-transfer-filter-panel .hexa-list-filter-control {
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  html body:not(:has(.login-ambient)) main .stock-transfer-filter-panel .hexa-list-filter-control select {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+
+  html body:not(:has(.login-ambient)) main .stock-transfer-filter-panel .hexa-search-control {
+    width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+  }
+
+  html body:not(:has(.login-ambient)) main .stock-transfer-filter-panel .hexa-search-input-wrap,
+  html body:not(:has(.login-ambient)) main .stock-transfer-filter-panel input.hexa-search-input {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+
+  html body:not(:has(.login-ambient)) main #stock-transfer-history-table {
+    width: max-content !important;
+    min-width: 100% !important;
+    max-width: none !important;
+    table-layout: auto !important;
+  }
+
+  html body:not(:has(.login-ambient)) main .supplier-list-page,
+  html body:not(:has(.login-ambient)) main.supplier-list-page > div,
+  html body:not(:has(.login-ambient)) main.supplier-list-page .hexa-supplier-search-form {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  html body:not(:has(.login-ambient)) main.supplier-list-page .hexa-supplier-search-form {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    align-items: end !important;
+    justify-content: stretch !important;
+    gap: 10px !important;
+  }
+
+  html body:not(:has(.login-ambient)) main.supplier-list-page .hexa-supplier-search-form .hexa-list-filter-control {
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  html body:not(:has(.login-ambient)) main.supplier-list-page .hexa-supplier-search-form .hexa-list-filter-control select {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+
+  html body:not(:has(.login-ambient)) main.supplier-list-page .hexa-supplier-search-form .hexa-search-control {
+    grid-column: 1 / -1 !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+  }
+
+  html body:not(:has(.login-ambient)) main.supplier-list-page .hexa-supplier-search-form .hexa-search-input-wrap,
+  html body:not(:has(.login-ambient)) main.supplier-list-page .hexa-supplier-search-form input.hexa-search-input {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+
+  html body:not(:has(.login-ambient)) main .overflow-x-auto {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    overflow-x: auto !important;
+    overscroll-behavior-x: contain !important;
+    -webkit-overflow-scrolling: touch !important;
+  }
+
+  html body:not(:has(.login-ambient)) main #accounting-inventory-movement-table tbody td:nth-child(2),
+  html body:not(:has(.login-ambient)) main #accounting-inventory-movement-table tbody td:nth-child(3),
+  html body:not(:has(.login-ambient)) main #accounting-inventory-movement-table tbody td:nth-child(4),
+  html body:not(:has(.login-ambient)) main #stock-balance-detail-table tbody td:nth-child(4),
+  html body:not(:has(.login-ambient)) main #stock-balance-detail-table tbody td:nth-child(5),
+  html body:not(:has(.login-ambient)) main #stock-balance-detail-table tbody td:nth-child(6),
+  html body:not(:has(.login-ambient)) main #warehouse-list-table tbody td:nth-child(4),
+  html body:not(:has(.login-ambient)) main #warehouse-list-table tbody td:nth-child(5),
+  html body:not(:has(.login-ambient)) main #customer-list-table tbody td:not(:nth-child(2)),
+  html body:not(:has(.login-ambient)) main #product-list-table tbody td:nth-child(n+3) {
+    text-align: center !important;
+    vertical-align: middle !important;
+  }
+
+  html body:not(:has(.login-ambient)) main #customer-list-table thead th:nth-child(2),
+  html body:not(:has(.login-ambient)) main #customer-list-table tbody td:nth-child(2),
+  html body:not(:has(.login-ambient)) main #product-list-table thead th:nth-child(1),
+  html body:not(:has(.login-ambient)) main #product-list-table thead th:nth-child(2),
+  html body:not(:has(.login-ambient)) main #product-list-table tbody td:nth-child(1),
+  html body:not(:has(.login-ambient)) main #product-list-table tbody td:nth-child(2) {
+    text-align: left !important;
+    vertical-align: middle !important;
+  }
+}

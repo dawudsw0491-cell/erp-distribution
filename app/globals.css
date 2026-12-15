@@ -8031,3 +8031,43 @@ html body:not(:has(.login-ambient)) main.hexa-dashboard-page .hexa-dashboard-con
     vertical-align: middle !important;
   }
 }
+
+
+/* MOBILE DETAIL ACTIONS — keep Add Contact and Add Bank Account compact.
+   The scoped override prevents the mobile card/button rules from stretching them into large tiles. */
+@media (max-width: 767px) {
+  html body:not(:has(.login-ambient)) main.supplier-detail-page button.hexa-supplier-header-action.hexa-supplier-detail-compact-action {
+    box-sizing: border-box !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: fit-content !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    height: 40px !important;
+    min-height: 40px !important;
+    max-height: 40px !important;
+    flex: 0 0 auto !important;
+    align-self: flex-start !important;
+    padding: 0 12px !important;
+    gap: 6px !important;
+    white-space: nowrap !important;
+  }
+
+  html body:not(:has(.login-ambient)) main.supplier-detail-page button.hexa-supplier-detail-compact-action > span {
+    font-size: 13px !important;
+    line-height: 1 !important;
+  }
+
+  html body:not(:has(.login-ambient)) main.hexa-master-data-theme .hexa-master-product-create-action {
+    box-sizing: border-box !important;
+    width: fit-content !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    height: 36px !important;
+    min-height: 36px !important;
+    padding: 0 10px !important;
+    font-size: 11px !important;
+    white-space: nowrap !important;
+  }
+}

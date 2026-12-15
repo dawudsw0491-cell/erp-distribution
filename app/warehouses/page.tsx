@@ -151,8 +151,8 @@ async function WarehousePageContent({
 )}
 
           
-          <div id="warehouse-stat-cards" className="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
-            <div className="hexa-warehouse-stat-card rounded-xl border p-5">
+          <div id="warehouse-stat-cards" className="mb-6 grid grid-cols-3 gap-2 sm:gap-4">
+            <div className="hexa-warehouse-stat-card min-w-0 rounded-xl border p-3 sm:p-5">
               <p className="text-sm text-slate-500">Total Warehouse</p>
               <p className="mt-2 text-2xl font-bold text-slate-900">
                 {activeCount !== null && inactiveCount !== null
@@ -161,14 +161,14 @@ async function WarehousePageContent({
               </p>
             </div>
 
-            <div className="hexa-warehouse-stat-card rounded-xl border p-5">
+            <div className="hexa-warehouse-stat-card min-w-0 rounded-xl border p-3 sm:p-5">
               <p className="text-sm text-slate-500">Warehouse Aktif</p>
               <p className="mt-2 text-2xl font-bold text-green-600">
                 {activeCount ?? "-"}
               </p>
             </div>
 
-            <div className="hexa-warehouse-stat-card rounded-xl border p-5">
+            <div className="hexa-warehouse-stat-card min-w-0 rounded-xl border p-3 sm:p-5">
               <p className="text-sm font-semibold">Warehouse Nonaktif</p>
               <p className="mt-2 text-2xl font-bold">
                 {inactiveCount ?? "-"}

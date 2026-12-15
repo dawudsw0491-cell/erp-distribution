@@ -227,12 +227,12 @@ async function ProductsContent({
       <ErpSidebar activePath="/products" />
       <main className="min-h-0 min-w-0 flex-1 overflow-y-auto bg-slate-100 p-5 md:p-8 hexa-master-data-theme">
         <div className="mx-auto max-w-7xl space-y-6">
-          <header className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-            <div>
-              <h1 className="hexa-primary-title hexa-page-title text-2xl font-bold text-slate-900">Master Data Produk</h1>
-              <p className="mt-1 text-sm text-slate-600">Pengelolaan barang dan jasa perusahaan.</p>
+          <header className="flex flex-row items-start justify-between gap-2 sm:items-center sm:gap-4">
+            <div className="min-w-0 flex-1">
+              <h1 className="hexa-primary-title hexa-page-title text-lg font-bold text-slate-900 sm:text-2xl">Master Data Produk</h1>
+              <p className="mt-1 text-xs text-slate-600 sm:text-sm">Pengelolaan barang dan jasa perusahaan.</p>
             </div>
-            {canCreate && <Link href="/products/new" className="hexa-customer-primary-action inline-flex items-center justify-center rounded-lg border px-5 py-2.5 text-sm font-semibold transition active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2">+ Buat Product</Link>}
+            {canCreate && <Link href="/products/new" className="hexa-customer-primary-action hexa-master-product-create-action inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-lg border px-2.5 py-2 text-[11px] font-semibold transition active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 sm:px-5 sm:py-2.5 sm:text-sm">+ Buat Product</Link>}
           </header>
 
           {params.created === "1" && (
@@ -242,18 +242,18 @@ async function ProductsContent({
             </div>
           )}
 
-          <section id="product-stat-cards" className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-            <div className="hexa-master-product-stat-card rounded-xl border p-5 shadow-sm">
-              <p className="text-sm font-bold text-slate-800">Total Produk</p>
-              <p className="mt-2 text-2xl font-bold text-slate-900">{totalProducts}</p>
+          <section id="product-stat-cards" className="grid grid-cols-3 gap-2 sm:gap-4">
+            <div className="hexa-master-product-stat-card min-w-0 rounded-xl border p-3 shadow-sm sm:p-5">
+              <p className="text-[11px] font-bold leading-tight sm:text-sm">Total Produk</p>
+              <p className="mt-1 text-xl font-bold sm:mt-2 sm:text-2xl">{totalProducts}</p>
             </div>
-            <div className="hexa-master-product-stat-card rounded-xl border p-5 shadow-sm">
-              <p className="text-sm font-bold">Produk Aktif</p>
-              <p className="mt-2 text-2xl font-bold">{activeProducts}</p>
+            <div className="hexa-master-product-stat-card min-w-0 rounded-xl border p-3 shadow-sm sm:p-5">
+              <p className="text-[11px] font-bold leading-tight sm:text-sm">Produk Aktif</p>
+              <p className="mt-1 text-xl font-bold sm:mt-2 sm:text-2xl">{activeProducts}</p>
             </div>
-            <div className="hexa-master-product-stat-card rounded-xl border p-5 shadow-sm">
-              <p className="text-sm font-bold">Produk Nonaktif</p>
-              <p className="mt-2 text-2xl font-bold">{inactiveProducts}</p>
+            <div className="hexa-master-product-stat-card min-w-0 rounded-xl border p-3 shadow-sm sm:p-5">
+              <p className="text-[11px] font-bold leading-tight sm:text-sm">Produk Nonaktif</p>
+              <p className="mt-1 text-xl font-bold sm:mt-2 sm:text-2xl">{inactiveProducts}</p>
             </div>
           </section>
 

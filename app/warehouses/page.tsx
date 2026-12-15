@@ -180,7 +180,7 @@ async function WarehousePageContent({
 
           <div className="overflow-hidden rounded-xl border border-slate-200 bg-white">
             <div className="overflow-x-auto">
-              <table className="hexa-master-data-table w-full text-sm">
+              <table id="warehouse-list-table" className="hexa-master-data-table w-full text-sm">
                 <thead className="text-xs uppercase">
                   <tr>
                     <th className="px-3 py-2 text-center align-middle">Kode</th>

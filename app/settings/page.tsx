@@ -153,7 +153,7 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
             <div>
               <h2 className="font-semibold text-slate-900">Administrasi Sistem</h2>
             </div>
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
+            <div className="grid grid-cols-2 gap-2 sm:gap-3 sm:grid-cols-2 xl:grid-cols-3">
               {availableItems.map((item) => (
                 <SettingCard key={item.href} item={item} />
               ))}

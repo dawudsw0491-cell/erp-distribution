@@ -485,8 +485,8 @@ async function StockTransferContent({
             </div>
           )}
 
-          <section id="stock-transfer-metric-cards" className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-            <div className="hexa-stock-transfer-metric-card rounded-xl border p-5 shadow-sm">
+          <section id="stock-transfer-metric-cards" className="grid grid-cols-3 gap-2 sm:gap-4">
+            <div className="hexa-stock-transfer-metric-card min-w-0 rounded-xl border p-3 sm:p-5 shadow-sm">
               <p className="hexa-stock-transfer-metric-label text-sm font-medium">Total Transfer</p>
               <p className="hexa-stock-transfer-metric-value mt-2 text-2xl font-bold">
                 {numberFormat(transfers.length)}
@@ -496,7 +496,7 @@ async function StockTransferContent({
               </p>
             </div>
 
-            <div className="hexa-stock-transfer-metric-card rounded-xl border p-5 shadow-sm">
+            <div className="hexa-stock-transfer-metric-card min-w-0 rounded-xl border p-3 sm:p-5 shadow-sm">
               <p className="hexa-stock-transfer-metric-label text-sm font-medium">Draft</p>
               <p className="hexa-stock-transfer-metric-value mt-2 text-2xl font-bold">
                 {numberFormat(draftCount)}
@@ -506,7 +506,7 @@ async function StockTransferContent({
               </p>
             </div>
 
-            <div className="hexa-stock-transfer-metric-card rounded-xl border p-5 shadow-sm">
+            <div className="hexa-stock-transfer-metric-card min-w-0 rounded-xl border p-3 sm:p-5 shadow-sm">
               <p className="hexa-stock-transfer-metric-label text-sm font-medium">
                 Quantity Dipindahkan
               </p>

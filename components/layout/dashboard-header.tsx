@@ -39,7 +39,7 @@ export default function DashboardHeader({profileName,roleName,notifications}:Pro
             <p className="mt-1 text-xs font-medium text-[#D6E5EF]">Monitoring operasional, persediaan, dan kinerja penjualan HEXA CORE.</p>
           </div>
         </div>
-        <div className="flex flex-wrap items-center justify-end gap-2">
+        <div className="hexa-dashboard-toolbar flex flex-wrap items-center justify-end gap-2">
           <div className="relative order-3" data-outside-dismiss-root={panel === "notifications" ? "" : undefined}>
             <button type="button" onClick={()=>{const opening=panel!=="notifications";setPanel(opening?"notifications":null);if(opening)router.refresh();}} aria-expanded={panel==="notifications"} aria-label="Buka notifikasi aktivitas operasional" className="hexa-toolbar-button hexa-toolbar-notification relative flex h-10 w-10 items-center justify-center rounded-xl text-white transition active:scale-95">
               <Bell size={18}/>{unreadCount>0&&<span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#08C5E8] px-1 text-[9px] font-extrabold text-[#071D36]">{unreadCount>9?"9+":unreadCount}</span>}

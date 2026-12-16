@@ -475,7 +475,7 @@ async function SuppliersContent({
               </div>
             ) : (
               <>
-                <div className="supplier-table-view hidden overflow-x-auto lg:block">
+                <div className="supplier-table-view hidden overflow-x-auto">
                   <table className="w-full min-w-[980px] text-left text-sm">
                     <thead className="bg-slate-50 text-slate-700">
                       <tr>
@@ -603,7 +603,7 @@ async function SuppliersContent({
                   </table>
                 </div>
 
-                <div className="supplier-mobile-view grid grid-cols-1 gap-3 p-3 sm:grid-cols-2 lg:hidden">
+                <div className="supplier-mobile-view grid grid-cols-1 gap-3 p-3">
                   {suppliers?.map((supplier) => {
                     const summary = supplierProductSummary.get(supplier.id);
                     const address = primaryAddressBySupplier.get(supplier.id);
@@ -638,7 +638,7 @@ async function SuppliersContent({
                           </div>
                         </div>
 
-                        <div className="mt-4 grid grid-cols-2 gap-x-3 gap-y-3 border-t border-slate-100 pt-3 text-sm">
+                        <div className="mt-4 grid grid-cols-2 gap-x-3 gap-y-3 border-t border-slate-100 pt-3 text-sm lg:grid-cols-3">
                           <div className="min-w-0">
                             <p className="text-[11px] font-medium text-slate-500">Product / SKU</p>
                             <p className="mt-1 font-semibold text-slate-900">
@@ -659,7 +659,7 @@ async function SuppliersContent({
                             <p className="mt-1 break-words text-slate-800">{address?.city || supplier.city || "-"}</p>
                             <p className="break-words text-xs text-slate-500">{address?.province || supplier.province || "-"}</p>
                           </div>
-                          <div className="col-span-2 min-w-0">
+                          <div className="min-w-0">
                             <p className="text-[11px] font-medium text-slate-500">Limit Kredit</p>
                             <p className="mt-1 font-semibold text-slate-900">
                               {formatCurrency(

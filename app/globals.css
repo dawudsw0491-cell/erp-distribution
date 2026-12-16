@@ -8478,3 +8478,37 @@ body:is([data-hexa-route^="/suppliers"],[data-hexa-route^="/purchasing"],[data-h
     padding: .85rem 1rem !important;
   }
 }
+
+
+/* Explicit row alignment audit: center all requested cells; preserve named left-aligned exceptions. */
+#product-list-table thead th,
+#product-list-table tbody td,
+#customer-list-table thead th,
+#customer-list-table tbody td,
+#warehouse-list-table thead th,
+#warehouse-list-table tbody td,
+#stock-balance-detail-table thead th,
+#stock-balance-detail-table tbody td,
+#stock-transfer-history-table thead th,
+#stock-transfer-history-table tbody td,
+#stock-opname-session-table thead th,
+#stock-opname-session-table tbody td {
+  text-align: center !important;
+  vertical-align: middle !important;
+}
+/* Explicit exceptions requested: SKU + Product name; Customer name; Stock Balance Product. */
+#product-list-table thead th:nth-child(-n+2),
+#product-list-table tbody td:nth-child(-n+2),
+#customer-list-table tbody td:nth-child(2),
+#stock-balance-detail-table tbody td:first-child {
+  text-align: left !important;
+}
+body[data-hexa-route^="/sales"] main table thead th,
+body[data-hexa-route^="/sales"] main table tbody td,
+body[data-hexa-route^="/returns"] main table thead th,
+body[data-hexa-route^="/returns"] main table tbody td,
+body[data-hexa-route^="/accounting"] main table thead th,
+body[data-hexa-route^="/accounting"] main table tbody td {
+  text-align: center !important;
+  vertical-align: middle !important;
+}

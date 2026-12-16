@@ -227,7 +227,7 @@ async function ProductsContent({
       <ErpSidebar activePath="/products" />
       <main className="min-h-0 min-w-0 flex-1 overflow-y-auto bg-slate-100 p-5 md:p-8 hexa-master-data-theme">
         <div className="mx-auto max-w-7xl space-y-6">
-          <header className="flex flex-row items-start justify-between gap-2 sm:items-center sm:gap-4">
+          <header className="hexa-module-page-header flex flex-row items-start justify-between gap-2 rounded-xl px-4 py-4 sm:items-center sm:gap-4 sm:px-6 sm:py-5">
             <div className="min-w-0 flex-1">
               <h1 className="hexa-primary-title hexa-page-title text-lg font-bold text-slate-900 sm:text-2xl">Master Data Produk</h1>
               <p className="mt-1 text-xs text-slate-600 sm:text-sm">Pengelolaan barang dan jasa perusahaan.</p>

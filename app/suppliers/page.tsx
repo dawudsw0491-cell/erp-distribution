@@ -123,7 +123,7 @@ async function SuppliersContent({
     Number.parseInt(params.page ?? "1", 10) || 1
   );
 
-  const safeKeyword = keyword.replace(/[,%()]/g, "").trim();
+  const safeKeyword = keyword.replace(/[,%()._*\\\\]/g, " ").trim();
 
   let supplierQuery = supabase
     .from("suppliers")

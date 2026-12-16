@@ -8633,3 +8633,24 @@ html body:has(.hexa-global-route-progress) .hexa-system-footer {
     left: 0 !important;
   }
 }
+
+
+/* Footer layout correction: keep the system watermark after page content, never at the top. */
+html body:not(:has(.login-ambient)) .hexa-app-navigation-shell > .hexa-app-main {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  min-height: 0 !important;
+}
+html body:not(:has(.login-ambient)) .hexa-app-main > .hexa-page-content {
+  display: block !important;
+  flex: 1 0 auto !important;
+  min-width: 0 !important;
+  width: 100% !important;
+}
+html body:not(:has(.login-ambient)) .hexa-app-main > .hexa-system-footer {
+  position: relative !important;
+  flex: 0 0 auto !important;
+  width: 100% !important;
+  margin-top: auto !important;
+}

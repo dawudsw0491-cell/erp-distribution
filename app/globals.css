@@ -8568,7 +8568,7 @@ body:is([data-hexa-route^="/products"],[data-hexa-route^="/purchasing"],[data-he
   color: #FFFFFF !important;
   padding: 1rem 1.25rem !important;
 }
-body:is([data-hexa-route^="/customers"]) main.hexa-customer-module > div > div > div.mb-6,
+body:is([data-hexa-route^="/customers"]) main.hexa-customer-module > div > div.mb-6,
 body:is([data-hexa-route^="/warehouses"]) main > div.mx-auto > div.mb-7 {
   background: #071D36 !important;
   border: 1px solid #17466D !important;
@@ -8577,7 +8577,7 @@ body:is([data-hexa-route^="/warehouses"]) main > div.mx-auto > div.mb-7 {
   padding: 1rem 1.25rem !important;
 }
 body:is([data-hexa-route^="/products"],[data-hexa-route^="/purchasing"],[data-hexa-route^="/purchases"],[data-hexa-route^="/purchase-orders"],[data-hexa-route^="/suppliers"],[data-hexa-route^="/warehouses"],[data-hexa-route^="/customers"],[data-hexa-route^="/inventory/transfers"],[data-hexa-route^="/inventory/opname"],[data-hexa-route^="/sales"],[data-hexa-route^="/returns"],[data-hexa-route^="/accounting"],[data-hexa-route^="/settings"]) main :is(.hexa-module-page-header, header:has(h1)) :is(h1,h2,p,span),
-body:is([data-hexa-route^="/customers"]) main.hexa-customer-module > div > div > div.mb-6 :is(h1,p),
+body:is([data-hexa-route^="/customers"]) main.hexa-customer-module > div > div.mb-6 :is(h1,p),
 body:is([data-hexa-route^="/warehouses"]) main > div.mx-auto > div.mb-7 :is(h1,p) {
   color: #FFFFFF !important;
   -webkit-text-fill-color: #FFFFFF !important;

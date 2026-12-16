@@ -16,6 +16,7 @@ export default function NavigationProgress() {
 
   useEffect(() => {
     setIsLoading(false);
+    window.dispatchEvent(new Event("hexa:navigation-end"));
     if (timerRef.current) {
       clearTimeout(timerRef.current);
       timerRef.current = null;
@@ -25,6 +26,7 @@ export default function NavigationProgress() {
   useEffect(() => {
     function clearProgress() {
       setIsLoading(false);
+      window.dispatchEvent(new Event("hexa:navigation-end"));
       if (timerRef.current) {
         clearTimeout(timerRef.current);
         timerRef.current = null;
@@ -33,6 +35,7 @@ export default function NavigationProgress() {
 
     function startProgress() {
       setIsLoading(true);
+      window.dispatchEvent(new Event("hexa:navigation-start"));
       if (timerRef.current) clearTimeout(timerRef.current);
       // Prevent a stuck indicator when an intercepted request fails without a route change.
       timerRef.current = setTimeout(clearProgress, 15000);

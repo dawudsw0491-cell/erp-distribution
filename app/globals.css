@@ -8582,3 +8582,54 @@ body:is([data-hexa-route^="/warehouses"]) main > div.mx-auto > div.mb-7 :is(h1,p
   color: #FFFFFF !important;
   -webkit-text-fill-color: #FFFFFF !important;
 }
+
+
+/* Loading state must never display the persistent footer watermark. */
+html body:has(.hexa-global-loading-screen) .hexa-system-footer,
+html body:has(.hexa-global-route-progress) .hexa-system-footer {
+  display: none !important;
+}
+
+/* Restore the animated blue accent at the top edge of the application content. */
+.hexa-global-loading-screen {
+  position: relative !important;
+}
+.hexa-global-loading-track {
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  width: 100% !important;
+  height: 3px !important;
+  z-index: 10001 !important;
+  overflow: hidden !important;
+  background: #E7F0F8 !important;
+}
+.hexa-global-route-progress {
+  position: fixed !important;
+  top: 0 !important;
+  left: 16rem !important;
+  right: 0 !important;
+  width: auto !important;
+  height: 3px !important;
+  z-index: 10002 !important;
+  overflow: hidden !important;
+  background: #E7F0F8 !important;
+}
+.hexa-global-route-progress--standalone {
+  left: 0 !important;
+}
+.hexa-global-loading-track > span,
+.hexa-global-route-progress > span {
+  display: block !important;
+  width: 28% !important;
+  height: 100% !important;
+  background: linear-gradient(90deg, #174B79 0%, #287DBA 55%, #22B8D6 100%) !important;
+  box-shadow: 0 0 9px rgba(40, 125, 186, .45) !important;
+  animation: hexaCustomerLoadingSweep 1.25s cubic-bezier(.45, 0, .55, 1) infinite !important;
+}
+@media (max-width: 767px) {
+  .hexa-global-route-progress {
+    left: 0 !important;
+  }
+}

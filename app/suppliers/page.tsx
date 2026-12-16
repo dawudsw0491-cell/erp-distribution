@@ -180,6 +180,7 @@ async function SuppliersContent({
         .from("product_suppliers")
         .select("supplier_id")
         .in("product_id", matchedProductIds)
+        .eq("is_active", true)
         .limit(5000);
 
       if (supplierProductError) {

@@ -65,7 +65,7 @@ export default function SupplierSearchForm({ initialKeyword, initialType, initia
             onChange={(event) => setKeyword(event.target.value)}
             maxLength={100}
             autoComplete="off"
-            placeholder="Kode, nama, telepon, atau email..."
+            placeholder="Supplier, product, SKU, barcode, telepon, atau email..."
             className="hexa-search-input"
           />
         </div>

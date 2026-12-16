@@ -8106,3 +8106,84 @@ html body:not(:has(.login-ambient)) main :is(div,section,article):has(
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
 }
+
+
+/* Dashboard + Master Product landing-page header refinement. */
+.hexa-module-page-header {
+  background: #071D36 !important;
+  border: 1px solid #17466D !important;
+  color: #FFFFFF !important;
+}
+.hexa-module-page-header :is(h1,p) {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}
+.hexa-module-page-header .hexa-master-product-create-action {
+  flex: 0 0 auto !important;
+}
+.hexa-dashboard-footer {
+  width: 100%;
+  text-align: center;
+}
+.hexa-dashboard-footer span {
+  display: block;
+  width: 100%;
+  text-align: center;
+}
+@media (max-width: 767px), screen and (orientation: landscape) and (max-height: 600px) and (max-width: 1100px) {
+  .hexa-dashboard-header > div:first-child {
+    align-items: stretch !important;
+  }
+  .hexa-dashboard-header .hexa-dashboard-toolbar {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) 42px !important;
+    grid-template-areas:
+      "account notification"
+      "datetime datetime" !important;
+    align-items: center !important;
+    justify-content: stretch !important;
+    gap: 8px 10px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+  .hexa-dashboard-header .hexa-dashboard-toolbar > div:nth-child(1) {
+    grid-area: notification !important;
+    justify-self: end !important;
+    order: 0 !important;
+  }
+  .hexa-dashboard-header .hexa-dashboard-toolbar > div:nth-child(2) {
+    grid-area: account !important;
+    justify-self: start !important;
+    order: 0 !important;
+    min-width: 0 !important;
+    width: min(100%, 260px) !important;
+  }
+  .hexa-dashboard-header .hexa-dashboard-toolbar > div:nth-child(2) .hexa-toolbar-account {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+  }
+  .hexa-dashboard-header .hexa-dashboard-toolbar > div:nth-child(3) {
+    grid-area: datetime !important;
+    justify-self: start !important;
+    order: 0 !important;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+  .hexa-dashboard-header .hexa-toolbar-datetime {
+    min-height: 36px !important;
+    justify-content: flex-start !important;
+    gap: 10px !important;
+    flex-wrap: nowrap !important;
+  }
+  .hexa-module-page-header {
+    align-items: flex-start !important;
+    flex-wrap: wrap !important;
+    gap: 12px !important;
+  }
+}
+@media (min-width: 768px) {
+  .hexa-dashboard-header .hexa-dashboard-toolbar {
+    align-items: center !important;
+  }
+}

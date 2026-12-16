@@ -282,7 +282,7 @@ async function CustomerContent({
                       <Link href={`/customers/${customer.id}`} className="hover:underline">{customer.customer_code}</Link>
                     </td>
 
-                    <td className="px-3 py-2 text-center align-middle">
+                    <td className="px-3 py-2 text-left align-middle">
                       <p className="font-medium text-gray-900">
                         {customer.customer_name}
                       </p>

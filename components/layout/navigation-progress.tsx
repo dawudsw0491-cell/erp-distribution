@@ -24,18 +24,18 @@ export default function NavigationProgress() {
   }, [routeKey]);
 
   useEffect(() => {
-    function clearProgress() {
+    function clearProgress(announce = true) {
       setIsLoading(false);
-      window.dispatchEvent(new Event("hexa:navigation-end"));
+      if (announce) window.dispatchEvent(new Event("hexa:navigation-end"));
       if (timerRef.current) {
         clearTimeout(timerRef.current);
         timerRef.current = null;
       }
     }
 
-    function startProgress() {
+    function startProgress(announce = true) {
       setIsLoading(true);
-      window.dispatchEvent(new Event("hexa:navigation-start"));
+      if (announce) window.dispatchEvent(new Event("hexa:navigation-start"));
       if (timerRef.current) clearTimeout(timerRef.current);
       // Prevent a stuck indicator when an intercepted request fails without a route change.
       timerRef.current = setTimeout(clearProgress, 15000);
@@ -68,15 +68,17 @@ export default function NavigationProgress() {
     document.addEventListener("click", handleClick, true);
     document.addEventListener("submit", handleSubmit, true);
     window.addEventListener("popstate", handlePopState);
-    window.addEventListener("hexa:navigation-start", startProgress);
-    window.addEventListener("hexa:navigation-end", clearProgress);
+    const handleExternalNavigationStart = () => startProgress(false);
+    const handleExternalNavigationEnd = () => clearProgress(false);
+    window.addEventListener("hexa:navigation-start", handleExternalNavigationStart);
+    window.addEventListener("hexa:navigation-end", handleExternalNavigationEnd);
 
     return () => {
       document.removeEventListener("click", handleClick, true);
       document.removeEventListener("submit", handleSubmit, true);
       window.removeEventListener("popstate", handlePopState);
-      window.removeEventListener("hexa:navigation-start", startProgress);
-      window.removeEventListener("hexa:navigation-end", clearProgress);
+      window.removeEventListener("hexa:navigation-start", handleExternalNavigationStart);
+      window.removeEventListener("hexa:navigation-end", handleExternalNavigationEnd);
       if (timerRef.current) clearTimeout(timerRef.current);
     };
   }, [pathname]);

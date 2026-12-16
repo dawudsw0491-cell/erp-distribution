@@ -8398,3 +8398,91 @@ html body:not(:has(.login-ambient)) .hexa-dashboard-header .hexa-dashboard-toolb
     white-space: nowrap !important;
   }
 }
+
+
+/* ERP-wide page header and footer standard; dashboard remains intentionally unchanged. */
+/* A single close action remains inside the drawer; the hamburger only opens it. */
+@media (max-width: 767px) {
+  .erp-mobile-menu-trigger.is-sidebar-open {
+    display: none !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
+  .erp-sidebar.is-mobile-open .erp-mobile-menu-close {
+    top: max(.75rem, env(safe-area-inset-top)) !important;
+    right: .75rem !important;
+    z-index: 5 !important;
+    display: inline-flex !important;
+  }
+  .erp-sidebar.is-mobile-open .erp-sidebar-brand {
+    padding-left: 1.25rem !important;
+    padding-right: 3.75rem !important;
+  }
+}
+
+/* Apply the Master Product navy title block to semantic page headers across ERP.
+   Dashboard header is excluded to preserve its approved layout. */
+body:not(:has(.login-ambient)) main header:has(> div > h1):not(.hexa-dashboard-header),
+body:not(:has(.login-ambient)) main header:has(> h1):not(.hexa-dashboard-header) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-width: 0;
+  padding: 1rem 1.25rem !important;
+  border: 1px solid #17466D !important;
+  border-radius: .9rem !important;
+  background: #071D36 !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 5px 16px rgba(7,29,54,.08);
+}
+body:not(:has(.login-ambient)) main header:has(> div > h1):not(.hexa-dashboard-header) :is(h1,h2,p,span),
+body:not(:has(.login-ambient)) main header:has(> h1):not(.hexa-dashboard-header) :is(h1,h2,p,span) {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}
+body:not(:has(.login-ambient)) main header:has(> div > h1):not(.hexa-dashboard-header) .hexa-back-solid,
+body:not(:has(.login-ambient)) main header:has(> h1):not(.hexa-dashboard-header) .hexa-back-solid,
+body:not(:has(.login-ambient)) main header:has(> div > h1):not(.hexa-dashboard-header) .hexa-back-glass,
+body:not(:has(.login-ambient)) main header:has(> h1):not(.hexa-dashboard-header) .hexa-back-glass {
+  min-height: 32px !important;
+  padding: .35rem .65rem !important;
+  border: 1px solid rgba(255,255,255,.22) !important;
+  border-radius: .55rem !important;
+  background: rgba(255,255,255,.08) !important;
+  color: #FFFFFF !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  transform: none !important;
+  transition: background-color .22s ease, border-color .22s ease, color .22s ease !important;
+}
+body:not(:has(.login-ambient)) main header:has(> div > h1):not(.hexa-dashboard-header) .hexa-back-solid:hover,
+body:not(:has(.login-ambient)) main header:has(> h1):not(.hexa-dashboard-header) .hexa-back-solid:hover,
+body:not(:has(.login-ambient)) main header:has(> div > h1):not(.hexa-dashboard-header) .hexa-back-glass:hover,
+body:not(:has(.login-ambient)) main header:has(> h1):not(.hexa-dashboard-header) .hexa-back-glass:hover {
+  background: rgba(255,255,255,.16) !important;
+  border-color: rgba(255,255,255,.42) !important;
+  color: #FFFFFF !important;
+}
+.hexa-system-footer {
+  margin-top: auto;
+  color: #64748b;
+  line-height: 1.35;
+}
+.hexa-system-footer span {
+  display: block;
+  width: 100%;
+  text-align: center;
+}
+@media (max-width: 767px) {
+  .hexa-system-footer {
+    padding-bottom: calc(1rem + env(safe-area-inset-bottom)) !important;
+  }
+  body:not(:has(.login-ambient)) main header:has(> div > h1):not(.hexa-dashboard-header),
+  body:not(:has(.login-ambient)) main header:has(> h1):not(.hexa-dashboard-header) {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: .65rem;
+    padding: .85rem 1rem !important;
+  }
+}

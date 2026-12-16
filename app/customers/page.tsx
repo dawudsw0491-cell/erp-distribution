@@ -243,7 +243,7 @@ async function CustomerContent({
             <thead className="bg-gray-50 text-xs uppercase text-gray-500">
               <tr>
                 <th className="px-3 py-2 text-center align-middle">Kode Pelanggan</th>
-                <th className="px-3 py-2 text-center align-middle">Nama Pelanggan</th>
+                <th className="px-3 py-2 text-left align-middle">Nama Pelanggan</th>
                 <th className="px-3 py-2 text-center align-middle">Jenis</th>
                 <th className="px-3 py-2 text-center align-middle">Kontak</th>
                 <th className="px-3 py-2 text-center align-middle">Termin</th>

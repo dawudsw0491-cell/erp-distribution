@@ -404,7 +404,7 @@ if (
         </p>
       ) : (
         <>
-        <div className="hidden overflow-x-auto rounded-lg border border-slate-200 lg:block">
+        <div className="hidden overflow-x-auto rounded-lg border border-slate-200">
           <table className="w-full min-w-[1050px] text-left text-sm">
             <thead className="bg-[#EAF2FA] text-[#173B5E]">
               <tr>
@@ -487,7 +487,7 @@ if (
             </tbody>
           </table>
         </div>
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:hidden">
+        <div className="grid grid-cols-1 gap-3">
           {relations.map((item) => (
             <article key={item.id} className="min-w-0 rounded-xl border border-slate-200 bg-white p-4">
               <div className="flex min-w-0 items-start justify-between gap-3">
@@ -510,7 +510,7 @@ if (
                 </span>
               </div>
 
-              <div className="mt-4 grid grid-cols-2 gap-x-3 gap-y-3 border-t border-slate-100 pt-3 text-sm">
+              <div className="mt-4 grid grid-cols-2 gap-x-3 gap-y-3 border-t border-slate-100 pt-3 text-sm xl:grid-cols-3">
                 <div className="min-w-0">
                   <p className="text-[11px] text-slate-500">Harga Beli Terakhir / Unit</p>
                   <p className="mt-1 break-words font-semibold text-slate-900">{formatCurrency(item.latest_purchase_price, currencyCode)}</p>
@@ -519,7 +519,7 @@ if (
                   <p className="text-[11px] text-slate-500">Qty Pembelian</p>
                   <p className="mt-1 font-semibold text-slate-900">{Number(item.purchased_quantity ?? 0).toLocaleString("id-ID")}</p>
                 </div>
-                <div className="col-span-2 min-w-0">
+                <div className="min-w-0">
                   <p className="text-[11px] text-slate-500">Total Value Pembelian</p>
                   <p className="mt-1 break-words font-semibold text-slate-900">{formatCurrency(Number(item.total_purchase_value ?? 0), currencyCode)}</p>
                 </div>

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import type { ReactNode } from "react";
 import { Geist, Geist_Mono, Roboto } from "next/font/google";
 import "./globals.css";

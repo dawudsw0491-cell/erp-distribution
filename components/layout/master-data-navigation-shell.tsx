@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import ErpSidebar from "@/components/layout/erp-sidebar";
 import BackLinkStyler from "@/components/layout/back-link-styler";
 import RouteStateObserver from "@/components/layout/route-state-observer";
+import MasterDataLoading from "@/components/layout/master-data-loading";
 
 const LOADING_MARKERS = [
   "[data-hexa-loading='true']",
@@ -92,7 +93,11 @@ export default function MasterDataNavigationShell({
         <Suspense fallback={null}>
           <RouteStateObserver />
         </Suspense>
-        {children}
+        <div className="hexa-page-content">
+          <Suspense fallback={<MasterDataLoading />}>
+            {children}
+          </Suspense>
+        </div>
         <Suspense fallback={null}>
           <SystemFooter />
         </Suspense>

@@ -403,6 +403,7 @@ if (
           Belum ada relasi SKU dengan pemasok ini.
         </p>
       ) : (
+        <>
         <div className="hidden overflow-x-auto rounded-lg border border-slate-200 lg:block">
           <table className="w-full min-w-[1050px] text-left text-sm">
             <thead className="bg-[#EAF2FA] text-[#173B5E]">
@@ -537,6 +538,7 @@ if (
             </article>
           ))}
         </div>
+        </>
       )}
 
       {formOpen && (

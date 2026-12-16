@@ -7,6 +7,7 @@ export default function RouteStateObserver() {
   const pathname = usePathname() || "/";
 
   useEffect(() => {
+    document.body.dataset.hexaRoute = pathname;
     window.dispatchEvent(
       new CustomEvent("hexa:route-state", { detail: { pathname } })
     );

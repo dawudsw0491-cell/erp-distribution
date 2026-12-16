@@ -328,6 +328,7 @@ async function SuppliersContent({
   const supplierProductSummary = new Map<string, {
     productCount: number;
     skuCount: number;
+    productIds: Set<string>;
     labels: string[];
   }>();
 
@@ -336,11 +337,13 @@ async function SuppliersContent({
       const current = supplierProductSummary.get(row.supplier_id) ?? {
         productCount: 0,
         skuCount: 0,
+        productIds: new Set<string>(),
         labels: [],
       };
       const product = Array.isArray(row.products) ? row.products[0] : row.products;
       const variant = Array.isArray(row.product_variant) ? row.product_variant[0] : row.product_variant;
       const label = [product?.product_name, variant?.variant_sku].filter(Boolean).join(" · ");
+      if (row.product_id) current.productIds.add(row.product_id);
       if (!current.labels.includes(label || "Product belum dipetakan")) {
         current.labels.push(label || "Product belum dipetakan");
       }
@@ -349,7 +352,7 @@ async function SuppliersContent({
     }
 
     for (const summary of supplierProductSummary.values()) {
-      summary.productCount = summary.labels.length;
+      summary.productCount = summary.productIds.size;
     }
   }
 

@@ -8512,3 +8512,20 @@ body[data-hexa-route^="/accounting"] main table tbody td {
   text-align: center !important;
   vertical-align: middle !important;
 }
+
+
+/* Route-scoped alignment for submodule tables; dashboard and unrelated modules are untouched. */
+body:is([data-hexa-route^="/products"],[data-hexa-route^="/customers"],[data-hexa-route^="/warehouses"],[data-hexa-route^="/inventory/transfers"],[data-hexa-route^="/inventory/opname"]) main table thead th,
+body:is([data-hexa-route^="/products"],[data-hexa-route^="/customers"],[data-hexa-route^="/warehouses"],[data-hexa-route^="/inventory/transfers"],[data-hexa-route^="/inventory/opname"]) main table tbody td {
+  text-align: center !important;
+  vertical-align: middle !important;
+}
+body[data-hexa-route^="/products"] main #product-list-table :is(th,td):nth-child(-n+2),
+body[data-hexa-route^="/customers"] main #customer-list-table tbody td:nth-child(2),
+body[data-hexa-route^="/inventory/balances"] main #stock-balance-detail-table tbody td:first-child {
+  text-align: left !important;
+}
+.hexa-system-footer span:last-child {
+  font-style: italic !important;
+  font-weight: 600 !important;
+}

@@ -8420,10 +8420,9 @@ html body:not(:has(.login-ambient)) .hexa-dashboard-header .hexa-dashboard-toolb
   }
 }
 
-/* Apply the Master Product navy title block to semantic page headers across ERP.
-   Dashboard header is excluded to preserve its approved layout. */
-body:not(:has(.login-ambient)) main header:has(> div > h1):not(.hexa-dashboard-header),
-body:not(:has(.login-ambient)) main header:has(> h1):not(.hexa-dashboard-header) {
+/* Scoped navy page headers: only the modules explicitly approved for this treatment.
+   Route prefixes include their detail, edit, and create subpages. */
+body:is([data-hexa-route^="/suppliers"],[data-hexa-route^="/purchasing"],[data-hexa-route^="/purchases"],[data-hexa-route^="/purchase-orders"],[data-hexa-route^="/inventory/transfers"],[data-hexa-route^="/inventory/opname"],[data-hexa-route^="/sales"],[data-hexa-route^="/returns"],[data-hexa-route^="/accounting"],[data-hexa-route^="/settings"]) main header:has(h1) {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -8436,15 +8435,11 @@ body:not(:has(.login-ambient)) main header:has(> h1):not(.hexa-dashboard-header)
   color: #FFFFFF !important;
   box-shadow: 0 5px 16px rgba(7,29,54,.08);
 }
-body:not(:has(.login-ambient)) main header:has(> div > h1):not(.hexa-dashboard-header) :is(h1,h2,p,span),
-body:not(:has(.login-ambient)) main header:has(> h1):not(.hexa-dashboard-header) :is(h1,h2,p,span) {
+body:is([data-hexa-route^="/suppliers"],[data-hexa-route^="/purchasing"],[data-hexa-route^="/purchases"],[data-hexa-route^="/purchase-orders"],[data-hexa-route^="/inventory/transfers"],[data-hexa-route^="/inventory/opname"],[data-hexa-route^="/sales"],[data-hexa-route^="/returns"],[data-hexa-route^="/accounting"],[data-hexa-route^="/settings"]) main header :is(h1,h2,p,span) {
   color: #FFFFFF !important;
   -webkit-text-fill-color: #FFFFFF !important;
 }
-body:not(:has(.login-ambient)) main header:has(> div > h1):not(.hexa-dashboard-header) .hexa-back-solid,
-body:not(:has(.login-ambient)) main header:has(> h1):not(.hexa-dashboard-header) .hexa-back-solid,
-body:not(:has(.login-ambient)) main header:has(> div > h1):not(.hexa-dashboard-header) .hexa-back-glass,
-body:not(:has(.login-ambient)) main header:has(> h1):not(.hexa-dashboard-header) .hexa-back-glass {
+body:is([data-hexa-route^="/suppliers"],[data-hexa-route^="/purchasing"],[data-hexa-route^="/purchases"],[data-hexa-route^="/purchase-orders"],[data-hexa-route^="/inventory/transfers"],[data-hexa-route^="/inventory/opname"],[data-hexa-route^="/sales"],[data-hexa-route^="/returns"],[data-hexa-route^="/accounting"],[data-hexa-route^="/settings"]) main header :is(.hexa-back-solid,.hexa-back-glass) {
   min-height: 32px !important;
   padding: .35rem .65rem !important;
   border: 1px solid rgba(255,255,255,.22) !important;
@@ -8456,10 +8451,7 @@ body:not(:has(.login-ambient)) main header:has(> h1):not(.hexa-dashboard-header)
   transform: none !important;
   transition: background-color .22s ease, border-color .22s ease, color .22s ease !important;
 }
-body:not(:has(.login-ambient)) main header:has(> div > h1):not(.hexa-dashboard-header) .hexa-back-solid:hover,
-body:not(:has(.login-ambient)) main header:has(> h1):not(.hexa-dashboard-header) .hexa-back-solid:hover,
-body:not(:has(.login-ambient)) main header:has(> div > h1):not(.hexa-dashboard-header) .hexa-back-glass:hover,
-body:not(:has(.login-ambient)) main header:has(> h1):not(.hexa-dashboard-header) .hexa-back-glass:hover {
+body:is([data-hexa-route^="/suppliers"],[data-hexa-route^="/purchasing"],[data-hexa-route^="/purchases"],[data-hexa-route^="/purchase-orders"],[data-hexa-route^="/inventory/transfers"],[data-hexa-route^="/inventory/opname"],[data-hexa-route^="/sales"],[data-hexa-route^="/returns"],[data-hexa-route^="/accounting"],[data-hexa-route^="/settings"]) main header :is(.hexa-back-solid,.hexa-back-glass):hover {
   background: rgba(255,255,255,.16) !important;
   border-color: rgba(255,255,255,.42) !important;
   color: #FFFFFF !important;

@@ -6,11 +6,71 @@ import ErpSidebar from "@/components/layout/erp-sidebar";
 import BackLinkStyler from "@/components/layout/back-link-styler";
 import RouteStateObserver from "@/components/layout/route-state-observer";
 
+const LOADING_MARKERS = [
+  "[data-hexa-loading='true']",
+  ".hexa-global-loading-screen",
+  ".hexa-customer-loading-screen",
+  ".hexa-global-route-progress",
+  ".hexa-customer-route-progress",
+].join(", ");
+
 function SystemFooter() {
   const pathname = usePathname();
   const [pageReady, setPageReady] = useState(false);
-  useEffect(() => { setPageReady(false); const frame = window.requestAnimationFrame(() => setPageReady(true)); return () => window.cancelAnimationFrame(frame); }, [pathname]);
+
+  useEffect(() => {
+    setPageReady(false);
+
+    let frame = 0;
+    const isPageLoading = () => document.querySelector(LOADING_MARKERS) !== null;
+
+    const syncVisibility = () => {
+      if (isPageLoading()) {
+        if (frame) {
+          window.cancelAnimationFrame(frame);
+          frame = 0;
+        }
+        setPageReady(false);
+        return;
+      }
+
+      if (frame) window.cancelAnimationFrame(frame);
+      frame = window.requestAnimationFrame(() => {
+        frame = 0;
+        setPageReady(!isPageLoading());
+      });
+    };
+
+    const handleNavigationStart = () => {
+      if (frame) {
+        window.cancelAnimationFrame(frame);
+        frame = 0;
+      }
+      setPageReady(false);
+    };
+
+    const observer = new MutationObserver(syncVisibility);
+    observer.observe(document.body, {
+      childList: true,
+      subtree: true,
+      attributes: true,
+      attributeFilter: ["class", "data-hexa-loading"],
+    });
+
+    window.addEventListener("hexa:navigation-start", handleNavigationStart);
+    window.addEventListener("hexa:navigation-end", syncVisibility);
+    syncVisibility();
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("hexa:navigation-start", handleNavigationStart);
+      window.removeEventListener("hexa:navigation-end", syncVisibility);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
+  }, [pathname]);
+
   if (!pageReady || pathname === "/" || pathname === "/login" || pathname.startsWith("/change-password")) return null;
+
   return (
     <footer className="hexa-system-footer flex w-full flex-col items-center justify-center gap-1 px-4 py-4 text-center">
       <span className="text-[11px] font-extrabold tracking-wide">Powered by Hexa Core</span>

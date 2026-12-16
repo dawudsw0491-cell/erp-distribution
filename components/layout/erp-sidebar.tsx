@@ -182,12 +182,12 @@ function ErpSidebar({
     <>
       <button
         type="button"
-        className="erp-mobile-menu-trigger"
+        className={`erp-mobile-menu-trigger${mobileMenuOpen ? " is-sidebar-open" : ""}`}
         aria-label={mobileMenuOpen ? "Tutup navigasi" : "Buka navigasi"}
         aria-expanded={mobileMenuOpen}
         onClick={() => setMobileMenuOpen((open) => !open)}
       >
-        {mobileMenuOpen ? <X size={21} /> : <Menu size={21} />}
+        <Menu size={21} />
       </button>
       <button
         type="button"

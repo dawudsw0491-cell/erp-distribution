@@ -1,10 +1,8 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
 import type { ReactNode } from "react";
 import { Geist, Geist_Mono, Roboto } from "next/font/google";
 import "./globals.css";
 import MasterDataNavigationShell from "@/components/layout/master-data-navigation-shell";
-import MasterDataLoading from "@/components/layout/master-data-loading";
 import ActionFeedback from "@/components/feedback/action-feedback";
 import NavigationProgress from "@/components/layout/navigation-progress";
 
@@ -48,9 +46,7 @@ export default function RootLayout({
           <ActionFeedback />
         </Suspense>
         <MasterDataNavigationShell>
-          <Suspense fallback={<MasterDataLoading />}>
-            {children}
-          </Suspense>
+          {children}
         </MasterDataNavigationShell>
       </body>
     </html>

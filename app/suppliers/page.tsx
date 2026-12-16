@@ -540,13 +540,15 @@ async function SuppliersContent({
                               return (
                                 <div className="mx-auto max-w-[260px]">
                                   <p className="font-semibold text-slate-800">
-                                    {summary?.productCount ?? 0} product · {summary?.skuCount ?? 0} SKU
+                                    {supplierProductRowsError ? "Gagal dimuat" : `${summary?.productCount ?? 0} product · ${summary?.skuCount ?? 0} SKU`}
                                   </p>
                                   <p className="mt-1 text-xs leading-5 text-slate-500">
-                                    {summary?.labels.length
-                                      ? summary.labels.slice(0, 2).join(", ") +
-                                        (summary.labels.length > 2 ? ` +${summary.labels.length - 2} lainnya` : "")
-                                      : "Belum ada product terhubung"}
+                                    {supplierProductRowsError
+                                      ? "Data relasi product tidak dapat dimuat"
+                                      : summary?.labels.length
+                                        ? summary.labels.slice(0, 2).join(", ") +
+                                          (summary.labels.length > 2 ? ` +${summary.labels.length - 2} lainnya` : "")
+                                        : "Belum ada product terhubung"}
                                   </p>
                                 </div>
                               );
@@ -640,7 +642,7 @@ async function SuppliersContent({
                           <div className="min-w-0">
                             <p className="text-[11px] font-medium text-slate-500">Product / SKU</p>
                             <p className="mt-1 font-semibold text-slate-900">
-                              {summary?.productCount ?? 0} product · {summary?.skuCount ?? 0} SKU
+                              {supplierProductRowsError ? "Gagal dimuat" : `${summary?.productCount ?? 0} product · ${summary?.skuCount ?? 0} SKU`}
                             </p>
                           </div>
                           <div className="min-w-0">
@@ -670,7 +672,9 @@ async function SuppliersContent({
 
                         <div className="mt-3 border-t border-slate-100 pt-3">
                           <p className="text-[11px] font-medium text-slate-500">Produk yang dipasok</p>
-                          {summary?.labels.length ? (
+                          {supplierProductRowsError ? (
+                            <p className="mt-1 text-xs text-red-600">Data relasi product tidak dapat dimuat.</p>
+                          ) : summary?.labels.length ? (
                             <div className="mt-2 flex flex-wrap gap-1.5">
                               {summary.labels.slice(0, 3).map((label) => (
                                 <span key={label} className="max-w-full break-words rounded-md bg-slate-100 px-2 py-1 text-[11px] font-medium text-slate-700">

@@ -839,9 +839,9 @@ async function StockBalanceContent({
                                   : "border-slate-200 bg-slate-100 text-slate-700";
                         return (
                           <tr key={row.key} className="align-middle hover:bg-blue-50/40">
-                            <td className="px-3 py-2 text-center align-middle">
-                              <div className="flex flex-col items-center gap-1">
-                                <p className="w-full whitespace-normal break-words text-center font-semibold leading-5 text-slate-900">
+                            <td className="px-3 py-2 text-left align-middle">
+                              <div className="flex flex-col items-start gap-1">
+                                <p className="w-full whitespace-normal break-words text-left font-semibold leading-5 text-slate-900">
                                   {row.product.product_name}
                                 </p>
                                 {row.product.variant_name && (

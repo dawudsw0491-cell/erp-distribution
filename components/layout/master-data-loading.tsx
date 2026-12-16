@@ -12,6 +12,7 @@ export default function MasterDataLoading({
       role="status"
       aria-live="polite"
       aria-label={`Memuat ${label}`}
+      data-hexa-loading="true"
       className={`hexa-global-loading-screen${standalone ? " hexa-global-loading-screen--standalone" : ""}`}
     >
       <div className="hexa-global-loading-track" aria-hidden="true">

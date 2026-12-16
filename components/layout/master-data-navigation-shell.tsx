@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, type ReactNode } from "react";
+import { Suspense, useEffect, useState, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
 import ErpSidebar from "@/components/layout/erp-sidebar";
 import BackLinkStyler from "@/components/layout/back-link-styler";
@@ -8,11 +8,13 @@ import RouteStateObserver from "@/components/layout/route-state-observer";
 
 function SystemFooter() {
   const pathname = usePathname();
-  if (pathname === "/" || pathname === "/login" || pathname.startsWith("/change-password")) return null;
+  const [pageReady, setPageReady] = useState(false);
+  useEffect(() => { setPageReady(false); const frame = window.requestAnimationFrame(() => setPageReady(true)); return () => window.cancelAnimationFrame(frame); }, [pathname]);
+  if (!pageReady || pathname === "/" || pathname === "/login" || pathname.startsWith("/change-password")) return null;
   return (
     <footer className="hexa-system-footer flex w-full flex-col items-center justify-center gap-1 px-4 py-4 text-center">
       <span className="text-[11px] font-extrabold tracking-wide">Powered by Hexa Core</span>
-      <span className="text-[10px] font-semibold tracking-wide">• Dynamic System Workflow •</span>
+      <span className="text-[10px] font-semibold italic tracking-wide">• Dynamic System Workflow •</span>
     </footer>
   );
 }

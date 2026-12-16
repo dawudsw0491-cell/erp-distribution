@@ -8529,3 +8529,56 @@ body[data-hexa-route^="/inventory/balances"] main #stock-balance-detail-table tb
   font-style: italic !important;
   font-weight: 600 !important;
 }
+
+
+/* Corrective module styling: route coverage + specificity over the legacy global table rule. */
+body:is(
+  [data-hexa-route^="/products"],
+  [data-hexa-route^="/customers"],
+  [data-hexa-route^="/suppliers"],
+  [data-hexa-route^="/warehouses"],
+  [data-hexa-route^="/inventory/transfers"],
+  [data-hexa-route^="/inventory/opname"],
+  [data-hexa-route^="/inventory/balances"],
+  [data-hexa-route^="/purchasing"],
+  [data-hexa-route^="/purchases"],
+  [data-hexa-route^="/purchase-orders"],
+  [data-hexa-route^="/sales"],
+  [data-hexa-route^="/returns"],
+  [data-hexa-route^="/accounting"],
+  [data-hexa-route^="/settings"]
+) main table:not(#invoice-print table) tbody td {
+  text-align: center !important;
+  vertical-align: middle !important;
+}
+
+/* Preserve the explicitly requested left-aligned identity columns. */
+body[data-hexa-route^="/products"] main #product-list-table :is(th,td):nth-child(-n+2),
+body[data-hexa-route^="/customers"] main #customer-list-table :is(th,td):nth-child(2),
+body[data-hexa-route^="/inventory/balances"] main #stock-balance-detail-table :is(th,td):first-child {
+  text-align: left !important;
+  vertical-align: middle !important;
+}
+
+/* Navy title bars: target the actual title containers used by each approved module. */
+body:is([data-hexa-route^="/products"],[data-hexa-route^="/purchasing"],[data-hexa-route^="/purchases"],[data-hexa-route^="/purchase-orders"],[data-hexa-route^="/suppliers"],[data-hexa-route^="/warehouses"],[data-hexa-route^="/customers"],[data-hexa-route^="/inventory/transfers"],[data-hexa-route^="/inventory/opname"],[data-hexa-route^="/sales"],[data-hexa-route^="/returns"],[data-hexa-route^="/accounting"],[data-hexa-route^="/settings"]) main :is(.hexa-module-page-header, header:has(h1)) {
+  background: #071D36 !important;
+  border: 1px solid #17466D !important;
+  border-radius: .9rem !important;
+  color: #FFFFFF !important;
+  padding: 1rem 1.25rem !important;
+}
+body:is([data-hexa-route^="/customers"]) main.hexa-customer-module > div > div > div.mb-6,
+body:is([data-hexa-route^="/warehouses"]) main > div.mx-auto > div.mb-7 {
+  background: #071D36 !important;
+  border: 1px solid #17466D !important;
+  border-radius: .9rem !important;
+  color: #FFFFFF !important;
+  padding: 1rem 1.25rem !important;
+}
+body:is([data-hexa-route^="/products"],[data-hexa-route^="/purchasing"],[data-hexa-route^="/purchases"],[data-hexa-route^="/purchase-orders"],[data-hexa-route^="/suppliers"],[data-hexa-route^="/warehouses"],[data-hexa-route^="/customers"],[data-hexa-route^="/inventory/transfers"],[data-hexa-route^="/inventory/opname"],[data-hexa-route^="/sales"],[data-hexa-route^="/returns"],[data-hexa-route^="/accounting"],[data-hexa-route^="/settings"]) main :is(.hexa-module-page-header, header:has(h1)) :is(h1,h2,p,span),
+body:is([data-hexa-route^="/customers"]) main.hexa-customer-module > div > div > div.mb-6 :is(h1,p),
+body:is([data-hexa-route^="/warehouses"]) main > div.mx-auto > div.mb-7 :is(h1,p) {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}

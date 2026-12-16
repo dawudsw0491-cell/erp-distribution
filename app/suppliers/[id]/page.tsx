@@ -284,7 +284,7 @@ export default async function SupplierDetailPage({
             {creditSummaryError ? (
               <p className="text-sm text-red-600">Ringkasan limit dan piutang supplier gagal dimuat.</p>
             ) : (
-              <div id="supplier-payment-summary-cards" className="mb-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              <div id="supplier-payment-summary-cards" className="mb-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <div className="purchase-summary-card rounded-lg p-4">
                   <p className="text-xs font-medium text-slate-500">Limit Kredit</p>
                   <p className="mt-1 font-bold text-slate-900">{formatCurrency(Number(creditSummaryRows?.credit_limit ?? supplier.credit_limit ?? 0), supplier.currency_code)}</p>

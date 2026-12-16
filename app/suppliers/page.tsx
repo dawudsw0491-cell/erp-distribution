@@ -146,17 +146,62 @@ async function SuppliersContent({
     )
     .order("created_at", { ascending: false });
 
+  let matchingSupplierIds: string[] = [];
+
   if (safeKeyword) {
     const pattern = `%${safeKeyword}%`;
+    const [productMatches, variantMatches] = await Promise.all([
+      supabase
+        .from("products")
+        .select("id")
+        .eq("is_active", true)
+        .eq("product_type", "goods")
+        .or(`sku.ilike.${pattern},product_name.ilike.${pattern},barcode.ilike.${pattern}`)
+        .limit(100),
+      supabase
+        .from("product_variants")
+        .select("product_id")
+        .eq("is_active", true)
+        .or(`variant_sku.ilike.${pattern},variant_name.ilike.${pattern},barcode.ilike.${pattern}`)
+        .limit(200),
+    ]);
 
-    supplierQuery = supplierQuery.or(
-      [
-        `supplier_code.ilike.${pattern}`,
-        `supplier_name.ilike.${pattern}`,
-        `phone.ilike.${pattern}`,
-        `email.ilike.${pattern}`,
-      ].join(",")
-    );
+    if (productMatches.error || variantMatches.error) {
+      throw new Error("Gagal mencari product dan SKU supplier.");
+    }
+
+    const matchedProductIds = [...new Set([
+      ...(productMatches.data ?? []).map((item) => item.id),
+      ...(variantMatches.data ?? []).map((item) => item.product_id),
+    ])];
+
+    if (matchedProductIds.length > 0) {
+      const { data: supplierProductMatches, error: supplierProductError } = await supabase
+        .from("product_suppliers")
+        .select("supplier_id")
+        .in("product_id", matchedProductIds)
+        .limit(5000);
+
+      if (supplierProductError) {
+        throw new Error("Gagal mencari relasi product supplier.");
+      }
+
+      matchingSupplierIds = [...new Set(
+        (supplierProductMatches ?? []).map((item) => item.supplier_id)
+      )];
+    }
+
+    const supplierConditions = [
+      `supplier_code.ilike.${pattern}`,
+      `supplier_name.ilike.${pattern}`,
+      `phone.ilike.${pattern}`,
+      `email.ilike.${pattern}`,
+      ...(matchingSupplierIds.length
+        ? [`id.in.(${matchingSupplierIds.join(",")})`]
+        : []),
+    ];
+
+    supplierQuery = supplierQuery.or(supplierConditions.join(","));
   }
 
   if (supplierType) {
@@ -263,6 +308,50 @@ async function SuppliersContent({
   const primaryAddressBySupplier = new Map(
     (primaryAddresses ?? []).map((address) => [address.supplier_id, address])
   );
+
+  const { data: supplierProductRows, error: supplierProductRowsError } = supplierIds.length > 0
+    ? await supabase
+        .from("product_suppliers")
+        .select(`
+          supplier_id,
+          product_id,
+          product_variant_id,
+          products ( product_name ),
+          product_variant:product_variants!product_suppliers_product_variant_id_fkey (
+            variant_sku
+          )
+        `)
+        .in("supplier_id", supplierIds)
+        .eq("is_active", true)
+    : { data: [], error: null };
+
+  const supplierProductSummary = new Map<string, {
+    productCount: number;
+    skuCount: number;
+    labels: string[];
+  }>();
+
+  if (!supplierProductRowsError) {
+    for (const row of supplierProductRows ?? []) {
+      const current = supplierProductSummary.get(row.supplier_id) ?? {
+        productCount: 0,
+        skuCount: 0,
+        labels: [],
+      };
+      const product = Array.isArray(row.products) ? row.products[0] : row.products;
+      const variant = Array.isArray(row.product_variant) ? row.product_variant[0] : row.product_variant;
+      const label = [product?.product_name, variant?.variant_sku].filter(Boolean).join(" · ");
+      if (!current.labels.includes(label || "Product belum dipetakan")) {
+        current.labels.push(label || "Product belum dipetakan");
+      }
+      if (row.product_variant_id) current.skuCount += 1;
+      supplierProductSummary.set(row.supplier_id, current);
+    }
+
+    for (const summary of supplierProductSummary.values()) {
+      summary.productCount = summary.labels.length;
+    }
+  }
 
   const filteredTotal = count ?? 0;
   const totalPages = Math.ceil(filteredTotal / PAGE_SIZE);
@@ -382,8 +471,8 @@ async function SuppliersContent({
               </div>
             ) : (
               <>
-                <div className="overflow-x-auto">
-                  <table className="w-full text-left text-sm">
+                <div className="supplier-table-view hidden overflow-x-auto lg:block">
+                  <table className="w-full min-w-[980px] text-left text-sm">
                     <thead className="bg-slate-50 text-slate-700">
                       <tr>
                         <th className="whitespace-nowrap px-3 py-2 font-semibold text-center align-middle">
@@ -394,6 +483,9 @@ async function SuppliersContent({
                         </th>
                         <th className="whitespace-nowrap px-3 py-2 font-semibold text-center align-middle">
                           Jenis
+                        </th>
+                        <th className="whitespace-nowrap px-3 py-2 font-semibold text-center align-middle">
+                          Product / SKU Dipasok
                         </th>
                         <th className="whitespace-nowrap px-3 py-2 font-semibold text-center align-middle">
                           Kontak
@@ -436,6 +528,25 @@ async function SuppliersContent({
                             {supplier.supplier_type === "company"
                               ? "Perusahaan"
                               : "Perorangan"}
+                          </td>
+
+                          <td className="px-3 py-2 text-slate-700 text-center align-middle">
+                            {(() => {
+                              const summary = supplierProductSummary.get(supplier.id);
+                              return (
+                                <div className="mx-auto max-w-[260px]">
+                                  <p className="font-semibold text-slate-800">
+                                    {summary?.productCount ?? 0} product · {summary?.skuCount ?? 0} SKU
+                                  </p>
+                                  <p className="mt-1 text-xs leading-5 text-slate-500">
+                                    {summary?.labels.length
+                                      ? summary.labels.slice(0, 2).join(", ") +
+                                        (summary.labels.length > 2 ? ` +${summary.labels.length - 2} lainnya` : "")
+                                      : "Belum ada product terhubung"}
+                                  </p>
+                                </div>
+                              );
+                            })()}
                           </td>
 
                           <td className="px-3 py-2 text-slate-700 text-center align-middle">
@@ -484,6 +595,101 @@ async function SuppliersContent({
                       ))}
                     </tbody>
                   </table>
+                </div>
+
+                <div className="supplier-mobile-view grid grid-cols-1 gap-3 p-3 sm:grid-cols-2 lg:hidden">
+                  {suppliers?.map((supplier) => {
+                    const summary = supplierProductSummary.get(supplier.id);
+                    const address = primaryAddressBySupplier.get(supplier.id);
+                    return (
+                      <article key={supplier.id} className="min-w-0 rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+                        <div className="flex min-w-0 items-start justify-between gap-3">
+                          <div className="min-w-0">
+                            <Link href={`/suppliers/${supplier.id}`} className="text-xs font-bold text-[#17365D] hover:underline">
+                              {supplier.supplier_code}
+                            </Link>
+                            <h3 className="mt-1 break-words text-sm font-bold text-slate-900">
+                              {supplier.supplier_name}
+                            </h3>
+                            <p className="mt-1 text-xs text-slate-500">
+                              {supplier.supplier_type === "company" ? "Perusahaan" : "Perorangan"}
+                            </p>
+                          </div>
+                          <div className="shrink-0">
+                            {statusAuth.authorized ? (
+                              <StatusSwitch
+                                isActive={supplier.is_active}
+                                label={`Status supplier ${supplier.supplier_code}`}
+                                action={updateSupplierStatusAction}
+                                fields={{
+                                  supplier_id: supplier.id,
+                                  is_active: supplier.is_active ? "false" : "true",
+                                }}
+                              />
+                            ) : (
+                              <StatusBadge status={supplier.is_active ? "active" : "inactive"} label={supplier.is_active ? "Aktif" : "Nonaktif"} />
+                            )}
+                          </div>
+                        </div>
+
+                        <div className="mt-4 grid grid-cols-2 gap-x-3 gap-y-3 border-t border-slate-100 pt-3 text-sm">
+                          <div className="min-w-0">
+                            <p className="text-[11px] font-medium text-slate-500">Product / SKU</p>
+                            <p className="mt-1 font-semibold text-slate-900">
+                              {summary?.productCount ?? 0} product · {summary?.skuCount ?? 0} SKU
+                            </p>
+                          </div>
+                          <div className="min-w-0">
+                            <p className="text-[11px] font-medium text-slate-500">Termin</p>
+                            <p className="mt-1 font-semibold text-slate-900">{supplier.payment_term_days ?? 0} hari</p>
+                          </div>
+                          <div className="min-w-0">
+                            <p className="text-[11px] font-medium text-slate-500">Kontak</p>
+                            <p className="mt-1 break-words text-slate-800">{supplier.phone || "-"}</p>
+                            <p className="break-all text-xs text-slate-500">{supplier.email || "-"}</p>
+                          </div>
+                          <div className="min-w-0">
+                            <p className="text-[11px] font-medium text-slate-500">Lokasi</p>
+                            <p className="mt-1 break-words text-slate-800">{address?.city || supplier.city || "-"}</p>
+                            <p className="break-words text-xs text-slate-500">{address?.province || supplier.province || "-"}</p>
+                          </div>
+                          <div className="col-span-2 min-w-0">
+                            <p className="text-[11px] font-medium text-slate-500">Limit Kredit</p>
+                            <p className="mt-1 font-semibold text-slate-900">
+                              {formatCurrency(
+                                supplier.credit_limit === null ? null : Number(supplier.credit_limit),
+                                supplier.currency_code
+                              )}
+                            </p>
+                          </div>
+                        </div>
+
+                        <div className="mt-3 border-t border-slate-100 pt-3">
+                          <p className="text-[11px] font-medium text-slate-500">Produk yang dipasok</p>
+                          {summary?.labels.length ? (
+                            <div className="mt-2 flex flex-wrap gap-1.5">
+                              {summary.labels.slice(0, 3).map((label) => (
+                                <span key={label} className="max-w-full break-words rounded-md bg-slate-100 px-2 py-1 text-[11px] font-medium text-slate-700">
+                                  {label}
+                                </span>
+                              ))}
+                              {summary.labels.length > 3 && (
+                                <span className="rounded-md bg-slate-100 px-2 py-1 text-[11px] font-semibold text-slate-600">
+                                  +{summary.labels.length - 3} lainnya
+                                </span>
+                              )}
+                            </div>
+                          ) : (
+                            <p className="mt-1 text-xs text-slate-500">Belum ada product terhubung.</p>
+                          )}
+                        </div>
+
+                        <Link href={`/suppliers/${supplier.id}`} className="mt-4 inline-flex w-full items-center justify-center rounded-lg border border-slate-300 px-3 py-2 text-xs font-semibold text-[#17365D] hover:bg-slate-50">
+                          Lihat Detail Supplier
+                        </Link>
+                      </article>
+                    );
+                  })}
                 </div>
 
                 <div className="flex flex-col justify-between gap-3 border-t border-slate-200 px-5 py-4 sm:flex-row sm:items-center">

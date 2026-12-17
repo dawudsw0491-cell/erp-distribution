@@ -562,7 +562,6 @@ async function StockBalanceContent({
       buildPageUrl(currentPage, {
         q: keyword,
         warehouse: effectiveWarehouseFilter,
-        status: "",
       })
     );
   }
@@ -588,8 +587,8 @@ async function StockBalanceContent({
 
   const totals = summaryRows.reduce(
     (result, row) => ({
-      available: result.available + Number(row.balance?.available_quantity ?? 0),
-      value: result.value + Number(row.balance?.inventory_value ?? 0),
+      available: result.available + Number(row.available_quantity ?? 0),
+      value: result.value + Number(row.inventory_value ?? 0),
     }),
     { available: 0, value: 0 }
   );

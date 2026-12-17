@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { connection } from "next/server";
 
 import ErpSidebar from "@/components/layout/erp-sidebar";
+import StockBalanceRealtime from "@/app/inventory/stock-balance-realtime";
 import { getAuthorizationContext } from "@/lib/auth/authorization";
 
 export const metadata = {
@@ -706,6 +707,7 @@ async function StockBalanceContent({
       <ErpSidebar activePath="/inventory" />
 
       <main className="min-h-0 min-w-0 flex-1 overflow-y-auto bg-slate-100 p-5 md:p-8">
+        <StockBalanceRealtime />
         <div className="mx-auto max-w-[1600px] space-y-6">
           <header className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
             <div>

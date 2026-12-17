@@ -271,8 +271,6 @@ async function StockBalanceContent({
   const keyword = (params.q ?? "").trim().slice(0, 100);
   const warehouseFilter = params.warehouse ?? "";
 
-  let statusFilter: StockStatus = "available";
-
   const parsedPage = Number.parseInt(params.page ?? "1", 10);
 
   const requestedPage =
@@ -383,50 +381,25 @@ async function StockBalanceContent({
 
   const safeKeyword = keyword.toLowerCase();
 
-  // Active goods variants define the SKU scope. Missing balance records are
-  // represented as zero only in the zero-available filter; no database rows are created.
-  const balanceByKey = new Map(
-    balances
-      .filter((balance) => balance.product_variant_id)
-      .map((balance) => [
-        String(balance.product_variant_id) + ":" + balance.warehouse_id,
-        balance,
-      ])
-  );
-
-  const zeroScope = statusFilter === "zero"
-    ? [...productMap.entries()].flatMap(([variantId, product]) =>
-        warehouses
-          .filter((warehouse) => !effectiveWarehouseFilter || warehouse.id === effectiveWarehouseFilter)
-          .map((warehouse) => ({
-            product,
-            warehouse,
-            balance: balanceByKey.get(variantId + ":" + warehouse.id) ?? null,
-          }))
-      )
-    : [];
-
-  let rows: StockDisplayRow[] = (statusFilter === "zero"
-    ? zeroScope
-    : balances.flatMap((balance) => {
-        if (!balance.product_variant_id) return [];
-        const product = productMap.get(balance.product_variant_id);
-        const warehouse = warehouseMap.get(balance.warehouse_id);
-        if (!product || !warehouse) return [];
-        if (effectiveWarehouseFilter && warehouse.id !== effectiveWarehouseFilter) return [];
-        return [{ product, warehouse, balance }];
-      })
-  ).map(({ product, warehouse, balance }) => ({
-    product,
-    warehouse,
-    available: Number(balance?.available_quantity ?? 0),
-    reserved: Number(balance?.reserved_quantity ?? 0),
-    damaged: Number(balance?.damaged_quantity ?? 0),
-    onHand: Number(balance?.on_hand_quantity ?? 0),
-    value: Number(balance?.inventory_value ?? 0),
-    averageCost: Number(balance?.average_unit_cost ?? 0),
-    minimumStock: Number(product.minimum_stock ?? 0),
-  }));
+  // inventory_balances is the authoritative source for available quantity and stock value.
+  let rows: StockDisplayRow[] = balances.flatMap((balance) => {
+    if (!balance.product_variant_id) return [];
+    const product = productMap.get(balance.product_variant_id);
+    const warehouse = warehouseMap.get(balance.warehouse_id);
+    if (!product || !warehouse) return [];
+    if (effectiveWarehouseFilter && warehouse.id !== effectiveWarehouseFilter) return [];
+    return [{
+      product,
+      warehouse,
+      available: Number(balance.available_quantity ?? 0),
+      reserved: 0,
+      damaged: 0,
+      onHand: Number(balance.available_quantity ?? 0),
+      value: Number(balance.inventory_value ?? 0),
+      averageCost: Number(balance.average_unit_cost ?? 0),
+      minimumStock: Number(product.minimum_stock ?? 0),
+    }];
+  });
 
   if (safeKeyword) {
     rows = rows.filter((row) =>
@@ -487,13 +460,6 @@ async function StockBalanceContent({
     identityUnitsByBalance.set(key, current);
   }
 
-  if (statusFilter === "zero") {
-    rows = rows.filter((row) => row.available === 0);
-  } else if (statusFilter !== "all") {
-    const column = STATUS_COLUMNS[statusFilter];
-    rows = rows.filter((row) => row[column] > 0);
-  }
-
   const statusDefinitions = [
     { key: "available", label: "Available" },
   ] as const;
@@ -520,7 +486,6 @@ async function StockBalanceContent({
       for (const status of statusDefinitions) {
         const quantity = row[status.key];
         if (quantity <= 0) continue;
-        if (statusFilter !== "all" && statusFilter !== "zero" && statusFilter !== status.key) continue;
         displayRows.push({
           key: `${balanceKey}:${status.key}:quantity`,
           product: row.product,
@@ -537,22 +502,6 @@ async function StockBalanceContent({
         });
       }
 
-      if (statusFilter === "zero" && displayRows.length === 0 && row.available === 0) {
-        displayRows.push({
-          key: `${balanceKey}:zero:quantity`,
-          product: row.product,
-          warehouse: row.warehouse,
-          identifier: null,
-          identityMissing: false,
-          status: "zero",
-          quantity: 0,
-          averageCost: row.averageCost,
-          value: 0,
-          minimumStock: row.minimumStock,
-          availableAtSku: row.available,
-          balanceMismatch: false,
-        });
-      }
       return displayRows;
     }
 
@@ -572,7 +521,6 @@ async function StockBalanceContent({
 
     for (const unit of activeUnits) {
       const status = unit.unit_status;
-      if (statusFilter !== "all" && statusFilter !== "zero" && statusFilter !== status) continue;
       const identifiers = (unit.product_unit_identifiers ?? [])
         .slice()
         .sort((a, b) => {
@@ -604,7 +552,6 @@ async function StockBalanceContent({
       const identified = unitCountByStatus.get(status.key) ?? 0;
       const missing = Math.max(0, expected - identified);
       if (missing <= 0) continue;
-      if (statusFilter !== "all" && statusFilter !== "zero" && statusFilter !== status.key) continue;
       displayRows.push({
         key: `${balanceKey}:unidentified:${status.key}`,
         product: row.product,
@@ -615,23 +562,6 @@ async function StockBalanceContent({
         quantity: missing,
         averageCost: row.averageCost,
         value: valuePerUnit * missing,
-        minimumStock: row.minimumStock,
-        availableAtSku: row.available,
-        balanceMismatch: false,
-      });
-    }
-
-    if (statusFilter === "zero" && displayRows.length === 0 && row.available === 0) {
-      displayRows.push({
-        key: `${balanceKey}:zero:tracked`,
-        product: row.product,
-        warehouse: row.warehouse,
-        identifier: null,
-        identityMissing: true,
-        status: "zero",
-        quantity: 0,
-        averageCost: row.averageCost,
-        value: 0,
         minimumStock: row.minimumStock,
         availableAtSku: row.available,
         balanceMismatch: false,
@@ -657,7 +587,7 @@ async function StockBalanceContent({
       buildPageUrl(currentPage, {
         q: keyword,
         warehouse: effectiveWarehouseFilter,
-        status: "available",
+        status: "",
       })
     );
   }
@@ -667,24 +597,19 @@ async function StockBalanceContent({
 
   // Summary metrics are independent of the status filter. They follow the
   // selected warehouse and keyword scope, not the currently displayed status rows.
-  const summaryRows = (statusFilter === "zero"
-    ? zeroScope
-    : balances.flatMap((balance) => {
-        if (!balance.product_variant_id) return [];
-        const product = productMap.get(balance.product_variant_id);
-        const warehouse = warehouseMap.get(balance.warehouse_id);
-        if (!product || !warehouse) return [];
-        if (effectiveWarehouseFilter && warehouse.id !== effectiveWarehouseFilter) return [];
-        return [{ product, warehouse, balance }];
-      })
-  ).filter(({ product, warehouse }) =>
-    !safeKeyword || [
+  const summaryRows = balances.filter((balance) => {
+    if (!balance.product_variant_id) return false;
+    const product = productMap.get(balance.product_variant_id);
+    const warehouse = warehouseMap.get(balance.warehouse_id);
+    if (!product || !warehouse) return false;
+    if (effectiveWarehouseFilter && warehouse.id !== effectiveWarehouseFilter) return false;
+    return !safeKeyword || [
       product.sku,
       product.product_name,
       warehouse.warehouse_code,
       warehouse.warehouse_name,
-    ].join(" ").toLowerCase().includes(safeKeyword)
-  );
+    ].join(" ").toLowerCase().includes(safeKeyword);
+  });
 
   const totals = summaryRows.reduce(
     (result, row) => ({
@@ -733,7 +658,6 @@ async function StockBalanceContent({
             key={[
               keyword,
               effectiveWarehouseFilter,
-              statusFilter,
             ].join("|")}
             initialKeyword={keyword}
             searchLabel="Pencarian Stock Balance"

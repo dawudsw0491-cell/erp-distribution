@@ -810,7 +810,6 @@ async function StockBalanceContent({
                         href={buildPageUrl(currentPage - 1, {
                           q: keyword,
                           warehouse: effectiveWarehouseFilter,
-                          status: statusFilter,
                         })}
                         className="hexa-stock-pagination-prev is-active rounded-lg border border-[#071D36] bg-white px-4 py-2 text-sm font-semibold text-[#071D36] hover:bg-slate-50"
                       >
@@ -827,7 +826,6 @@ async function StockBalanceContent({
                         href={buildPageUrl(currentPage + 1, {
                           q: keyword,
                           warehouse: effectiveWarehouseFilter,
-                          status: statusFilter,
                         })}
                         className="hexa-stock-pagination-next is-active rounded-lg border border-[#071D36] bg-[#071D36] px-4 py-2 text-sm font-semibold hover:bg-[#102B4C]"
                       >

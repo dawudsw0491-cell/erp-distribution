@@ -731,10 +731,10 @@ async function StockBalanceContent({
           </header>
 
           <section id="stock-balance-metric-cards" className="grid grid-cols-2 gap-2 sm:gap-4">
-            <div className="hexa-stock-balance-metric-card min-w-0 rounded-xl border p-3 sm:p-5 shadow-sm">
+            <div className="hexa-stock-balance-metric-card flex min-w-0 flex-col rounded-xl border p-3 sm:p-5 shadow-sm">
               <p className="hexa-stock-balance-metric-label text-sm font-medium">Available</p>
               <p className="hexa-stock-balance-metric-value mt-2 text-2xl font-bold">{numberFormat(totals.available)}</p>
-              <p className="hexa-stock-balance-metric-description mt-1 text-xs">Unit fisik siap dijual</p>
+              <p className="hexa-stock-balance-metric-description mt-auto pt-1 text-xs">Unit fisik siap dijual</p>
             </div>
             <div className="hexa-stock-balance-metric-card min-w-0 rounded-xl border p-3 sm:p-5 shadow-sm">
               <p className="hexa-stock-balance-metric-label text-sm font-medium">Stock Value</p>
@@ -844,9 +844,7 @@ async function StockBalanceContent({
                             ? "border-emerald-200 bg-emerald-50 text-emerald-800"
                             : row.status === "reserved"
                               ? "border-blue-200 bg-blue-50 text-blue-800"
-                              : row.status === "quarantine"
-                                ? "border-amber-200 bg-amber-50 text-amber-800"
-                                : row.status === "damaged"
+                              : row.status === "damaged"
                                   ? "border-rose-200 bg-rose-50 text-rose-800"
                                   : "border-slate-200 bg-slate-100 text-slate-700";
                         return (

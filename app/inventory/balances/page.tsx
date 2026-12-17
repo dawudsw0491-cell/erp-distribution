@@ -29,7 +29,6 @@ type BalanceRow = {
   reserved_quantity: number;
   quarantine_quantity: number;
   damaged_quantity: number;
-  repair_quantity: number;
   on_hand_quantity: number;
   inventory_value: number;
   average_unit_cost: number;
@@ -82,7 +81,6 @@ type StockDisplayRow = {
   reserved: number;
   quarantine: number;
   damaged: number;
-  repair: number;
   onHand: number;
   value: number;
   averageCost: number;
@@ -329,7 +327,6 @@ async function StockBalanceContent({
             reserved_quantity,
             quarantine_quantity,
             damaged_quantity,
-            repair_quantity,
             on_hand_quantity,
             inventory_value,
             average_unit_cost
@@ -403,37 +400,51 @@ async function StockBalanceContent({
 
   const safeKeyword = keyword.toLowerCase();
 
-  // Stock Balance hanya dibentuk dari kombinasi produk-gudang
-  // yang benar-benar mempunyai record inventory_balances.
-  let rows: StockDisplayRow[] = balances.flatMap((balance) => {
-    if (!balance.product_variant_id) return [];
+  // Active goods variants define the SKU scope. Missing balance records are
+  // represented as zero only in the zero-available filter; no database rows are created.
+  const balanceByKey = new Map(
+    balances
+      .filter((balance) => balance.product_variant_id)
+      .map((balance) => [
+        String(balance.product_variant_id) + ":" + balance.warehouse_id,
+        balance,
+      ])
+  );
 
-    const product = productMap.get(balance.product_variant_id);
-    const warehouse = warehouseMap.get(balance.warehouse_id);
+  const zeroScope = statusFilter === "zero"
+    ? [...productMap.entries()].flatMap(([variantId, product]) =>
+        warehouses
+          .filter((warehouse) => !effectiveWarehouseFilter || warehouse.id === effectiveWarehouseFilter)
+          .map((warehouse) => ({
+            product,
+            warehouse,
+            balance: balanceByKey.get(variantId + ":" + warehouse.id) ?? null,
+          }))
+      )
+    : [];
 
-    if (!product || !warehouse) return [];
-
-    if (
-      effectiveWarehouseFilter &&
-      warehouse.id !== effectiveWarehouseFilter
-    ) {
-      return [];
-    }
-
-    return [{
-      product,
-      warehouse,
-      available: Number(balance.available_quantity ?? 0),
-      reserved: Number(balance.reserved_quantity ?? 0),
-      quarantine: Number(balance.quarantine_quantity ?? 0),
-      damaged: Number(balance.damaged_quantity ?? 0),
-      repair: Number(balance.repair_quantity ?? 0),
-      onHand: Number(balance.on_hand_quantity ?? 0),
-      value: Number(balance.inventory_value ?? 0),
-      averageCost: Number(balance.average_unit_cost ?? 0),
-      minimumStock: Number(product.minimum_stock ?? 0),
-    }];
-  });
+  let rows: StockDisplayRow[] = (statusFilter === "zero"
+    ? zeroScope
+    : balances.flatMap((balance) => {
+        if (!balance.product_variant_id) return [];
+        const product = productMap.get(balance.product_variant_id);
+        const warehouse = warehouseMap.get(balance.warehouse_id);
+        if (!product || !warehouse) return [];
+        if (effectiveWarehouseFilter && warehouse.id !== effectiveWarehouseFilter) return [];
+        return [{ product, warehouse, balance }];
+      })
+  ).map(({ product, warehouse, balance }) => ({
+    product,
+    warehouse,
+    available: Number(balance?.available_quantity ?? 0),
+    reserved: Number(balance?.reserved_quantity ?? 0),
+    quarantine: Number(balance?.quarantine_quantity ?? 0),
+    damaged: Number(balance?.damaged_quantity ?? 0),
+    onHand: Number(balance?.on_hand_quantity ?? 0),
+    value: Number(balance?.inventory_value ?? 0),
+    averageCost: Number(balance?.average_unit_cost ?? 0),
+    minimumStock: Number(product.minimum_stock ?? 0),
+  }));
 
   if (safeKeyword) {
     rows = rows.filter((row) =>
@@ -506,7 +517,6 @@ async function StockBalanceContent({
     { key: "reserved", label: "Reserved" },
     { key: "quarantine", label: "Quarantine" },
     { key: "damaged", label: "Damaged" },
-    { key: "repair", label: "Status lama" },
   ] as const;
 
   const statusLabel = (status: string) =>
@@ -580,7 +590,6 @@ async function StockBalanceContent({
       reserved: row.reserved,
       quarantine: row.quarantine,
       damaged: row.damaged,
-      repair: row.repair,
     };
 
     for (const unit of activeUnits) {

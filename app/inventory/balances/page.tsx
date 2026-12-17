@@ -271,19 +271,7 @@ async function StockBalanceContent({
   const keyword = (params.q ?? "").trim().slice(0, 100);
   const warehouseFilter = params.warehouse ?? "";
 
-  const allowedStatuses: StockStatus[] = [
-    "all",
-    "available",
-    "reserved",
-    "damaged",
-    "zero",
-  ];
-
-  const statusFilter: StockStatus = allowedStatuses.includes(
-    params.status as StockStatus
-  )
-    ? (params.status as StockStatus)
-    : "all";
+  const statusFilter: StockStatus = "available";
 
   const parsedPage = Number.parseInt(params.page ?? "1", 10);
 

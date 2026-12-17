@@ -28,7 +28,6 @@ type BalanceRow = {
   warehouse_id: string;
   available_quantity: number;
   reserved_quantity: number;
-  quarantine_quantity: number;
   damaged_quantity: number;
   on_hand_quantity: number;
   inventory_value: number;
@@ -71,7 +70,6 @@ type StockStatus =
   | "all"
   | "available"
   | "reserved"
-  | "quarantine"
   | "damaged"
   | "zero";
 
@@ -80,7 +78,6 @@ type StockDisplayRow = {
   warehouse: WarehouseRow;
   available: number;
   reserved: number;
-  quarantine: number;
   damaged: number;
   onHand: number;
   value: number;
@@ -110,12 +107,11 @@ const STATUS_COLUMNS: Record<
   Exclude<StockStatus, "all" | "zero">,
   keyof Pick<
     StockDisplayRow,
-    "available" | "reserved" | "quarantine" | "damaged"
+    "available" | "reserved" | "damaged"
   >
 > = {
   available: "available",
   reserved: "reserved",
-  quarantine: "quarantine",
   damaged: "damaged",
 };
 
@@ -279,7 +275,6 @@ async function StockBalanceContent({
     "all",
     "available",
     "reserved",
-    "quarantine",
     "damaged",
     "zero",
   ];
@@ -326,7 +321,6 @@ async function StockBalanceContent({
             warehouse_id,
             available_quantity,
             reserved_quantity,
-            quarantine_quantity,
             damaged_quantity,
             on_hand_quantity,
             inventory_value,
@@ -439,7 +433,6 @@ async function StockBalanceContent({
     warehouse,
     available: Number(balance?.available_quantity ?? 0),
     reserved: Number(balance?.reserved_quantity ?? 0),
-    quarantine: Number(balance?.quarantine_quantity ?? 0),
     damaged: Number(balance?.damaged_quantity ?? 0),
     onHand: Number(balance?.on_hand_quantity ?? 0),
     value: Number(balance?.inventory_value ?? 0),
@@ -516,13 +509,12 @@ async function StockBalanceContent({
   const statusDefinitions = [
     { key: "available", label: "Available" },
     { key: "reserved", label: "Reserved" },
-    { key: "quarantine", label: "Quarantine" },
     { key: "damaged", label: "Damaged" },
   ] as const;
 
   const statusLabel = (status: string) =>
     statusDefinitions.find((item) => item.key === status)?.label ??
-    status.replaceAll("_", " ");
+    status === "damaged" ? "Damage" : status.replaceAll("_", " ");
 
   const tableRows: StockTableRow[] = rows.flatMap((row) => {
     const balanceKey = `${row.product.id}:${row.warehouse.id}`;
@@ -589,7 +581,6 @@ async function StockBalanceContent({
     const expectedByStatus: Record<string, number> = {
       available: row.available,
       reserved: row.reserved,
-      quarantine: row.quarantine,
       damaged: row.damaged,
     };
 
@@ -621,7 +612,7 @@ async function StockBalanceContent({
       });
     }
 
-    // Keep legacy aggregate stock visible without fabricating an IMEI/SN.
+    // Keep recorded identity-unit details only; do not synthesize legacy aggregate rows.
     for (const status of statusDefinitions) {
       const expected = expectedByStatus[status.key] ?? 0;
       const identified = unitCountByStatus.get(status.key) ?? 0;
@@ -688,17 +679,33 @@ async function StockBalanceContent({
   const offset = (currentPage - 1) * PAGE_SIZE;
   const displayRows = tableRows.slice(offset, offset + PAGE_SIZE);
 
-  const totals = rows.reduce(
+  // Summary metrics are independent of the status filter. They follow the
+  // selected warehouse and keyword scope, not the currently displayed status rows.
+  const summaryRows = (statusFilter === "zero"
+    ? zeroScope
+    : balances.flatMap((balance) => {
+        if (!balance.product_variant_id) return [];
+        const product = productMap.get(balance.product_variant_id);
+        const warehouse = warehouseMap.get(balance.warehouse_id);
+        if (!product || !warehouse) return [];
+        if (effectiveWarehouseFilter && warehouse.id !== effectiveWarehouseFilter) return [];
+        return [{ product, warehouse, balance }];
+      })
+  ).filter(({ product, warehouse }) =>
+    !safeKeyword || [
+      product.sku,
+      product.product_name,
+      warehouse.warehouse_code,
+      warehouse.warehouse_name,
+    ].join(" ").toLowerCase().includes(safeKeyword)
+  );
+
+  const totals = summaryRows.reduce(
     (result, row) => ({
-      available: result.available + row.available,
-      reserved: result.reserved + row.reserved,
-      value: result.value + row.value,
+      available: result.available + Number(row.balance?.available_quantity ?? 0),
+      value: result.value + Number(row.balance?.inventory_value ?? 0),
     }),
-    {
-      available: 0,
-      reserved: 0,
-      value: 0,
-    }
+    { available: 0, value: 0 }
   );
 
 
@@ -723,21 +730,16 @@ async function StockBalanceContent({
             </div>
           </header>
 
-          <section id="stock-balance-metric-cards" className="grid grid-cols-3 gap-2 sm:gap-4 xl:grid-cols-3">
-            <div className="hexa-stock-balance-metric-card min-w-0 rounded-xl border p-3 sm:p-5 shadow-sm">
-              <p className="hexa-stock-balance-metric-label text-sm font-medium">Total Baris</p>
-              <p className="hexa-stock-balance-metric-value mt-2 text-2xl font-bold">{numberFormat(totalRows)}</p>
-              <p className="hexa-stock-balance-metric-description mt-1 text-xs">Rincian unit IMEI/Serial dan SKU jumlah</p>
-            </div>
+          <section id="stock-balance-metric-cards" className="grid grid-cols-2 gap-2 sm:gap-4">
             <div className="hexa-stock-balance-metric-card min-w-0 rounded-xl border p-3 sm:p-5 shadow-sm">
               <p className="hexa-stock-balance-metric-label text-sm font-medium">Available</p>
               <p className="hexa-stock-balance-metric-value mt-2 text-2xl font-bold">{numberFormat(totals.available)}</p>
-              <p className="hexa-stock-balance-metric-description mt-1 text-xs">Siap digunakan atau dijual</p>
+              <p className="hexa-stock-balance-metric-description mt-1 text-xs">Unit fisik siap dijual</p>
             </div>
             <div className="hexa-stock-balance-metric-card min-w-0 rounded-xl border p-3 sm:p-5 shadow-sm">
-              <p className="hexa-stock-balance-metric-label text-sm font-medium">Nilai Persediaan</p>
+              <p className="hexa-stock-balance-metric-label text-sm font-medium">Stock Value</p>
               <p className="hexa-stock-balance-metric-value mt-2 break-words text-xl font-bold">{currencyFormat(totals.value)}</p>
-              <p className="hexa-stock-balance-metric-description mt-1 text-xs">Berdasarkan penilaian persediaan</p>
+              <p className="hexa-stock-balance-metric-description mt-1 text-xs">Nilai persediaan</p>
             </div>
           </section>
 
@@ -774,7 +776,6 @@ async function StockBalanceContent({
                   { value: "", label: "Semua Status" },
                   { value: "available", label: "Available" },
                   { value: "reserved", label: "Reserved" },
-                  { value: "quarantine", label: "Quarantine" },
                   { value: "damaged", label: "Damaged" },
                   { value: "zero", label: "Stok Kosong" },
                 ],

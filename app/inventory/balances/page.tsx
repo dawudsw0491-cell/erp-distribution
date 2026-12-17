@@ -736,10 +736,10 @@ async function StockBalanceContent({
               <p className="hexa-stock-balance-metric-value mt-2 text-2xl font-bold">{numberFormat(totals.available)}</p>
               <p className="hexa-stock-balance-metric-description mt-auto pt-1 text-xs">Unit fisik siap dijual</p>
             </div>
-            <div className="hexa-stock-balance-metric-card min-w-0 rounded-xl border p-3 sm:p-5 shadow-sm">
+            <div className="hexa-stock-balance-metric-card flex min-w-0 flex-col rounded-xl border p-3 sm:p-5 shadow-sm">
               <p className="hexa-stock-balance-metric-label text-sm font-medium">Stock Value</p>
               <p className="hexa-stock-balance-metric-value mt-2 break-words text-xl font-bold">{currencyFormat(totals.value)}</p>
-              <p className="hexa-stock-balance-metric-description mt-1 text-xs">Nilai persediaan</p>
+              <p className="hexa-stock-balance-metric-description mt-auto pt-1 text-xs">Nilai persediaan</p>
             </div>
           </section>
 

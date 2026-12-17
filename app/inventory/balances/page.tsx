@@ -271,19 +271,7 @@ async function StockBalanceContent({
   const keyword = (params.q ?? "").trim().slice(0, 100);
   const warehouseFilter = params.warehouse ?? "";
 
-  const allowedStatuses: StockStatus[] = [
-    "all",
-    "available",
-    "reserved",
-    "damaged",
-    "zero",
-  ];
-
-  const statusFilter: StockStatus = allowedStatuses.includes(
-    params.status as StockStatus
-  )
-    ? (params.status as StockStatus)
-    : "all";
+  const statusFilter: StockStatus = "available";
 
   const parsedPage = Number.parseInt(params.page ?? "1", 10);
 
@@ -508,13 +496,7 @@ async function StockBalanceContent({
 
   const statusDefinitions = [
     { key: "available", label: "Available" },
-    { key: "reserved", label: "Reserved" },
-    { key: "damaged", label: "Damaged" },
   ] as const;
-
-  const statusLabel = (status: string) =>
-    statusDefinitions.find((item) => item.key === status)?.label ??
-    status === "damaged" ? "Damage" : status.replaceAll("_", " ");
 
   const tableRows: StockTableRow[] = rows.flatMap((row) => {
     const balanceKey = `${row.product.id}:${row.warehouse.id}`;
@@ -769,17 +751,6 @@ async function StockBalanceContent({
                 ],
               },
               {
-                param: "status",
-                label: "Status Persediaan",
-                initialValue: statusFilter === "all" ? "" : statusFilter,
-                options: [
-                  { value: "", label: "Semua Status" },
-                  { value: "available", label: "Available" },
-                  { value: "reserved", label: "Reserved" },
-                  { value: "damaged", label: "Damaged" },
-                  { value: "zero", label: "Stok Kosong" },
-                ],
-              },
             ]}
           />
 
@@ -838,15 +809,7 @@ async function StockBalanceContent({
                       {displayRows.map((row) => {
                         const belowMinimum =
                           row.minimumStock > 0 && row.availableAtSku < row.minimumStock;
-                        const statusClass = row.identityMissing
-                          ? "border-amber-200 bg-amber-50 text-amber-800"
-                          : row.status === "available"
-                            ? "border-emerald-200 bg-emerald-50 text-emerald-800"
-                            : row.status === "reserved"
-                              ? "border-blue-200 bg-blue-50 text-blue-800"
-                              : row.status === "damaged"
-                                  ? "border-rose-200 bg-rose-50 text-rose-800"
-                                  : "border-slate-200 bg-slate-100 text-slate-700";
+                        const statusClass = "border-emerald-200 bg-emerald-50 text-emerald-800";
                         return (
                           <tr key={row.key} className="align-middle hover:bg-blue-50/40">
                             <td className="px-3 py-2 text-left align-middle">
@@ -900,7 +863,7 @@ async function StockBalanceContent({
                             </td>
                             <td className="px-3 py-2 text-center align-middle">
                               <span className={`inline-flex whitespace-normal rounded-md border px-2 py-1 text-xs font-semibold ${statusClass}`}>
-                                {row.status === "zero" ? "Stok Kosong" : statusLabel(row.status)}
+                                Available
                               </span>
                               {row.balanceMismatch && (
                                 <span className="mt-1 block text-[10px] font-semibold text-rose-700">Jumlah unit berbeda dari saldo</span>

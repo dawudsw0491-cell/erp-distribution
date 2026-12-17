@@ -17,7 +17,6 @@ type SearchParams = Promise<{
   q?: string;
   warehouse?: string;
   page?: string;
-  status?: string;
   unit_variant?: string;
   unit_warehouse?: string;
 }>;
@@ -66,13 +65,6 @@ type UnitDetailRow = {
   }[];
 };
 
-type StockStatus =
-  | "all"
-  | "available"
-  | "reserved"
-  | "damaged"
-  | "zero";
-
 type StockDisplayRow = {
   product: ProductRow;
   warehouse: WarehouseRow;
@@ -102,18 +94,6 @@ type StockTableRow = {
 
 const PAGE_SIZE = 10;
 const QUERY_BATCH_SIZE = 1000;
-
-const STATUS_COLUMNS: Record<
-  Exclude<StockStatus, "all" | "zero">,
-  keyof Pick<
-    StockDisplayRow,
-    "available" | "reserved" | "damaged"
-  >
-> = {
-  available: "available",
-  reserved: "reserved",
-  damaged: "damaged",
-};
 
 type RangeQuery<T> = {
   range: (
@@ -171,7 +151,6 @@ function buildPageUrl(
   filters: {
     q: string;
     warehouse: string;
-    status: string;
   }
 ) {
   const params = new URLSearchParams();
@@ -180,10 +159,6 @@ function buildPageUrl(
 
   if (filters.warehouse) {
     params.set("warehouse", filters.warehouse);
-  }
-
-  if (filters.status && filters.status !== "all") {
-    params.set("status", filters.status);
   }
 
   params.set("page", String(page));

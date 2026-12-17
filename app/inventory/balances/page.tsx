@@ -271,7 +271,19 @@ async function StockBalanceContent({
   const keyword = (params.q ?? "").trim().slice(0, 100);
   const warehouseFilter = params.warehouse ?? "";
 
-  const statusFilter: StockStatus = "available";
+  const allowedStatuses: StockStatus[] = [
+    "all",
+    "available",
+    "reserved",
+    "damaged",
+    "zero",
+  ];
+
+  const statusFilter: StockStatus = allowedStatuses.includes(
+    params.status as StockStatus
+  )
+    ? (params.status as StockStatus)
+    : "all";
 
   const parsedPage = Number.parseInt(params.page ?? "1", 10);
 
@@ -498,6 +510,10 @@ async function StockBalanceContent({
     { key: "available", label: "Available" },
   ] as const;
 
+  const statusLabel = (status: string) =>
+    statusDefinitions.find((item) => item.key === status)?.label ??
+    status === "damaged" ? "Damage" : status.replaceAll("_", " ");
+
   const tableRows: StockTableRow[] = rows.flatMap((row) => {
     const balanceKey = `${row.product.id}:${row.warehouse.id}`;
     const units = row.product.tracking_type === "quantity"
@@ -653,7 +669,7 @@ async function StockBalanceContent({
       buildPageUrl(currentPage, {
         q: keyword,
         warehouse: effectiveWarehouseFilter,
-        status: statusFilter,
+        status: "available",
       })
     );
   }
@@ -736,7 +752,7 @@ async function StockBalanceContent({
             hideSearchLabel
             hideResetButton
             searchPlaceholder="SKU, nama produk, kode gudang, nama gudang..."
-            helperText="Pencarian dan filter gudang serta status persediaan diperbarui otomatis."
+            helperText="Pencarian dan filter gudang diperbarui otomatis."
             filters={[
               {
                 param: "warehouse",
@@ -750,7 +766,7 @@ async function StockBalanceContent({
                   })),
                 ],
               },
-              {
+
             ]}
           />
 
@@ -809,7 +825,15 @@ async function StockBalanceContent({
                       {displayRows.map((row) => {
                         const belowMinimum =
                           row.minimumStock > 0 && row.availableAtSku < row.minimumStock;
-                        const statusClass = "border-emerald-200 bg-emerald-50 text-emerald-800";
+                        const statusClass = row.identityMissing
+                          ? "border-amber-200 bg-amber-50 text-amber-800"
+                          : row.status === "available"
+                            ? "border-emerald-200 bg-emerald-50 text-emerald-800"
+                            : row.status === "reserved"
+                              ? "border-blue-200 bg-blue-50 text-blue-800"
+                              : row.status === "damaged"
+                                  ? "border-rose-200 bg-rose-50 text-rose-800"
+                                  : "border-slate-200 bg-slate-100 text-slate-700";
                         return (
                           <tr key={row.key} className="align-middle hover:bg-blue-50/40">
                             <td className="px-3 py-2 text-left align-middle">

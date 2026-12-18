@@ -31,9 +31,6 @@ type UnitOption = {
 
 const STATUS_LABELS: Record<string, string> = {
   available: "Available",
-  reserved: "Reserved",
-  damaged: "Damaged",
-  quarantine: "Quarantine",
 };
 
 export default function StockTransferForm({
@@ -48,7 +45,6 @@ export default function StockTransferForm({
   const [variantId, setVariantId] = useState("");
   const [sourceId, setSourceId] = useState("");
   const [destinationId, setDestinationId] = useState("");
-  const [inventoryStatus, setInventoryStatus] = useState("available");
   const [quantity, setQuantity] = useState("1");
   const [selectedUnitIds, setSelectedUnitIds] = useState<string[]>([]);
 
@@ -63,7 +59,7 @@ export default function StockTransferForm({
       if (
         unit.product_variant_id !== variantId ||
         unit.warehouse_id !== sourceId ||
-        unit.unit_status !== inventoryStatus
+        unit.unit_status !== "available"
       ) return false;
 
       const identifiers = unit.product_unit_identifiers ?? [];
@@ -71,7 +67,7 @@ export default function StockTransferForm({
         ? identifiers.some((item) => item.identifier_type === "IMEI_1" && item.identifier_value.trim() !== "")
         : identifiers.some((item) => item.identifier_type === "SERIAL_NUMBER" && item.identifier_value.trim() !== "");
     });
-  }, [units, variantId, sourceId, inventoryStatus, isIdentityTracked]);
+  }, [units, variantId, sourceId, isIdentityTracked]);
 
   function changeVariant(value: string) {
     setVariantId(value);
@@ -162,26 +158,7 @@ export default function StockTransferForm({
         </select>
       </div>
 
-      <div>
-        <label htmlFor="transfer-status" className="mb-2 block text-sm font-medium text-slate-700">
-          Status Persediaan
-        </label>
-        <select
-          id="transfer-status"
-          name="inventory_status"
-          required
-          value={inventoryStatus}
-          onChange={(event) => {
-            setInventoryStatus(event.target.value);
-            setSelectedUnitIds([]);
-          }}
-          className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm"
-        >
-          {Object.entries(STATUS_LABELS).map(([value, label]) => (
-            <option key={value} value={value}>{label}</option>
-          ))}
-        </select>
-      </div>
+      <input type="hidden" name="inventory_status" value="available" />
 
       <div>
         <label htmlFor="transfer-quantity" className="mb-2 block text-sm font-medium text-slate-700">
@@ -241,7 +218,7 @@ export default function StockTransferForm({
           </p>
         ) : eligibleUnits.length === 0 ? (
           <p className="rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-800">
-            Tidak ada unit {selectedVariant.tracking_type === "imei" ? "IMEI" : "Serial"} berstatus {STATUS_LABELS[inventoryStatus]} untuk SKU dan gudang asal ini.
+            Tidak ada unit {selectedVariant.tracking_type === "imei" ? "IMEI" : "Serial"} berstatus Available untuk SKU dan gudang asal ini.
           </p>
         ) : (
           <div className="max-h-64 overflow-y-auto rounded-lg border border-slate-200">
@@ -275,7 +252,7 @@ export default function StockTransferForm({
           </div>
         )}
         <p className="mt-1 text-xs text-slate-500">
-          Daftar hanya memuat unit pada SKU/varian, gudang asal, dan status persediaan yang dipilih.
+          Daftar hanya memuat unit Available pada SKU/varian dan gudang asal.
         </p>
       </div>
 

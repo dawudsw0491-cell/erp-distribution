@@ -26,13 +26,6 @@ function isValidQuantity(value: string): boolean {
   return Number.isFinite(quantity) && quantity > 0;
 }
 
-const VALID_STATUSES = [
-  "available",
-  "reserved",
-  "quarantine",
-  "damaged",
-] as const;
-
 export async function createInventoryTransferAction(
   formData: FormData
 ): Promise<never> {
@@ -50,10 +43,7 @@ export async function createInventoryTransferAction(
 
   const quantity = getString(formData, "quantity");
 
-  const inventoryStatus = getString(
-    formData,
-    "inventory_status"
-  );
+  const inventoryStatus = "available";
 
   const productUnitIds = formData
     .getAll("product_unit_ids")
@@ -76,14 +66,6 @@ export async function createInventoryTransferAction(
 
   if (!isValidQuantity(quantity)) {
     redirect("/inventory/transfers?error=invalid_quantity");
-  }
-
-  if (
-    !VALID_STATUSES.includes(
-      inventoryStatus as (typeof VALID_STATUSES)[number]
-    )
-  ) {
-    redirect("/inventory/transfers?error=invalid_status");
   }
 
   if (

@@ -703,13 +703,7 @@ async function StockBalanceContent({
                           row.minimumStock > 0 && row.availableAtSku < row.minimumStock;
                         const statusClass = row.identityMissing
                           ? "border-amber-200 bg-amber-50 text-amber-800"
-                          : row.status === "available"
-                            ? "border-emerald-200 bg-emerald-50 text-emerald-800"
-                            : row.status === "reserved"
-                              ? "border-blue-200 bg-blue-50 text-blue-800"
-                              : row.status === "damaged"
-                                  ? "border-rose-200 bg-rose-50 text-rose-800"
-                                  : "border-slate-200 bg-slate-100 text-slate-700";
+                          : "border-emerald-200 bg-emerald-50 text-emerald-800";
                         return (
                           <tr key={row.key} className="align-middle hover:bg-blue-50/40">
                             <td className="px-3 py-2 text-left align-middle">

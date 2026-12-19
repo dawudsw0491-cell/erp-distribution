@@ -957,12 +957,7 @@ async function StockOpnameDetailContent({
                       <h3 className="text-lg font-semibold text-slate-900">
                         Penghitungan IMEI / Serial
                       </h3>
-{isCounting && canManageOpname && bulkScanUnits.length > 0 && (
-  <BulkUnitScanner
-    sessionId={session.id}
-    units={bulkScanUnits}
-  />
-)}
+
                       <p className="mt-1 text-sm text-slate-500">
                         Periksa keberadaan unit yang terdaftar pada gudang.
                       </p>
@@ -1162,12 +1157,6 @@ async function StockOpnameDetailContent({
                                           notes={existingCount?.notes ?? ""}
                                           identifiers={unit.product_unit_identifiers ?? []}
 unitCode={unit.unit_code}
-                                          statusOptions={Object.entries(STATUS_LABELS)
-  .filter(([value]) => value !== "quarantine")
-  .map(([value, label]) => ({
-    value,
-    label,
-  }))}
                                         />
                                       )}
 

@@ -25,12 +25,7 @@ type Props = {
   canEdit: boolean;
 };
 
-const STATUS_LABELS: Record<string, string> = {
-  available: "Available",
-  reserved: "Reserved",
-  damaged: "Damaged",
-  repair: "Repair",
-};
+const STATUS_LABELS: Record<string, string> = { available: "Available" };
 
 const PAGE_SIZE = 50;
 
@@ -38,19 +33,6 @@ function formatNumber(value: number | null | undefined) {
   return Number(value ?? 0).toLocaleString("id-ID", {
     maximumFractionDigits: 3,
   });
-}
-
-function normalizeStatus(value: string) {
-  const normalized = value.trim().toLowerCase();
-
-  const aliases: Record<string, string> = {
-    available: "available",
-    reserved: "reserved",
-    damaged: "damaged",
-    repair: "repair",
-  };
-
-  return aliases[normalized] ?? "";
 }
 
 function isValidQuantity(value: string) {
@@ -98,7 +80,6 @@ export default function BulkQuantityCountTable({
     useState<Record<string, string>>(initialNotes);
 
   const [search, setSearch] = useState("");
-  const [statusFilter, setStatusFilter] = useState("all");
   const [countFilter, setCountFilter] = useState("all");
   const [page, setPage] = useState(1);
 
@@ -129,10 +110,6 @@ export default function BulkQuantityCountTable({
         product.sku.toLowerCase().includes(keyword) ||
         product.product_name.toLowerCase().includes(keyword);
 
-      const matchesStatus =
-        statusFilter === "all" ||
-        item.inventory_status === statusFilter;
-
       const currentValue = values[item.id] ?? "";
       const hasCount = currentValue.trim() !== "";
 
@@ -148,12 +125,11 @@ export default function BulkQuantityCountTable({
         (countFilter === "counted" && hasCount) ||
         (countFilter === "variance" && hasVariance);
 
-      return matchesSearch && matchesStatus && matchesCount;
+      return matchesSearch && matchesCount;
     });
   }, [
     quantityItems,
     search,
-    statusFilter,
     countFilter,
     values,
   ]);
@@ -476,17 +452,16 @@ export default function BulkQuantityCountTable({
         </h4>
 
         <p className="mt-1 text-sm text-slate-500">
-          Salin data Excel dengan urutan kolom: SKU, Status, Aktual,
+          Salin data Excel dengan urutan kolom: SKU, Aktual,
           Catatan (opsional). Gunakan tab sebagai pemisah kolom.
         </p>
 
         <p className="mt-2 rounded-lg bg-slate-50 p-3 font-mono text-xs text-slate-600">
-          SKU [TAB] Status [TAB] Aktual [TAB] Catatan
+          SKU [TAB] Aktual [TAB] Catatan
         </p>
 
         <p className="mt-2 text-xs text-slate-500">
-  Status yang digunakan: available, reserved, damaged, repair.
-  SKU dan status harus sesuai dengan snapshot.
+  Semua item menggunakan status Available. SKU harus sesuai dengan snapshot.
 </p>
 
         <textarea
@@ -583,22 +558,6 @@ export default function BulkQuantityCountTable({
             placeholder="Cari SKU atau nama produk..."
             className="rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-blue-500"
           />
-
-          <select
-            value={statusFilter}
-            onChange={(event) => {
-              setStatusFilter(event.target.value);
-              setPage(1);
-            }}
-            className="rounded-lg border border-slate-300 px-3 py-2 text-sm"
-          >
-            <option value="all">Semua Status</option>
-            {Object.entries(STATUS_LABELS).map(([key, label]) => (
-              <option key={key} value={key}>
-                {label}
-              </option>
-            ))}
-          </select>
 
           <select
             value={countFilter}

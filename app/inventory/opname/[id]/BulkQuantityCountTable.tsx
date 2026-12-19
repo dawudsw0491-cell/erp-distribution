@@ -242,18 +242,17 @@ export default function BulkQuantityCountTable({
         return;
       }
 
-      if (columns.length < 3) {
+      if (columns.length < 2) {
         errors.push(`Baris ${index + 1}: format tidak lengkap.`);
         return;
       }
 
       const sku = columns[0].trim();
-      const status = normalizeStatus(columns[1]);
-      const quantity = columns[2].trim();
-      const note = columns.slice(3).join(" ").trim();
+      const quantity = columns[1].trim();
+      const note = columns.slice(2).join(" ").trim();
 
-      if (!sku || !status) {
-        errors.push(`Baris ${index + 1}: SKU atau status tidak valid.`);
+      if (!sku) {
+        errors.push(`Baris ${index + 1}: SKU tidak valid.`);
         return;
       }
 
@@ -470,7 +469,7 @@ export default function BulkQuantityCountTable({
           disabled={!canEdit || isPending}
           rows={5}
           placeholder={
-            "SKU001\tavailable\t10\tHasil hitung fisik\nSKU002\tavailable\t0\tTidak ditemukan"
+            "SKU001\t10\tHasil hitung fisik\nSKU002\t0\tTidak ditemukan"
           }
           className="mt-3 w-full rounded-lg border border-slate-300 p-3 font-mono text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 disabled:bg-slate-100"
         />

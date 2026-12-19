@@ -1408,7 +1408,7 @@ unitCode={unit.unit_code}
 
               <li>
                 Penghitungan produk Quantity dilakukan melalui tabel
-                bulk berdasarkan produk dan status persediaan.
+                bulk berdasarkan saldo Available.
               </li>
 
               <li>
@@ -1433,9 +1433,9 @@ unitCode={unit.unit_code}
               </li>
 
               <li>
-                Posting produk IMEI/Serial saat ini bersifat konservatif:
-                hasil pemeriksaan dicatat tanpa otomatis mengubah saldo
-                atau status unit.
+                Rekonsiliasi agregat IMEI dapat menyesuaikan saldo Available
+                sesuai selisih hasil hitung. Pencatatan Serial tetap berbasis
+                identitas unit dan tidak mengubah status unit secara otomatis.
               </li>
 
               <li>

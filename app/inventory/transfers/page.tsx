@@ -24,7 +24,6 @@ type SearchParams = Promise<{
   cancelled?: string;
   q?: string;
   transfer_status?: string;
-  inventory_status?: string;
   source_warehouse?: string;
   destination_warehouse?: string;
 }>;
@@ -83,8 +82,6 @@ type MovementRow = {
 };
 
 const STATUS_LABELS: Record<string, string> = { available: "Available" };
-
-const OPERATIONAL_STATUSES = ["available"] as const;
 
 const ERROR_MESSAGES: Record<string, string> = {
   invalid_reference: "Referensi produk atau gudang tidak valid.",

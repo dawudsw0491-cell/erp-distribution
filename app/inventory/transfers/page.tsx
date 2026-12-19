@@ -346,11 +346,8 @@ async function StockTransferContent({
   )
     ? params.transfer_status!
     : "";
-  const inventoryStatus = Object.keys(STATUS_LABELS).includes(
-    params.inventory_status ?? ""
-  )
-    ? params.inventory_status!
-    : "";
+  // Stock Transfer hanya memindahkan bucket Available; status stok bukan filter dokumen.
+  const inventoryStatus = "available";
   const sourceWarehouse = warehouses.some(
     (warehouse) => warehouse.id === params.source_warehouse
   )
@@ -547,7 +544,6 @@ async function StockTransferContent({
                 key={[
                   keyword,
                   transferStatus,
-                  inventoryStatus,
                   sourceWarehouse,
                   destinationWarehouse,
                 ].join("|")}
@@ -567,18 +563,6 @@ async function StockTransferContent({
                       { value: "draft", label: "Draft" },
                       { value: "posted", label: "Selesai" },
                       { value: "cancelled", label: "Cancelled" },
-                    ],
-                  },
-                  {
-                    param: "inventory_status",
-                    label: "Status Persediaan",
-                    initialValue: inventoryStatus,
-                    options: [
-                      { value: "", label: "Semua Status Persediaan" },
-                      ...Object.entries(STATUS_LABELS).map(([value, label]) => ({
-                        value,
-                        label,
-                      })),
                     ],
                   },
                   {

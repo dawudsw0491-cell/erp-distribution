@@ -26,8 +26,6 @@ type BalanceRow = {
   product_variant_id: string | null;
   warehouse_id: string;
   available_quantity: number;
-  reserved_quantity: number;
-  damaged_quantity: number;
   on_hand_quantity: number;
   inventory_value: number;
   average_unit_cost: number;
@@ -69,8 +67,6 @@ type StockDisplayRow = {
   product: ProductRow;
   warehouse: WarehouseRow;
   available: number;
-  reserved: number;
-  damaged: number;
   onHand: number;
   value: number;
   averageCost: number;
@@ -281,8 +277,6 @@ async function StockBalanceContent({
             product_variant_id,
             warehouse_id,
             available_quantity,
-            reserved_quantity,
-            damaged_quantity,
             on_hand_quantity,
             inventory_value,
             average_unit_cost
@@ -367,8 +361,6 @@ async function StockBalanceContent({
       product,
       warehouse,
       available: Number(balance.available_quantity ?? 0),
-      reserved: 0,
-      damaged: 0,
       onHand: Number(balance.available_quantity ?? 0),
       value: Number(balance.inventory_value ?? 0),
       averageCost: Number(balance.average_unit_cost ?? 0),
@@ -441,7 +433,7 @@ async function StockBalanceContent({
 
   const statusLabel = (status: string) =>
     statusDefinitions.find((item) => item.key === status)?.label ??
-    status === "damaged" ? "Damage" : status.replaceAll("_", " ");
+    status.replaceAll("_", " ");
 
   const tableRows: StockTableRow[] = rows.flatMap((row) => {
     const balanceKey = `${row.product.id}:${row.warehouse.id}`;
@@ -490,8 +482,6 @@ async function StockBalanceContent({
 
     const expectedByStatus: Record<string, number> = {
       available: row.available,
-      reserved: row.reserved,
-      damaged: row.damaged,
     };
 
     for (const unit of activeUnits) {

@@ -330,7 +330,6 @@ export async function recordStockOpnameUnitCountAction(
   const itemId = getString(formData, "item_id");
   const productUnitId = getString(formData, "product_unit_id");
   const isPresentValue = getString(formData, "is_present");
-  const observedStatus = getString(formData, "observed_status");
   const notes = getString(formData, "notes");
 
   if (
@@ -371,9 +370,7 @@ export async function recordStockOpnameUnitCountAction(
       p_item_id: itemId,
       p_product_unit_id: productUnitId,
       p_is_present: isPresent,
-      p_observed_status: isPresent
-        ? observedStatus || null
-        : null,
+      p_observed_status: isPresent ? "available" : null,
       p_notes: notes || null,
     }
   );

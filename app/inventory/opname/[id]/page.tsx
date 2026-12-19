@@ -9,7 +9,6 @@ import ProductBackButton from "@/app/products/product-back-button";
 import { getAuthorizationContext } from "@/lib/auth/authorization";
 import BulkQuantityCountTable from "./BulkQuantityCountTable";
 import UnitCountForm from "./UnitCountForm";
-import BulkUnitScanner from "./BulkUnitScanner";
 
 import {
   startStockOpnameAction,
@@ -116,13 +115,7 @@ type UnitCountRow = {
   counted_at: string | null;
 };
 
-const STATUS_LABELS: Record<string, string> = {
-  available: "Available",
-  reserved: "Reserved",
-  damaged: "Damaged",
-  repair: "Repair",
-  quarantine: "Quarantine (Historis)",
-};
+const STATUS_LABELS: Record<string, string> = { available: "Available" };
 
 const SESSION_STATUS_LABELS: Record<string, string> = {
   draft: "Draft",
@@ -532,6 +525,7 @@ async function StockOpnameDetailContent({
         )
       `)
       .eq("warehouse_id", session.warehouse_id)
+      .eq("unit_status", "available")
       .order("unit_code", { ascending: true }),
 
     itemIds.length > 0
@@ -592,28 +586,6 @@ async function StockOpnameDetailContent({
       item,
     ])
   );
-
-  const bulkScanUnits = serializedItems.flatMap((item) => {
-  const product = item.product_variant_id
-    ? productMap.get(item.product_variant_id)
-    : undefined;
-
-  const itemUnits = units.filter(
-    (unit) =>
-      !!item.product_variant_id && !!unit.product_variant_id && unit.product_variant_id === item.product_variant_id &&
-      unit.unit_status === item.inventory_status
-  );
-
-  return itemUnits.map((unit) => ({
-    itemId: item.id,
-    productUnitId: unit.id,
-    unitCode: unit.unit_code,
-    productName: product?.product_name ?? "Produk",
-    observedStatus: item.inventory_status,
-    identifiers: unit.product_unit_identifiers ?? [],
-    alreadyCounted: countMap.has(`${item.id}:${unit.id}`),
-  }));
-});
 
   const isCounting = session.status === "counting";
   const isDraft = session.status === "draft";
@@ -723,7 +695,7 @@ async function StockOpnameDetailContent({
               </p>
 
               <p className="hexa-stock-opname-detail-metric-description mt-1 text-xs">
-                Kombinasi produk dan status stok
+                Kombinasi produk dan gudang
               </p>
             </div>
 
@@ -1186,10 +1158,6 @@ async function StockOpnameDetailContent({
                                           productUnitId={unit.id}
                                           isPresent={
                                             existingCount?.is_present ?? true
-                                          }
-                                          observedStatus={
-                                            existingCount?.observed_status ??
-                                            item.inventory_status
                                           }
                                           notes={existingCount?.notes ?? ""}
                                           identifiers={unit.product_unit_identifiers ?? []}

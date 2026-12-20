@@ -27,7 +27,7 @@ export default function SalesOrderForm({customers,warehouses,variants,mode="crea
    const variant=variants.find(v=>v.id===row.product_variant_id);
    const tracked=variant?.tracking_type==="imei"||variant?.tracking_type==="serial";
    const quantity=Number(value);
-   return {...row,quantity,unit_ids:tracked&&Number.isInteger(quantity)&&quantity>=0?row.unit_ids.slice(0,quantity):row.unit_ids};
+   return {...row,quantity:value,unit_ids:tracked&&Number.isInteger(quantity)&&quantity>=0?row.unit_ids.slice(0,quantity):row.unit_ids};
   }
   return {...row,[key]:value};
  }));

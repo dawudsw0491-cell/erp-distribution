@@ -8,6 +8,7 @@ type SalesRow = {
   warehouse: string;
   order_date: string;
   total: number | string | null;
+  units: number;
   payment: string;
   status: string;
 };
@@ -36,7 +37,8 @@ export default function SalesOrdersTable({ rows }: { rows: SalesRow[] }) {
             <th className="px-3 py-2 text-center align-middle">Pelanggan</th>
             <th className="px-3 py-2 text-center align-middle">Warehouse</th>
             <th className="px-3 py-2 text-center align-middle">Tanggal</th>
-            <th className="px-3 py-2 text-center align-middle">Nilai</th>
+            <th className="px-3 py-2 text-center align-middle">Total Unit</th>
+            <th className="px-3 py-2 text-center align-middle">Nilai SO</th>
             <th className="px-3 py-2 text-center align-middle">Pembayaran</th>
             <th className="px-3 py-2 text-center align-middle">Status</th>
           </tr>
@@ -50,6 +52,7 @@ export default function SalesOrdersTable({ rows }: { rows: SalesRow[] }) {
               <td className="border-b border-slate-200 px-3 py-2 text-center align-middle text-slate-800">{row.customer}</td>
               <td className="border-b border-slate-200 px-3 py-2 text-center align-middle text-slate-700">{row.warehouse}</td>
               <td className="border-b border-slate-200 px-3 py-2 text-center align-middle whitespace-nowrap text-slate-700">{date(row.order_date)}</td>
+              <td className="border-b border-slate-200 px-3 py-2 text-center align-middle whitespace-nowrap font-semibold tabular-nums text-slate-800">{new Intl.NumberFormat("id-ID",{maximumFractionDigits:3}).format(row.units)} Unit</td>
               <td className="border-b border-slate-200 px-3 py-2 text-center align-middle whitespace-nowrap font-medium tabular-nums text-slate-900">{money(row.total)}</td>
               <td className="border-b border-slate-200 px-3 py-2 text-center align-middle text-slate-700">{row.payment}</td>
               <td className="border-b border-slate-200 px-3 py-2 text-center align-middle">

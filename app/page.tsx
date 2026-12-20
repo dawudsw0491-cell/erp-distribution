@@ -199,6 +199,7 @@ async function DashboardContent() {
   const activeRole = Array.isArray(roleRelation) ? roleRelation[0] : roleRelation;
   const dashboardRoleName = activeRole?.role_name || activeRole?.role_code || "Role belum ditetapkan";
   const todaySales = days.find((item) => item.key === dateKey(today))?.value ?? 0;
+  const todaySoldUnits = salesWeek.filter((delivery) => delivery.delivery_date === dateKey(today)).reduce((sum,delivery) => sum + (delivery.delivery_order_items ?? []).reduce((lineSum,line) => lineSum + Number(line.quantity ?? 0),0),0);
 
   const totalProducts = products.length;
   const totalCustomers = customerCountResult.count ?? 0;
@@ -215,7 +216,7 @@ async function DashboardContent() {
   const chartArea = "24,154 "+chartLine+" 336,154";
   const stockPercent = (value:number) => stockCompositionTotal > 0 ? (value / stockCompositionTotal) * 100 : 0;
   const cards = [
-    { title: "Omzet Penjualan", value: canSales && !salesError ? money(todaySales) : "—", note: "Omzet hari ini", icon: BarChart3 },
+    { title: "Omzet Penjualan", value: canSales && !salesError ? money(todaySales) : "—", note: canSales && !salesError ? "Omzet hari ini · " + number(todaySoldUnits) + " unit terjual" : "Data penjualan tidak tersedia", icon: BarChart3 },
     { title: "Total Barang", value: canMaster && !masterError ? number(totalProducts) + " SKU" : "—", note: "Produk aktif", icon: Package },
     { title: "Total DO", value: canSales && !deliveryOrderCountResult.error ? number(totalDeliveryOrders) : "—", note: "Delivery Order tercatat", icon: ShoppingCart },
     { title: "Total Pelanggan", value: canMaster && !customerCountResult.error ? number(totalCustomers) : "—", note: "Pelanggan terdaftar", icon: Boxes },

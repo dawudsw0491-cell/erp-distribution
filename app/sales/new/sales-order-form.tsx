@@ -4,7 +4,7 @@ import {useMemo,useState} from "react";
 import {createSalesOrderAction,updateDraftSalesOrderAction} from "../actions";
 type Customer={id:string;customer_code:string;customer_name:string};
 type Warehouse={id:string;warehouse_code:string;warehouse_name:string};
-type Variant={id:string;variant_sku:string;variant_name:string|null;product_name:string;tracking_type:string;stockByWarehouse:Record<string,{available:number;reserved:number}>;unitsByWarehouse?:Record<string,Array<{id:string;unit_code:string}>>};
+type Variant={id:string;variant_sku:string;variant_name:string|null;product_name:string;tracking_type:string;stockByWarehouse:Record<string,{available:number}>;unitsByWarehouse?:Record<string,Array<{id:string;unit_code:string}>>};
 type Item={product_variant_id:string;quantity:string;unit_price:string;unit_ids:string[]};
 function compactSku(sku:string){const match=sku.match(/^([A-Z]{2,3})-(\d{6})-(\d{2})$/);return match?`${match[1].slice(0,2)}${match[2].slice(-3)}-${Number(match[3])}`:sku;}
 export default function SalesOrderForm({customers,warehouses,variants,mode="create",salesOrderId,initial}:{customers:Customer[];warehouses:Warehouse[];variants:Variant[];mode?:"create"|"edit";salesOrderId?:string;initial?:{customerId:string;warehouseId:string;orderDate:string;notes:string;paymentScheme:string;paymentDueDate:string|null;items:Item[]}}) {
@@ -72,7 +72,7 @@ export default function SalesOrderForm({customers,warehouses,variants,mode="crea
        <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 border-b border-slate-200 pb-2 text-[11px]">
         <span className="font-semibold text-slate-700">{variant?compactSku(variant.variant_sku):"SKU"}</span>
         <span className="text-slate-600">Tersedia: <strong className={availableCount>0?"text-emerald-700":"text-red-600"}>{availableCount} Unit</strong></span>
-        <span className="text-slate-500">Reserved: {stock?.reserved??0}</span>
+        
         {availableCount<=0&&<span className="font-semibold text-red-600">Stok kosong</span>}
        </div>
        {mode==="create"&&tracked&&<div className="mt-3">

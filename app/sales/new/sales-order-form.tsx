@@ -4,7 +4,7 @@ import {useMemo,useState} from "react";
 import {createSalesOrderAction,updateDraftSalesOrderAction} from "../actions";
 type Customer={id:string;customer_code:string;customer_name:string};
 type Warehouse={id:string;warehouse_code:string;warehouse_name:string};
-type Variant={id:string;variant_sku:string;variant_name:string|null;product_name:string;tracking_type:string;stockByWarehouse:Record<string,{available:number}>;unitsByWarehouse?:Record<string,Array<{id:string;unit_code:string}>>};
+type Variant={id:string;variant_sku:string;variant_name:string|null;product_name:string;tracking_type:string;stockByWarehouse:Record<string,{available:number}>;unitsByWarehouse?:Record<string,Array<{id:string;unit_code:string;identifier:string}>>};
 type Item={product_variant_id:string;quantity:string;unit_price:string;unit_ids:string[]};
 function compactSku(sku:string){const match=sku.match(/^([A-Z]{2,3})-(\\d{6})-(\\d{2})$/);return match?`${match[1].slice(0,2)}${match[2].slice(-3)}-${Number(match[3])}`:sku;}
 const money=(value:number)=>new Intl.NumberFormat("id-ID",{style:"currency",currency:"IDR",maximumFractionDigits:0}).format(value);
@@ -60,7 +60,7 @@ export default function SalesOrderForm({customers,warehouses,variants,mode="crea
  </div></section>
  <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
   <div className="flex flex-wrap items-center justify-between gap-3"><div><h2 className="font-semibold">Detail Penjualan</h2><p className="text-xs text-slate-500">Produk menggunakan Product Variant kanonis.</p></div><button type="button" onClick={addItem} disabled={!availableVariants.length} className="rounded-lg border border-blue-600 px-4 py-2 text-sm font-semibold text-blue-700 transition hover:bg-blue-50 active:scale-[.97] disabled:cursor-not-allowed disabled:opacity-40">+ Tambah Baris</button></div>
-  <div className="mt-4 hidden grid-cols-[minmax(0,2.5fr)_minmax(100px,.8fr)_minmax(130px,1fr)_minmax(130px,1fr)_80px] items-center gap-3 border-y border-slate-200 bg-slate-50 px-3 py-3 text-center text-[11px] font-bold uppercase tracking-wide text-slate-600 md:grid">
+  <div className="mt-4 hidden lg:grid-cols-[minmax(360px,2.5fr)_minmax(100px,.7fr)_minmax(140px,1fr)_minmax(140px,1fr)_88px] items-center gap-3 border-y border-slate-200 bg-slate-50 px-3 py-3 text-center text-[11px] font-bold uppercase tracking-wide text-slate-600 lg:grid">
    <span>Produk / IMEI</span><span>Kuantitas</span><span>Harga jual</span><span>Subtotal</span><span>Aksi</span>
   </div>
   <div className="mt-3 space-y-3">
@@ -71,28 +71,28 @@ export default function SalesOrderForm({customers,warehouses,variants,mode="crea
     const tracked=variant?.tracking_type==="imei"||variant?.tracking_type==="serial";
     const availableCount=tracked?units.length:(stock?.available??0);
     const selectedUnits=units.filter(unit=>item.unit_ids.includes(unit.id));
-    return <div key={index} className="grid min-w-0 grid-cols-1 gap-3 rounded-xl border border-slate-200 bg-white p-3 md:grid-cols-[minmax(0,2.5fr)_minmax(100px,.8fr)_minmax(130px,1fr)_minmax(130px,1fr)_80px] md:items-center md:gap-3 md:rounded-none md:border-x-0 md:border-t-0 md:px-3 md:py-4 md:shadow-none">
+    return <div key={index} className="grid min-w-0 grid-cols-1 gap-3 rounded-xl border border-slate-200 bg-white p-3 lg:grid-cols-[minmax(360px,2.5fr)_minmax(100px,.7fr)_minmax(140px,1fr)_minmax(140px,1fr)_88px] lg:items-center lg:gap-3 lg:rounded-none lg:border-x-0 lg:border-t-0 lg:px-3 lg:py-4 lg:shadow-none">
      <div className="min-w-0 text-center">
       <label className="flex min-w-0 flex-col gap-1 text-left text-xs font-semibold text-slate-700">Produk / SKU
        <select value={item.product_variant_id} onChange={event=>update(index,"product_variant_id",event.target.value)} className="w-full min-w-0 rounded-lg border border-slate-300 bg-white p-2.5 text-sm font-normal text-slate-700 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100">
         {availableVariants.map(option=><option key={option.id} value={option.id}>{option.product_name} · {option.variant_name??"Standar"} · {compactSku(option.variant_sku)} · {((option.tracking_type==="imei"||option.tracking_type==="serial")?(option.unitsByWarehouse?.[warehouseId]?.length??0):(option.stockByWarehouse[warehouseId]?.available??0))} Unit</option>)}
        </select>
       </label>
-      <div className="mt-2 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[11px]"><span className="font-semibold text-slate-700">{variant?compactSku(variant.variant_sku):"SKU"}</span><span className="text-slate-600">Tersedia: <strong className={availableCount>0?"text-emerald-700":"text-red-600"}>{availableCount} Unit</strong></span>{availableCount<=0&&<span className="font-semibold text-red-600">Stok kosong</span>}</div>
+      <div className="mt-2 flex flex-nowrap items-center justify-center gap-x-3 whitespace-nowrap text-[11px]"><span className="font-semibold text-slate-700">{variant?compactSku(variant.variant_sku):"SKU"}</span><span className="text-slate-600">Tersedia: <strong className={availableCount>0?"text-emerald-700":"text-red-600"}>{availableCount} Unit</strong></span>{availableCount<=0&&<span className="font-semibold text-red-600">Stok kosong</span>}</div>
       {availableVariants.length===0&&<p className="mt-2 text-xs font-medium text-amber-700">Tidak ada SKU dengan stok tersedia di warehouse ini.</p>}
-      {mode==="create"&&tracked&&<div className="mt-3 rounded-lg border border-slate-200 bg-slate-50 p-3 text-left">
-       <div className="mb-2 flex flex-wrap items-center justify-between gap-2"><span className="text-xs font-semibold text-slate-700">IMEI / Unit tersedia</span><span className="text-[11px] font-semibold tabular-nums text-slate-600">{item.unit_ids.length} dari {item.quantity||0} dipilih</span></div>
-       <div className="max-h-36 overflow-y-auto divide-y divide-slate-200 border-y border-slate-200">
-        {units.map(unit=><label key={unit.id} className="grid grid-cols-[28px_minmax(0,1fr)] items-center gap-2 py-2 pr-2 text-left transition hover:bg-blue-50"><input aria-label={"Pilih IMEI "+unit.unit_code} className="ml-1 h-4 w-4 accent-blue-600" type="checkbox" checked={item.unit_ids.includes(unit.id)} onChange={event=>setItems(rows=>rows.map((row,rowIndex)=>{if(rowIndex!==index)return row;const maxUnits=Math.max(0,Math.floor(Number(row.quantity)||0));if(!event.target.checked)return {...row,unit_ids:row.unit_ids.filter(id=>id!==unit.id)};const next=row.unit_ids.filter(id=>id!==unit.id);return {...row,unit_ids:next.length>=maxUnits?next:[...next,unit.id]};}))}/><span className="break-all text-left font-mono text-xs font-semibold tabular-nums text-slate-800">{unit.unit_code}</span></label>)}
-       </div>
+      {mode==="create"&&tracked&&<div className="mt-3 min-w-0 rounded-lg border border-slate-200 bg-slate-50 p-3 text-left">
+       <div className="mb-2 flex flex-wrap items-center justify-between gap-2"><span className="text-xs font-semibold text-slate-700">Pilih IMEI untuk SKU ini</span><span className="text-[11px] font-semibold tabular-nums text-slate-600">{item.unit_ids.length} dari {item.quantity||0} dipilih</span></div>
+       <div className="max-h-40 overflow-auto border-y border-slate-200"><div className="min-w-max divide-y divide-slate-200">
+        {units.map(unit=><label key={unit.id} className="grid grid-cols-[28px_max-content] items-center gap-2 whitespace-nowrap py-2 pr-3 text-left transition hover:bg-blue-50"><input aria-label={"Pilih IMEI "+unit.identifier} className="ml-1 h-4 w-4 accent-blue-600" type="checkbox" checked={item.unit_ids.includes(unit.id)} onChange={event=>setItems(rows=>rows.map((row,rowIndex)=>{if(rowIndex!==index)return row;const maxUnits=Math.max(0,Math.floor(Number(row.quantity)||0));if(!event.target.checked)return {...row,unit_ids:row.unit_ids.filter(id=>id!==unit.id)};const next=row.unit_ids.filter(id=>id!==unit.id);return {...row,unit_ids:next.length>=maxUnits?next:[...next,unit.id]};}))}/><span className="whitespace-nowrap text-left font-mono text-xs font-semibold tabular-nums text-slate-800">{unit.identifier}</span></label>)}
+       </div></div>
        {units.length===0&&<p className="py-2 text-xs text-amber-700">Tidak ada IMEI/unit berstatus tersedia di gudang ini.</p>}
-       {selectedUnits.length>0&&<div className="mt-2 text-[11px] text-slate-700"><span className="font-semibold">Terpilih:</span> {selectedUnits.map(unit=>unit.unit_code).join(", ")}</div>}
-       <p className="mt-2 text-[11px] leading-relaxed text-slate-500">Pilih tepat satu IMEI/unit untuk setiap kuantitas. Unit terpilih akan dialokasikan saat membuat DO.</p>
+       {selectedUnits.length>0&&<div className="mt-2 text-[11px] text-slate-700"><span className="font-semibold">Terpilih:</span> {selectedUnits.map(unit=>unit.identifier).join(", ")}</div>}
+       <p className="mt-2 text-xs leading-relaxed text-slate-600">Centang nomor IMEI yang tercatat untuk SKU ini. Jumlah IMEI terpilih harus sama dengan kuantitas. SO tidak mengurangi stok; stok berkurang saat DO diposting.</p>
       </div>}
      </div>
      <label className="flex flex-col gap-1 text-center text-xs font-semibold text-slate-700">Kuantitas<input type="number" min="0.001" step="0.001" value={item.quantity} onChange={event=>update(index,"quantity",event.target.value)} className="w-full rounded-lg border border-slate-300 bg-white p-2.5 text-center text-sm font-normal text-slate-700 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100"/></label>
      <label className="flex flex-col gap-1 text-center text-xs font-semibold text-slate-700">Harga jual<input type="number" min="0" step="0.01" value={item.unit_price} onChange={event=>update(index,"unit_price",event.target.value)} className="w-full rounded-lg border border-slate-300 bg-white p-2.5 text-center text-sm font-normal text-slate-700 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100"/></label>
-     <div className="text-center"><span className="block text-xs font-semibold text-slate-500 md:hidden">Subtotal</span><span className="text-sm font-bold tabular-nums text-slate-800">{money(Number(item.quantity||0)*Number(item.unit_price||0))}</span></div>
+     <div className="text-center"><span className="block text-xs font-semibold text-slate-500 lg:hidden">Subtotal</span><span className="text-sm font-bold tabular-nums text-slate-800">{money(Number(item.quantity||0)*Number(item.unit_price||0))}</span></div>
      <div className="flex justify-center"><button type="button" onClick={()=>removeItem(index)} className="rounded-lg border border-red-200 px-3 py-2 text-xs font-semibold text-red-600 transition hover:bg-red-50 hover:text-red-700">Hapus</button></div>
     </div>;
    })}

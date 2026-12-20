@@ -24,7 +24,7 @@ export default function SalesOrderForm({customers,warehouses,variants,mode="crea
  const normalizedItems=useMemo(()=>items.map(item=>{const variant=variants.find(v=>v.id===item.product_variant_id);const tracked=variant?.tracking_type==="imei"||variant?.tracking_type==="serial";return {...item,quantity:tracked?String(item.unit_ids.length):item.quantity};}),[items,variants]);
  const [paymentScheme,setPaymentScheme]=useState(initial?.paymentScheme??"");
  const [paymentDueDate,setPaymentDueDate]=useState(initial?.paymentDueDate??"");
- const total=useMemo(()=>items.reduce((sum,item)=>sum+Number(item.quantity||0)*Number(item.unit_price||0),0),[items]);
+ const total=useMemo(()=>items.reduce((sum,item)=>{const variant=variants.find(v=>v.id===item.product_variant_id);const tracked=variant?.tracking_type==="imei"||variant?.tracking_type==="serial";const quantity=tracked?item.unit_ids.length:Number(item.quantity||0);return sum+quantity*Number(item.unit_price||0);},0),[items,variants]);
  const update=(index:number,key:keyof Item,value:string)=>setItems(rows=>rows.map((row,i)=>{
   if(i!==index)return row;
   if(key==="product_variant_id"){if(rows.some((other,otherIndex)=>otherIndex!==i&&other.product_variant_id===value))return row;return {...row,product_variant_id:value,unit_ids:[],quantity:"1"};}

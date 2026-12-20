@@ -138,15 +138,3 @@ export async function cancelDeliveryOrderAction(form: FormData): Promise<never> 
   revalidatePath("/sales"); revalidatePath(`/sales/${soId}`);
   redirect(`/sales/${soId}?do_cancelled=1`);
 }
-
-export async function completeDeliveryOrderAction(form: FormData): Promise<never> {
-  const id=value(form,"delivery_order_id"), soId=value(form,"sales_order_id");
-  if(!uuid(id)||!uuid(soId)) redirect("/sales?error=invalid_id");
-  const {supabase,user,profile}=await getAuthenticatedContext();
-  if(!user) redirect("/login");
-  if(!profile) redirect(`/sales/${soId}?error=permission_denied`);
-  const {error}=await supabase.rpc("sales_post_delivery_order",{p_delivery_order_id:id});
-  if(error){console.error("Post DO failed:",error);redirect(`/sales/${soId}?error=post_do_failed`);}
-  revalidatePath("/sales"); revalidatePath(`/sales/${soId}`);
-  redirect(`/sales/${soId}?posted=1`);
-}

@@ -230,6 +230,39 @@ BEGIN
 END
 $migration$;
 
+-- Prevent the legacy generic by-product movement RPC from exposing internal QC status changes.
+DO $migration$
+DECLARE
+  v_def text;
+  v_old text;
+BEGIN
+  SELECT pg_get_functiondef(
+    'public.create_inventory_movement_by_product(uuid,uuid,character varying,numeric,character varying,uuid,character varying,character varying,text)'::regprocedure
+  ) INTO v_def;
+
+  v_old := '        ''opening_balance'', ''status_change''' || chr(10) ||
+           '    ) THEN';
+  IF position(v_old in v_def) = 0 THEN
+    RAISE EXCEPTION 'Generic by-product movement type allowlist not found.';
+  END IF;
+  v_def := replace(v_def, v_old, '        ''opening_balance''' || chr(10) || '    ) THEN');
+  EXECUTE v_def;
+
+  -- Supplier Return may be posted against a partially returned Goods Receipt too.
+  SELECT pg_get_functiondef('public.sales_return_post(uuid)'::regprocedure) INTO v_def;
+  v_old := 'perform 1 from public.goods_receipts where id=v_return.source_goods_receipt_id and status=''posted'' for update;';
+  IF position(v_old in v_def) = 0 THEN
+    RAISE EXCEPTION 'Supplier Return source-lock status check not found.';
+  END IF;
+  v_def := replace(
+    v_def,
+    v_old,
+    'perform 1 from public.goods_receipts where id=v_return.source_goods_receipt_id and status in (''posted'',''partially_returned'') for update;'
+  );
+  EXECUTE v_def;
+END
+$migration$;
+
 -- Restore the existing QC action as an internal, auditable status-change movement.
 CREATE OR REPLACE FUNCTION public.sales_return_restock_unit(p_return_item_id uuid)
 RETURNS uuid

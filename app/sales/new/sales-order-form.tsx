@@ -75,8 +75,6 @@ export default function SalesOrderForm({customers,warehouses,variants}:{customer
     const units=variant?.unitsByWarehouse?.[warehouseId]??[];
     const tracked=variant?.tracking_type==="imei"||variant?.tracking_type==="serial";
     const availableCount=tracked?units.length:(stock?.available??0);
-    const selectedUnits=units.filter(unit=>item.unit_ids.includes(unit.id));
-    const lineQuantity=tracked?item.unit_ids.length:Number(item.quantity||0);
     return <div key={index} className="min-w-0 rounded-xl border border-slate-200 bg-white p-3 lg:rounded-none lg:border-x-0 lg:border-t-0 lg:px-3 lg:py-4">
      <div className="min-w-0 text-left">
       <label className="flex min-w-0 flex-col gap-1 text-left text-xs font-semibold text-slate-700">Produk / SKU
@@ -94,8 +92,7 @@ export default function SalesOrderForm({customers,warehouses,variants}:{customer
         {units.map(unit=><label key={unit.id} className="grid grid-cols-[22px_max-content] items-center gap-1.5 whitespace-nowrap py-2 pr-2 text-left transition hover:bg-blue-50"><input aria-label={"Pilih IMEI "+unit.identifier} className="ml-1 h-4 w-4 accent-blue-600" type="checkbox" checked={item.unit_ids.includes(unit.id)} onChange={event=>setItems(rows=>rows.map((row,rowIndex)=>{if(rowIndex!==index)return row;const next=event.target.checked?[...row.unit_ids.filter(id=>id!==unit.id),unit.id]:row.unit_ids.filter(id=>id!==unit.id);return {...row,unit_ids:next,quantity:String(next.length)};}))}/><span className="whitespace-nowrap text-left font-mono text-[11px] font-semibold tabular-nums text-slate-800">{unit.identifier}</span></label>)}
        </div></div>
        {units.length===0&&<p className="py-2 text-[11px] text-amber-700">Tidak ada IMEI tersedia.</p>}
-       {selectedUnits.length>0&&<div className="mt-2 break-words text-[10px] text-slate-700"><span className="font-semibold">Terpilih:</span> {selectedUnits.map(unit=>unit.identifier).join(", ")}</div>}
-       <p className="mt-2 text-[10px] leading-snug text-slate-600">Pilih IMEI sesuai jumlah unit. Stok berkurang saat DO diposting.</p>
+       <p className="mt-2 text-[10px] leading-snug text-slate-500">Stok dipotong saat DO diposting.</p>
       </div>:<div className="min-w-0 rounded-lg border border-dashed border-slate-200 bg-slate-50 p-3 text-xs text-slate-500">Produk tanpa pelacakan IMEI/SN.</div>}
       <div className="min-w-0 space-y-3 pt-1">
        <label className="flex w-full min-w-0 flex-col gap-1 text-right text-[11px] font-semibold text-slate-700">Harga jual / unit<input type="number" min="0" step="0.01" value={item.unit_price} onChange={event=>update(index,"unit_price",event.target.value)} className="w-full min-w-0 rounded-lg border border-slate-300 bg-white p-2 text-right text-sm font-normal tabular-nums text-slate-700 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100"/></label>

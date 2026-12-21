@@ -87,7 +87,7 @@ export default function SalesOrderForm({customers,warehouses,variants}:{customer
      </div>
      <div className="mt-3 grid min-w-0 grid-cols-[minmax(0,1fr)_minmax(112px,0.72fr)] items-start gap-2 sm:gap-3 lg:grid-cols-[minmax(0,1fr)_190px]">
       {tracked?<div className="min-w-0 text-left">
-       <div className="mb-2 flex flex-wrap items-center justify-between gap-1"><span className="text-xs font-semibold text-slate-700">Pilih IMEI</span><span className="text-[10px] font-semibold tabular-nums text-slate-600">{item.unit_ids.length}/{item.quantity||0}</span></div>
+       <div className="mb-2"><span className="text-xs font-semibold text-slate-700">Pilih IMEI</span></div>
        <div className="max-h-40 overflow-auto border-y border-slate-200"><div className="min-w-max divide-y divide-slate-200">
         {units.map(unit=><label key={unit.id} className="grid grid-cols-[22px_max-content] items-center gap-1.5 whitespace-nowrap py-2 pr-2 text-left transition hover:bg-blue-50"><input aria-label={"Pilih IMEI "+unit.identifier} className="ml-1 h-4 w-4 accent-blue-600" type="checkbox" checked={item.unit_ids.includes(unit.id)} onChange={event=>setItems(rows=>rows.map((row,rowIndex)=>{if(rowIndex!==index)return row;const next=event.target.checked?[...row.unit_ids.filter(id=>id!==unit.id),unit.id]:row.unit_ids.filter(id=>id!==unit.id);return {...row,unit_ids:next,quantity:String(next.length)};}))}/><span className="whitespace-nowrap text-left font-mono text-[11px] font-semibold tabular-nums text-slate-800">{unit.identifier}</span></label>)}
        </div></div>

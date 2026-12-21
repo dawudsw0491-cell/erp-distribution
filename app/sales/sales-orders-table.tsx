@@ -14,7 +14,6 @@ type SalesRow = {
 };
 
 const statusLabels: Record<string, string> = {
-  draft: "Draft",
   confirmed: "Dikonfirmasi",
   partially_delivered: "Terkirim Sebagian",
   delivered: "Selesai",

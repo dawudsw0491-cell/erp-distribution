@@ -57,6 +57,11 @@ function getTrackingLabel(tracking: string) {
   return labels[tracking] ?? tracking;
 }
 
+function getUnitLabel(unit: string) {
+  const normalized = unit.trim().toLocaleLowerCase("id-ID");
+  return normalized ? normalized[0].toLocaleUpperCase("id-ID") + normalized.slice(1) : "-";
+}
+
 async function ProductsContent({
   searchParams,
 }: ProductsPageProps) {
@@ -314,7 +319,7 @@ async function ProductsContent({
                           <td className="whitespace-nowrap px-3 py-2 text-slate-700 text-center align-middle">{(product.brand as unknown as { brand_name: string } | null)?.brand_name ?? "-"}</td>
                           <td className="whitespace-nowrap px-3 py-2 text-slate-700 text-center align-middle">{getProductTypeLabel(product.product_type)}</td>
                           <td className="whitespace-nowrap px-3 py-2 text-slate-700 text-center align-middle">{getTrackingLabel(product.tracking_type)}</td>
-                          <td className="whitespace-nowrap px-3 py-2 text-slate-700 text-center align-middle">{product.unit}</td>
+                          <td className="whitespace-nowrap px-3 py-2 text-slate-700 text-center align-middle">{getUnitLabel(product.unit)}</td>
                           <td className="whitespace-nowrap px-3 py-2 text-slate-700 text-center align-middle">{Number(product.minimum_stock).toLocaleString("id-ID")}</td>
                           <td className="whitespace-nowrap px-3 py-2 text-center align-middle">
                             {canManageStatus ? (

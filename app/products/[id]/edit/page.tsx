@@ -17,6 +17,7 @@ const errorMessages: Record<string, string> = {
   invalid_barcode: "Barcode tidak memenuhi ketentuan.",
   invalid_type: "Jenis produk tidak valid.",
   invalid_tracking: "Metode tracking tidak valid.",
+  identifier_tracking_required: "Kategori ini wajib menggunakan tracking IMEI atau Serial Number. Quantity tidak diperbolehkan.",
   invalid_stock: "Minimum stock tidak boleh negatif.",
   invalid_reference: "Referensi kategori atau brand tidak valid.",
   invalid_category: "Kategori tidak ditemukan atau tidak aktif.",

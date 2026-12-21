@@ -15,8 +15,29 @@ type PostedDelivery = { id: string; delivery_date: string; delivery_order_items?
 
 const number = (value: number) => Number(value || 0).toLocaleString("id-ID", { maximumFractionDigits: 2 });
 const money = (value: number) => new Intl.NumberFormat("id-ID", { style: "currency", currency: "IDR", maximumFractionDigits: 0 }).format(value || 0);
-const dateLabel = (value: Date) => new Intl.DateTimeFormat("id-ID", { day: "2-digit", month: "short" }).format(value);
-const dayStart = (value: Date) => { const date = new Date(value); date.setHours(0, 0, 0, 0); return date; };
+const dateLabel = (value: Date) => new Intl.DateTimeFormat("id-ID", { day: "2-digit", month: "short", timeZone: "UTC" }).format(value);
+const dateKey = (value: Date) => new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Jakarta", year: "numeric", month: "2-digit", day: "2-digit" }).format(value);
+const shiftDateKey = (key: string, days: number) => {
+  const [year, month, day] = key.split("-").map(Number);
+  const value = new Date(Date.UTC(year, month - 1, day + days));
+  return [value.getUTCFullYear(), String(value.getUTCMonth() + 1).padStart(2, "0"), String(value.getUTCDate()).padStart(2, "0")].join("-");
+};
+const dateKeyOrdinal = (key: string) => Date.parse(key + "T00:00:00.000Z");
+
+async function fetchAllRows<T>(
+  fetchPage: (from: number, to: number) => Promise<{ data: T[] | null; error: unknown }>
+): Promise<{ data: T[] | null; error: unknown }> {
+  const rows: T[] = [];
+  const pageSize = 1000;
+  for (let from = 0; ; from += pageSize) {
+    const { data, error } = await fetchPage(from, from + pageSize - 1);
+    if (error) return { data: null, error };
+    const page = data ?? [];
+    rows.push(...page);
+    if (page.length < pageSize) break;
+  }
+  return { data: rows, error: null };
+}
 
 async function DashboardContent() {
   await connection();
@@ -35,16 +56,14 @@ async function DashboardContent() {
   const canSales = Boolean(sales.user && sales.profile && sales.authorized);
   const canPurchasing = Boolean(purchasing.user && purchasing.profile && purchasing.authorized);
   const now = new Date();
-  const today = dayStart(now);
-  const dateKey = (value: Date) => [value.getFullYear(), String(value.getMonth() + 1).padStart(2, "0"), String(value.getDate()).padStart(2, "0")].join("-");
-  const sevenDaysAgo = new Date(today);
-  sevenDaysAgo.setDate(sevenDaysAgo.getDate() - 6);
+  const todayKey = dateKey(now);
+  const sevenDaysAgoKey = shiftDateKey(todayKey, -6);
 
-  const [productResult, balanceResult, salesHistoryResult, salesWeekResult, recentSalesResult, recentPurchaseResult, recentReceiptResult, recentMovementResult, recentOpnameResult, roleResult, customerCountResult, deliveryOrderCountResult] = await Promise.all([
-    canMaster ? master.supabase.from("products").select("id,sku,product_name,minimum_stock,is_active").eq("is_active", true).order("product_name").limit(2000) : Promise.resolve({ data: null, error: null }),
-    canInventory ? inventory.supabase.from("inventory_balances").select("product_id,available_quantity,reserved_quantity,quarantine_quantity,damaged_quantity,repair_quantity,inventory_value,warehouse_id").limit(5000) : Promise.resolve({ data: null, error: null }),
-    canSales ? sales.supabase.from("inventory_movements").select("product_id,quantity_delta,posted_at").eq("movement_type", "sale").eq("status", "posted").order("posted_at", { ascending: false }).limit(10000) : Promise.resolve({ data: null, error: null }),
-    canSales ? sales.supabase.from("delivery_orders").select("id,delivery_date,delivery_order_items(quantity,sales_order_items(unit_price))").eq("status", "posted").gte("delivery_date", dateKey(sevenDaysAgo)).lte("delivery_date", dateKey(today)).order("delivery_date", { ascending: true }).limit(5000) : Promise.resolve({ data: null, error: null }),
+  const [productResult, balanceResult, salesHistoryResult, salesWeekResult, recentSalesResult, recentPurchaseResult, recentReceiptResult, recentMovementResult, recentOpnameResult, roleResult, customerCountResult, deliveryOrderCountResult, recentReturnResult, recentQcResult] = await Promise.all([
+    canMaster ? fetchAllRows((from, to) => master.supabase.from("products").select("id,sku,product_name,minimum_stock,is_active").eq("is_active", true).order("product_name").range(from, to)) : Promise.resolve({ data: null, error: null }),
+    canInventory ? fetchAllRows((from, to) => inventory.supabase.from("inventory_balances").select("product_id,available_quantity,reserved_quantity,quarantine_quantity,damaged_quantity,repair_quantity,inventory_value,warehouse_id").range(from, to)) : Promise.resolve({ data: null, error: null }),
+    canSales ? fetchAllRows((from, to) => sales.supabase.from("inventory_movements").select("product_id,quantity_delta,posted_at").eq("movement_type", "sale").eq("status", "posted").order("posted_at", { ascending: false }).range(from, to)) : Promise.resolve({ data: null, error: null }),
+    canSales ? fetchAllRows((from, to) => sales.supabase.from("delivery_orders").select("id,delivery_date,delivery_order_items(quantity,sales_order_items(unit_price))").eq("status", "posted").gte("delivery_date", sevenDaysAgoKey).lte("delivery_date", todayKey).order("delivery_date", { ascending: true }).range(from, to)) : Promise.resolve({ data: null, error: null }),
     canSales ? sales.supabase.from("sales_orders").select("id,sales_order_number,status,order_date,created_at").order("created_at", { ascending: false }).limit(8) : Promise.resolve({ data: null, error: null }),
     canPurchasing ? purchasing.supabase.from("purchase_orders").select("id,po_number,status,order_date,created_at").order("created_at", { ascending: false }).limit(8) : Promise.resolve({ data: null, error: null }),
     canPurchasing ? purchasing.supabase.from("goods_receipts").select("id,receipt_number,status,receipt_date,posted_at,created_at").order("created_at", { ascending: false }).limit(8) : Promise.resolve({ data: null, error: null }),
@@ -53,6 +72,8 @@ async function DashboardContent() {
     dashboard.supabase.from("user_roles").select("roles(role_name,role_code)").eq("user_id", dashboard.user.id).maybeSingle(),
     canMaster ? master.supabase.from("customers").select("id", { count: "exact", head: true }) : Promise.resolve({ count: null, error: null }),
     canSales ? sales.supabase.from("delivery_orders").select("id", { count: "exact", head: true }).eq("status", "posted") : Promise.resolve({ count: null, error: null }),
+    canSales ? sales.supabase.from("sales_returns").select("id,return_number,status,return_type,created_at,posted_at").eq("return_type", "customer").order("created_at", { ascending: false }).limit(8) : Promise.resolve({ data: null, error: null }),
+    canInventory ? inventory.supabase.from("inventory_movements").select("id,source_reference_number,created_at,product_unit_id").eq("movement_type", "status_change").eq("source_reference_type", "sales_return_qc").eq("status", "posted").order("created_at", { ascending: false }).limit(8) : Promise.resolve({ data: null, error: null }),
   ]);
 
   const movementRows = (recentMovementResult.data ?? []) as {id:string;movement_group_id:string|null;product_id:string;product_variant_id:string|null;warehouse_id:string;product_unit_id:string|null;movement_type:string;status:string;quantity_delta:number|string;inventory_status:string|null;source_reference_number:string|null;created_at:string}[];
@@ -92,7 +113,7 @@ async function DashboardContent() {
   const salesWeek = (salesWeekResult.data ?? []) as PostedDelivery[];
   const masterError = Boolean(productResult.error);
   const inventoryError = Boolean(balanceResult.error || warehouseScopeError);
-  const salesError = Boolean(salesHistoryResult.error || salesWeekResult.error);
+  const salesError = Boolean(salesHistoryResult.error || salesWeekResult.error || recentReturnResult.error);
 
   const stockByProduct = new Map<string, number>();
   for (const row of balances) {
@@ -118,16 +139,16 @@ async function DashboardContent() {
   }
   const slowMoving = products.map((product) => {
     const last = lastSale.get(product.id);
-    const days = last ? Math.max(0, Math.floor((today.getTime() - dayStart(new Date(last)).getTime()) / 86400000)) : null;
+    const lastKey = last ? dateKey(new Date(last)) : null;
+    const days = lastKey ? Math.max(0, Math.floor((dateKeyOrdinal(todayKey) - dateKeyOrdinal(lastKey)) / 86400000)) : null;
     return { ...product, last, days };
   }).filter((product) => product.days === null || product.days > 5)
     .sort((a, b) => (b.days ?? 99999) - (a.days ?? 99999)).slice(0, 8);
 
   const days = Array.from({ length: 7 }, (_, index) => {
-    const date = new Date(sevenDaysAgo);
-    date.setDate(date.getDate() + index);
-    const key = dateKey(date);
-    return { key, label: dateLabel(date), value: salesWeek.filter((delivery) => delivery.delivery_date === key).reduce((sum, delivery) => sum + (delivery.delivery_order_items ?? []).reduce((lineSum, line) => {
+    const key = shiftDateKey(sevenDaysAgoKey, index);
+    const labelDate = new Date(key + "T00:00:00.000Z");
+    return { key, label: dateLabel(labelDate), value: salesWeek.filter((delivery) => delivery.delivery_date === key).reduce((sum, delivery) => sum + (delivery.delivery_order_items ?? []).reduce((lineSum, line) => {
         const relation = line.sales_order_items;
         const item = Array.isArray(relation) ? relation[0] : relation;
         return lineSum + Number(line.quantity ?? 0) * Number(item?.unit_price ?? 0);
@@ -185,6 +206,22 @@ async function DashboardContent() {
     ];
     return [{id:"movement-"+groupId,title:"Perpindahan stok · "+(row.source_reference_number||groupId),detail:qty.toLocaleString("id-ID")+" unit · "+row.status,date:row.created_at,href:"/inventory/transfers",kind:"movement" as const,details}];
   }));
+  notificationRows.push(...((recentReturnResult.data ?? []) as {id:string;return_number:string;status:string;created_at:string;posted_at:string|null}[]).map((row) => ({
+    id: "customer-return-" + row.id,
+    title: "Retur pelanggan · " + row.return_number,
+    detail: "Status retur: " + row.status.replaceAll("_", " "),
+    date: row.posted_at || row.created_at,
+    href: "/returns/" + row.id,
+    kind: "movement" as const,
+  })));
+  notificationRows.push(...((recentQcResult.data ?? []) as {id:string;source_reference_number:string|null;created_at:string;product_unit_id:string|null}[]).map((row) => ({
+    id: "return-qc-" + row.id,
+    title: "QC retur selesai · " + (row.source_reference_number || row.id),
+    detail: "Unit Product " + (row.product_unit_id ? "telah dipindahkan ke Available." : "diperiksa."),
+    date: row.created_at,
+    href: "/inventory/movements",
+    kind: "movement" as const,
+  })));
   notificationRows.push(...((recentOpnameResult.data ?? []) as {id:string;opname_number:string;status:string;created_at:string;posted_at:string|null}[]).map((row) => ({
     id: "opname-" + row.id,
     title: "Aktivitas Stock Opname · " + row.opname_number,
@@ -198,8 +235,8 @@ async function DashboardContent() {
   const roleRelation = roleResult.data?.roles;
   const activeRole = Array.isArray(roleRelation) ? roleRelation[0] : roleRelation;
   const dashboardRoleName = activeRole?.role_name || activeRole?.role_code || "Role belum ditetapkan";
-  const todaySales = days.find((item) => item.key === dateKey(today))?.value ?? 0;
-  const todaySoldUnits = salesWeek.filter((delivery) => delivery.delivery_date === dateKey(today)).reduce((sum,delivery) => sum + (delivery.delivery_order_items ?? []).reduce((lineSum,line) => lineSum + Number(line.quantity ?? 0),0),0);
+  const todaySales = days.find((item) => item.key === todayKey)?.value ?? 0;
+  const todaySoldUnits = salesWeek.filter((delivery) => delivery.delivery_date === todayKey).reduce((sum,delivery) => sum + (delivery.delivery_order_items ?? []).reduce((lineSum,line) => lineSum + Number(line.quantity ?? 0),0),0);
 
   const totalProducts = products.length;
   const totalCustomers = customerCountResult.count ?? 0;

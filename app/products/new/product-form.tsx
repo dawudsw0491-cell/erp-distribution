@@ -455,9 +455,10 @@ export default function ProductForm({
               </div>
 
               <div>
-                <label className={labelClass}>Kategori Utama</label>
+                <label className={labelClass}>Kategori Utama <span className="text-red-600">*</span></label>
                 <select
                   name="category_id"
+                  required
                   value={categoryId}
                   onChange={(event) => {
                     setCategoryId(event.target.value);

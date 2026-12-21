@@ -10,7 +10,7 @@ export const instant = false;
 
 export const metadata={title:"Penjualan | HEXA CORE ERP",description:"Pengelolaan Sales Order dan Delivery Order"};
 
-const labels:Record<string,string>={draft:"Draft",confirmed:"Dikonfirmasi",partially_delivered:"Terkirim Sebagian",delivered:"Selesai",cancelled:"Dibatalkan"};
+const labels:Record<string,string>={confirmed:"Dikonfirmasi",partially_delivered:"Terkirim Sebagian",delivered:"Selesai",cancelled:"Dibatalkan"};
 
 export default async function SalesPage({searchParams}:{searchParams:Promise<{q?:string;status?:string;page?:string;error?:string}>}) {
   await connection();
@@ -21,7 +21,7 @@ export default async function SalesPage({searchParams}:{searchParams:Promise<{q?
   const q=(params.q??"").trim().replace(/[,%()]/g,"").slice(0,80);
   const pageSize=50, requestedPage=Number.parseInt(params.page??"1",10);
   const page=Number.isSafeInteger(requestedPage)&&requestedPage>0?requestedPage:1;
-  const allowed=["draft","confirmed","partially_delivered","delivered","cancelled"];
+  const allowed=["confirmed","partially_delivered","delivered","cancelled"];
   const status: string = allowed.includes(params.status ?? "") ? (params.status ?? "") : "";
   let query=supabase.from("sales_orders").select("id,sales_order_number,order_date,status,subtotal,payment_scheme,created_at,sales_order_items(quantity),customers(customer_code,customer_name),warehouses(warehouse_code,warehouse_name)",{count:"exact"}).order("created_at",{ascending:false}).range((page-1)*pageSize,page*pageSize-1);
   if(q) query=query.ilike("sales_order_number",`%${q}%`);

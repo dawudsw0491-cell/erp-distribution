@@ -32,7 +32,7 @@ export default async function NewReturnPage({searchParams}:{searchParams:Promise
       ? supabase.from("delivery_orders").select("id,delivery_order_number,delivery_date,customers(customer_name)").in("status",["posted","partially_returned"]).order("delivery_date",{ascending:false}).limit(100)
       : Promise.resolve({data:[],error:null}),
     type==="supplier"
-      ? supabase.from("goods_receipts").select("id,receipt_number,receipt_date,warehouse_id,suppliers(supplier_name)").eq("status","posted").order("receipt_date",{ascending:false}).limit(100)
+      ? supabase.from("goods_receipts").select("id,receipt_number,receipt_date,warehouse_id,suppliers(supplier_name)").in("status",["posted","partially_returned"]).order("receipt_date",{ascending:false}).limit(100)
       : Promise.resolve({data:[],error:null})
   ]);
   const sourceError=type==="customer"?doError:grError;
@@ -63,7 +63,10 @@ export default async function NewReturnPage({searchParams}:{searchParams:Promise
     if(identifierError) lineError=identifierError.message;
     const identifierByUnit=new Map<string,string>();
     for(const identifier of unitIdentifiers??[]){
-      if(identifier.identifier_type.toLowerCase()==="imei") identifierByUnit.set(identifier.product_unit_id,identifier.identifier_value);
+      if(["imei_1","imei_2","serial_number"].includes(identifier.identifier_type.toLowerCase())){
+        const current=identifierByUnit.get(identifier.product_unit_id);
+        identifierByUnit.set(identifier.product_unit_id,current?current+" / "+identifier.identifier_value:identifier.identifier_value);
+      }
     }
     sourceLines=(data??[]).map((row)=>{
       const product=Array.isArray(row.products)?row.products[0]:row.products;

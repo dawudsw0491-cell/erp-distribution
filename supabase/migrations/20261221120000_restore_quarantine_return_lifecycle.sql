@@ -236,12 +236,11 @@ BEGIN
     'public.create_inventory_movement_by_product(uuid,uuid,character varying,numeric,character varying,uuid,character varying,character varying,text)'::regprocedure
   ) INTO v_def;
 
-  v_old := '        ''opening_balance'', ''status_change''' || chr(10) ||
-           '    ) THEN';
+  v_old := '''opening_balance'', ''status_change''';
   IF position(v_old in v_def) = 0 THEN
     RAISE EXCEPTION 'Generic by-product movement type allowlist not found.';
   END IF;
-  v_def := replace(v_def, v_old, '        ''opening_balance''' || chr(10) || '    ) THEN');
+  v_def := replace(v_def, v_old, '''opening_balance''');
   EXECUTE v_def;
 
   -- Supplier Return may be posted against a partially returned Goods Receipt too.

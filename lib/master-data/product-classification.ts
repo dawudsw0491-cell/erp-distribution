@@ -72,3 +72,19 @@ export function recommendProductCategory(
     categoryName: main.category_name,
   };
 }
+
+
+/** Goods categories whose physical units must always carry an IMEI or serial identifier. */
+export const IDENTIFIER_TRACKED_GOODS_CATEGORIES = [
+  "SMARTPHONE",
+  "TABLET",
+  "KOMPUTER DAN LAPTOP",
+  "NETWORKING",
+  "KOMPONEN ELEKTRONIK",
+] as const;
+
+export function requiresUnitIdentifier(categoryName: string | null | undefined) {
+  return IDENTIFIER_TRACKED_GOODS_CATEGORIES.includes(
+    normalizeCategoryInput(categoryName ?? "") as (typeof IDENTIFIER_TRACKED_GOODS_CATEGORIES)[number]
+  );
+}

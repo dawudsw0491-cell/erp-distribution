@@ -112,7 +112,7 @@ async function DashboardContent() {
   const salesHistory = (salesHistoryResult.data ?? []) as PostedSaleMovement[];
   const salesWeek = (salesWeekResult.data ?? []) as PostedDelivery[];
   const masterError = Boolean(productResult.error);
-  const inventoryError = Boolean(balanceResult.error || warehouseScopeError);
+  const inventoryError = Boolean(balanceResult.error || warehouseScopeError || recentQcResult.error);
   const salesError = Boolean(salesHistoryResult.error || salesWeekResult.error || recentReturnResult.error);
 
   const stockByProduct = new Map<string, number>();

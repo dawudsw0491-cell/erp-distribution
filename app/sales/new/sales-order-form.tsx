@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import {useMemo,useState} from "react";
-import {createSalesOrderAction,updateDraftSalesOrderAction} from "../actions";
+import {createSalesOrderAction} from "../actions";
 type Customer={id:string;customer_code:string;customer_name:string};
 type Warehouse={id:string;warehouse_code:string;warehouse_name:string};
 type Variant={id:string;variant_sku:string;variant_name:string|null;product_name:string;tracking_type:string;stockByWarehouse:Record<string,{available:number}>;unitsByWarehouse?:Record<string,Array<{id:string;unit_code:string;identifier:string}>>};
@@ -9,21 +9,21 @@ type Item={product_variant_id:string;quantity:string;unit_price:string;unit_ids:
 function compactSku(sku:string){const match=sku.match(/^([A-Z]{2,3})-(\\d{6})-(\\d{2})$/);return match?`${match[1].slice(0,2)}${match[2].slice(-3)}-${Number(match[3])}`:sku;}
 const money=(value:number)=>new Intl.NumberFormat("id-ID",{style:"currency",currency:"IDR",maximumFractionDigits:0}).format(value);
 const numberFormat=(value:number)=>new Intl.NumberFormat("id-ID",{maximumFractionDigits:3}).format(value);
-export default function SalesOrderForm({customers,warehouses,variants,mode="create",salesOrderId,initial}:{customers:Customer[];warehouses:Warehouse[];variants:Variant[];mode?:"create"|"edit";salesOrderId?:string;initial?:{customerId:string;warehouseId:string;orderDate:string;notes:string;paymentScheme:string;paymentDueDate:string|null;items:Item[]}}) {
- const [warehouseId,setWarehouseId]=useState(initial?.warehouseId??warehouses[0]?.id??"");
- const availableVariants=useMemo(()=>mode==="edit"?variants:variants.filter(v=>{
+export default function SalesOrderForm({customers,warehouses,variants}:{customers:Customer[];warehouses:Warehouse[];variants:Variant[]}) {
+ const [warehouseId,setWarehouseId]=useState(warehouses[0]?.id??"");
+ const availableVariants=useMemo(()=>variants.filter(v=>{
   const stock=v.stockByWarehouse[warehouseId];
   const tracked=v.tracking_type==="imei"||v.tracking_type==="serial";
   const availableUnits=v.unitsByWarehouse?.[warehouseId]??[];
   return tracked?availableUnits.length>0:(stock?.available??0)>0;
- }),[variants,warehouseId,mode]);
- const [items,setItems]=useState<Item[]>(initial?.items?.length?initial.items:[{product_variant_id:availableVariants[0]?.id??"",quantity:"1",unit_price:"0",unit_ids:[]}]);
+ }),[variants,warehouseId]);
+ const [items,setItems]=useState<Item[]>([{product_variant_id:availableVariants[0]?.id??"",quantity:"1",unit_price:"0",unit_ids:[]}]);
  const usedVariantIds=useMemo(()=>new Set(items.map(item=>item.product_variant_id).filter(Boolean)),[items]);
  const canAddItem=availableVariants.some(variant=>!usedVariantIds.has(variant.id));
  const totalUnits=useMemo(()=>items.reduce((sum,item)=>{const variant=variants.find(v=>v.id===item.product_variant_id);const tracked=variant?.tracking_type==="imei"||variant?.tracking_type==="serial";return sum+(tracked?item.unit_ids.length:Number(item.quantity||0));},0),[items,variants]);
  const normalizedItems=useMemo(()=>items.map(item=>{const variant=variants.find(v=>v.id===item.product_variant_id);const tracked=variant?.tracking_type==="imei"||variant?.tracking_type==="serial";return {...item,quantity:tracked?String(item.unit_ids.length):item.quantity};}),[items,variants]);
- const [paymentScheme,setPaymentScheme]=useState(initial?.paymentScheme??"");
- const [paymentDueDate,setPaymentDueDate]=useState(initial?.paymentDueDate??"");
+ const [paymentScheme,setPaymentScheme]=useState("");
+ const [paymentDueDate,setPaymentDueDate]=useState("");
  const total=useMemo(()=>items.reduce((sum,item)=>{const variant=variants.find(v=>v.id===item.product_variant_id);const tracked=variant?.tracking_type==="imei"||variant?.tracking_type==="serial";const quantity=tracked?item.unit_ids.length:Number(item.quantity||0);return sum+quantity*Number(item.unit_price||0);},0),[items,variants]);
  const update=(index:number,key:keyof Item,value:string)=>setItems(rows=>rows.map((row,i)=>{
   if(i!==index)return row;
@@ -52,17 +52,16 @@ export default function SalesOrderForm({customers,warehouses,variants,mode="crea
  const invalid=!customers.length||!warehouses.length||!availableVariants.length||items.length===0||new Set(items.map(item=>item.product_variant_id)).size!==items.length||new Set(allUnitIds).size!==allUnitIds.length||items.some(item=>{
   const variant=variants.find(v=>v.id===item.product_variant_id);
   const quantity=Number(item.quantity);
-  return !variant||!Number.isFinite(quantity)||quantity<=0||(mode==="create"&&(variant.tracking_type==="imei"||variant.tracking_type==="serial")&&(!Number.isInteger(quantity)||item.unit_ids.length!==quantity))||!Number.isFinite(Number(item.unit_price))||Number(item.unit_price)<0;
- })||!paymentScheme||(paymentScheme==="credit"&&(!paymentDueDate||paymentDueDate<(initial?.orderDate??new Date().toLocaleDateString("en-CA",{timeZone:"Asia/Jakarta"}))));
- return <form action={mode==="edit"?updateDraftSalesOrderAction:createSalesOrderAction} className="space-y-5">
- {mode==="edit"&&salesOrderId&&<input type="hidden" name="sales_order_id" value={salesOrderId}/>}
+  return !variant||!Number.isFinite(quantity)||quantity<=0||((variant.tracking_type==="imei"||variant.tracking_type==="serial")&&(!Number.isInteger(quantity)||item.unit_ids.length!==quantity))||!Number.isFinite(Number(item.unit_price))||Number(item.unit_price)<0;
+ })||!paymentScheme||(paymentScheme==="credit"&&(!paymentDueDate||paymentDueDate<new Date().toLocaleDateString("en-CA",{timeZone:"Asia/Jakarta"})));
+ return <form action={createSalesOrderAction} className="space-y-5">
  <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm"><h2 className="font-semibold">Informasi Penjualan</h2><div className="mt-4 grid gap-4 md:grid-cols-2">
- <label className="text-sm font-medium">Pelanggan<select name="customer_id" required defaultValue={initial?.customerId} className="mt-2 w-full rounded-lg border border-slate-300 bg-white p-2.5 text-sm text-slate-700 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100">{customers.map(c=><option key={c.id} value={c.id}>{c.customer_code} — {c.customer_name}</option>)}</select></label>
+ <label className="text-sm font-medium">Pelanggan<select name="customer_id" required defaultValue={customers[0]?.id} className="mt-2 w-full rounded-lg border border-slate-300 bg-white p-2.5 text-sm text-slate-700 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100">{customers.map(c=><option key={c.id} value={c.id}>{c.customer_code} — {c.customer_name}</option>)}</select></label>
  <label className="text-sm font-medium">Warehouse<select name="warehouse_id" required value={warehouseId} onChange={e=>changeWarehouse(e.target.value)} className="mt-2 w-full rounded-lg border border-slate-300 bg-white p-2.5 text-sm text-slate-700 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100">{warehouses.map(w=><option key={w.id} value={w.id}>{w.warehouse_code} — {w.warehouse_name}</option>)}</select></label>
- <label className="text-sm font-medium">Tanggal Penjualan<input name="order_date" type="date" required defaultValue={initial?.orderDate??new Date().toLocaleDateString("en-CA",{timeZone:"Asia/Jakarta"})} className="mt-2 w-full rounded-lg border border-slate-300 bg-white p-2.5 text-sm text-slate-700 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100"/></label>
+ <label className="text-sm font-medium">Tanggal Penjualan<input name="order_date" type="date" required defaultValue={new Date().toLocaleDateString("en-CA",{timeZone:"Asia/Jakarta"})} className="mt-2 w-full rounded-lg border border-slate-300 bg-white p-2.5 text-sm text-slate-700 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100"/></label>
  <label className="text-sm font-medium">Skema Pembayaran<select name="payment_scheme" required value={paymentScheme} onChange={e=>{setPaymentScheme(e.target.value);if(e.target.value!=="credit")setPaymentDueDate("");}} className="mt-2 w-full rounded-lg border border-slate-300 bg-white p-2.5 text-sm"><option value="">Pilih skema pembayaran</option><option value="cash">Cash / Tunai</option><option value="bank_transfer">Transfer Bank</option><option value="credit">Kredit / Termin</option></select></label>
- {paymentScheme==="credit"&&<label className="text-sm font-medium">Jatuh Tempo Termin<input name="payment_due_date" type="date" min={initial?.orderDate??new Date().toLocaleDateString("en-CA",{timeZone:"Asia/Jakarta"})} value={paymentDueDate} onChange={e=>setPaymentDueDate(e.target.value)} required className="mt-2 w-full rounded-lg border border-slate-300 bg-white p-2.5 text-sm"/></label>}
- <label className="text-sm font-medium md:col-span-2">Catatan<textarea name="notes" defaultValue={initial?.notes??""} maxLength={2000} rows={2} className="mt-2 w-full rounded-lg border border-slate-300 bg-white p-2.5 text-sm text-slate-700 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100"/></label>
+ {paymentScheme==="credit"&&<label className="text-sm font-medium">Jatuh Tempo Termin<input name="payment_due_date" type="date" min={new Date().toLocaleDateString("en-CA",{timeZone:"Asia/Jakarta"})} value={paymentDueDate} onChange={e=>setPaymentDueDate(e.target.value)} required className="mt-2 w-full rounded-lg border border-slate-300 bg-white p-2.5 text-sm"/></label>}
+ <label className="text-sm font-medium md:col-span-2">Catatan<textarea name="notes" defaultValue="" maxLength={2000} rows={2} className="mt-2 w-full rounded-lg border border-slate-300 bg-white p-2.5 text-sm text-slate-700 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100"/></label>
  </div></section>
  <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
   <div className="flex flex-wrap items-center justify-between gap-3"><div><h2 className="font-semibold">Detail Penjualan</h2><p className="text-xs text-slate-500">Produk menggunakan Product Variant kanonis.</p></div><button type="button" onClick={addItem} disabled={!canAddItem} className="rounded-lg border border-blue-600 px-4 py-2 text-sm font-semibold text-blue-700 transition hover:bg-blue-50 active:scale-[.97] disabled:cursor-not-allowed disabled:opacity-40">+ Tambah Baris</button></div>
@@ -86,7 +85,7 @@ export default function SalesOrderForm({customers,warehouses,variants,mode="crea
       </label>
       <div className="mt-2 flex flex-nowrap items-center justify-center gap-x-3 whitespace-nowrap text-[11px]"><span className="font-semibold text-slate-700">{variant?compactSku(variant.variant_sku):"SKU"}</span><span className="text-slate-600">Tersedia: <strong className={availableCount>0?"text-emerald-700":"text-red-600"}>{availableCount} Unit</strong></span>{availableCount<=0&&<span className="font-semibold text-red-600">Stok kosong</span>}</div>
       {availableVariants.length===0&&<p className="mt-2 text-xs font-medium text-amber-700">Tidak ada SKU dengan stok tersedia di warehouse ini.</p>}
-      {mode==="create"&&tracked&&<div className="mt-3 min-w-0 rounded-lg border border-slate-200 bg-slate-50 p-3 text-left">
+      {tracked&&<div className="mt-3 min-w-0 rounded-lg border border-slate-200 bg-slate-50 p-3 text-left">
        <div className="mb-2 flex flex-wrap items-center justify-between gap-2"><span className="text-xs font-semibold text-slate-700">Pilih IMEI untuk SKU ini</span><span className="text-[11px] font-semibold tabular-nums text-slate-600">{item.unit_ids.length} dari {item.quantity||0} dipilih</span></div>
        <div className="max-h-40 overflow-auto border-y border-slate-200"><div className="min-w-max divide-y divide-slate-200">
         {units.map(unit=><label key={unit.id} className="grid grid-cols-[28px_max-content] items-center gap-2 whitespace-nowrap py-2 pr-3 text-left transition hover:bg-blue-50"><input aria-label={"Pilih IMEI "+unit.identifier} className="ml-1 h-4 w-4 accent-blue-600" type="checkbox" checked={item.unit_ids.includes(unit.id)} onChange={event=>setItems(rows=>rows.map((row,rowIndex)=>{if(rowIndex!==index)return row;const next=event.target.checked?[...row.unit_ids.filter(id=>id!==unit.id),unit.id]:row.unit_ids.filter(id=>id!==unit.id);return {...row,unit_ids:next,quantity:String(next.length)};}))}/><span className="whitespace-nowrap text-left font-mono text-xs font-semibold tabular-nums text-slate-800">{unit.identifier}</span></label>)}
@@ -106,6 +105,6 @@ export default function SalesOrderForm({customers,warehouses,variants,mode="crea
   </div>
   <div className="mt-5 grid gap-3 border-t pt-4 sm:grid-cols-2"><div className="rounded-lg bg-slate-50 p-3 text-right"><p className="text-xs font-semibold text-slate-500">Total Unit</p><p className="text-xl font-bold tabular-nums text-slate-900">{numberFormat(totalUnits)} Unit</p></div><div className="rounded-lg bg-blue-50 p-3 text-right"><p className="text-xs font-semibold text-blue-700">Total Penjualan</p><p className="text-xl font-bold tabular-nums text-slate-900">{money(total)}</p></div></div>
  </section>
- <input type="hidden" name="items" value={JSON.stringify(normalizedItems)}/><div className="flex flex-wrap justify-end gap-3"><Link href="/sales" className="rounded-lg border bg-white px-4 py-2.5 text-sm font-semibold">Batal</Link><button type="submit" disabled={invalid} className="rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white disabled:opacity-50">{mode==="edit"?"Simpan Perubahan":"Simpan SO"}</button></div>
+ <input type="hidden" name="items" value={JSON.stringify(normalizedItems)}/><div className="flex flex-wrap justify-end gap-3"><Link href="/sales" className="rounded-lg border bg-white px-4 py-2.5 text-sm font-semibold">Batal</Link><button type="submit" disabled={invalid} className="rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white disabled:opacity-50">Simpan & Konfirmasi SO</button></div>
  </form>;
 }

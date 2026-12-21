@@ -25,7 +25,7 @@ const shiftDateKey = (key: string, days: number) => {
 const dateKeyOrdinal = (key: string) => Date.parse(key + "T00:00:00.000Z");
 
 async function fetchAllRows<T>(
-  fetchPage: (from: number, to: number) => Promise<{ data: T[] | null; error: unknown }>
+  fetchPage: (from: number, to: number) => PromiseLike<{ data: T[] | null; error: unknown }>
 ): Promise<{ data: T[] | null; error: unknown }> {
   const rows: T[] = [];
   const pageSize = 1000;

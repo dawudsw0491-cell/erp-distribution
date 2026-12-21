@@ -80,6 +80,8 @@ export default function EditProductForm({
       ),
     [categories]
   );
+  const selectedCategory = mainCategories.find((item) => item.id === categoryId) ?? initialCategory;
+  const identifierRequired = ["SMARTPHONE", "TABLET", "KOMPUTER DAN LAPTOP", "NETWORKING", "KOMPONEN ELEKTRONIK"].includes(selectedCategory?.category_name ?? "");
 
   return (
     <form action={updateProduct} className="w-full min-w-0 space-y-6">
@@ -279,10 +281,11 @@ export default function EditProductForm({
                 defaultValue={product.tracking_type}
                 className={inputClass}
               >
-                <option value="quantity">Kuantitas</option>
+                <option value="quantity" disabled={identifierRequired}>Kuantitas{identifierRequired ? " (tidak berlaku untuk kategori ini)" : ""}</option>
                 <option value="imei">IMEI</option>
                 <option value="serial">Serial Number</option>
               </select>
+              <p className="mt-1 text-xs text-slate-500">Kategori perangkat elektronik wajib dilacak per unit menggunakan IMEI atau Serial Number. Quantity hanya tersedia untuk kategori yang tidak memerlukan identitas unit.</p>
             </div>
 
             <div className="min-w-0">

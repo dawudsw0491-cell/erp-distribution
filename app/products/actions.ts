@@ -400,7 +400,6 @@ export async function createProduct(formData: FormData) {
 
   if (productType === "goods" && !categoryId) redirect("/products/new?error=invalid_category");
 
-  if (productType === "goods" && !categoryId) redirect(`${editPath}?error=invalid_category`);
 
   if (categoryId) {
     const { data: category, error } = await auth.supabase

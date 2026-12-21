@@ -65,8 +65,8 @@ export default function SalesOrderForm({customers,warehouses,variants}:{customer
  </div></section>
  <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
   <div className="flex flex-wrap items-center justify-between gap-3"><div><h2 className="font-semibold">Detail Penjualan</h2><p className="text-xs text-slate-500">Produk menggunakan Product Variant kanonis.</p></div><button type="button" onClick={addItem} disabled={!canAddItem} className="rounded-lg border border-blue-600 px-4 py-2 text-sm font-semibold text-blue-700 transition hover:bg-blue-50 active:scale-[.97] disabled:cursor-not-allowed disabled:opacity-40">+ Tambah Baris</button></div>
-  <div className="mt-4 hidden lg:grid-cols-[minmax(360px,1fr)_160px_112px_140px_88px] items-center gap-3 border-y border-slate-200 bg-slate-50 px-3 py-3 text-center text-[11px] font-bold uppercase tracking-wide text-slate-600 lg:grid">
-   <span className="text-left">Produk / IMEI</span><span className="text-right">Harga jual / unit</span><span className="text-right">Kuantitas</span><span className="text-right">Subtotal</span><span className="text-right">Aksi</span>
+  <div className="mt-4 hidden lg:grid-cols-[minmax(360px,1fr)_160px_112px_88px] items-center gap-3 border-y border-slate-200 bg-slate-50 px-3 py-3 text-center text-[11px] font-bold uppercase tracking-wide text-slate-600 lg:grid">
+   <span className="text-left">Produk / IMEI</span><span className="text-right">Harga jual / unit</span><span className="text-right">Kuantitas</span><span className="text-right">Aksi</span>
   </div>
   <div className="mt-3 space-y-3">
    {items.map((item,index)=>{
@@ -76,7 +76,9 @@ export default function SalesOrderForm({customers,warehouses,variants}:{customer
     const tracked=variant?.tracking_type==="imei"||variant?.tracking_type==="serial";
     const availableCount=tracked?units.length:(stock?.available??0);
     const selectedUnits=units.filter(unit=>item.unit_ids.includes(unit.id));
-    return <div key={index} className="grid min-w-0 grid-cols-1 gap-3 rounded-xl border border-slate-200 bg-white p-3 lg:grid-cols-[minmax(360px,1fr)_160px_112px_140px_88px] lg:items-center lg:gap-3 lg:rounded-none lg:border-x-0 lg:border-t-0 lg:px-3 lg:py-4 lg:shadow-none">
+    const lineQuantity=tracked?item.unit_ids.length:Number(item.quantity||0);
+    const lineSubtotal=lineQuantity*Number(item.unit_price||0);
+    return <div key={index} className="grid min-w-0 grid-cols-1 gap-3 rounded-xl border border-slate-200 bg-white p-3 lg:grid-cols-[minmax(360px,1fr)_160px_112px_88px] lg:items-center lg:gap-3 lg:rounded-none lg:border-x-0 lg:border-t-0 lg:px-3 lg:py-4 lg:shadow-none">
      <div className="min-w-0 text-left">
       <label className="flex min-w-0 flex-col gap-1 text-left text-xs font-semibold text-slate-700">Produk / SKU
        <select value={item.product_variant_id} onChange={event=>update(index,"product_variant_id",event.target.value)} className="w-full min-w-0 rounded-lg border border-slate-300 bg-white p-2.5 text-sm font-normal text-slate-700 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100">
@@ -97,8 +99,8 @@ export default function SalesOrderForm({customers,warehouses,variants}:{customer
      </div>
      <label className="ml-auto flex w-full max-w-[190px] flex-col gap-1 text-right text-xs font-semibold text-slate-700 lg:items-end lg:justify-self-end">Harga jual / unit<input type="number" min="0" step="0.01" value={item.unit_price} onChange={event=>update(index,"unit_price",event.target.value)} className="w-full rounded-lg border border-slate-300 bg-white p-2.5 text-right text-sm font-normal tabular-nums text-slate-700 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100"/></label>
      {tracked?<div className="text-right lg:justify-self-end"><span className="block text-xs font-semibold text-slate-700">Kuantitas</span><span className="mt-2 block text-sm font-bold tabular-nums text-slate-800">{item.unit_ids.length} unit</span></div>:<label className="ml-auto flex w-full max-w-[190px] flex-col gap-1 text-right text-xs font-semibold text-slate-700 lg:items-end lg:justify-self-end">Kuantitas<input type="number" min="0.001" step="0.001" value={item.quantity} onChange={event=>update(index,"quantity",event.target.value)} className="w-full rounded-lg border border-slate-300 bg-white p-2.5 text-right text-sm font-normal tabular-nums text-slate-700 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100"/></label>}
-     <div className="text-right lg:justify-self-end"><span className="block text-xs font-semibold text-slate-500 lg:hidden">Subtotal</span><span className="text-sm font-bold tabular-nums text-slate-800">{money(Number(item.quantity||0)*Number(item.unit_price||0))}</span></div>
      <div className="flex justify-end lg:justify-self-end"><button type="button" onClick={()=>removeItem(index)} className="min-w-[72px] rounded-lg border border-red-200 px-3 py-2 text-xs font-semibold text-red-600 transition hover:bg-red-50 hover:text-red-700">Hapus</button></div>
+     <div className="flex items-center justify-between gap-3 border-t border-slate-200 pt-3 text-right lg:col-span-4"><span className="text-xs font-semibold text-slate-500">Subtotal baris produk</span><span className="text-sm font-bold tabular-nums text-slate-800">{money(lineSubtotal)}</span></div>
     </div>;
    })}
    {items.length===0&&<div className="rounded-lg border border-dashed border-slate-300 px-4 py-8 text-center text-sm text-slate-500">Belum ada baris produk. Tekan <strong>Tambah Baris</strong> untuk memasukkan produk.</div>}

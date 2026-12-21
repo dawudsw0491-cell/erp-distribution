@@ -95,10 +95,6 @@ BEGIN
   END IF;
   v_def := replace(v_def, v_old, '');
 
-  IF position(v_old in v_def) = 0 THEN
-    RAISE EXCEPTION 'Expected Available-only status-change guard not found (second occurrence).';
-  END IF;
-  v_def := replace(v_def, v_old, '');
 
   v_old := '        IF v_movement.status_from NOT IN (' || chr(10) ||
            '            ''available'', ''reserved'', ''quarantine'',' || chr(10) ||

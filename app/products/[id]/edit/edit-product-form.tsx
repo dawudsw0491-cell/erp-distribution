@@ -235,11 +235,12 @@ export default function EditProductForm({
 
             <div className="min-w-0">
               <label htmlFor="category_id" className={labelClass}>
-                Kategori Utama
+                Kategori Utama <span className="text-red-600">*</span>
               </label>
               <select
                 id="category_id"
                 name="category_id"
+                required
                 value={categoryId}
                 onChange={(event) => {
                   setCategoryId(event.target.value);

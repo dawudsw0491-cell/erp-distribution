@@ -7,6 +7,7 @@ import { redirect } from "next/navigation";
 import { getAuthorizationContext } from "@/lib/auth/authorization";
 import { createBrandRecord } from "@/lib/master-data/brands";
 import { MAIN_PRODUCT_CATEGORIES } from "@/lib/master-data/categories";
+import { requiresUnitIdentifier } from "@/lib/master-data/product-classification";
 
 const UUID_REGEX =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
@@ -415,6 +416,9 @@ export async function createProduct(formData: FormData) {
     ) {
       redirect("/products/new?error=invalid_category");
     }
+    if (productType === "goods" && requiresUnitIdentifier(category.category_name) && !["imei", "serial"].includes(trackingType)) {
+      redirect("/products/new?error=identifier_tracking_required");
+    }
   }
 
   if (brandId) {
@@ -657,6 +661,9 @@ export async function updateProduct(formData: FormData) {
       )
     ) {
       redirect(`${editPath}?error=invalid_category`);
+    }
+    if (productType === "goods" && requiresUnitIdentifier(category.category_name) && !["imei", "serial"].includes(trackingType)) {
+      redirect(`${editPath}?error=identifier_tracking_required`);
     }
   }
 

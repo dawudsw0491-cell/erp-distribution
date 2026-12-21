@@ -22,7 +22,9 @@ export function recommendProductCategory(
 
   let mainCategory = "";
 
-  if (/\b(IPAD|TABLET|GALAXY TAB|REDMI PAD|XIAOMI PAD)\b/.test(name)) {
+  if (/\b(APPLE WATCH|GALAXY WATCH|SMARTWATCH|SMART WATCH|WATCH SERIES|WATCH ULTRA|WATCH SE)\b/.test(name)) {
+    mainCategory = "SMARTWATCH";
+  } else if (/\b(IPAD|TABLET|GALAXY TAB|REDMI PAD|XIAOMI PAD)\b/.test(name)) {
     mainCategory = "TABLET";
   } else if (
     /\b(MACBOOK|LAPTOP|NOTEBOOK|CHROMEBOOK|THINKPAD|VIVOBOOK|ZENBOOK)\b/.test(name)
